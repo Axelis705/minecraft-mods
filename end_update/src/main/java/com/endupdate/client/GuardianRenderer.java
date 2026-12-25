@@ -9,6 +9,7 @@ import com.axeliscore.plat.client.VB;
 import com.endupdate.EndUpdate;
 import com.endupdate.dragon.Cadena;
 import com.endupdate.dragon.Guardian;
+import com.endupdate.dragon.Variante;
 import com.endupdate.dragon.Vuelta;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.LightTexture;
@@ -32,8 +33,23 @@ import java.util.List;
  */
 public class GuardianRenderer extends JefeRenderer<Guardian> {
     private static final ResourceLocation CADENA = Ids.rl(EndUpdate.MODID, "textures/entity/cadena.png");
-    private static final ResourceLocation BRILLO = Ids.rl(EndUpdate.MODID, "textures/entity/dragon_end_brillo.png"), GEO_BRILLO = Ids.rl(EndUpdate.MODID, "geo/dragon_end_brillo.geo.json");
+    private static final ResourceLocation[] PIEL = texturas(""), BRILLO = texturas("_brillo");
+    private static final ResourceLocation GEO_BRILLO = Ids.rl(EndUpdate.MODID, "geo/dragon_end_brillo.geo.json");
     private static final float PASO = 0.80F;
+
+    private static ResourceLocation[] texturas(String fin) {
+        ResourceLocation[] r = new ResourceLocation[Variante.values().length];
+        for (Variante v : Variante.values()) {
+            r[v.ordinal()] = Ids.rl(EndUpdate.MODID, "textures/entity/dragon_end" + v.sufijo() + fin + ".png");
+        }
+        return r;
+    }
+
+    @Override
+    protected ResourceLocation texture(Guardian e) {
+        return PIEL[e.variante().ordinal()];
+    }
+
 
     /** El eslabón del collar, contado desde los pies del dragón (en ejes del mundo). */
     private final Vector3f collar = new Vector3f();
@@ -49,12 +65,13 @@ public class GuardianRenderer extends JefeRenderer<Guardian> {
         super.fill(e, pt, s);
         s.overlay = OverlayTexture.pack(OverlayTexture.u(e.deathTime > 0 ? 0F : 0.34F * Math.max(0, e.hurtTime - pt) / 10F), OverlayTexture.v(false));
         s.host.data.put("brillo", e.latido(pt));
+        s.host.data.put("variante", e.variante().ordinal());
     }
 
     @Override
     protected void drawExtra(Snap s, Geo geo, GeoRenderer.Frame f, PoseStack ps, Draw d) {
         // lo que arde (corazón, ojos, grietas, cristales, letras del collar) va encima, a plena luz
-        ArdeRenderer.arde(s, geo, f, d, GEO_BRILLO, BRILLO);
+        ArdeRenderer.arde(s, geo, f, d, GEO_BRILLO, BRILLO[s.host.data.get("variante") instanceof Integer v ? v : 0]);
         int k = geo.bone("boca");
         if (base != null && k >= 0) {
             PoseStack h = new PoseStack();

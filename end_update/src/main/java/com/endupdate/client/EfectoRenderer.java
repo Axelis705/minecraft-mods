@@ -5,6 +5,7 @@ import com.axeliscore.plat.client.CoreEntityRenderer;
 import com.axeliscore.plat.client.Draw;
 import com.endupdate.EndUpdate;
 import com.endupdate.dragon.Efecto;
+import com.endupdate.dragon.Variante;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
@@ -14,11 +15,11 @@ import net.minecraft.world.phys.Vec3;
 /** Dibuja lo que sueltan los ataques del dragón (ver {@link Efecto}): cristales, rayo, fuego, ondas y la estrella. */
 public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Snap> {
     private static final ResourceLocation CRISTAL = tex("cristal"), RAYO = tex("rayo"), LLAMA = tex("llama"), BRILLO = tex("brillo"), ONDA = tex("onda");
-    private static final int VIOLETA = 0xB26BFF, LILA = 0xE2C4FF, HIELO = 0x9FD8FF, ROSA = 0xFF7AC8;
 
     public static final class Snap {
         int tipo, dura, id;
         float a, b, edad;
+        Variante v;
         Vec3 hasta, cam, boca;
     }
 
@@ -35,6 +36,7 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
         Snap s = new Snap();
         s.tipo = e.tipo();
         s.dura = e.dura();
+        s.v = e.variante();
         s.id = e.getId();
         s.a = e.a();
         s.b = e.b();
@@ -81,6 +83,7 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
             case Efecto.FUEGO -> fuego(s, ps, d);
             case Efecto.ONDA -> onda(s, ps, d);
             case Efecto.NOVA -> nova(s, ps, d);
+            case Efecto.COLUMNA -> columna(s, ps, d);
             default -> estallido(s, ps, d);
         }
     }
@@ -118,17 +121,17 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
                 return;
             }
             Vec3 punta = dir.scale(y);
-            cristal(ps, d, punta.add(dir.scale(alto)), dir.scale(-1), alto, r, LILA, 0.55F, s.edad * 0.4F);
-            Pincel p = new Pincel(d.luz(RAYO), ps.last(), true).color(VIOLETA, 0.55F);
+            cristal(ps, d, punta.add(dir.scale(alto)), dir.scale(-1), alto, r, s.v.claro, 0.55F, s.edad * 0.4F);
+            Pincel p = new Pincel(d.luz(RAYO), ps.last(), true).color(s.v.fuerte, 0.55F);
             p.tira(punta.add(dir.scale(alto)), punta.add(dir.scale(alto + 11)), 0.9, 0.1, s.cam, 0, 1);
             return;
         }
         float queda = s.dura - s.edad, encoge = suave(0, 5, queda), hunde = 0.35F + 0.25F * azar(s.id, 5);
         float tiembla = s.edad - cae < 5 ? (float) Math.sin(s.edad * 5) * 0.05F * (5 - s.edad + cae) / 5F : 0;
         Vec3 e = new Vec3(dir.x + tiembla, dir.y, dir.z).normalize();
-        cristal(ps, d, e.scale(alto * (1 - hunde * 0.6)), e.scale(-1), alto * encoge, r * encoge, LILA, 0.30F + 0.5F * (1 - suave(0, 12, s.edad - cae)), azar(s.id, 3) * 6);
+        cristal(ps, d, e.scale(alto * (1 - hunde * 0.6)), e.scale(-1), alto * encoge, r * encoge, s.v.claro, 0.30F + 0.5F * (1 - suave(0, 12, s.edad - cae)), azar(s.id, 3) * 6);
         if (s.edad - cae < 8) {
-            golpe(s, ps, d, s.edad - cae, 2.4F, VIOLETA);
+            golpe(s, ps, d, s.edad - cae, 2.4F, s.v.fuerte);
         }
     }
 
@@ -136,7 +139,7 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
         float t = s.edad - s.a;
         if (t < 0) {
             // el piso se abre y brilla antes de que brote
-            Pincel p = new Pincel(d.luz(BRILLO), ps.last(), true).color(HIELO, 0.5F * suave(s.a - 9, s.a, s.edad));
+            Pincel p = new Pincel(d.luz(BRILLO), ps.last(), true).color(s.v.hielo, 0.5F * suave(s.a - 9, s.a, s.edad));
             plano(p, 1.3 * (0.6 + 0.4 * s.edad / s.a), 0.06, s.edad * 0.05);
             return;
         }
@@ -144,10 +147,10 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
         for (int i = 0; i < 4; i++) {
             double g = azar(s.id, i * 3) * Math.PI * 2, inc = i == 0 ? 0.10 : 0.42 + azar(s.id, i * 3 + 1) * 0.25, alto = s.b * (i == 0 ? 1 : 0.42 + 0.28 * azar(s.id, i * 3 + 2));
             Vec3 eje = new Vec3(Math.cos(g) * inc, 1, Math.sin(g) * inc).normalize(), pie = i == 0 ? Vec3.ZERO : new Vec3(Math.cos(g) * 0.35, 0, Math.sin(g) * 0.35);
-            cristal(ps, d, pie.add(eje.scale(-0.4)), eje, (alto + 0.4) * k, (0.24 + alto * 0.085) * (0.5 + 0.5 * k), i % 2 == 0 ? 0xCFEBFF : LILA, 0.28F + 0.6F * (1 - suave(0, 9, t)), (float) g);
+            cristal(ps, d, pie.add(eje.scale(-0.4)), eje, (alto + 0.4) * k, (0.24 + alto * 0.085) * (0.5 + 0.5 * k), i % 2 == 0 ? s.v == Variante.NORMAL ? 0xCFEBFF : s.v.hielo : s.v.claro, 0.28F + 0.6F * (1 - suave(0, 9, t)), (float) g);
         }
         if (t < 8) {
-            golpe(s, ps, d, t, 1.8F, HIELO);
+            golpe(s, ps, d, t, 1.8F, s.v.hielo);
         }
     }
 
@@ -179,23 +182,23 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
         if (s.edad < avisa) {
             // la mira: una línea delgada que se va encendiendo, y la bola que junta en la boca
             float k = s.edad / avisa;
-            Pincel p = new Pincel(d.luz(RAYO), ps.last(), true).color(ROSA, 0.25F + 0.45F * k * (0.7F + 0.3F * (float) Math.sin(s.edad * 1.9F)));
+            Pincel p = new Pincel(d.luz(RAYO), ps.last(), true).color(s.v.peligro, 0.25F + 0.45F * k * (0.7F + 0.3F * (float) Math.sin(s.edad * 1.9F)));
             p.tira(Vec3.ZERO, h, 0.12 + 0.12 * k, 0.12 + 0.12 * k, s.cam, 0, (float) largo / 4);
             Pincel g = new Pincel(d.luz(BRILLO), ps.last(), true);
             for (int i = 0; i < 3; i++) {
-                g.color(i == 0 ? LILA : VIOLETA, 0.5F + 0.5F * k).frente(Vec3.ZERO, (1.0 + i * 1.3) * (0.3 + 1.1 * k), s.edad * (0.2F + i * 0.13F), s.cam, 0, 0, 1, 1);
+                g.color(i == 0 ? s.v.claro : s.v.fuerte, 0.5F + 0.5F * k).frente(Vec3.ZERO, (1.0 + i * 1.3) * (0.3 + 1.1 * k), s.edad * (0.2F + i * 0.13F), s.cam, 0, 0, 1, 1);
             }
-            g.color(ROSA, 0.5F * k);
+            g.color(s.v.peligro, 0.5F * k);
             ps.pushPose();
             ps.translate(h.x, h.y + 0.08, h.z);
-            plano(new Pincel(d.luz(BRILLO), ps.last(), true).color(ROSA, 0.7F * k), 1.7, 0.02, s.edad * 0.1);
+            plano(new Pincel(d.luz(BRILLO), ps.last(), true).color(s.v.peligro, 0.7F * k), 1.7, 0.02, s.edad * 0.1);
             ps.popPose();
             return;
         }
         float t = s.edad - avisa, abre = suave(0, 5, t) * cierra, late = 1 + 0.10F * (float) Math.sin(s.edad * 2.3F);
         Pincel p = new Pincel(d.luz(RAYO), ps.last(), true);
         double[][] capas = {{3.1, 0.34}, {1.75, 0.62}, {0.72, 1.35}};
-        int[] colores = {VIOLETA, ROSA, 0xFFF4FF};
+        int[] colores = {s.v.fuerte, s.v.peligro, 0xFFF4FF};
         for (int i = 0; i < 3; i++) {
             double w = capas[i][0] * abre * late;
             float corre = -s.edad * (0.22F + 0.09F * i);
@@ -205,7 +208,7 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
         // dos hilos que se enroscan alrededor
         for (int j = 0; j < 2; j++) {
             Vec3 x = u.cross(new Vec3(0, 1, 0)).normalize(), y = u.cross(x), antes = null;
-            p.color(LILA, 0.8F);
+            p.color(s.v.claro, 0.8F);
             int n = (int) Math.min(48, largo * 1.6);
             for (int i = 0; i <= n; i++) {
                 double k = i / (double) n, g = k * largo * 0.9 - s.edad * 0.9 + j * Math.PI, r = (0.85 + 0.25 * Math.sin(k * 20 + s.edad)) * abre;
@@ -217,8 +220,8 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
             }
         }
         Pincel g = new Pincel(d.luz(BRILLO), ps.last(), true);
-        g.color(LILA, 1).frente(Vec3.ZERO, 3.2 * abre * late, s.edad * 0.4F, s.cam, 0, 0, 1, 1);
-        g.color(VIOLETA, 1).frente(h, 5.4 * abre * late, -s.edad * 0.3F, s.cam, 0, 0, 1, 1);
+        g.color(s.v.claro, 1).frente(Vec3.ZERO, 3.2 * abre * late, s.edad * 0.4F, s.cam, 0, 0, 1, 1);
+        g.color(s.v.fuerte, 1).frente(h, 5.4 * abre * late, -s.edad * 0.3F, s.cam, 0, 0, 1, 1);
         g.color(0xFFFFFF, 1).frente(h, 2.4 * abre, s.edad * 0.6F, s.cam, 0, 0, 1, 1);
     }
 
@@ -235,22 +238,85 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
             float g = azar(s.id, i + 50) * 6.28F, lejos = k * 1.5F;
             Vec3 q = h.scale(sale / Math.max(0.01, largo)).add(Math.cos(g + s.edad * 0.1) * lejos * 0.6, Math.sin(g) * lejos * 0.45 + k * 0.6, Math.sin(g + s.edad * 0.1) * lejos * 0.6);
             int f = (int) (s.edad * 0.7F + i) & 3;
-            p.color(k < 0.16F ? 0xF3C8FF : k < 0.42F ? 0xC665F2 : k < 0.7F ? 0x8A3BE0 : 0x4E22B0, (1 - k * k) * 0.62F);
+            p.color(fuego(s.v, k), (1 - k * k) * 0.62F);
             p.frente(q, ancho, g + s.edad * 0.12F * (i % 2 == 0 ? 1 : -1), s.cam, 0, f / 4F, 1, (f + 1) / 4F);
         }
-        new Pincel(d.luz(BRILLO), ps.last(), true).color(VIOLETA, 0.9F).frente(Vec3.ZERO, 2.2 * abre, s.edad * 0.4F, s.cam, 0, 0, 1, 1);
+        new Pincel(d.luz(BRILLO), ps.last(), true).color(s.v.fuerte, 0.9F).frente(Vec3.ZERO, 2.2 * abre, s.edad * 0.4F, s.cam, 0, 0, 1, 1);
+    }
+
+    /** El color de su fuego: de casi blanco en la boca al oscuro en la punta (k de 0 a 1). */
+    private static int fuego(Variante v, float k) {
+        int claro = com.axeliscore.ui.Ui.mix(0xFF000000 | v.claro, 0xFFFFFFFF, 0.25F), fuerte = 0xFF000000 | v.fuerte, hondo = com.axeliscore.ui.Ui.mix(fuerte, 0xFF100018, 0.45F);
+        return (k < 0.35F ? com.axeliscore.ui.Ui.mix(claro, fuerte, k / 0.35F) : com.axeliscore.ui.Ui.mix(fuerte, hondo, Math.min(1, (k - 0.35F) / 0.5F))) & 0xFFFFFF;
+    }
+
+    /** Lo propio de cada variante: un géiser de fuego, un pilar de hielo o un rayo que cae del cielo. */
+    private static void columna(Snap s, PoseStack ps, Draw d) {
+        float t = s.edad - s.a, k = Mth.clamp(s.edad / s.a, 0, 1);
+        if (t < 0) {
+            plano(new Pincel(d.luz(BRILLO), ps.last(), true).color(s.v.fuerte, 0.25F + 0.65F * k * k), 1.9 * (0.5 + 0.5 * k), 0.06, s.edad * 0.06);
+            if (s.v == Variante.TORMENTA) {
+                // un hilo que busca el piso
+                new Pincel(d.luz(RAYO), ps.last(), true).color(s.v.claro, 0.30F * k).tira(new Vec3(0, s.b, 0), Vec3.ZERO, 0.08, 0.16, s.cam, 0, 6);
+            }
+            return;
+        }
+        float se = 1 - suave(4, 17, t);
+        if (s.v == Variante.ESCARCHA) {
+            float sale = 1 - (float) Math.pow(1 - Math.min(1, t / 3.6F), 3), q = sale * suave(0, 5, s.dura - s.edad);
+            for (int i = 0; i < 6; i++) {
+                double g = azar(s.id, i * 3) * 6.28, inc = i == 0 ? 0.06 : 0.34 + 0.3 * azar(s.id, i * 3 + 1), alto = s.b * (i == 0 ? 1.15 : 0.40 + 0.34 * azar(s.id, i * 3 + 2));
+                Vec3 eje = new Vec3(Math.cos(g) * inc, 1, Math.sin(g) * inc).normalize(), pie = i == 0 ? Vec3.ZERO : new Vec3(Math.cos(g) * 0.5, 0, Math.sin(g) * 0.5);
+                cristal(ps, d, pie.add(eje.scale(-0.4)), eje, (alto + 0.4) * q, (0.34 + alto * 0.10) * (0.5 + 0.5 * q), i % 2 == 0 ? s.v.claro : s.v.hielo, 0.22F + 0.6F * (1 - suave(0, 9, t)), (float) g);
+            }
+        } else if (s.v == Variante.TORMENTA) {
+            Pincel p = new Pincel(d.luz(RAYO), ps.last(), true);
+            int forma = (int) (s.edad / 2);
+            for (int hilo = 0; hilo < 3; hilo++) {
+                Vec3 antes = null;
+                int n = 13;
+                double x = 0, z = 0;
+                for (int i = 0; i <= n; i++) {
+                    double h = s.b * i / n, abre = Math.min(1, i / 3.0) * (hilo == 0 ? 1.1 : 2.4);
+                    x += (azar(s.id + forma * 31, i * 7 + hilo * 50) - 0.5) * abre * 1.6;
+                    z += (azar(s.id + forma * 31, i * 7 + hilo * 50 + 3) - 0.5) * abre * 1.6;
+                    Vec3 a = new Vec3(x, h, z);
+                    if (antes != null && (hilo == 0 || i > 3 + hilo * 2)) {
+                        double w = (hilo == 0 ? 1.5 : 0.6) * se;
+                        p.color(s.v.fuerte, 0.7F * se).tira(antes, a, w, w, s.cam, 0, 1);
+                        p.color(0xFFFFFF, 1.1F * se).tira(antes, a, w * 0.32, w * 0.32, s.cam, 0, 1);
+                    }
+                    antes = a;
+                }
+            }
+            new Pincel(d.luz(BRILLO), ps.last(), true).color(s.v.claro, se).frente(new Vec3(0, 0.6, 0), 5.5 * se, 0, s.cam, 0, 0, 1, 1);
+        } else {
+            Pincel p = new Pincel(d.luz(LLAMA), ps.last(), true);
+            double sube = s.b * (1 - Math.pow(1 - Math.min(1, t / 6), 2));
+            for (int i = 0; i < 22; i++) {
+                float u = ((i + azar(s.id, i)) / 22 + s.edad * 0.09F) % 1F;
+                double g = azar(s.id, i + 40) * 6.28 + s.edad * 0.2, r = 0.35 + 0.55 * u;
+                int f = (int) (s.edad * 0.8F + i) & 3;
+                p.color(fuego(s.v, u * 0.9F), (1 - u * u) * 0.75F * se);
+                p.frente(new Vec3(Math.cos(g) * r * 0.6, u * sube, Math.sin(g) * r * 0.6), 1.3 + 1.6 * (1 - u), (float) g, s.cam, 0, f / 4F, 1, (f + 1) / 4F);
+            }
+            new Pincel(d.luz(RAYO), ps.last(), true).color(s.v.claro, 0.8F * se).tira(Vec3.ZERO, new Vec3(0, sube, 0), 1.3 * se, 0.3 * se, s.cam, -s.edad * 0.2F, 1 - s.edad * 0.2F);
+        }
+        if (t < 9) {
+            golpe(s, ps, d, t, 2.4F, s.v.fuerte);
+        }
     }
 
     private static void fuego(Snap s, PoseStack ps, Draw d) {
         float k = suave(0, 7, s.edad) * suave(0, 14, s.dura - s.edad), r = s.a;
-        plano(new Pincel(d.luz(BRILLO), ps.last(), true).color(VIOLETA, 0.55F * k * (0.85F + 0.15F * (float) Math.sin(s.edad * 0.7F + s.id))), r * 1.25, 0.05, s.id);
+        plano(new Pincel(d.luz(BRILLO), ps.last(), true).color(s.v.fuerte, 0.55F * k * (0.85F + 0.15F * (float) Math.sin(s.edad * 0.7F + s.id))), r * 1.25, 0.05, s.id);
         Pincel p = new Pincel(d.luz(LLAMA), ps.last(), true);
         int n = Math.round(5 + r * 3);
         for (int i = 0; i < n; i++) {
             double g = i * 2.4 + azar(s.id, i), lejos = r * Math.sqrt((i + 0.4) / n);
             int f = (int) (s.edad * 0.45F + azar(s.id, i + 20) * 4) & 3;
             float alto = (0.75F + 0.75F * azar(s.id, i + 40)) * (1.15F - 0.35F * (float) (lejos / r)) * k;
-            p.color(i % 3 == 0 ? 0xF7D6FF : i % 3 == 1 ? 0xC98BFF : 0x8F5BFF, 0.9F);
+            p.color(fuego(s.v, i % 3 == 0 ? 0 : i % 3 == 1 ? 0.3F : 0.55F), 0.9F);
             p.parado(new Vec3(Math.cos(g) * lejos, 0.02, Math.sin(g) * lejos), 0.85 * (0.6 + 0.4 * k), alto * 1.25, s.cam, 0, f / 4F, 1, (f + 1) / 4F);
         }
     }
@@ -268,8 +334,8 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
             Vec3 a = new Vec3(Math.cos(g0) * r, 0.03, Math.sin(g0) * r), b = new Vec3(Math.cos(g1) * r, 0.03, Math.sin(g1) * r), y = new Vec3(0, alto, 0);
             Vec3 ai = a.scale(Math.max(0, 1 - 2.6 / Math.max(2.6, r))).add(0, 0.03, 0), bi = b.scale(Math.max(0, 1 - 2.6 / Math.max(2.6, r))).add(0, 0.03, 0);
             float u = (i % 4) / 4F;
-            p.color(LILA, 0.95F * k).cuadro(a.add(y), b.add(y), b, a, u, 0, u + 0.25F, 1);
-            p.color(VIOLETA, 0.55F * k).cuadro(ai, bi, b, a, u, 0, u + 0.25F, 1);
+            p.color(s.v.claro, 0.95F * k).cuadro(a.add(y), b.add(y), b, a, u, 0, u + 0.25F, 1);
+            p.color(s.v.fuerte, 0.55F * k).cuadro(ai, bi, b, a, u, 0, u + 0.25F, 1);
         }
     }
 
@@ -295,14 +361,14 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
         float k = Mth.clamp(s.edad / s.dura, 0, 1), falta = s.dura - s.edad;
         // al final se encoge de golpe, justo antes de estallar
         double r = s.a * (0.12 + 0.88 * Math.pow(k, 0.8)) * (falta < 7 ? 0.25 + 0.75 * falta / 7 : 1) * (1 + 0.04 * Math.sin(s.edad * (0.5 + k * 1.4)));
-        esfera(new Pincel(d.luz(ONDA), ps.last(), true).color(VIOLETA, 0.42F + 0.2F * k), r * 1.18, s.edad * 0.05F, 0.07F, s.edad);
-        esfera(new Pincel(d.luz(CRISTAL), ps.last(), true).color(ROSA, 0.5F + 0.3F * k), r * 0.92, -s.edad * 0.08F, 0.05F, s.edad * 1.4F);
+        esfera(new Pincel(d.luz(ONDA), ps.last(), true).color(s.v.fuerte, 0.42F + 0.2F * k), r * 1.18, s.edad * 0.05F, 0.07F, s.edad);
+        esfera(new Pincel(d.luz(CRISTAL), ps.last(), true).color(s.v.peligro, 0.5F + 0.3F * k), r * 0.92, -s.edad * 0.08F, 0.05F, s.edad * 1.4F);
         esfera(new Pincel(d.luz(BRILLO), ps.last(), true).color(0xFFFFFF, 0.9F), r * 0.6, 0, 0.02F, s.edad);
         // tres anillos que giran cada uno por su lado
         Pincel p = new Pincel(d.luz(RAYO), ps.last(), true);
         for (int j = 0; j < 3; j++) {
             double inc = 0.5 + j * 1.05, w = s.edad * (0.06 + 0.03 * j) * (j % 2 == 0 ? 1 : -1), R = r * (1.55 + j * 0.28);
-            p.color(j == 1 ? HIELO : LILA, 0.75F + 0.25F * k);
+            p.color(j == 1 ? s.v.hielo : s.v.claro, 0.75F + 0.25F * k);
             Vec3 antes = null;
             for (int i = 0; i <= 40; i++) {
                 double g = i * Math.PI / 20;
@@ -318,27 +384,27 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
         for (int i = 0; i < n; i++) {
             double g = azar(s.id, i) * 6.28 + s.edad * 0.02 * (i % 2 == 0 ? 1 : -1), f = (azar(s.id, i + 30) - 0.5) * 2.4, l = r * (1.6 + 2.6 * k * (0.6 + 0.4 * Math.sin(s.edad * 0.5 + i * 2)));
             Vec3 u = new Vec3(Math.cos(g) * Math.cos(f), Math.sin(f), Math.sin(g) * Math.cos(f));
-            p.color(LILA, 0.55F * k).tira(u.scale(r * 0.7), u.scale(l), 0.75, 0.05, s.cam, 0, 1);
+            p.color(s.v.claro, 0.55F * k).tira(u.scale(r * 0.7), u.scale(l), 0.75, 0.05, s.cam, 0, 1);
         }
         Pincel g = new Pincel(d.luz(BRILLO), ps.last(), true);
-        g.color(VIOLETA, 0.8F).frente(Vec3.ZERO, r * (4.6 + 0.4 * Math.sin(s.edad * 0.8)), s.edad * 0.03F, s.cam, 0, 0, 1, 1);
+        g.color(s.v.fuerte, 0.8F).frente(Vec3.ZERO, r * (4.6 + 0.4 * Math.sin(s.edad * 0.8)), s.edad * 0.03F, s.cam, 0, 0, 1, 1);
         // la marca en el piso: hasta que no te cubras, ahí estás
-        g.color(ROSA, 0.35F + 0.4F * k * (0.5F + 0.5F * (float) Math.sin(s.edad * (0.3F + k))));
+        g.color(s.v.peligro, 0.35F + 0.4F * k * (0.5F + 0.5F * (float) Math.sin(s.edad * (0.3F + k))));
         plano(g, 9 + 12 * k, -6.2, s.edad * 0.02);
     }
 
     private static void estallido(Snap s, PoseStack ps, Draw d) {
         float k = Mth.clamp(s.edad / s.dura, 0, 1), sale = 1 - (float) Math.pow(1 - k, 2.6), fuerza = (1 - k) * (1 - k);
         double r = s.a * sale;
-        esfera(new Pincel(d.luz(ONDA), ps.last(), true).color(LILA, 0.85F * fuerza), r, s.edad * 0.02F, 0.03F, s.edad);
-        esfera(new Pincel(d.luz(CRISTAL), ps.last(), true).color(VIOLETA, 0.6F * fuerza), r * 0.82, -s.edad * 0.03F, 0.05F, s.edad);
+        esfera(new Pincel(d.luz(ONDA), ps.last(), true).color(s.v.claro, 0.85F * fuerza), r, s.edad * 0.02F, 0.03F, s.edad);
+        esfera(new Pincel(d.luz(CRISTAL), ps.last(), true).color(s.v.fuerte, 0.6F * fuerza), r * 0.82, -s.edad * 0.03F, 0.05F, s.edad);
         esfera(new Pincel(d.luz(BRILLO), ps.last(), true).color(0xFFFFFF, 1.2F * Math.max(0, 1 - k * 2.2F)), s.a * 0.35 * Math.min(1, k * 5), 0, 0.02F, s.edad);
         Pincel p = new Pincel(d.luz(ONDA), ps.last(), true);
         int n = 96;
         for (int i = 0; i < n; i++) {
             double g0 = i * Math.PI * 2 / n, g1 = (i + 1) * Math.PI * 2 / n, y = -5.6;
             Vec3 a = new Vec3(Math.cos(g0) * r * 1.04, y, Math.sin(g0) * r * 1.04), b = new Vec3(Math.cos(g1) * r * 1.04, y, Math.sin(g1) * r * 1.04), h = new Vec3(0, 7 * (1 - k * 0.6), 0);
-            p.color(LILA, fuerza).cuadro(a.add(h), b.add(h), b, a, (i % 4) / 4F, 0, (i % 4) / 4F + 0.25F, 1);
+            p.color(s.v.claro, fuerza).cuadro(a.add(h), b.add(h), b, a, (i % 4) / 4F, 0, (i % 4) / 4F + 0.25F, 1);
         }
     }
 }

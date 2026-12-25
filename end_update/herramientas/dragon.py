@@ -22,7 +22,7 @@ from scipy.ndimage import label
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
 from escultor import Escultor, Pintura, azar, nube  # noqa: E402
-from pinceles import RAMPAS, bronce, cristal, cuerno, garra, largo, liso, panza, piel, placa, suave  # noqa: E402
+from pinceles import RAMPAS, VARIANTES, bronce, cristal, cuerno, garra, largo, liso, panza, piel, placa, suave  # noqa: E402
 
 
 def lado(s):
@@ -43,8 +43,9 @@ def ojo(p):
 
 
 class Dragon:
-    def __init__(self):
-        self.e = Escultor("geometry.dragon_end", RAMPAS)
+    def __init__(self, variante=None):
+        self.variante = variante
+        self.e = Escultor("geometry.dragon_end", {**RAMPAS, **VARIANTES.get(variante, {})})
 
     # ------------------------------------------------------------------------------------------ esqueleto
     def esqueleto(self):
@@ -475,6 +476,13 @@ class Dragon:
                 q.hueco[:] = (hay == 0) | (tam[hay] < 200)
                 q.brilla[:] = 0.10 + 0.24 * np.clip(q.tono - 0.35, 0, 1)
                 q.liso[:] = 0.7
+                if self.variante == "tormenta":
+                    # por algunas venas corre la electricidad
+                    viva = (v == 1) & (nube(p.x, 0, p.z, 9, 700 + cual) > 0.52)
+                    q.pon(viva, "cristal", 0.55 + 0.35 * d, 0.85)
+                elif self.variante == "brasa":
+                    # la orilla quemada todavía arde
+                    q.pon((o < 0.05) | (roto < 1.4), "cristal", 0.35 + 0.4 * nube(p.x, 0, p.z, 2.5, 710), 0.75)
                 return q
             return f
 
@@ -607,12 +615,13 @@ class Dragon:
 PARTES = ("cabeza", "cuello", "tronco", "cola", "alas", "patas")
 
 
-def hacer(sal, partes=PARTES):
-    d = Dragon()
+def hacer(sal, partes=PARTES, variante=None):
+    d = Dragon(variante)
     d.esqueleto()
     for p in partes:
         getattr(d, p)()
-    r = d.e.build(os.path.join(sal, "geo", "dragon_end.geo.json"), os.path.join(sal, "textures", "dragon_end.png"), os.path.join(sal, "textures", "dragon_end_brillo.png"))
+    n = "dragon_end" + ("_" + variante if variante else "")
+    r = d.e.build(os.path.join(sal, "geo" if not variante else "geo_igual", "dragon_end.geo.json"), os.path.join(sal, "textures", n + ".png"), os.path.join(sal, "textures", n + "_brillo.png"))
     import dragon_anim
     dragon_anim.guardar(os.path.join(sal, "animations", "dragon_end.animation.json"))
     return d, r
@@ -620,4 +629,8 @@ def hacer(sal, partes=PARTES):
 
 if __name__ == "__main__":
     sal = os.environ.get("SAL", "/tmp/dv2")
-    print(hacer(sal, sys.argv[1:] or PARTES)[1])
+    if "variantes" in sys.argv:
+        for v in VARIANTES:                                  # el modelo es el mismo: solo cambian las dos texturas
+            print(v, hacer(sal, variante=v)[1])
+    else:
+        print(hacer(sal, sys.argv[1:] or PARTES)[1])

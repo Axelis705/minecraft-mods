@@ -76,6 +76,10 @@ public abstract class Jefe extends CoreMob implements Estados.Resiste {
         return null;
     }
 
+    /** (Servidor) Uno de sus golpes entró: para dejar algo además del daño (fuego, frío, un tirón). */
+    public void alPegar(net.minecraft.world.entity.LivingEntity a, net.minecraft.world.damagesource.DamageSource src, float cantidad) {
+    }
+
     /**
      * Para que el daño de este jefe sea PROPORCIONAL (ver {@link Proporcional}): quita como mínimo una parte de la vida del jugador
      * según su equipo, y un solo golpe no le quita al jefe más de una parte de la suya. Con {@code null} (lo normal) el daño es el de

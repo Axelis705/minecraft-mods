@@ -40,6 +40,7 @@ public final class Escenario {
         ClientTest.scenario(EndUpdate.MODID, Escenario::pelea);
         ClientTest.scenario("end_update_dos", Escenario::fases);
         ClientTest.scenario("end_update_ultra", Escenario::ultra);
+        ClientTest.scenario("end_update_variantes", Escenario::variantes);
     }
 
     // ------------------------------------------------------------------ ayudas
@@ -551,6 +552,44 @@ public final class Escenario {
             });
             foto(t, "n_agotado_" + n, 1500, 19, 15, 7, 3);
             t.waitFor("quedó sin fuerzas", 9000, () -> g().momento() == Guardian.AGOTADO);
+        }
+    }
+
+    // ------------------------------------------------------------------ las variantes
+
+    /** Las tres que salen al revivirlo: cómo se ven, sus agujas y su ataque propio. */
+    private static void variantes(ClientTest.Script t) {
+        alEnd(t);
+        String[][] v = {{"brasa", "erupcion"}, {"escarcha", "glaciar"}, {"tormenta", "tempestad"}};
+        for (String[] q : v) {
+            t.add("llamar " + q[0], 800, () -> {
+                ojos();
+                t.cmd("end_update dragon " + q[0]);
+            });
+            t.waitFor("veo la " + q[0], 40000, () -> cliente() != null && cliente().variante().id.equals(q[0]));
+            t.waitFor("termina de entrar", 40000, () -> g().momento() != Guardian.ENTRA && g().listo() && !com.axeliscore.cine.client.CamaraCine.activa());
+            t.add("vuela", 0, () -> sv(d -> d.forzar("vuela")));
+            foto(t, "v_" + q[0] + "_vuela", 1300, 26, 18, 6, 4);
+            t.add("agujas", 0, () -> sv(d -> d.probarAgujas()));
+            t.add("agujas", q[0].equals("tormenta") ? 950 : 1700, () -> {
+                Vec3 p = MC.player.position();
+                ver(p.add(11, 6, 11), p.add(0, 1.5, 0));
+            });
+            t.add("agujas foto", 120, () -> t.shot("v_" + q[0] + "_agujas"));
+            t.add("de pie", 0, () -> sv(d -> {
+                enPie(d);
+                frenteA(d, 12);
+            }));
+            foto(t, "v_" + q[0] + "_cara", 1000, 15, 9, 4, 6);
+            ataque(t, q[1], q[0].equals("tormenta") ? 2300 : 1700, 25, 21, 13, 3);
+            ataque(t, "llamarada", 1700, 24, 20, 10, 3);
+            t.add("barra", 0, () -> t.hud(true));
+            t.add("barra foto", 400, () -> t.shot("v_" + q[0] + "_barra"));
+            t.add("quitar", 100, () -> {
+                t.hud(false);
+                sv(d -> d.discard());
+            });
+            t.waitFor("se fue", 9000, () -> g() == null && cliente() == null);
         }
     }
 

@@ -64,5 +64,12 @@
  "end_update.sonido.campana.sorda": "La campana no quiere sonar",
  "end_update.sonido.campana.rompe": "La campana se hace pedazos",
  "end_update.campana.llegada": "Algo duerme bajo la isla",
- "end_update.campana.llegada.pista": "Tocá la campana del centro para despertarlo"
+ "end_update.campana.llegada.pista": "Tocá la campana del centro para despertarlo",
+ "entity.end_update.guardian.brasa": "Dragón de Brasa",
+ "entity.end_update.guardian.escarcha": "Dragón de Escarcha",
+ "entity.end_update.guardian.tormenta": "Dragón de Tormenta",
+ "end_update.dragon.pista.brasa": "Donde pisa, el suelo revienta en llamas",
+ "end_update.dragon.pista.escarcha": "Su frío entra en los huesos: no dejes de moverte",
+ "end_update.dragon.pista.tormenta": "El rayo cae donde vas a estar, no donde estás",
+ "end_update.sonido.rayo.golpe": "Cae un rayo"
 }

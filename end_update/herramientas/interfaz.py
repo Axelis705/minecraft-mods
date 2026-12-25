@@ -7,10 +7,12 @@ Los adornos simétricos se dibujan una vez (la mitad izquierda, con su columna d
 """
 import math
 import os
+import sys
 
 from PIL import Image
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, AQUI)
 SAL = os.path.join(AQUI, "..", "src", "main", "resources", "assets", "end_update", "textures")
 
 C = {
@@ -375,3 +377,34 @@ if __name__ == "__main__":
         os.makedirs(os.path.dirname(r), exist_ok=True)
         im.save(r)
         print(ruta, im.size)
+
+
+def variantes():
+    """El marco de la barra con la cabeza y las gemas del color de cada variante (a partir del normal, tono por tono)."""
+    import colorsys
+    import numpy as np
+    from pinceles import VARIANTES
+    ruta = os.path.join(SAL, "gui", "barra_marco.png")
+    base = Image.open(ruta).convert("RGBA")
+    for v, r in VARIANTES.items():
+        im = base.copy()
+        px = im.load()
+        for y in range(im.height):
+            for x in range(im.width):
+                c = px[x, y]
+                if c[3] == 0 or not (x < 48 and y < 44):
+                    continue
+                h, s, b = colorsys.rgb_to_hsv(*[q / 255 for q in c[:3]])
+                if not 0.60 < h < 0.95 or s < 0.12:
+                    continue                                # hueso, bronce y blancos se quedan
+                rampa = np.array(r["cristal"] if s > 0.52 and b > 0.35 else r["obsi"], float)
+                luz = (0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2]) / 255
+                t = min(0.999, luz * (1.35 if s > 0.52 and b > 0.35 else 1.7)) * (len(rampa) - 1)
+                i = int(t)
+                q = rampa[i] + (rampa[min(i + 1, len(rampa) - 1)] - rampa[i]) * (t - i)
+                px[x, y] = tuple(int(round(z)) for z in q) + (c[3],)
+        im.save(os.path.join(SAL, "gui", f"barra_marco_{v}.png"))
+
+
+if __name__ == "__main__":
+    variantes()

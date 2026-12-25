@@ -215,6 +215,15 @@
   ],
   "subtitle": "end_update.sonido.rayo.dispara"
  },
+ "rayo.golpe": {
+  "sounds": [
+   {
+    "name": "end_update:rayo/golpe",
+    "attenuation_distance": 160
+   }
+  ],
+  "subtitle": "end_update.sonido.rayo.golpe"
+ },
  "nova.carga": {
   "sounds": [
    {

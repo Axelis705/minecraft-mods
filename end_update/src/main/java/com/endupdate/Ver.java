@@ -56,6 +56,15 @@ public final class Ver {
         });
     }
 
+    /** Prende a alguien por tantos segundos. */
+    public static void encender(Entity e, int segundos) {
+        //#if MC >= 1.20.5
+        //$$ e.igniteForSeconds(segundos);
+        //#else
+        e.setSecondsOnFire(segundos);
+        //#endif
+    }
+
     /** Las partículas moradas del aliento. */
     public static ParticleOptions aliento() {
         return Combate.particula("dragon_breath");

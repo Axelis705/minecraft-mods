@@ -64,10 +64,12 @@ public final class Combate {
 
     /** Daño de un ataque (con los estados del que lo recibe, como marcado, ya contados por el Core). Devuelve true si le hizo daño. */
     public static boolean danar(LivingEntity e, DamageSource src, float cantidad) {
-        if (e instanceof Player p && src.getEntity() instanceof Jefe j && j.proporcional() != null && !e.level().isClientSide()) {
-            return proporcional(p, src, cantidad, j.proporcional());
+        Jefe j = src.getEntity() instanceof Jefe b && !e.level().isClientSide() ? b : null;
+        boolean entro = e instanceof Player p && j != null && j.proporcional() != null ? proporcional(p, src, cantidad, j.proporcional()) : Plat.hurt(e, src, cantidad);
+        if (entro && j != null) {
+            j.alPegar(e, src, cantidad);
         }
-        return Plat.hurt(e, src, cantidad);
+        return entro;
     }
 
     /**

@@ -10,6 +10,7 @@ import com.axeliscore.ui.Axelis;
 import com.axeliscore.ui.Ui;
 import com.endupdate.EndUpdate;
 import com.endupdate.dragon.Guardian;
+import com.endupdate.dragon.Variante;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -25,7 +26,17 @@ import java.util.Random;
  * daño, se pone dorada cuando está derribado, y en cada marca de fase tiene una gema que se rompe al pasarla.
  */
 public final class BarraDragon {
-    private static final ResourceLocation MARCO = Ids.rl(EndUpdate.MODID, "textures/gui/barra_marco.png"), VIDA = Ids.rl(EndUpdate.MODID, "textures/gui/barra_vida.png");
+    private static final ResourceLocation VIDA = Ids.rl(EndUpdate.MODID, "textures/gui/barra_vida.png");
+    private static final ResourceLocation[] MARCOS = new ResourceLocation[Variante.values().length];
+
+    static {
+        for (Variante v : Variante.values()) {
+            MARCOS[v.ordinal()] = Ids.rl(EndUpdate.MODID, "textures/gui/barra_marco" + v.sufijo() + ".png");
+        }
+    }
+
+    /** El marco del dragón que se está peleando (la cabeza y las gemas son del color de su variante). */
+    private static ResourceLocation marco = MARCOS[0];
     private static final int CABEZA = 47, ALTO_CABEZA = 30, ALTO = 18;
 
     private static final class Astilla {
@@ -110,7 +121,8 @@ public final class BarraDragon {
         if (a <= 0.01F) {
             return;
         }
-        int m = j.momento(), color = BarraJefe.color(fases.get(Math.min(fases.size() - 1, j.fase())).color());
+        int m = j.momento(), color = color(j, fases.get(Math.min(fases.size() - 1, j.fase())).color());
+        marco = MARCOS[j.variante().ordinal()];
         boolean caido = m == Guardian.DERRIBADO || m == Guardian.AGOTADO, duro = j.isAlive() && (m == Guardian.NOVA || m == Guardian.LEVANTA || j.entrando() || j.enLaMarca());
         dorado += ((caido ? 1 : 0) - dorado) * Math.min(1, dt * 7);
         escarcha += ((duro ? 1 : 0) - escarcha) * Math.min(1, dt * 6);
@@ -206,7 +218,7 @@ public final class BarraDragon {
         pieza(g, hx, hy, 0, 0, CABEZA, ALTO_CABEZA, a);
         float ojos = 0.75F + 0.25F * Mth.sin(t * (2.4F + 2 * j.fase()));
         int fuego = Ui.mix(Ui.mix(color, 0xFFFFFFFF, 0.35F + 0.6F * destello), 0xFFFFD56A, dorado);
-        g.blitTint(MARCO, hx, hy, CABEZA, ALTO_CABEZA, 0, 60, CABEZA, ALTO_CABEZA, 128, 96, Ui.alpha(fuego, a * ojos));
+        g.blitTint(marco, hx, hy, CABEZA, ALTO_CABEZA, 0, 60, CABEZA, ALTO_CABEZA, 128, 96, Ui.alpha(fuego, a * ojos));
         if (j.fase() >= 2) {
             // lágrimas de fuego que le salen de los ojos
             for (int i = 0; i < 8; i++) {
@@ -244,6 +256,11 @@ public final class BarraDragon {
         g.pop();
     }
 
+    /** El color de la fase; en las variantes, siempre el suyo. */
+    private static int color(Guardian j, net.minecraft.world.BossEvent.BossBarColor c) {
+        return j.variante() == Variante.NORMAL ? BarraJefe.color(c) : 0xFF000000 | Ui.mix(0xFF000000 | j.variante().fuerte, 0xFFFFFFFF, 0.12F);
+    }
+
     private static int ancho(int w) {
         return Mth.clamp(w * 46 / 100, 150, 250);
     }
@@ -254,12 +271,12 @@ public final class BarraDragon {
     }
 
     private static void pieza(G g, int x, int y, int u, int v, int w, int h, float a) {
-        g.blitTint(MARCO, x, y, w, h, u, v, w, h, 128, 96, Ui.alpha(0xFFFFFFFF, a));
+        g.blitTint(marco, x, y, w, h, u, v, w, h, 128, 96, Ui.alpha(0xFFFFFFFF, a));
     }
 
     private static void gema(G g, int x, int y, int i, List<Fase> fases, float a, float t) {
         float r = ROTA[i];
-        int color = BarraJefe.color(fases.get(i).color());
+        int color = marco == MARCOS[0] ? BarraJefe.color(fases.get(i).color()) : 0xFFFFFFFF;
         if (r > 0) {
             // al romperse salta y se apaga
             int salta = r < 0.25F ? Math.round(Mth.sin(r / 0.25F * 3.14F) * 4) : 0;
@@ -271,7 +288,7 @@ public final class BarraDragon {
             return;
         }
         float late = 0.82F + 0.18F * Mth.sin(t * 2.2F + i);
-        g.blitTint(MARCO, x - 4, y - 4, 9, 9, 0, 34, 9, 9, 128, 96, Ui.alpha(Ui.mix(0xFFFFFFFF, color, 0.35F), a));
+        g.blitTint(marco, x - 4, y - 4, 9, 9, 0, 34, 9, 9, 128, 96, Ui.alpha(Ui.mix(0xFFFFFFFF, color, 0.35F), a));
         g.fill(x - 1, y - 2, x, y - 1, Ui.alpha(0xFFFFFFFF, a * late));
     }
 

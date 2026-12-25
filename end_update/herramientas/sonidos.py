@@ -331,6 +331,17 @@ def rayo_dispara():
     return x * env(t, 0.015, 4.55, 0.13)
 
 
+def rayo_golpe():
+    """El trueno que cae encima: un chasquido seco y el retumbo que se aleja."""
+    t = T(2.6)
+    n = len(t)
+    x = ruido(n) * np.exp(-t * 70) * 2.2 + filtro(ruido(n), "bandpass", [1800, 9000]) * np.exp(-t * 16) * 0.9
+    for d in (0.03, 0.07, 0.12, 0.21):
+        x = pon(x, filtro(ruido(int(0.2 * SR)), "highpass", 1200) * np.exp(-T(0.2) * 55), d, 0.7)
+    x += filtro(ruido(n), "lowpass", 230) * np.exp(-t * 1.9) * 3.0 * (1 + 0.7 * lento(n, 7, 12)) + golpe(2.6, 150, 32, 18, 3) * 1.1
+    return sala(np.tanh(x * 1.4), 2.2, 2200, 0.45)
+
+
 def nova_carga():
     t = T(8.0)
     n = len(t)
@@ -387,10 +398,10 @@ def campana_rompe():
 SONIDOS = {"dragon.rugido": dragon_rugido, "dragon.grunido": dragon_grunido, "dragon.dolor": dragon_dolor, "dragon.muere": dragon_muere, "dragon.aleteo": dragon_aleteo, "dragon.zarpa": dragon_zarpa,
            "dragon.muerde": dragon_muerde, "dragon.cola": dragon_cola, "dragon.pisoton": dragon_pisoton, "dragon.choca": dragon_choca, "dragon.picada": dragon_picada, "dragon.llama": dragon_llama,
            "cadena.toma": cadena_toma, "cadena.arrastra": cadena_arrastra, "cadena.tensa": cadena_tensa, "cadena.tiron": cadena_tiron, "cadena.enreda": cadena_enreda, "cadena.rompe": cadena_rompe,
-           "cadena.latigo": cadena_latigo, "cristal.clava": cristal_clava, "cristal.brota": cristal_brota, "cristal.rompe": cristal_rompe, "rayo.carga": rayo_carga, "rayo.dispara": rayo_dispara,
+           "cadena.latigo": cadena_latigo, "cristal.clava": cristal_clava, "cristal.brota": cristal_brota, "cristal.rompe": cristal_rompe, "rayo.carga": rayo_carga, "rayo.dispara": rayo_dispara, "rayo.golpe": rayo_golpe,
            "nova.carga": nova_carga, "nova.estalla": nova_estalla, "nova.onda": nova_onda, "campana.toque": campana_toque, "campana.sorda": campana_sorda, "campana.rompe": campana_rompe}
 # los que deben oírse por toda la isla
-LEJOS = {"dragon.rugido", "dragon.muere", "nova.carga", "nova.estalla", "campana.toque", "campana.rompe", "dragon.choca", "rayo.dispara", "rayo.carga", "dragon.picada", "dragon.dolor", "dragon.grunido"}
+LEJOS = {"dragon.rugido", "dragon.muere", "nova.carga", "nova.estalla", "campana.toque", "campana.rompe", "dragon.choca", "rayo.dispara", "rayo.golpe", "rayo.carga", "dragon.picada", "dragon.dolor", "dragon.grunido"}
 
 
 def guarda(n, x):

@@ -25,8 +25,10 @@ import java.util.UUID;
  * dibujo está en {@code client/EfectoRenderer}. No se guarda con el mundo.
  */
 public class Efecto extends Entity {
-    public static final int AGUJA = 0, ESPINA = 1, RAYO = 2, NOVA = 3, ONDA = 4, FUEGO = 5, LLAMA = 6, ESTALLIDO = 7;
+    public static final int AGUJA = 0, ESPINA = 1, RAYO = 2, NOVA = 3, ONDA = 4, FUEGO = 5, LLAMA = 6, ESTALLIDO = 7, COLUMNA = 8;
     private static final EntityDataAccessor<Integer> TIPO = SynchedEntityData.defineId(Efecto.class, EntityDataSerializers.INT);
+    /** De qué variante es (los colores, y si la columna es de fuego, de hielo o un rayo). */
+    private static final EntityDataAccessor<Integer> VARIANTE = SynchedEntityData.defineId(Efecto.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> DURA = SynchedEntityData.defineId(Efecto.class, EntityDataSerializers.INT);
     /** Dos medidas (según el tipo) y hacia dónde llega (el rayo y la llama; contado desde el centro del mundo). */
     private static final EntityDataAccessor<Float> A = SynchedEntityData.defineId(Efecto.class, EntityDataSerializers.FLOAT);
@@ -55,6 +57,7 @@ public class Efecto extends Entity {
         Efecto e = Plat.create(EndUpdate.EFECTO.get(), (ServerLevel) g.level());
         e.setPos(p.x, p.y, p.z);
         e.entityData.set(TIPO, tipo);
+        e.entityData.set(VARIANTE, g.variante().ordinal());
         e.entityData.set(DURA, dura);
         e.entityData.set(A, a);
         e.entityData.set(B, b);
@@ -82,6 +85,11 @@ public class Efecto extends Entity {
     /** Un anillo que se abre por el piso a {@code rapidez} bloques por tick; se esquiva saltando. */
     static Efecto onda(Guardian g, Vec3 piso, float rapidez, float radio, float dano) {
         return nuevo(g, ONDA, piso, Math.round(radio / rapidez), rapidez, radio, dano);
+    }
+
+    /** Una columna que sale del piso (o cae del cielo, la de la Tormenta) a los {@code ticks}. */
+    static Efecto columna(Guardian g, Vec3 piso, int ticks, float alto) {
+        return nuevo(g, COLUMNA, piso, ticks + (g.variante() == Variante.ESCARCHA ? 44 : 18), ticks, alto, 0);
     }
 
     static Efecto rayo(Guardian g, Vec3 boca, Vec3 hasta, int avisa, int ticks) {
@@ -113,6 +121,10 @@ public class Efecto extends Entity {
 
     public int tipo() {
         return entityData.get(TIPO);
+    }
+
+    public Variante variante() {
+        return Variante.de(entityData.get(VARIANTE));
     }
 
     public int dura() {
@@ -155,8 +167,18 @@ public class Efecto extends Entity {
         if ((t == AGUJA || t == ESPINA) && tickCount == (int) a()) {
             Combate.sonido(l, position(), t == AGUJA ? "end_update:cristal.clava" : "end_update:cristal.brota", 1.6F, 0.85F + random.nextFloat() * 0.3F);
             Fx.shakeNear(this, 9, 0.35F, 8);
+            if (t == AGUJA && variante() != Variante.NORMAL) {
+                Ataques.alClavarse(dueno, l, position());
+            }
         } else if ((t == AGUJA || t == ESPINA) && tickCount == dura() - 1) {
             Combate.sonido(l, position(), "end_update:cristal.rompe", 0.9F, 0.9F + random.nextFloat() * 0.3F);
+        } else if (t == COLUMNA && tickCount == (int) a()) {
+            Variante v = variante();
+            Combate.sonido(l, position(), v == Variante.ESCARCHA ? "end_update:cristal.brota" : v == Variante.BRASA ? "end_update:dragon.llama" : "end_update:rayo.golpe",
+                    v == Variante.TORMENTA ? 3F : 1.8F, 0.9F + random.nextFloat() * 0.3F);
+            Fx.shakeNear(this, 14, v == Variante.TORMENTA ? 0.7F : 0.4F, 8);
+        } else if (t == COLUMNA && variante() == Variante.ESCARCHA && tickCount == dura() - 1) {
+            Combate.sonido(l, position(), "end_update:cristal.rompe", 1.2F, 0.8F + random.nextFloat() * 0.2F);
         } else if (t == FUEGO && tickCount > 6 && tickCount % 10 == 0) {
             for (Player p : l.players()) {
                 double dx = p.getX() - getX(), dz = p.getZ() - getZ();
@@ -207,6 +229,7 @@ public class Efecto extends Entity {
     //$$ @Override
     //$$ protected void defineSynchedData(SynchedEntityData.Builder b) {
     //$$     b.define(TIPO, 0);
+    //$$     b.define(VARIANTE, 0);
     //$$     b.define(DURA, 20);
     //$$     b.define(A, 0F);
     //$$     b.define(B, 0F);
@@ -218,6 +241,7 @@ public class Efecto extends Entity {
     @Override
     protected void defineSynchedData() {
         entityData.define(TIPO, 0);
+        entityData.define(VARIANTE, 0);
         entityData.define(DURA, 20);
         entityData.define(A, 0F);
         entityData.define(B, 0F);

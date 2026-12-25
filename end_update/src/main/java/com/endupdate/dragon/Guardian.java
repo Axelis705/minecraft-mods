@@ -77,6 +77,8 @@ public class Guardian extends Jefe {
     /** Está en una parte quieta de su ataque del aire (aletea en su lugar) o en la de lanzarse. */
     private static final EntityDataAccessor<Integer> ETAPA = SynchedEntityData.defineId(Guardian.class, EntityDataSerializers.INT);
 
+    private static final EntityDataAccessor<Integer> VARIANTE = SynchedEntityData.defineId(Guardian.class, EntityDataSerializers.INT);
+
     // ---- cuánto dura cada cosa en cada fase (ticks)
     static final int[] T_FLOTA = {170, 150, 130, 130}, T_DERRIBADO = {190, 180, 170, 170}, T_SUELO = {300, 320, 340, 420};
     static final int T_FORCEJEO = 760, T_TIRON = 34, T_CAE = 20, T_LEVANTA = 38, T_DESPEGA = 24, T_MUERTE = 150, T_AGOTADO = 120;
@@ -198,27 +200,46 @@ public class Guardian extends Jefe {
         return Component.translatable("end_update.dragon." + k);
     }
 
-    private static final List<Fase> FASES = List.of(
-            new Fase(1F).color(BossEvent.BossBarColor.PURPLE).nombre(t("fase1")).musica("end_update:musica.dragon_1")
-                    .ataque(Ataques.ZARPAZO).ataque(Ataques.MORDIDA).ataque(Ataques.COLETAZO).ataque(Ataques.ALETAZO).ataque(Ataques.LLAMARADA),
-            new Fase(0.75F).color(BossEvent.BossBarColor.PINK).nombre(t("fase2")).musica("end_update:musica.dragon_1")
-                    .titulo(t("fase2"), 0xE08CFF).subtitulo(t("fase2.pista")).entrada("rugido", 56).sonidoEntrada("end_update:dragon.rugido").dano(1.1F).rapidez(1.15F)
-                    .ataque(Ataques.ZARPAZO).ataque(Ataques.MORDIDA).ataque(Ataques.COLETAZO).ataque(Ataques.ALETAZO).ataque(Ataques.LLAMARADA).ataque(Ataques.LATIGAZO)
-                    .ataque(Ataques.ESPINAS),
-            new Fase(0.50F).color(BossEvent.BossBarColor.BLUE).nombre(t("fase3")).musica("end_update:musica.dragon_2")
-                    .titulo(t("fase3"), 0x9FD8FF).subtitulo(t("fase3.pista")).entrada("rugido", 56).sonidoEntrada("end_update:dragon.rugido").dano(1.2F).rapidez(1.3F)
-                    .alEntrar(j -> ((Guardian) j).novaPendiente = true)
-                    .ataque(Ataques.ZARPAZO).ataque(Ataques.MORDIDA).ataque(Ataques.COLETAZO).ataque(Ataques.ALETAZO).ataque(Ataques.LLAMARADA).ataque(Ataques.LATIGAZO)
-                    .ataque(Ataques.ESPINAS).ataque(Ataques.RUGIDO),
-            new Fase(0.25F).color(BossEvent.BossBarColor.RED).nombre(t("fase4")).musica("end_update:musica.dragon_3")
-                    .titulo(t("fase4"), 0xFF5A6E).subtitulo(t("fase4.pista")).entrada("rugido", 70).sonidoEntrada("end_update:dragon.rugido").dano(1.3F).rapidez(1.7F)
-                    .alEntrar(j -> ((Guardian) j).romperCadena())
-                    .ataque(Ataques.ZARPAZO).ataque(Ataques.MORDIDA).ataque(Ataques.COLETAZO).ataque(Ataques.ALETAZO).ataque(Ataques.LLAMARADA)
-                    .ataque(Ataques.ESPINAS).ataque(Ataques.RUGIDO));
+    /** Las cuatro fases de cada variante: las mismas, con su ataque propio desde la primera. */
+    private static final List<List<Fase>> FASES_DE = new ArrayList<>();
+    private static final List<Fase> FASES;
+
+    static {
+        for (Variante v : Variante.values()) {
+            FASES_DE.add(crearFases(v));
+        }
+        FASES = FASES_DE.get(0);
+    }
+
+    private static List<Fase> crearFases(Variante v) {
+        List<Fase> l = List.of(
+                new Fase(1F).color(BossEvent.BossBarColor.PURPLE).nombre(t("fase1")).musica("end_update:musica.dragon_1")
+                        .ataque(Ataques.ZARPAZO).ataque(Ataques.MORDIDA).ataque(Ataques.COLETAZO).ataque(Ataques.ALETAZO).ataque(Ataques.LLAMARADA),
+                new Fase(0.75F).color(BossEvent.BossBarColor.PINK).nombre(t("fase2")).musica("end_update:musica.dragon_1")
+                        .titulo(t("fase2"), 0xE08CFF).subtitulo(t("fase2.pista")).entrada("rugido", 56).sonidoEntrada("end_update:dragon.rugido").dano(1.1F).rapidez(1.15F)
+                        .ataque(Ataques.ZARPAZO).ataque(Ataques.MORDIDA).ataque(Ataques.COLETAZO).ataque(Ataques.ALETAZO).ataque(Ataques.LLAMARADA).ataque(Ataques.LATIGAZO)
+                        .ataque(Ataques.ESPINAS),
+                new Fase(0.50F).color(BossEvent.BossBarColor.BLUE).nombre(t("fase3")).musica("end_update:musica.dragon_2")
+                        .titulo(t("fase3"), 0x9FD8FF).subtitulo(t("fase3.pista")).entrada("rugido", 56).sonidoEntrada("end_update:dragon.rugido").dano(1.2F).rapidez(1.3F)
+                        .alEntrar(j -> ((Guardian) j).novaPendiente = true)
+                        .ataque(Ataques.ZARPAZO).ataque(Ataques.MORDIDA).ataque(Ataques.COLETAZO).ataque(Ataques.ALETAZO).ataque(Ataques.LLAMARADA).ataque(Ataques.LATIGAZO)
+                        .ataque(Ataques.ESPINAS).ataque(Ataques.RUGIDO),
+                new Fase(0.25F).color(BossEvent.BossBarColor.RED).nombre(t("fase4")).musica("end_update:musica.dragon_3")
+                        .titulo(t("fase4"), 0xFF5A6E).subtitulo(t("fase4.pista")).entrada("rugido", 70).sonidoEntrada("end_update:dragon.rugido").dano(1.3F).rapidez(1.7F)
+                        .alEntrar(j -> ((Guardian) j).romperCadena())
+                        .ataque(Ataques.ZARPAZO).ataque(Ataques.MORDIDA).ataque(Ataques.COLETAZO).ataque(Ataques.ALETAZO).ataque(Ataques.LLAMARADA)
+                        .ataque(Ataques.ESPINAS).ataque(Ataques.RUGIDO));
+        if (v != Variante.NORMAL) {
+            for (Fase f : l) {
+                f.ataque(v == Variante.BRASA ? Ataques.ERUPCION : v == Variante.ESCARCHA ? Ataques.GLACIAR : Ataques.TEMPESTAD);
+            }
+        }
+        return l;
+    }
 
     @Override
     protected List<Fase> fases() {
-        return FASES;
+        return FASES_DE.get(variante().ordinal());
     }
 
     @Override
@@ -246,6 +267,45 @@ public class Guardian extends Jefe {
     @Override
     public String musica() {
         return listo() && deathTime <= 0 ? super.musica() : "";
+    }
+
+    public Variante variante() {
+        return Variante.de(entityData.get(VARIANTE));
+    }
+
+    void variante(Variante v) {
+        entityData.set(VARIANTE, v.ordinal());
+    }
+
+    /** Las variantes pegan más fuerte. */
+    @Override
+    public float dano(float base) {
+        return super.dano(base) * (variante() == Variante.NORMAL ? 1 : 1.15F);
+    }
+
+    /** Cada variante deja lo suyo en cada golpe: fuego, frío o una sacudida. */
+    @Override
+    public void alPegar(LivingEntity a, DamageSource src, float cantidad) {
+        switch (variante()) {
+            case BRASA -> Ver.encender(a, 3);
+            case ESCARCHA -> {
+                a.setTicksFrozen(Math.min(a.getTicksRequiredToFreeze() + 90, a.getTicksFrozen() + 110));
+                a.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN, 40, 1));
+            }
+            case TORMENTA -> {
+                a.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.WEAKNESS, 60, 0));
+                if (level() instanceof ServerLevel l) {
+                    l.sendParticles(net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK, a.getX(), a.getY() + 1, a.getZ(), 26, 0.4, 0.7, 0.4, 0.4);
+                }
+            }
+            default -> {
+            }
+        }
+    }
+
+    @Override
+    public Component getTypeName() {
+        return variante() == Variante.NORMAL ? super.getTypeName() : Component.translatable("entity.end_update.guardian." + variante().id);
     }
 
     public boolean listo() {
@@ -351,6 +411,13 @@ public class Guardian extends Jefe {
             }
         }
         return false;
+    }
+
+    /** (Pruebas) Sus agujas, ahora mismo. */
+    public void probarAgujas() {
+        if (level() instanceof ServerLevel l) {
+            Ataques.agujas(this, l, 6);
+        }
     }
 
     public String resumen() {
@@ -753,7 +820,7 @@ public class Guardian extends Jefe {
             for (Player q : l.players()) {
                 if (q instanceof ServerPlayer sp && q.distanceTo(this) < 160) {
                     Fx.shake(sp, 1F, 46);
-                    Fx.titleAxelis(sp, getDisplayName(), t("pista"), 0xC77CFF);
+                    Fx.titleAxelis(sp, getDisplayName(), t(variante() == Variante.NORMAL ? "pista" : "pista." + variante().id), variante() == Variante.NORMAL ? 0xC77CFF : variante().claro);
                 }
             }
             Efecto.onda(this, new Vec3(0, piso + 0.2, 0), 1.1F, 44F, 0);
@@ -1294,7 +1361,7 @@ public class Guardian extends Jefe {
             for (int i = -1; i <= 1; i++) {
                 Vec3 q = Combate.alSuelo(l, p.position().add(v).add(i * 3.6 * Math.signum(random.nextDouble() - 0.5), 2, i * 3.2));
                 Efecto.aguja(this, q, 24, 5.5F);
-                Aviso.circulo(l, q, 2.0F, 24).color(Ataques.VIOLETA).dano(this, dano(7)).empuje(0.4, 0.3).sonido("", 0, 1).particulas("").lanzar();
+                Aviso.circulo(l, q, 2.0F, 24).color(Ataques.marca(this)).dano(this, dano(7)).empuje(0.4, 0.3).sonido("", 0, 1).particulas("").lanzar();
             }
         }
         if (va > T_FORCEJEO) {
@@ -1648,7 +1715,7 @@ public class Guardian extends Jefe {
         int m = momento();
         boolean caido = m == DERRIBADO || m == AGOTADO;
         float k = m == ENTRA || m == NOVA || m == LEVANTA || entrando() || enLaMarca() ? 0 : caido ? 1F : enElAire() ? 0.12F : fase() >= 3 || caidas.size() >= 10 ? 0.55F : 0.33F;
-        n *= k / (1 + POR_JUGADOR * (jugadores - 1));
+        n *= k / (1 + POR_JUGADOR * (jugadores - 1)) / (variante() == Variante.NORMAL ? 1 : 1.3F);
         if (caido) {
             n = Math.min(n, Math.max(0, getMaxHealth() * (m == DERRIBADO ? TOPE_CAIDA : TOPE_AGOTADO) - perdido));
             perdido += n;
@@ -1824,6 +1891,7 @@ public class Guardian extends Jefe {
     //$$ protected void defineSynchedData(SynchedEntityData.Builder b) {
     //$$     super.defineSynchedData(b);
     //$$     b.define(MOMENTO, VUELA);
+    //$$     b.define(VARIANTE, 0);
     //$$     b.define(CADENA, -1);
     //$$     b.define(AGACHADO, false);
     //$$     b.define(ORILLA, 0F);
@@ -1836,6 +1904,7 @@ public class Guardian extends Jefe {
     protected void defineSynchedData() {
         super.defineSynchedData();
         entityData.define(MOMENTO, VUELA);
+        entityData.define(VARIANTE, 0);
         entityData.define(CADENA, -1);
         entityData.define(AGACHADO, false);
         entityData.define(ORILLA, 0F);
@@ -1868,12 +1937,14 @@ public class Guardian extends Jefe {
     //$$     t.putBoolean("EuSuelo", !enElAire());
     //$$     t.putBoolean("EuVisto", presentado);
     //$$     t.putInt("EuJugadores", jugadores);
+    //$$     t.putInt("EuVariante", variante().ordinal());
     //$$     t.putIntArray("EuTorres", caidasGuardar());
     //$$ }
     //$$
     //$$ @Override
     //$$ protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput t) {
     //$$     super.readAdditionalSaveData(t);
+    //$$     variante(Variante.de(t.getIntOr("EuVariante", 0)));
     //$$     leer(t.getBooleanOr("EuVisto", false), t.getBooleanOr("EuSuelo", false), t.getIntOr("EuJugadores", 1), t.getIntArray("EuTorres").orElse(new int[0]));
     //$$ }
     //#else
@@ -1883,12 +1954,14 @@ public class Guardian extends Jefe {
         t.putBoolean("EuSuelo", !enElAire());
         t.putBoolean("EuVisto", presentado);
         t.putInt("EuJugadores", jugadores);
+        t.putInt("EuVariante", variante().ordinal());
         t.putIntArray("EuTorres", caidasGuardar());
     }
 
     @Override
     public void readAdditionalSaveData(CompoundTag t) {
         super.readAdditionalSaveData(t);
+        variante(Variante.de(t.getInt("EuVariante")));
         leer(t.getBoolean("EuVisto"), t.getBoolean("EuSuelo"), t.getInt("EuJugadores"), t.getIntArray("EuTorres"));
     }
     //#endif
@@ -2005,7 +2078,7 @@ public class Guardian extends Jefe {
         if (deathTime > 0) {
             k *= Math.max(0, 1 - deathTime / 110F) * (0.6F + 0.4F * (float) Math.sin(t * 1.3F));
         }
-        boolean furia = fase() >= 4;
+        boolean furia = fase() >= 3 && variante() == Variante.NORMAL;
         int r = (int) (255 * Math.min(1, k * (furia ? 1.15F : 1))), g = (int) (255 * k * (furia ? 0.62F : 0.92F)), b = (int) (255 * Math.min(1, k * (furia ? 0.80F : 1)));
         return 0xFF000000 | r << 16 | g << 8 | b;
     }

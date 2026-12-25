@@ -64,5 +64,12 @@
  "end_update.sonido.campana.sorda": "Bell won't ring",
  "end_update.sonido.campana.rompe": "Bell shatters",
  "end_update.campana.llegada": "Something sleeps under the island",
- "end_update.campana.llegada.pista": "Ring the bell at the center to wake it"
+ "end_update.campana.llegada.pista": "Ring the bell at the center to wake it",
+ "entity.end_update.guardian.brasa": "Ember Dragon",
+ "entity.end_update.guardian.escarcha": "Frost Dragon",
+ "entity.end_update.guardian.tormenta": "Storm Dragon",
+ "end_update.dragon.pista.brasa": "Where it steps, the ground bursts into flames",
+ "end_update.dragon.pista.escarcha": "Its cold gets into your bones: keep moving",
+ "end_update.dragon.pista.tormenta": "Lightning strikes where you will be, not where you are",
+ "end_update.sonido.rayo.golpe": "Lightning strikes"
 }
