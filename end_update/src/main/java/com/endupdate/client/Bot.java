@@ -38,6 +38,24 @@ final class Bot {
     private final long[] porMomento = new long[Guardian.NOMBRES.length];
     private long marca;
 
+    /** El que está peleando: cada tick del servidor se le repone el tótem (si no, dos golpes seguidos lo sacan de la prueba). */
+    private static Bot peleando;
+
+    static {
+        com.axeliscore.AxelisCore.onServerTick(s -> {
+            Bot b = peleando;
+            if (b == null || s.getPlayerList().getPlayers().isEmpty()) {
+                return;
+            }
+            ServerPlayer p = s.getPlayerList().getPlayers().get(0);
+            if (p.isAlive() && p.getItemInHand(InteractionHand.OFF_HAND).isEmpty()) {
+                b.totems++;
+                p.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.TOTEM_OF_UNDYING));
+                p.setHealth(p.getMaxHealth());
+            }
+        });
+    }
+
     Bot(ClientTest.Script t) {
         this.t = t;
     }
@@ -127,6 +145,7 @@ final class Bot {
     boolean paso() {
         long ya = System.currentTimeMillis();
         if (empezo == 0) {
+            peleando = this;
             empezo = marca = ya;
         }
         Guardian d = g();
@@ -139,6 +158,7 @@ final class Bot {
         }
         if (d == null) {
             teclas(false, false, false, false);
+            peleando = null;
             gano = Escenario.portal();
             t.log(String.format(java.util.Locale.ROOT, "BOT " + (gano ? "GANO" : "PERDIO") + " en %.0f s: %d totems, %d manzanas, %d cadenas, daño recibido %.0f; tiempos %s", (ya - empezo) / 1000.0, totems, manzanas, vueltasCadena, recibido,
                     tiempos()));
@@ -227,13 +247,6 @@ final class Bot {
             sv(() -> {
                 p.getFoodData().setFoodLevel(20);           // una zanahoria dorada
                 p.getFoodData().setSaturation(12);
-            });
-        }
-        if (p.getItemInHand(InteractionHand.OFF_HAND).isEmpty()) {
-            totems++;
-            sv(() -> {
-                p.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.TOTEM_OF_UNDYING));
-                com.axeliscore.plat.Plat.efecto(p, "minecraft:resistance", 50, 4);     // que no lo mate mientras saca otro
             });
         }
         if (p.getHealth() < 11 && ya - comio > 9000) {

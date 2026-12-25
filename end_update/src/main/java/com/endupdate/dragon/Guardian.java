@@ -433,9 +433,11 @@ public class Guardian extends Jefe {
         while (n + 1 < FASES.size() && FASES.get(n + 1).desde >= vida) {
             n++;
         }
-        if (n > fase()) {
-            cambiarFase(n);
+        while (fase() < n) {
+            super.cambiarFase(fase() + 1);
         }
+        va = 0;
+        perdido = 0;
     }
 
     /** (Pruebas) Sus agujas, ahora mismo. */
