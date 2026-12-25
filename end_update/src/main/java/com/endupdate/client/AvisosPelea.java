@@ -97,7 +97,7 @@ public final class AvisosPelea {
             sale = 0;
             return;
         }
-        nova(g, w, d, t);
+        nova(g, w, h, d, t);
         cadena(g, w, h, mc, d, t);
     }
 
@@ -121,7 +121,7 @@ public final class AvisosPelea {
         }
     }
 
-    private static void nova(G g, int w, Guardian d, float t) {
+    private static void nova(G g, int w, int h, Guardian d, float t) {
         int cuenta = d.cuenta();
         sale += ((cuenta > 0 ? 1 : 0) - sale) * 0.18F;
         if (sale < 0.02F) {
@@ -143,6 +143,13 @@ public final class AvisosPelea {
         Axelis.negraDer(g, s, x + ancho - 8, y + 8, Axelis.BLANCO);
         g.fill(x + 11, y + 35, x + ancho - 8, y + 38, Ui.alpha(0xFFFFFFFF, 0.14F));
         g.fill(x + 11, y + 35, x + 11 + Math.round((ancho - 19) * k), y + 38, color);
+        Minecraft mc = Minecraft.getInstance();
+        double[] torre = cubierto || cuenta <= 0 ? null : torreCerca(mc, d);
+        if (torre != null) {
+            // hacia la parte de atrás de la torre más cercana: ahí ya no te ve la estrella
+            double r = Math.hypot(torre[0], torre[1]), f = (r + torre[2] + 3) / r;
+            flecha(g, w / 2, h / 2, mc, torre[0] * f, torre[1] * f, VERDE, 17 + 2.5F * Mth.sin(t * 9));
+        }
     }
 
     /** La torre en pie más cercana a quien juega ({x, z, radio}), o null. */
@@ -183,6 +190,17 @@ public final class AvisosPelea {
         }
     }
 
+    /** Una punta de flecha junto a la mira que señala un lugar del mundo. */
+    private static void flecha(G g, int cx, int cy, Minecraft mc, double mx, double mz, int color, float va) {
+        double a = Math.atan2(mz - mc.player.getZ(), mx - mc.player.getX()) - Math.toRadians(mc.player.getViewYRot(1F) + 90) - Math.PI / 2, ux = Math.cos(a), uy = Math.sin(a);
+        for (int i = 0; i < 6; i++) {
+            for (int j = -i; j <= i; j++) {
+                int x = cx + (int) Math.round(ux * (va + 5 - i) - uy * j * 0.8), y = cy + (int) Math.round(uy * (va + 5 - i) + ux * j * 0.8);
+                g.fill(x, y, x + 1, y + 1, Ui.mix(color, 0xFFFFFFFF, i < 2 ? 0.6F : 0.1F));
+            }
+        }
+    }
+
     private static void cadena(G g, int w, int h, Minecraft mc, Guardian d, float t) {
         Cadena c = d.cadena();
         boolean mia = c != null && c.portador() == mc.player;
@@ -214,14 +232,7 @@ public final class AvisosPelea {
         double[] torre = c.torre() == null ? torreCerca(mc, d) : null;
         if (torre != null) {
             // una punta de flecha por fuera del anillo: para allá está la torre más cercana
-            double a = Math.atan2(torre[1] - mc.player.getZ(), torre[0] - mc.player.getX()) - Math.toRadians(mc.player.getViewYRot(1F) + 90) - Math.PI / 2, ux = Math.cos(a), uy = Math.sin(a);
-            float va = 30 + 2.5F * Mth.sin(t * 7);
-            for (int i = 0; i < 6; i++) {
-                for (int j = -i; j <= i; j++) {
-                    int x = cx + (int) Math.round(ux * (va + 5 - i) - uy * j * 0.8), y = cy + (int) Math.round(uy * (va + 5 - i) + ux * j * 0.8);
-                    g.fill(x, y, x + 1, y + 1, Ui.mix(Axelis.ORO, 0xFFFFFFFF, i < 2 ? 0.6F : 0.1F));
-                }
-            }
+            flecha(g, cx, cy, mc, torre[0], torre[1], Axelis.ORO, 30 + 2.5F * Mth.sin(t * 7));
         }
         int tensa = c.tensa();
         if (tensa > 0) {

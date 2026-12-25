@@ -462,7 +462,7 @@ public class Guardian extends Jefe {
         }
     }
 
-    /** Les dice a los clientes qué torres le quedan en pie (para marcarle el camino a quien lleva la cadena). */
+    /** Les dice a los clientes qué torres le quedan en pie (para marcarle el camino a quien lleva la cadena y dónde cubrirse de la Supernova). */
     private void avisarTorres() {
         StringBuilder b = new StringBuilder();
         List<Ver.Torre> t = torres();
@@ -474,7 +474,7 @@ public class Guardian extends Jefe {
         entityData.set(EN_PIE, b.toString());
     }
 
-    /** Las torres que siguen en pie: {x del centro, z del centro, radio}. Se saben desde que alguien toma la cadena. */
+    /** Las torres que siguen en pie: {x del centro, z del centro, radio}. Se saben desde que alguien toma la cadena o él carga la Supernova. */
     public List<double[]> enPie() {
         List<double[]> r = new ArrayList<>();
         for (String s : entityData.get(EN_PIE).split(";")) {
@@ -523,6 +523,7 @@ public class Guardian extends Jefe {
             case RAYO -> prepararRayo();
             case NOVA -> {
                 soltarCadena();
+                avisarTorres();
                 playSonido("end_update:dragon.grunido", 6F, 0.7F);
             }
             case DERRIBADO, AGOTADO -> {
