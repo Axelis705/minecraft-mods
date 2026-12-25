@@ -79,6 +79,8 @@ public final class CamaraEntrada {
             @Override
             public Vec3 mira(float t) {
                 Vec3 q = g.getPosition(mc.getFrameTime()).add(0, 5.5, 0);
+                // mientras sigue abajo, se mira la orilla por donde va a salir, no el piso
+                q = new Vec3(q.x, Math.max(q.y, y1 - 3), q.z);
                 float dt = Math.max(0, t - tarde[0]);
                 tarde[0] = t;
                 // lo sigue con un poco de retraso, como quien voltea la cabeza
