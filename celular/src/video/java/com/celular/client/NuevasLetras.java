@@ -44,6 +44,14 @@ final class NuevasLetras {
         cancion(lrc);
     }
 
+    /** Luz invisible (como la de una película) en esos puntos del sitio: enfrente y a la izquierda. */
+    static void luces(double[][] q) {
+        for (double[] c : q) {
+            Vec3 p = al(AQUI, c[0], c[1], 1);
+            t.cmd("setblock " + (int) Math.floor(p.x) + " " + (y + 1) + " " + (int) Math.floor(p.z) + " minecraft:light[level=9]");
+        }
+    }
+
     static void todas() {
         n01();
         n02();
@@ -117,16 +125,13 @@ final class NuevasLetras {
             limpio(23800);
             ir(agua, 2);
             aqui(agua);
-            if (k == 1) {
-                esconder(agua);
-            }
         }, (k, n) -> {
             String lrc = dos(0, new String[]{"Déjate"}, new String[]{"llevar"});
             if (k == 0) {
                 return primera(n, 7).en(0F, () -> respira(AQUI[2], 2)).en((float) S, () -> letras(LetrasMundo.TERRENO, 0.3, lrc));
             }
-            return libre(n, 7, rel(p(-1.0, 2.6, 1.4), p(-0.5, 2.2, 1.45), p(11, -0.5, 0.6), p(11, -0.5, 0.8), 7F), false).fov(46F)
-                    .en((float) S, () -> letras(LetrasMundo.TERRENO, 0, lrc));
+            // B: desde el mismo lugar, viendo más a la izquierda y un poco más abajo, con la cámara más cerrada
+            return primera(n, 7).fov(40F).en(0F, () -> respira(AQUI[2] - 28, 7)).en((float) S, () -> letras(LetrasMundo.TERRENO, 0.2, lrc));
         });
     }
 
@@ -218,8 +223,8 @@ final class NuevasLetras {
                         .en((float) S, () -> letras(LetrasMundo.TERRENO, 0, lrc));
             }
             // B: a la altura de los pies de P1, que da un paso al frente
-            return libre(n, 7, rel(p(-2.4, -0.9, 1.9), p(-2.0, -0.8, 1.85), p(5, 0.2, 0.2), p(5, 0.2, 0.3), 7F), true).fov(46F)
-                    .en((float) S, () -> letras(LetrasMundo.TERRENO, 0.2, lrc))
+            return libre(n, 7, rel(p(-2.4, -0.5, 1.9), p(-2.0, -0.45, 1.85), p(5, 0, 0.2), p(5, 0, 0.3), 7F), true).fov(46F)
+                    .en((float) S, () -> letras(LetrasMundo.TERRENO, 0, lrc))
                     .en((float) S + 1.1F, () -> Protagonista.get().caminar(al(AQUI, 1.6, 0, 0)));
         });
     }
@@ -235,6 +240,7 @@ final class NuevasLetras {
             aqui(paseo);
             t.add("neon", 300, () -> {
                 Prefs.lyricsNeon = true;
+                luces(new double[][]{{2, 1.6}, {5, -1.6}, {8, 1.6}, {11, -1.4}});
                 t.cmd("item replace entity @a hotbar.1 with minecraft:air");
                 mc().player.getInventory().selected = 1;
             });
@@ -245,8 +251,8 @@ final class NuevasLetras {
                     ? Camarografo.detras(yo()).angulo(12).distancia(3.4F).altura(1.9F).mira(1.4F).adelante(3F).suave(1.4F).rumboFijo()
                     : Camarografo.frente(yo()).angulo(16).distancia(3.4F).altura(1.6F).mira(1.4F).suave(1.4F).rumboFijo();
             return libre(n, 10, cam, true).fov(48F)
-                    .en(0.4F, () -> Protagonista.get().ir(al(AQUI, 9, 0, 0), 1.1F))
-                    .en((float) S, () -> letras(LetrasMundo.TERRENO, 0.35, lrc))
+                    .en(0.4F, () -> Protagonista.get().caminar(al(AQUI, 9, 0, 0)))
+                    .en((float) S, () -> letras(LetrasMundo.TERRENO, 0.15, lrc))
                     .en(5.5F, () -> Protagonista.get().mirar(al(AQUI, 6, 2.5, 2.2)))
                     .en(7.5F, () -> Protagonista.get().mirarAdelante());
         });
@@ -257,12 +263,13 @@ final class NuevasLetras {
     static void n12() {
         double[] claro = Escenas.Donde.CLARO;
         ab("N-12", "AB", k -> {
-            limpio(14500);
+            limpio(13600);
             ir(claro, 0);
             t.add("podar", 1500, () -> mc().getSingleplayerServer().execute(() -> poda(12)));
             aqui(claro);
             t.add("bocina y amigos", 1500, () -> {
                 Prefs.lyricsNeon = true;
+                luces(new double[][]{{1.5, 0}, {1.2, 2.5}, {1.2, -2.5}});
                 t.cmd("item replace entity @a hotbar.1 with minecraft:air");
                 mc().player.getInventory().selected = 1;
                 Vec3 b = al(AQUI, 0.6, 2.7, 0);
@@ -277,8 +284,8 @@ final class NuevasLetras {
                     ? rel(p(3.2, 0, 1.5), p(7.6, 0, 2.5), p(-2, 0, 2.0), p(-2, 0, 2.8), 10F)
                     : rel(p(2.6, 1.8, 0.7), p(6.4, 2.6, 1.6), p(-2, -0.3, 2.4), p(-2, -0.3, 3.0), 10F);
             Grabadora.Toma tm = libre(n, 10, cam, true)
-                    // la letra sale en el cielo detrás de ellos (lo que ve la cámara)
-                    .en((float) S, () -> letras(LetrasMundo.CIELO, 0, lrc));
+                    // la letra sale de lo más alto que se ve detrás de ellos (el cerro, los árboles)
+                    .en((float) S, () -> letras(LetrasMundo.CERRO, 0, lrc));
             for (double s0 : new double[]{0.6, 3.4, 6.2}) {
                 tm.en((float) s0, () -> Protagonista.get().gesto(Gestos.BAILAR));
                 tm.en((float) s0 + 0.3F, () -> {
