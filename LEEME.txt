@@ -1,0 +1,12 @@
+Celular-mc1.20.1.jar
+DivinePacts-mc1.20.1.jar
+Spiritlings-mc1.20.1.jar
+aldeanos_vivos-1.0.0+1.20.1.jar
+animales_vivos-1.0.0+1.20.1.jar
+calendario-1.0.0+1.20.1.jar
+core_prueba-1.0.0.jar
+dia_de_playa-1.0.0+1.20.1.jar
+dulces_suenos-1.0.0+1.20.1.jar
+harvest_crops-1.0.0-mc1.20.1.jar
+olvidado-1.0.0+1.20.1.jar
+se_siente_real-1.0.0+1.20.1.jar
