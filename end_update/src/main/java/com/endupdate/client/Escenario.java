@@ -150,14 +150,14 @@ public final class Escenario {
         });
         t.waitFor("aparece el dragón nuevo él solo", 90000, () -> g() != null);
         t.waitFor("lo veo", 60000, () -> cliente() != null);
-        t.add("jugador", 1500, () -> {
+        t.add("jugador", 50, () -> {
             t.check(fin().getDragons().isEmpty(), "el de Minecraft no está");
+            t.cmd("execute in minecraft:the_end run spreadplayers 0 24 1 6 under 75 false @a");
             t.cmd("gamemode survival @a");
             t.cmd("effect give @a minecraft:resistance infinite 4 true");
             t.cmd("effect give @a minecraft:saturation infinite 1 true");
-            t.cmd("execute in minecraft:the_end run spreadplayers 0 24 1 6 under 75 false @a");
         });
-        entrada(t);
+        entrada(t, false);
         t.add("vuela", 0, () -> sv(d -> d.forzar("vuela")));
         foto(t, "1_vuela", 1500, 20, 16, 4, 3);
         foto(t, "1_vuela_abajo", 300, 16, -4, -9, 3);
@@ -310,11 +310,14 @@ public final class Escenario {
     }
 
     /** Su entrada, con la cámara del juego. */
-    private static void entrada(ClientTest.Script t) {
-        t.add("entra", 0, () -> {
-            ojos();
-            sv(d -> d.forzar("entra"));
-        });
+    private static void entrada(ClientTest.Script t, boolean forzar) {
+        if (forzar) {
+            t.waitFor("no está entrando ya", 20000, () -> g().momento() != Guardian.ENTRA && !com.axeliscore.cine.client.CamaraCine.activa());
+            t.add("entra", 0, () -> {
+                ojos();
+                sv(d -> d.forzar("entra"));
+            });
+        }
         t.waitFor("la cámara lo sigue", 6000, () -> com.axeliscore.cine.client.CamaraCine.activa());
         t.add("sube", 1100, () -> {
         });
@@ -357,7 +360,7 @@ public final class Escenario {
             com.axeliscore.shaders.client.ShadersCore.calidad(com.axeliscore.shaders.client.ShadersCore.ULTRA);
             com.axeliscore.shaders.client.ShadersCore.prender(true);
         });
-        entrada(t);
+        entrada(t, true);
         t.add("vuela", 0, () -> sv(d -> d.forzar("vuela")));
         foto(t, "vuela", 1500, 20, 16, 4, 3);
         t.add("baja", 0, () -> sv(d -> d.forzar("flota")));
