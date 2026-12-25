@@ -121,9 +121,18 @@ public final class Escenario {
         t.add(n, 150, () -> t.shot(n));
     }
 
+    /** De pie en el piso, cerca del centro (si estaba volando, lo baja). */
+    private static void enPie(Guardian d) {
+        int y = fin().getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, 14, 12);
+        if (d.momento() != Guardian.SUELO || Math.abs(d.getY() - y) > 6) {
+            d.setPos(14.5, y, 12.5);
+        }
+        d.forzar("suelo");
+    }
+
     private static void ataque(ClientTest.Script t, String id, long ms, double frente, double lado, double alto, double mira) {
         t.add("frente a él", 400, () -> sv(d -> {
-            d.forzar("suelo");
+            enPie(d);
             frenteA(d, 11);
         }));
         t.add("ataque " + id, 0, () -> sv(d -> {
@@ -173,6 +182,10 @@ public final class Escenario {
         });
     }
 
+    private static Vec3 piso(double x, double z) {
+        return new Vec3(x, fin().getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, (int) Math.floor(x), (int) Math.floor(z)), z);
+    }
+
     private static Vec3 centro() {
         return Pelea.campana(fin()).position();
     }
@@ -183,7 +196,7 @@ public final class Escenario {
         alEnd(t);
         t.add("frente a la campana", 1500, () -> {
             Vec3 c = centro();
-            Vec3 p = Combate.alSuelo(fin(), new Vec3(7, c.y, 9));
+            Vec3 p = piso(7, 9);
             t.log("campana en " + c + ", piso " + p.y);
             Ver.llevar(yo(), fin(), 7, p.y + 0.1, 9, 142, -12);
         });
@@ -202,23 +215,30 @@ public final class Escenario {
         });
         t.photo("0_torre_abajo", 900, () -> {
             var s = Ver.torres(fin()).get(3);
-            Vec3 p = Combate.alSuelo(fin(), new Vec3(s.x() * 0.74, 110, s.z() * 0.74));
+            Vec3 p = piso(s.x() * 0.72, s.z() * 0.72);
             ver(p.add(2, 2.4, 2), new Vec3(s.x(), p.y + 11, s.z()));
         });
         for (int i = 1; i <= 3; i++) {
             int n = i;
             t.add("toque " + i, i == 1 ? 100 : 1950, () -> {
                 ojos();
-                MC.getSingleplayerServer().execute(() -> yo().attack(Pelea.campana(fin())));
                 if (n == 2) {
                     Vec3 c = centro();
                     ver(c.add(4.6, -1.4, 6.6), c.add(0, 1.4, 0));
                 }
             });
+            long[] otra = {0};
+            t.waitFor("sonó " + i, 15000, () -> {
+                // (si el servidor va lento, todavía no la deja sonar: le vuelve a pegar)
+                if (Pelea.campana(fin()).toques() < n && System.currentTimeMillis() > otra[0]) {
+                    otra[0] = System.currentTimeMillis() + 700;
+                    MC.getSingleplayerServer().execute(() -> yo().attack(Pelea.campana(fin())));
+                }
+                return Pelea.campana(fin()).toques() >= n;
+            });
             if (i == 2) {
                 t.add("toque foto", 420, () -> t.shot("0_toque"));
             }
-            t.waitFor("sonó " + i, 3000, () -> Pelea.campana(fin()).toques() == n);
         }
         t.add("ojos", 0, Escenario::ojos);
         t.waitFor("lo llamó", 9000, () -> g() != null);
@@ -411,9 +431,8 @@ public final class Escenario {
         for (int f = 1; f <= 3; f++) {
             int n = f;
             t.add("a la marca " + (f + 1), 300, () -> sv(d -> {
-                d.setPos(14, fin().getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, 14, 12), 12);
-                d.forzar("suelo");
-                d.setHealth(d.getMaxHealth() * (1.02F - n * 0.25F));
+                enPie(d);
+                d.setHealth(d.getMaxHealth() * (1.004F - n * 0.25F));
                 frenteA(d, 14);
             }));
             t.add("golpe enorme", 300, () -> sv(d -> {
@@ -479,13 +498,14 @@ public final class Escenario {
                 p.setHealth(p.getMaxHealth());
                 p.setItemInHand(InteractionHand.OFF_HAND, n == 2 ? new ItemStack(Items.TOTEM_OF_UNDYING) : ItemStack.EMPTY);
                 p.removeAllEffects();
+                p.fallDistance = 0;
                 Vec3 q;
                 if (n == 0) {
                     var s = Ver.torres(fin()).get(2);
                     double k = 1 + (s.radio() + 3.2) / Math.hypot(s.x(), s.z());
-                    q = Combate.alSuelo(fin(), new Vec3((s.x() + 0.5) * k, 100, (s.z() + 0.5) * k));
+                    q = piso((s.x() + 0.5) * k, (s.z() + 0.5) * k);
                 } else {
-                    q = Combate.alSuelo(fin(), new Vec3(n == 1 ? 20.5 : -20.5, 90, 16.5));
+                    q = piso(n == 1 ? 20.5 : -20.5, 16.5);
                 }
                 if (n == 1) {
                     // tres de ancho por tres de alto, entre él y el centro

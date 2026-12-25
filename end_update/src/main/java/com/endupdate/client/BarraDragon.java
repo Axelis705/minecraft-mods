@@ -118,7 +118,7 @@ public final class BarraDragon {
         // ---- cómo entra
         float cae = Mth.clamp(edad / 0.42F, 0, 1), abre = Ui.ease(Mth.clamp((edad - 0.30F) / 0.65F, 0, 1)), llena = Mth.clamp((edad - 0.85F) / 1.0F, 0, 1);
         visto += (vida * Ui.ease(llena) - visto) * Math.min(1, dt * (llena < 1 ? 30 : 13));
-        int bw = Mth.clamp(w * 46 / 100, 150, 250), cx = w / 2, largo = Math.round((bw / 2F) * abre), by = 26;
+        int bw = ancho(w), cx = w / 2, largo = Math.round((bw / 2F) * abre), by = 26;
         if (vida < ultima - 0.0004F) {
             float cuanto = ultima - vida;
             espera = 0.5F;
@@ -239,6 +239,15 @@ public final class BarraDragon {
             g.fill(px, py, px + z, py + z, Ui.alpha(Ui.mix(q.color, 0xFFFFFFFF, 0.45F), a * Math.min(1, q.vida * 3)));
         }
         g.pop();
+    }
+
+    private static int ancho(int w) {
+        return Mth.clamp(w * 46 / 100, 150, 250);
+    }
+
+    /** Cuánto ocupa la barra desde el centro de la pantalla, con sus garras (para no encimarle nada). */
+    static int mitad(int w) {
+        return ancho(w) / 2 + 26;
     }
 
     private static void pieza(G g, int x, int y, int u, int v, int w, int h, float a) {

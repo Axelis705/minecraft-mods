@@ -75,7 +75,9 @@ public final class AvisosPelea {
             return;
         }
         float k = Mth.clamp(cuenta / (float) Guardian.T_NOVA[Math.min(3, d.fase())], 0, 1), late = 0.5F + 0.5F * Mth.sin(t * (6 + 16 * (1 - k)));
-        int color = cubierto ? VERDE : ROJO, ancho = 132, alto = 46, x = w - Math.round((ancho + 8) * Ui.ease(sale)), y = 8;
+        int color = cubierto ? VERDE : ROJO, ancho = 132, alto = 46, x = w - Math.round((ancho + 8) * Ui.ease(sale)),
+                // en pantallas angostas baja, para no tapar la barra
+                y = w / 2 + BarraDragon.mitad(w) > w - ancho - 12 ? 70 : 8;
         g.fill(x, y, x + ancho, y + alto, Ui.alpha(Axelis.TINTA, 0.82F));
         g.fill(x, y, x + 3, y + alto, Ui.alpha(color, 0.7F + 0.3F * late));
         Axelis.marco(g, x, y, ancho, alto, Ui.alpha(color, 0.35F + 0.4F * late));

@@ -246,6 +246,9 @@ final class ShadersScenario {
         t.shot2("lava_cae");
         t.add("cerca", 1500, () -> t.cmd("execute in minecraft:the_nether run tp @a 0.02 61 4.5 -35 -4"));
         t.shot2("lava_cae_cerca");
+        t.add("lo mismo sin shaders", 600, () -> ShadersCore.prender(false));
+        t.shot2("lava_cae_cerca_sin");
+        t.add("otra vez con shaders", 600, () -> ShadersCore.prender(true));
         t.add("mano", 1500, () -> {
             t.hud(true);
             t.cmd("execute in minecraft:the_nether run tp @a 0.02 61 0 0 34");
