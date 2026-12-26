@@ -561,7 +561,7 @@ public final class Escenario {
                 t.add("de lejos foto", 200, () -> t.shot("n_estrella"));
             }
             t.waitFor("estalla " + i, 20000, () -> g().momento() != Guardian.NOVA);
-            t.add("estalla foto", 150, () -> t.shot("n_estalla_" + n));
+            t.add("estalla foto", 4000, () -> t.shot("n_estalla_" + n));
             t.add("quién quedó", 3600, () -> {
                 ServerPlayer p = yo();
                 boolean totem = !p.getItemInHand(InteractionHand.OFF_HAND).isEmpty();
@@ -656,7 +656,7 @@ public final class Escenario {
                 usar(30);
             }));
             t.add("estallido foto", 260, () -> t.shot("o_" + n + "_estrella"));
-            t.add("estallido foto 2", 350, () -> t.shot("o_" + n + "_estrella2"));
+            t.add("estallido foto 2", 2800, () -> t.shot("o_" + n + "_estrella2"));
             t.add("pegó 2", 2600, () -> {
                 float d = vidaZombis();
                 t.log(n + ": estallido, vida de los zombis " + antes[0] + " -> " + d);
@@ -1172,7 +1172,9 @@ public final class Escenario {
         }));
         t.waitFor("la carga 2", 25000, () -> g().momento() == Guardian.NOVA && g().etapa() == 1);
         t.waitFor("estalla 2", 30000, () -> g().momento() != Guardian.NOVA);
-        t.add("lo mató", 4500, () -> t.check(yo().getItemInHand(InteractionHand.OFF_HAND).isEmpty(), "sin cubrirse gastó el tótem"));
+        t.add("llega la onda", 4000, () -> {
+        });
+        t.add("lo mató", 300, () -> t.check(yo().getItemInHand(InteractionHand.OFF_HAND).isEmpty(), "sin cubrirse gastó el tótem"));
         t.add("fin", 200, Escenario::ojos);
     }
 
