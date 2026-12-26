@@ -1,0 +1,4 @@
+D-01A 150 cuadros a 20 fps 21M
+D-01B 150 cuadros a 20 fps 21M
+D-02A 130 cuadros a 20 fps 23M
+D-02B 130 cuadros a 20 fps 20M

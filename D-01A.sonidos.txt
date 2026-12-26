@@ -1,0 +1,5 @@
+24	end_update:sounds/cristal/rompe_2.ogg	0.900	1.125	6.63	64.00	17.63	false	LINEAR	2.35	65.15	5.50	-73.2	40.0	hostile
+29	end_update:sounds/cristal/rompe_2.ogg	0.900	1.071	4.25	64.00	11.50	false	LINEAR	2.38	65.15	5.50	-73.2	40.0	hostile
+34	end_update:sounds/cristal/rompe_1.ogg	0.900	1.136	3.00	64.00	18.63	false	LINEAR	2.41	65.15	5.51	-73.2	40.0	hostile
+39	end_update:sounds/cristal/rompe_1.ogg	0.900	1.014	9.13	64.00	23.38	false	LINEAR	2.45	65.15	5.53	-73.2	40.0	hostile
+54	end_update:sounds/dragon/rugido_1.ogg	2.000	0.800	25.63	64.00	12.25	false	LINEAR	2.62	65.15	5.58	-73.3	320.0	hostile

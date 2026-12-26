@@ -1,0 +1,6 @@
+3	end_update:sounds/cristal/clava_1.ogg	1.400	1.099	3.75	64.00	18.25	false	LINEAR	2.83	64.90	11.02	-86.8	56.0	hostile
+33	end_update:sounds/cristal/rompe_1.ogg	0.900	1.057	6.63	64.00	17.63	false	LINEAR	2.91	64.90	10.95	-86.6	40.0	hostile
+38	end_update:sounds/cristal/rompe_2.ogg	0.900	1.002	10.63	64.00	17.50	false	LINEAR	2.95	64.90	10.93	-86.5	40.0	hostile
+43	end_update:sounds/cristal/rompe_3.ogg	0.900	0.919	15.75	64.00	15.25	false	LINEAR	2.99	64.90	10.89	-86.4	40.0	hostile
+48	end_update:sounds/cristal/rompe_3.ogg	0.900	1.076	3.75	64.00	18.25	false	LINEAR	3.04	64.90	10.85	-86.3	40.0	hostile
+52	end_update:sounds/dragon/rugido_2.ogg	2.000	0.800	24.75	64.38	12.25	false	LINEAR	3.08	64.90	10.82	-86.2	320.0	hostile
