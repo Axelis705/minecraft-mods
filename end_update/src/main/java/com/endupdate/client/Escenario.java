@@ -40,6 +40,7 @@ public final class Escenario {
 
     static void registrar() {
         ClientTest.scenario(EndUpdate.MODID, Escenario::pelea);
+        ClientTest.scenario("end_update_lista", Escenario::lista);
         ClientTest.scenario("end_update_dos", Escenario::fases);
         ClientTest.scenario("end_update_ultra", Escenario::ultra);
         ClientTest.scenario("end_update_peligros", t -> peligros(t, false));
@@ -1894,5 +1895,28 @@ public final class Escenario {
             }
         }
         return false;
+    }
+
+    /** Lo que se ve del mod en creativo y en la lista de mods. */
+    private static void lista(ClientTest.Script t) {
+        t.add("creativo", 1500, () -> t.cmd("gamemode creative @a"));
+        t.add("inventario creativo", 900, () -> com.axeliscore.plat.client.Screens.open(
+                new net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen(MC.player, MC.player.level().enabledFeatures(), false)));
+        t.add("pestaña", 200, () -> {
+            for (var c : net.minecraft.core.registries.BuiltInRegistries.CREATIVE_MODE_TAB) {
+                if (c.getDisplayName().getString().equals("Axelis New Enderdragon")) {
+                    StringBuilder b = new StringBuilder();
+                    for (var st : c.getDisplayItems()) {
+                        b.append(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(st.getItem()).getPath()).append(' ');
+                    }
+                    t.check(b.toString().equals("daga fragmento colmillo alas escama "), "en la pestaña: " + b);
+                    return;
+                }
+            }
+            t.check(false, "no está la pestaña Axelis New Enderdragon");
+        });
+        t.add("lista de mods", 1500, () -> com.axeliscore.plat.client.Screens.open(new net.minecraftforge.client.gui.ModListScreen(null)));
+        t.add("lista foto", 300, () -> t.shot("lista_mods"));
+        t.add("fin", 100, () -> com.axeliscore.plat.client.Screens.open(null));
     }
 }

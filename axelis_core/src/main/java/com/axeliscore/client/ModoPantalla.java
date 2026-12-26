@@ -7,7 +7,7 @@ import net.minecraft.client.Minecraft;
 /**
  * (Cliente) El modo de pantalla. Hasta 1.21 Minecraft solo trae dos: pantalla completa y ventana; el Core añade el tercero,
  * <b>pantalla completa en ventana</b> (una ventana sin bordes del tamaño del monitor: se ve como pantalla completa pero se cambia a
- * otro programa al instante), y lo pone <b>de fábrica</b> al abrir el juego. Se cambia en los ajustes del Core (F8) y se guarda en
+ * otro programa al instante), y solo lo pone si el jugador lo escoge (de fábrica no toca nada, desde el 2.1.1). Se cambia en los ajustes del Core (F8) y se guarda en
  * la configuración del Core ({@code modo_pantalla}: 1 completa en ventana, 2 ventana, 3 pantalla completa, 0 = el Core no toca
  * nada). F11 sigue siendo de Minecraft.
  *
@@ -24,8 +24,11 @@ public final class ModoPantalla {
 
     /** El modo guardado en la configuración. */
     public static int modo() {
-        return Config.of(AxelisCore.MODID).num("modo_pantalla", SIN_BORDES, 0, 3,
-                "Modo de pantalla al abrir el juego: 1 = completa en ventana (sin bordes), 2 = ventana, 3 = pantalla completa, 0 = no tocar");
+        Config c = Config.of(AxelisCore.MODID);
+        int m = c.num("modo_pantalla", NO_TOCAR, 0, 3,
+                "Modo de pantalla al abrir el juego: 0 = no tocar, 1 = completa en ventana (sin bordes), 2 = ventana, 3 = pantalla completa");
+        // hasta el Core 2.1.0 el 1 se escribía solo: únicamente vale si el jugador lo escogió en F8
+        return m == SIN_BORDES && !c.bool("pantalla_elegida", false, "El jugador escogió el modo de pantalla en F8") ? NO_TOCAR : m;
     }
 
     /** Cada tick del cliente: la primera vez pone el modo guardado; después termina de poner el que se haya pedido. En las pruebas automáticas no toca la ventana. */
@@ -53,8 +56,11 @@ public final class ModoPantalla {
 
     /** Guarda el modo y lo pone en el momento. */
     public static void poner(int modo) {
+        Config.of(AxelisCore.MODID).set("pantalla_elegida", modo != NO_TOCAR);
         Config.of(AxelisCore.MODID).set("modo_pantalla", modo);
-        aplicar(modo);
+        if (modo != NO_TOCAR) {
+            aplicar(modo);
+        }
     }
 
     /** Pone un modo (sin guardarlo). Devuelve si se pudo. */

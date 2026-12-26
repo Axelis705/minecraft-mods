@@ -5,15 +5,21 @@ import com.axeliscore.data.Config;
 import net.minecraft.client.Minecraft;
 
 /**
- * (Cliente) Al abrir el juego, el Core pone el tamaño de la interfaz en 3 (Minecraft empieza en "Auto", que es el más grande que
- * quepa, y las interfaces de los mods de Axelis están hechas para el 3). Se hace una vez por cada vez que se abre el juego: si el
- * jugador lo cambia en Opciones, se queda así hasta que cierre. Se ajusta en la configuración del Core ({@code escala_interfaz}:
- * otro número, o 0 para que el Core no lo toque). Si la ventana es muy chica para el 3, Minecraft usa el mayor que quepa.
+ * (Cliente) El tamaño de la interfaz. <b>De fábrica el Core no lo toca</b> (desde el 2.1.1). Si el jugador prende "Interfaz en tamaño 3" en
+ * F8 (las interfaces de los mods de Axelis están hechas para el 3), se pone una vez cada vez que se abre el juego. Si la ventana es muy chica para el 3, Minecraft usa el mayor que quepa.
  */
 public final class EscalaInterfaz {
     private static boolean hecho;
 
     private EscalaInterfaz() {
+    }
+
+    /** El tamaño que el jugador pidió en F8 (0: no pidió nada y el Core no toca el suyo). */
+    public static int elegida() {
+        Config c = Config.of(AxelisCore.MODID);
+        int n = c.num("escala_interfaz", 0, 0, 8, "Tamaño de la interfaz que el Core pone al abrir el juego (0 = no tocar el del jugador)");
+        // hasta el Core 2.1.0 el 3 se escribía solo: únicamente vale si el jugador lo escogió en F8
+        return n == 3 && !c.bool("escala_elegida", false, "El jugador escogió el tamaño de la interfaz en F8") ? 0 : n;
     }
 
     /** Cada tick del cliente (solo hace algo la primera vez). */
@@ -27,8 +33,7 @@ public final class EscalaInterfaz {
         }
         hecho = true;
         try {
-            int quiere = Config.of(AxelisCore.MODID).num("escala_interfaz", 3, 0, 8,
-                    "Tamaño de la interfaz que el Core pone al abrir el juego (3 = el de los mods de Axelis; 0 = no tocar el del jugador)");
+            int quiere = elegida();
             int tiene = mc.options.guiScale().get();
             if (quiere <= 0 || tiene == quiere) {
                 return;

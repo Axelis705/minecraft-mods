@@ -59,10 +59,10 @@ public final class Objetos {
                 .displayItems((p, out) -> {
                     out.accept(DAGA.get());
                     out.accept(FRAGMENTO.get());
-                    COLMILLO.values().forEach(i -> out.accept(i.get()));
-                    ALAS.values().forEach(i -> out.accept(i.get()));
+                    // (los corazones y lo de brasa, escarcha y tormenta existen, pero no salen aquí: todavía no hay cómo conseguirlos)
+                    out.accept(COLMILLO.get(Variante.NORMAL).get());
+                    out.accept(ALAS.get(Variante.NORMAL).get());
                     out.accept(ESCAMA.get());
-                    CORAZON.values().forEach(i -> out.accept(i.get()));
                 }).build());
     }
 

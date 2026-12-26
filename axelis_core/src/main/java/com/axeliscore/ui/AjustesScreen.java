@@ -69,7 +69,8 @@ public class AjustesScreen extends UiScreen {
             c.set("numeros_dano", v);
             com.axeliscore.combat.client.CombateHud.releer();
         }));
-        add(interruptor(x2, y, w, "escala", c.num("escala_interfaz", 3, 0, 8, "") == 3, v -> {
+        add(interruptor(x2, y, w, "escala", com.axeliscore.client.EscalaInterfaz.elegida() == 3, v -> {
+            c.set("escala_elegida", v);
             c.set("escala_interfaz", v ? 3 : 0);
             if (v) {
                 com.axeliscore.client.EscalaInterfaz.aplicar(3);
@@ -77,12 +78,12 @@ public class AjustesScreen extends UiScreen {
         }));
         add(interruptor(x2, y + 18, w, "cofres", com.axeliscore.cofre.Cofres.activo(), v -> c.set("cofres", v)));
         add(interruptor(x, y + 36, w, "fps", com.axeliscore.rendimiento.client.MostrarFps.prendido(), com.axeliscore.rendimiento.client.MostrarFps::prender));
-        // el modo de pantalla: cada clic pasa al siguiente (completa en ventana -> ventana -> pantalla completa)
+        // el modo de pantalla: cada clic pasa al siguiente (no tocar -> completa en ventana -> ventana -> pantalla completa)
         int modo = com.axeliscore.client.ModoPantalla.modo();
-        int ahora = modo < 1 || modo > 3 ? 1 : modo;
+        int ahora = modo < 0 || modo > 3 ? 0 : modo;
         add(new Button(x, y + 62, pw - 24, 18, Component.translatable("axelis_core.ajustes.pantalla",
                 Component.translatable("axelis_core.ajustes.pantalla." + ahora)).getString(), () -> {
-            com.axeliscore.client.ModoPantalla.poner(ahora % 3 + 1);
+            com.axeliscore.client.ModoPantalla.poner((ahora + 1) % 4);
             ScreenRegistry.open(ID);
         }).card(new InfoCard(Component.translatable("axelis_core.ajustes.pantalla", Component.translatable("axelis_core.ajustes.pantalla." + ahora)))
                 .text(Component.translatable("axelis_core.ajustes.pantalla.ayuda"))));

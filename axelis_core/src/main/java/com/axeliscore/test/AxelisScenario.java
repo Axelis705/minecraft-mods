@@ -411,10 +411,23 @@ final class AxelisScenario {
     private static void pantalla(ClientTest.Script t) {
         // el modo de pantalla (al final: cambia el tamaño de la ventana): sin bordes del tamaño del monitor, y de vuelta a ventana
         t.add("pantalla: de fábrica", 200, () -> {
-            t.check(com.axeliscore.client.ModoPantalla.modo() == com.axeliscore.client.ModoPantalla.SIN_BORDES,
-                    "de fábrica el modo guardado es pantalla completa en ventana");
+            // de fábrica no se toca nada; lo que un Core viejo escribió solo tampoco cuenta; lo que se escoge en F8, sí
+            var c = com.axeliscore.data.Config.of(com.axeliscore.AxelisCore.MODID);
+            t.check(com.axeliscore.client.ModoPantalla.modo() == 0 && com.axeliscore.client.EscalaInterfaz.elegida() == 0, "de fábrica el Core no toca la pantalla ni la interfaz");
+            t.check(net.minecraft.client.Minecraft.getInstance().options.guiScale().get() != 3, "la interfaz sigue como la tenía el jugador: " + net.minecraft.client.Minecraft.getInstance().options.guiScale().get());
+            c.set("modo_pantalla", 1);
+            c.set("escala_interfaz", 3);
+            t.check(com.axeliscore.client.ModoPantalla.modo() == 0 && com.axeliscore.client.EscalaInterfaz.elegida() == 0, "lo que escribió un Core viejo no cuenta");
+            c.set("pantalla_elegida", true);
+            c.set("escala_elegida", true);
+            t.check(com.axeliscore.client.ModoPantalla.modo() == 1 && com.axeliscore.client.EscalaInterfaz.elegida() == 3, "lo que se escoge en F8 sí cuenta");
+            com.axeliscore.client.ModoPantalla.poner(0);
+            c.set("escala_interfaz", 0);
+            c.set("escala_elegida", false);
             t.check(com.axeliscore.client.ModoPantalla.hayOpcion(), "se encuentra la opción de pantalla completa de Minecraft");
         });
+        t.photo("ajustes_general", 900, () -> com.axeliscore.ui.ScreenRegistry.open(com.axeliscore.ui.AjustesScreen.ID));
+        t.add("cerrar ajustes", 300, () -> Screens.open(null));
         if (com.axeliscore.client.ModoPantalla.aMano()) {
             // hasta 1.21 el Core maneja la ventana: sin bordes del tamaño del monitor, de vuelta a ventana, y se deja como estaba
             int[] ventana = new int[2];
