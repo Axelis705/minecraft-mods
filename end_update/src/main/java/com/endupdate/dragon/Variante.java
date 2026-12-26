@@ -1,8 +1,8 @@
 package com.endupdate.dragon;
 
 /**
- * Cómo es el dragón. La primera vez siempre es el de siempre; al revivirlo con cristales sale una de las otras tres, más fuerte y con
- * algo propio: la Brasa deja el piso ardiendo, la Escarcha congela y la Tormenta persigue con rayos.
+ * El elemento de un Colmillo, unas Alas o un corazón (y de lo que sueltan): el del Vacío, que es el del dragón, y otros tres. El dragón es uno
+ * solo: el fuego, el hielo y el rayo los traerán sus propios enemigos, no copias de él.
  */
 public enum Variante {
     NORMAL("", 0xB26BFF, 0xE2C4FF, 0x9FD8FF, 0xFF7AC8),

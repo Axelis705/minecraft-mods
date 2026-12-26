@@ -18,19 +18,17 @@ public final class Comandos {
 
     public static void registrar(RegisterCommandsEvent e) {
         e.getDispatcher().register(Commands.literal(EndUpdate.MODID).requires(Plat::isOp)
-                .then(Commands.literal("dragon").executes(c -> dragon(c.getSource(), "")).then(Commands.argument("variante", StringArgumentType.word())
-                        .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(new String[] {"brasa", "escarcha", "tormenta"}, b))
-                        .executes(c -> dragon(c.getSource(), StringArgumentType.getString(c, "variante")))))
+                .then(Commands.literal("dragon").executes(c -> dragon(c.getSource())))
                 .then(Commands.literal("estado").then(Commands.argument("cual", StringArgumentType.word())
                         .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(Guardian.NOMBRES, b))
                         .executes(c -> estado(c.getSource(), StringArgumentType.getString(c, "cual"))))));
     }
 
-    private static int dragon(CommandSourceStack s, String variante) {
+    private static int dragon(CommandSourceStack s) {
         ServerLevel l = s.getServer().getLevel(Level.END);
         Guardian g = l == null ? null : Pelea.vivo(l);
         if (g == null && l != null) {
-            g = Pelea.aparecer(l, com.endupdate.dragon.Variante.de(variante));
+            g = Pelea.aparecer(l);
         }
         if (g == null) {
             return 0;

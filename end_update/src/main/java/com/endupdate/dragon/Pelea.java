@@ -151,14 +151,7 @@ public final class Pelea {
             }
             if (l.getDragonFight().hasPreviouslyKilledDragon()) {
                 Torres.vestir(l, false);
-                // al revivirlo nunca es el mismo de la vez pasada
-                Variante[] v = {Variante.BRASA, Variante.ESCARCHA, Variante.TORMENTA};
-                Variante sale;
-                do {
-                    sale = v[l.getRandom().nextInt(v.length)];
-                } while (sale == ultima);
-                ultima = sale;
-                aparecer(l, sale);
+                aparecer(l);
             } else if (campana(l) == null) {
                 Torres.vestir(l, true);
                 ponerCampana(l);
@@ -210,13 +203,7 @@ public final class Pelea {
         return new int[] {listos, todos};
     }
 
-    private static Variante ultima;
-
     public static Guardian aparecer(ServerLevel l) {
-        return aparecer(l, Variante.NORMAL);
-    }
-
-    public static Guardian aparecer(ServerLevel l, Variante v) {
         Guardian g = Plat.create(EndUpdate.GUARDIAN.get(), l);
         if (g == null) {
             return null;
@@ -224,10 +211,9 @@ public final class Pelea {
         // nace abajo, en el Vacío, donde nadie lo ve: lo primero que hace es su entrada
         double a = l.getRandom().nextDouble() * Math.PI * 2;
         g.moveTo(Math.cos(a) * 84, 4, Math.sin(a) * 84, 0, 0);
-        g.variante(v);
         g.nacer();
         l.addFreshEntity(g);
-        EndUpdate.LOGGER.info("END_UPDATE dragón nuevo en el End, vida {}, variante {}", g.getMaxHealth(), v);
+        EndUpdate.LOGGER.info("END_UPDATE dragón nuevo en el End, vida {}", g.getMaxHealth());
         return g;
     }
 

@@ -83,7 +83,7 @@ final class Anuncio {
             for (int i = (t / 3) % 2; i < Guardian.cristales(); i += 2) {
                 Vec3 p = d.cristalCliente(i, 1);
                 if (p != null) {
-                    com.axeliscore.fx.client.Brillos.add(com.axeliscore.fx.client.Brillos.LUZ, p.x, p.y, p.z, 0, 0.01, 0, 0xFFFFFF, 0xFF000000 | d.variante().claro, caido ? 1.5F : 0.95F, 0.1F, caido ? 12 : 9, 0F, 1F, 0.6F);
+                    com.axeliscore.fx.client.Brillos.add(com.axeliscore.fx.client.Brillos.LUZ, p.x, p.y, p.z, 0, 0.01, 0, 0xFFFFFF, 0xFF000000 | com.endupdate.dragon.Variante.NORMAL.claro, caido ? 1.5F : 0.95F, 0.1F, caido ? 12 : 9, 0F, 1F, 0.6F);
                 }
             }
         }
@@ -100,7 +100,7 @@ final class Anuncio {
             return;
         }
         Vec3 p = a.lerp(b, 0.2 + 0.6 * z.nextDouble());
-        com.axeliscore.fx.client.Brillos.add(com.axeliscore.fx.client.Brillos.LUZ, p.x, p.y - 0.6, p.z, (z.nextDouble() - 0.5) * 0.03, -0.05, (z.nextDouble() - 0.5) * 0.03, 0xFFFFFF, 0xFF000000 | d.variante().peligro, 0.34F, 0.10F, 34, 0.02F, 0.99F, 0.9F);
+        com.axeliscore.fx.client.Brillos.add(com.axeliscore.fx.client.Brillos.LUZ, p.x, p.y - 0.6, p.z, (z.nextDouble() - 0.5) * 0.03, -0.05, (z.nextDouble() - 0.5) * 0.03, 0xFFFFFF, 0xFF000000 | com.endupdate.dragon.Variante.NORMAL.peligro, 0.34F, 0.10F, 34, 0.02F, 0.99F, 0.9F);
     }
 
     private static String s(String k, Object... a) {

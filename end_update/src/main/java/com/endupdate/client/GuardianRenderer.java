@@ -9,7 +9,6 @@ import com.axeliscore.plat.client.VB;
 import com.endupdate.EndUpdate;
 import com.endupdate.dragon.Cadena;
 import com.endupdate.dragon.Guardian;
-import com.endupdate.dragon.Variante;
 import com.endupdate.dragon.Vuelta;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.LightTexture;
@@ -34,24 +33,22 @@ import java.util.List;
 public class GuardianRenderer extends JefeRenderer<Guardian> {
     private static final ResourceLocation CADENA = Ids.rl(EndUpdate.MODID, "textures/entity/cadena.png");
     private static final ResourceLocation[] PIEL = texturas(""), BRILLO = texturas("_brillo");
-    /** Por variante, y mientras más herido, otra textura: cortes, el ojo, las alas rotas. */
+    /** Mientras más herido, otra textura: cortes, el ojo, las alas rotas. */
     private static final int HERIDAS = 4;
     private static final ResourceLocation GEO_BRILLO = Ids.rl(EndUpdate.MODID, "geo/dragon_end_brillo.geo.json");
     private static final float PASO = 0.80F;
 
     private static ResourceLocation[] texturas(String fin) {
-        ResourceLocation[] r = new ResourceLocation[Variante.values().length * HERIDAS];
-        for (Variante v : Variante.values()) {
-            for (int i = 0; i < HERIDAS; i++) {
-                r[v.ordinal() * HERIDAS + i] = Ids.rl(EndUpdate.MODID, "textures/entity/dragon_end" + v.sufijo() + fin + (i == 0 ? "" : "_" + i) + ".png");
-            }
+        ResourceLocation[] r = new ResourceLocation[HERIDAS];
+        for (int i = 0; i < HERIDAS; i++) {
+            r[i] = Ids.rl(EndUpdate.MODID, "textures/entity/dragon_end" + fin + (i == 0 ? "" : "_" + i) + ".png");
         }
         return r;
     }
 
     @Override
     protected ResourceLocation texture(Guardian e) {
-        return PIEL[e.variante().ordinal() * HERIDAS + e.herida()];
+        return PIEL[e.herida()];
     }
 
 
@@ -69,7 +66,7 @@ public class GuardianRenderer extends JefeRenderer<Guardian> {
         super.fill(e, pt, s);
         s.overlay = OverlayTexture.pack(OverlayTexture.u(e.deathTime > 0 ? 0F : 0.34F * Math.max(0, e.hurtTime - pt) / 10F), OverlayTexture.v(false));
         s.host.data.put("brillo", e.latido(pt));
-        s.host.data.put("piel", e.variante().ordinal() * HERIDAS + e.herida());
+        s.host.data.put("piel", e.herida());
     }
 
     @Override

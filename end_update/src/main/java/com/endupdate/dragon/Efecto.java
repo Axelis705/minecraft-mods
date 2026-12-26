@@ -29,7 +29,7 @@ public class Efecto extends Entity {
     /** Cuánto tarda en llegar un cristal desde que lo lanza (antes, crece en su ala). */
     public static final int VUELO = 15;
     private static final EntityDataAccessor<Integer> TIPO = SynchedEntityData.defineId(Efecto.class, EntityDataSerializers.INT);
-    /** De qué variante es (los colores, y si la columna es de fuego, de hielo o un rayo). */
+    /** De qué elemento es (los colores, y si la columna es de fuego, de hielo o un rayo). */
     private static final EntityDataAccessor<Integer> VARIANTE = SynchedEntityData.defineId(Efecto.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> DURA = SynchedEntityData.defineId(Efecto.class, EntityDataSerializers.INT);
     /** Dos medidas (según el tipo) y hacia dónde llega (el rayo y la llama; contado desde el centro del mundo). */
@@ -136,7 +136,7 @@ public class Efecto extends Entity {
         Efecto e = Plat.create(EndUpdate.EFECTO.get(), (ServerLevel) g.level());
         e.setPos(p.x, p.y, p.z);
         e.entityData.set(TIPO, tipo);
-        e.entityData.set(VARIANTE, g.variante().ordinal());
+        e.entityData.set(VARIANTE, Variante.NORMAL.ordinal());
         e.entityData.set(DURA, dura);
         e.entityData.set(A, a);
         e.entityData.set(B, b);
@@ -244,11 +244,6 @@ public class Efecto extends Entity {
     /** Un anillo que se abre por el piso a {@code rapidez} bloques por tick; se esquiva saltando. */
     static Efecto onda(Guardian g, Vec3 piso, float rapidez, float radio, float dano) {
         return nuevo(g, ONDA, piso, Math.round(radio / rapidez), rapidez, radio, dano);
-    }
-
-    /** Una columna que sale del piso (o cae del cielo, la de la Tormenta) a los {@code ticks}. */
-    static Efecto columna(Guardian g, Vec3 piso, int ticks, float alto) {
-        return nuevo(g, COLUMNA, piso, ticks + (g.variante() == Variante.ESCARCHA ? 44 : 18), ticks, alto, 0);
     }
 
     /** {@code sale}: 0 la boca, 1 y 2 las alas. */
@@ -395,9 +390,6 @@ public class Efecto extends Entity {
         if ((t == AGUJA || t == ESPINA || t == PINCHO) && tickCount == (int) a()) {
             Combate.sonido(l, position(), t == AGUJA ? "end_update:cristal.clava" : "end_update:cristal.brota", 1.6F, 0.85F + random.nextFloat() * 0.3F);
             Fx.shakeNear(this, 9, 0.35F, 8);
-            if (t == AGUJA && dueno != null && variante() != Variante.NORMAL) {
-                Ataques.alClavarse(dueno, l, position());
-            }
         } else if ((t == AGUJA || t == ESPINA || t == PINCHO) && tickCount == dura() - 1) {
             Combate.sonido(l, position(), "end_update:cristal.rompe", 0.9F, 0.9F + random.nextFloat() * 0.3F);
         } else if (t == COLUMNA && tickCount == (int) a()) {

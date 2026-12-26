@@ -47,7 +47,6 @@ public final class Escenario {
         ClientTest.scenario("end_update_nuevo", t -> nuevo(t, false));
         ClientTest.scenario("end_update_nuevo_ultra", t -> nuevo(t, true));
         ClientTest.scenario("end_update_detalles", Escenario::detalles);
-        ClientTest.scenario("end_update_variantes", Escenario::variantes);
         ClientTest.scenario("end_update_objetos", Escenario::objetos);
         ClientTest.scenario("end_update_alas", Escenario::alas);
         ClientTest.scenario("end_update_mano", Escenario::mano);
@@ -922,9 +921,6 @@ public final class Escenario {
             for (String q : new String[] {"raiz", "campana", "cadena", "cubierto", "guardian", "nadie_cayo"}) {
                 EndUpdate.logro(yo(), q);
             }
-            for (String q : new String[] {"brasa", "escarcha"}) {
-                EndUpdate.logro(yo(), "variantes", q);
-            }
         });
         t.add("pantalla de logros", 900, () -> com.axeliscore.plat.client.Screens.open(new net.minecraft.client.gui.screens.advancements.AdvancementsScreen(MC.player.connection.getAdvancements())));
         t.add("logros foto", 1500, () -> t.shot("a_logros"));
@@ -961,44 +957,6 @@ public final class Escenario {
         ServerPlayer p = yo();
         ItemStack st = p.getMainHandItem();
         st.getItem().releaseUsing(st, p.level(), p, 72000 - ticks);
-    }
-
-    // ------------------------------------------------------------------ las variantes
-
-    /** Las tres que salen al revivirlo: cómo se ven, sus agujas y su ataque propio. */
-    private static void variantes(ClientTest.Script t) {
-        alEnd(t);
-        String[][] v = {{"brasa", "erupcion"}, {"escarcha", "glaciar"}, {"tormenta", "tempestad"}};
-        for (String[] q : v) {
-            t.add("llamar " + q[0], 800, () -> {
-                ojos();
-                t.cmd("end_update dragon " + q[0]);
-            });
-            t.waitFor("veo la " + q[0], 40000, () -> cliente() != null && cliente().variante().id.equals(q[0]));
-            t.waitFor("termina de entrar", 40000, () -> g().momento() != Guardian.ENTRA && g().listo() && !com.axeliscore.cine.client.CamaraCine.activa());
-            t.add("vuela", 0, () -> sv(d -> d.forzar("vuela")));
-            foto(t, "v_" + q[0] + "_vuela", 1300, 26, 18, 6, 4);
-            t.add("agujas", 0, () -> sv(d -> d.probarAgujas()));
-            t.add("agujas", q[0].equals("tormenta") ? 950 : 1700, () -> {
-                Vec3 p = MC.player.position();
-                ver(p.add(11, 6, 11), p.add(0, 1.5, 0));
-            });
-            t.add("agujas foto", 120, () -> t.shot("v_" + q[0] + "_agujas"));
-            t.add("de pie", 0, () -> sv(d -> {
-                enPie(d);
-                frenteA(d, 12);
-            }));
-            foto(t, "v_" + q[0] + "_cara", 1000, 15, 9, 4, 6);
-            ataque(t, q[1], q[0].equals("tormenta") ? 2300 : 1700, 25, 21, 13, 3);
-            ataque(t, "llamarada", 1700, 24, 20, 10, 3);
-            t.add("barra", 0, () -> t.hud(true));
-            t.add("barra foto", 2600, () -> t.shot("v_" + q[0] + "_barra"));
-            t.add("quitar", 100, () -> {
-                t.hud(false);
-                sv(d -> d.discard());
-            });
-            t.waitFor("se fue", 9000, () -> g() == null && cliente() == null);
-        }
     }
 
     // ------------------------------------------------------------------ con los shaders
@@ -1396,7 +1354,7 @@ public final class Escenario {
         t.add("fin", 200, Escenario::ojos);
     }
 
-    /** Para revisar con lupa: la daga y el fragmento en la mano, el ala rota al volar en cada variante, y su muerte con los premios. */
+    /** Para revisar con lupa: la daga y el fragmento en la mano, el ala rota al volar, y su muerte con los premios. */
     private static void detalles(ClientTest.Script t) {
         alEnd(t);
         for (String q : new String[] {"daga", "fragmento", "colmillo"}) {
@@ -1419,9 +1377,8 @@ public final class Escenario {
         t.add("lo llama el comando", 500, () -> t.cmd("end_update dragon"));
         t.waitFor("lo veo", 40000, () -> cliente() != null);
         t.waitFor("termina la entrada", 40000, () -> g().momento() != Guardian.ENTRA && g().listo() && !com.axeliscore.cine.client.CamaraCine.activa());
-        for (String v : new String[] {"normal", "brasa", "escarcha", "tormenta"}) {
-            t.add("variante " + v, 900, () -> sv(d -> {
-                d.probarVariante(v);
+        for (String v : new String[] {"normal"}) {
+            t.add("herido " + v, 900, () -> sv(d -> {
                 d.probarFase(0.24F);
                 d.forzar("vuela");
             }));
@@ -1432,7 +1389,6 @@ public final class Escenario {
             }
         }
         t.add("al suelo", 2500, () -> sv(d -> {
-            d.probarVariante("normal");
             Vec3 q = piso(16, 10);
             Ver.llevar(yo(), fin(), q.x, q.y + 0.1, q.z, 0, 0);
             d.forzar("agotado");

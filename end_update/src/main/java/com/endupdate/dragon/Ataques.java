@@ -21,10 +21,9 @@ final class Ataques {
     private Ataques() {
     }
 
-    /** El color de sus marcas en el piso: morado, o el de su variante. */
+    /** El color de sus marcas en el piso. */
     static int marca(com.axeliscore.combat.Jefe j) {
-        Variante v = ((Guardian) j).variante();
-        return v == Variante.NORMAL ? 0xFFA63DFF : 0xFF000000 | v.fuerte;
+        return 0xFFA63DFF;
     }
 
     /** Dos zarpazos seguidos, uno por lado: casi no avisa y quita poco. */
@@ -135,95 +134,7 @@ final class Ataques {
         }
     }
 
-    /** Una columna con su marca y su daño. */
-    static void columna(Guardian g, Vec3 p, int ticks, float radio, float dano, float alto) {
-        Efecto.columna(g, p, ticks, alto);
-        Aviso.circulo(g.level(), p, radio, ticks).encendido().color(marca(g)).dano(g, g.dano(dano)).empuje(0.4, 0.7).sonido("", 0, 1).particulas("").lanzar();
-    }
-
-    /** Lo que dejan las agujas de una variante al clavarse. */
-    static void alClavarse(Guardian g, ServerLevel l, Vec3 p) {
-        if (g.variante() == Variante.BRASA) {
-            Efecto.fuego(g, p, 2.2F, 130, 3);
-        } else if (g.variante() == Variante.ESCARCHA) {
-            double giro = g.getRandom().nextDouble() * 6.28;
-            for (int i = 0; i < 4; i++) {
-                Vec3 q = Combate.alSuelo(l, p.add(Math.cos(giro + i * Math.PI / 2) * 2.9, 2, Math.sin(giro + i * Math.PI / 2) * 2.9));
-                Efecto.espina(g, q, 13, 2.2F);
-                Aviso.circulo(l, q, 1.3F, 13).encendido().color(HIELO).dano(g, g.dano(6)).empuje(0.2, 0.4).sonido("", 0, 1).particulas("").lanzar();
-            }
-        } else {
-            // la chispa salta a quien esté cerca aunque no lo haya tocado
-            for (Player q : l.players()) {
-                if (Combate.blanco(g, q) && q.position().distanceTo(p) < 5.5) {
-                    g.pegar(q, 3);
-                }
-            }
-        }
-    }
-
-    /** Brasa: un pisotón y el piso revienta en anillos de fuego que se alejan; hay que pasar entre dos columnas. */
-    static final Ataque ERUPCION = new Ataque("erupcion").clip("pisoton").dura(56).golpe(18).distancia(0, 26).peso(4).espera(200).despues(30)
-            .alGolpe((j, t) -> {
-                Guardian g = (Guardian) j;
-                Fx.shakeNear(j, 60, 1F, 20);
-                Combate.sonido(j.level(), j.position(), "end_update:dragon.pisoton", 4F, 0.82F);
-                Efecto.choque((Guardian) j, Combate.alSuelo(j.level(), j.position().add(0, 1, 0)), 11F);
-                double giro = j.getRandom().nextDouble() * 6.28;
-                for (int a = 0; a < 4; a++) {
-                    int n = 6 + a * 3;
-                    for (int i = 0; i < n; i++) {
-                        double b = giro * (a + 1) + i * Math.PI * 2 / n, r = 5.5 + a * 4.6;
-                        columna(g, Combate.alSuelo(j.level(), j.position().add(Math.cos(b) * r, 2.5, Math.sin(b) * r)), 15 + a * 9, 1.6F, 13, 6);
-                    }
-                }
-            });
-
-    /** Escarcha: cuatro brazos de hielo que crecen en espiral. */
-    static final Ataque GLACIAR = new Ataque("glaciar").clip("pisoton").dura(60).golpe(18).distancia(0, 26).peso(4).espera(200).despues(30)
-            .alGolpe((j, t) -> {
-                Guardian g = (Guardian) j;
-                Fx.shakeNear(j, 60, 0.9F, 18);
-                Combate.sonido(j.level(), j.position(), "end_update:dragon.pisoton", 4F, 1F);
-                Efecto.choque((Guardian) j, Combate.alSuelo(j.level(), j.position().add(0, 1, 0)), 11F);
-                double giro = Math.toRadians(j.getYRot()), lado = j.getRandom().nextBoolean() ? 1 : -1;
-                for (int a = 0; a < 4; a++) {
-                    for (int i = 0; i < 8; i++) {
-                        double b = giro + a * Math.PI / 2 + lado * i * 0.30, r = 5 + i * 2.5;
-                        columna(g, Combate.alSuelo(j.level(), j.position().add(Math.cos(b) * r, 2.5, Math.sin(b) * r)), 14 + i * 4, 1.7F, 13, 3.2F + i * 0.28F);
-                    }
-                }
-            });
-
-    /** Tormenta: ruge al cielo y durante tres segundos los rayos caen donde cada quien va a estar. */
-    static final Ataque TEMPESTAD = new Ataque("tempestad").clip("rugido").dura(80).golpe(14).distancia(0, 40).peso(4).espera(220).despues(30)
-            .alGolpe((j, t) -> Combate.sonido(j.level(), j.position(), "end_update:dragon.rugido", 6F, 1.1F))
-            .mientras((j, t, k) -> {
-                if (k >= 14 && k <= 66 && k % 8 == 0) {
-                    caen((Guardian) j, 1, 2);
-                }
-            });
-
-    /** Rayos: {@code cuantos} por jugador, hacia donde corre, y {@code otros} al azar cerca. */
-    static void caen(Guardian g, int cuantos, int otros) {
-        ServerLevel l = (ServerLevel) g.level();
-        for (Player p : l.players()) {
-            if (!Combate.blanco(g, p) || Math.hypot(p.getX(), p.getZ()) > 100) {
-                continue;
-            }
-            for (int i = 0; i < cuantos + otros; i++) {
-                double a = g.getRandom().nextDouble() * 6.28, r = i < cuantos ? 0 : 3.5 + g.getRandom().nextDouble() * 6;
-                Vec3 v = i < cuantos ? new Vec3(p.getX() - p.xo, 0, p.getZ() - p.zo).scale(12) : Vec3.ZERO;
-                columna(g, Combate.alSuelo(l, p.position().add(v).add(Math.cos(a) * r, 2, Math.sin(a) * r)), 17 + i * 3, 1.9F, 10, 34);
-            }
-        }
-    }
-
     static void agujas(Guardian g, ServerLevel l, int cuantas) {
-        if (g.variante() == Variante.TORMENTA) {
-            caen(g, 1, Math.max(2, cuantas - 2));       // en la Tormenta no caen cristales, sino rayos
-            return;
-        }
         for (Player p : l.players()) {
             if (!Combate.blanco(g, p) || Math.hypot(p.getX(), p.getZ()) > 100) {
                 continue;
