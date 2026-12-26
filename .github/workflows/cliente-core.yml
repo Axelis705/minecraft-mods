@@ -402,8 +402,10 @@ jobs:
               mios:*) find otros -name '*.jar' ! -name "${m#mios:}*" -delete ;;
             esac
           elif [ "${m%%:*}" = "ramas" ]; then
-            # "ramas:jar-end_update-1.20.1-core2+jar-celular-1.20.1" = el jar de cada una de esas ramas
-            for r in $(echo "${m#ramas:}" | tr '+' ' '); do
+            # "ramas:jar-end_update-1.20.1-core2+jar-celular-1.20.1" = el jar de cada una de esas ramas; después de una coma, mods de Modrinth
+            r="${m#ramas:}"
+            case "$r" in *,*) python3 bajar.py ${{ matrix.mc }} "${r#*,}" ;; esac
+            for r in $(echo "${r%%,*}" | tr '+' ' '); do
               d=$(mktemp -d); git fetch -q --depth 1 origin "$r"; git archive FETCH_HEAD | tar -x -C "$d"
               cp "$(ls "$d"/*.jar | grep -vE -- '-(dev|sources|slim)\.jar$' | head -1)" otros/
             done

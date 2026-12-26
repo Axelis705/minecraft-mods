@@ -255,6 +255,7 @@ public final class Pelea {
         if (d == null) {
             return;
         }
+        Espectador.ganaron(l);
         boolean primera = !l.getDragonFight().hasPreviouslyKilledDragon();
         for (ServerPlayer p : l.players()) {
             if (p.distanceToSqr(0, p.getY(), 0) < 200 * 200) {

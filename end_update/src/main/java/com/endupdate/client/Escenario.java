@@ -47,6 +47,7 @@ public final class Escenario {
         ClientTest.scenario("end_update_nuevo", t -> nuevo(t, false));
         ClientTest.scenario("end_update_nuevo_ultra", t -> nuevo(t, true));
         ClientTest.scenario("end_update_reglas", Escenario::reglas);
+        ClientTest.scenario("end_update_espectador", Escenario::espectador);
         ClientTest.scenario("end_update_detalles", Escenario::detalles);
         ClientTest.scenario("end_update_objetos", t -> objetos(t, new String[] {"", "_brasa", "_escarcha", "_tormenta"}));
         ClientTest.scenario("end_update_hielo", t -> objetos(t, new String[] {"_escarcha"}));
@@ -1407,6 +1408,126 @@ public final class Escenario {
         }));
         t.waitFor("ahora sí entra", 20000, () -> yo().level() == fin() && MC.level != null && MC.level.dimension() == Level.END);
         t.add("la pelea vuelve a empezar", 1500, () -> t.check(g() == null && Pelea.campana(fin()) != null, "sin nadie adentro, la pelea vuelve a la campana"));
+    }
+
+    /** Lo que quedó donde murió: su cuerpo, su lápida o sus cosas en el piso (según los mods que haya). */
+    private static String restos(Vec3 q) {
+        java.util.Map<String, Integer> m = new java.util.TreeMap<>();
+        for (var e : fin().getAllEntities()) {
+            if (!(e instanceof ServerPlayer) && e.position().distanceTo(q) < 9 && !(e instanceof com.endupdate.dragon.Efecto) && !(e instanceof Guardian) && !(e instanceof Cadena)) {
+                m.merge(String.valueOf(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(e.getType())), 1, Integer::sum);
+            }
+        }
+        for (BlockPos b : BlockPos.betweenClosed(BlockPos.containing(q).offset(-6, -4, -6), BlockPos.containing(q).offset(6, 6, 6))) {
+            if (fin().getBlockEntity(b) != null) {
+                m.merge("bloque " + net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(fin().getBlockState(b).getBlock()), 1, Integer::sum);
+            }
+        }
+        return m.toString();
+    }
+
+    /** Cae de verdad en la pelea, con cosas encima, y con alguien más todavía en pie. */
+    private static void cae(ClientTest.Script t, String n, Vec3[] donde, long[] cuando) {
+        t.add("llega otro " + n, 800, () -> MC.getSingleplayerServer().execute(() -> {
+            FALSOS.clear();
+            FALSOS.add(falso("Ana", 16, -14));
+            fin().players().addAll(FALSOS);
+            Vec3 q = piso(-15.5, 12.5);
+            normal(yo());
+            yo().removeAllEffects();
+            Ver.llevar(yo(), fin(), q.x, q.y + 0.1, q.z, 0, 0);
+            yo().getInventory().clearContent();
+            yo().getInventory().add(new ItemStack(Items.DIAMOND, 5));
+            yo().getInventory().add(new ItemStack(Items.NETHERITE_SWORD));
+            donde[0] = q;
+        }));
+        t.add("cae " + n, 300, () -> MC.getSingleplayerServer().execute(() -> {
+            cuando[0] = System.currentTimeMillis();
+            Plat.sinInvulnerable(yo());
+            Plat.hurt(yo(), Combate.fuente(fin(), g()), 1.0E6F);
+            t.log(n + ": murió=" + yo().isDeadOrDying() + " en " + donde[0]);
+        }));
+    }
+
+    private static int cosas(ServerPlayer p) {
+        return p.getInventory().countItem(Items.DIAMOND);
+    }
+
+    /** Quien cae mira el resto como espectador, sin tocar lo que hagan los mods de cuerpos y lápidas (se corre solo y junto a los más conocidos). */
+    private static void espectador(ClientTest.Script t) {
+        alEnd(t);
+        Vec3[] donde = {null};
+        long[] cuando = {0};
+        String[] antes = {""};
+        t.add("activar", 300, () -> t.cmd("end_update espectador activar"));
+        t.add("lo llama el comando", 500, () -> t.cmd("end_update dragon"));
+        t.waitFor("lo veo", 40000, () -> cliente() != null);
+        t.waitFor("termina la entrada", 40000, () -> g().momento() != Guardian.ENTRA && g().listo() && !com.axeliscore.cine.client.CamaraCine.activa());
+        cae(t, "uno", donde, cuando);
+        // (con los mods que dejan a la gente tirada antes de morir, puede tardar un par de minutos)
+        t.waitFor("mira como espectador", 200000, () -> yo().isSpectator() && yo().level() == fin() && MC.player.isSpectator());
+        t.add("mirando", 1500, () -> {
+            antes[0] = restos(donde[0]);
+            t.log("a los " + (System.currentTimeMillis() - cuando[0]) / 1000.0 + " s ya mira. Donde cayó quedó: " + antes[0] + "; trae " + cosas(yo()) + " diamantes");
+            t.check(!antes[0].equals("{}") || cosas(yo()) == 5, "sus cosas no se perdieron");
+            t.hud(true);
+        });
+        t.add("mirando foto", 200, () -> t.shot("e_mira"));
+        t.add("su cuerpo", 700, () -> ver(donde[0].add(4, 3, 5), donde[0].add(0, 0.5, 0)));
+        t.add("su cuerpo foto", 200, () -> t.shot("e_cuerpo"));
+        t.add("ganan", 100, () -> {
+            ojos();
+            sv(d -> {
+                d.probarFase(0.2F);
+                enPie(d);
+                Plat.sinInvulnerable(d);
+                d.setHealth(1);
+                Plat.hurt(d, fin().damageSources().genericKill(), 1.0E6F);
+            });
+        });
+        t.waitFor("murió el dragón", 60000, () -> g() == null);
+        t.waitFor("regresa a la vida", 60000, () -> !yo().isSpectator());
+        t.add("regresó", 1500, () -> {
+            t.log("regresó a " + yo().position() + " " + yo().gameMode.getGameModeForPlayer() + "; donde cayó: " + restos(donde[0]));
+            t.check(yo().level() == fin() && yo().isAlive() && yo().gameMode.getGameModeForPlayer() == net.minecraft.world.level.GameType.SURVIVAL, "ganaron: regresa vivo a la arena, en supervivencia");
+            t.check(Math.hypot(yo().getX(), yo().getZ()) < 30 && !yo().isInWall(), "cerca del centro y en un lugar libre");
+            t.check(antes[0].contains("minecraft:item") || antes[0].equals("{}") || !restos(donde[0]).equals("{}"), "su cuerpo sigue ahí");
+        });
+        t.add("regresó foto", 200, () -> t.shot("e_regresa"));
+        // ahora pierden
+        t.add("otra vez", 1500, () -> MC.getSingleplayerServer().execute(() -> {
+            fin().players().removeAll(FALSOS);
+            Pelea.aparecer(fin());
+        }));
+        t.waitFor("lo veo 2", 40000, () -> cliente() != null);
+        t.waitFor("termina la entrada 2", 40000, () -> g().momento() != Guardian.ENTRA && g().listo() && !com.axeliscore.cine.client.CamaraCine.activa());
+        cae(t, "dos", donde, cuando);
+        t.waitFor("mira otra vez", 200000, () -> yo().isSpectator() && yo().level() == fin());
+        t.add("cae el último", 500, () -> MC.getSingleplayerServer().execute(() -> fin().players().removeAll(FALSOS)));
+        t.waitFor("lo regresa a casa", 60000, () -> !yo().isSpectator());
+        t.add("en casa", 1500, () -> {
+            t.log("quedó en " + yo().position() + " " + yo().level().dimension());
+            t.check(yo().level() != fin() && yo().isAlive() && yo().gameMode.getGameModeForPlayer() == net.minecraft.world.level.GameType.SURVIVAL, "perdieron: regresa donde había reaparecido");
+        });
+        // apagado: como siempre
+        t.add("desactivar", 500, () -> {
+            t.cmd("end_update espectador desactivar");
+            t.cmd("execute in minecraft:the_end run tp @a 0 90 20");
+        });
+        t.add("la tercera", 2500, () -> MC.getSingleplayerServer().execute(() -> {
+            if (Pelea.campana(fin()) != null) {
+                Pelea.campana(fin()).discard();
+            }
+            Pelea.aparecer(fin());
+        }));
+        t.waitFor("lo veo 3", 40000, () -> cliente() != null);
+        t.waitFor("termina la entrada 3", 40000, () -> g().momento() != Guardian.ENTRA && g().listo() && !com.axeliscore.cine.client.CamaraCine.activa());
+        cae(t, "tres", donde, cuando);
+        t.waitFor("reaparece", 200000, () -> yo().isAlive() && yo().level() != fin());
+        t.add("no mira", 3000, () -> {
+        });
+        t.add("sigue normal", 100, () -> t.check(!yo().isSpectator() && yo().level() != fin(), "desactivado: reaparece como siempre"));
+        t.add("limpia", 100, () -> MC.getSingleplayerServer().execute(() -> fin().players().removeAll(FALSOS)));
     }
 
     /** Pelea de verdad (el dragón lo persigue), pero sin morirse. */

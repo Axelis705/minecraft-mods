@@ -158,5 +158,15 @@
  "end_update.regla.quienes": "In the fight: %s",
  "end_update.regla.lista": "On the third toll the portal closes, and you can't build or break blocks anymore.",
  "end_update.regla.cayo": "%s has fallen. Still standing: %s",
- "estado.end_update.helado": "Frozen"
+ "estado.end_update.helado": "Frozen",
+ "end_update.mira": "YOU ARE WATCHING THE FIGHT",
+ "end_update.mira.abajo": "You come back to life when it ends",
+ "end_update.mira.salir": "If you don't want to keep watching, type %s",
+ "end_update.mira.regresa": "YOU ARE BACK",
+ "end_update.mira.regresa.arena": "They won. Your things are where you fell",
+ "end_update.mira.regresa.casa": "The portal is open again",
+ "end_update.mira.no": "You are not watching a fight",
+ "end_update.mira.activo": "On: whoever falls to the dragon watches the rest as a spectator",
+ "end_update.mira.inactivo": "Off: whoever falls to the dragon respawns as usual",
+ "end_update.regla.mira": "Whoever falls will watch the rest of the fight as a spectator."
 }

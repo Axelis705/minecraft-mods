@@ -65,9 +65,11 @@ public class EndUpdate {
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(Comandos::registrar);
         //#endif
         com.axeliscore.AxelisCore.onServerTick(com.endupdate.dragon.Pelea::tick);
+        com.axeliscore.AxelisCore.onServerTick(com.endupdate.dragon.Espectador::tick);
         com.axeliscore.AxelisCore.onServerTick(com.endupdate.objeto.Aletazo::tick);
         ENTIDADES.register(bus);
         com.endupdate.dragon.Reglas.registrar();
+        com.endupdate.dragon.Espectador.registrar();
         com.endupdate.objeto.Objetos.registrar(bus);
         dragonNuevo();
         entrada();

@@ -150,7 +150,7 @@ public final class Reglas {
     // ------------------------------------------------------------------ no se entra
 
     /** Los que siguen en pie en el End. */
-    private static int vivos(ServerLevel l) {
+    static int vivos(ServerLevel l) {
         int n = 0;
         for (ServerPlayer p : l.players()) {
             if (p.isAlive() && !p.isSpectator()) {
@@ -247,6 +247,9 @@ public final class Reglas {
                     Component.translatable("end_update.regla.empieza.abajo"), 0xC79BFF);
             if (n > 1) {
                 Plat.msg(p, Component.translatable("end_update.regla.quienes", String.join(", ", quienes)).withStyle(net.minecraft.ChatFormatting.LIGHT_PURPLE), false);
+            }
+            if (n > 1 && Espectador.activo()) {
+                Plat.msg(p, Component.translatable("end_update.regla.mira").withStyle(net.minecraft.ChatFormatting.GRAY), false);
             }
             Plat.msg(p, Component.translatable("end_update.regla.lista").withStyle(net.minecraft.ChatFormatting.GRAY), false);
         }
