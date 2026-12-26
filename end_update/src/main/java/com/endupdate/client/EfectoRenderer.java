@@ -843,8 +843,8 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
             return Vec3.ZERO;
         }
         int g = Math.floorMod(gajo, GAJOS);
-        double w = (g + (azar(s.id, g * 5 + aro * 97) - 0.5) * 0.62) * Math.PI * 2 / GAJOS, borde = 1 + ((g & 1) * 2 - 1) * 0.10 + (azar(s.id, g + 300) - 0.5) * 0.22;
-        double r = GRANDE * borde * new double[] {0, 0.26, 0.55, 0.80, 1}[aro] * (aro < AROS ? 0.86 + 0.28 * azar(s.id, g * 7 + aro * 31) : 1) * abre;
+        double w = (g + (azar(s.id, g * 5 + aro * 97) - 0.5) * 0.85) * Math.PI * 2 / GAJOS, borde = 1 + ((g & 1) * 2 - 1) * 0.10 + (azar(s.id, g + 300) - 0.5) * 0.22;
+        double r = GRANDE * borde * new double[] {0, 0.26, 0.55, 0.80, 1}[aro] * (aro < AROS ? 0.74 + 0.52 * azar(s.id, g * 7 + aro * 31) : 1) * abre;
         return x.scale(Math.cos(w) * r).add(y.scale(Math.sin(w) * r * 1.16));
     }
 
@@ -876,8 +876,9 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
         Pincel g = new Pincel(d.luz(BRILLO), ps.last(), true);
         for (int i = 0; i < 30; i++) {
             double w = i * 2.4 + t * (0.016 + 0.012 * azar(s.id, i + 700)), r = GRANDE * (0.95 + 0.62 * azar(s.id, i + 730)) * (t < rompe ? 1.25 - 0.25 * t / rompe : 1);
-            g.color(i % 3 == 0 ? s.v.peligro : s.v.fuerte, 0.34F * nube * (0.7F + 0.3F * (float) Math.sin(t * 0.2 + i)));
+            g.color(i % 3 == 0 ? s.v.peligro : s.v.fuerte, 0.19F * nube * (0.7F + 0.3F * (float) Math.sin(t * 0.2 + i)));
             g.frente(x.scale(Math.cos(w) * r).add(y.scale(Math.sin(w) * r * 1.16)).add(n.scale(-3)), 15 + 9 * azar(s.id, i + 760), (float) w, s.cam, 0, 0, 1, 1);
+            g.frente(x.scale(Math.cos(w) * r).add(y.scale(Math.sin(w) * r * 1.16)).add(n.scale(-3)), 17 + 9 * azar(s.id, i + 760), (float) w + 0.785F, s.cam, 0, 0, 1, 1);
         }
         // la luz que baja hasta la arena
         float baja = (t < rompe ? 0.25F * suave(20, rompe, t) : (0.75F + 0.6F * (float) Math.exp(-(t - rompe) * 0.10)) * cierra) * late;
@@ -976,7 +977,7 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
                     raja(p, s, q0.add(z), q1.add(z), (a == 0 ? 0.26 : 0.62 - a * 0.10) * (0.5 + 1.3 * k), a == 0 ? fuerza * 0.7F : fuerza);
                 }
                 float cruza = Mth.clamp((k - nace - a * 0.13F - 0.13F) / 0.14F, 0, 1);
-                if (a > 0 && cruza > 0 && azar(s.id, g * 3 + a + 450) > 0.08F) {
+                if (a > 0 && cruza > 0 && azar(s.id, g * 3 + a + 450) > 0.24F) {
                     raja(p, s, e[a][g], e[a][g].lerp(e[a][g + 1], cruza), 0.42 * (0.5 + 1.5 * k), fuerza * 0.85F);
                 }
             }
@@ -1014,11 +1015,17 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
                 double u = i / (double) m, r = R * (1 - 0.80 * Math.pow(u, 0.75)) * (b % 2 == 0 ? 1 : 0.93), w = b * Math.PI / 5 + u * 3.4 - t * 0.075;
                 Vec3 z = n.scale(-1 - hondo * 0.92 * u), q0 = x.scale(Math.cos(w - ancho) * r).add(y.scale(Math.sin(w - ancho) * r * 1.16)).add(z), q1 = x.scale(Math.cos(w + ancho) * r).add(y.scale(Math.sin(w + ancho) * r * 1.16)).add(z);
                 if (a0 != null) {
-                    p.color(tonos[b % 6], (float) ((0.80 - 0.30 * u) * (b % 2 == 0 ? 1 : 0.8)) * late * Math.min(1, abre)).cuadro(a0, a1, q1, q0, 0, 0.4F, 1, 0.6F);
+                    p.color(tonos[b % 6], (float) ((0.80 - 0.30 * u) * (b % 2 == 0 ? 1 : 0.8)) * late * Math.min(1, abre)).cuadro(a0, a1, q1, q0, 0, 0.5F, 1, 0.5F);
                 }
                 a0 = q0;
                 a1 = q1;
             }
+        }
+        for (int g = 0; g < GAJOS; g++) {
+            // de la orilla rota a la boca del túnel: el canto del vidrio, encendido
+            double w0 = g * Math.PI * 2 / GAJOS, w1 = (g + 1) * Math.PI * 2 / GAJOS, r = R * 0.80;
+            Vec3 z = n.scale(-5), q0 = x.scale(Math.cos(w0) * r).add(y.scale(Math.sin(w0) * r * 1.16)).add(z), q1 = x.scale(Math.cos(w1) * r).add(y.scale(Math.sin(w1) * r * 1.16)).add(z);
+            p.color(tonos[g % 6], (0.24F + 0.26F * azar(s.id, g + 2300)) * late * Math.min(1, abre)).cuadro(e[AROS][g], e[AROS][g + 1], q1, q0, 0.5F, 0.5F, 0.5F, 0.5F);
         }
         for (int j = 0; j < 9; j++) {
             // aros que vienen hacia afuera
