@@ -493,6 +493,15 @@ public class Guardian extends Jefe {
         perdido = 0;
     }
 
+    /** (Pruebas) Lo vuelve de esa variante. */
+    public void probarVariante(String id) {
+        for (Variante v : Variante.values()) {
+            if (v.name().equalsIgnoreCase(id)) {
+                variante(v);
+            }
+        }
+    }
+
     /** (Pruebas) Sus agujas, ahora mismo. */
     public void probarAgujas() {
         if (level() instanceof ServerLevel l) {
@@ -791,6 +800,9 @@ public class Guardian extends Jefe {
             moverCadena(l);
         } else {
             soltarCadena();
+        }
+        if (m != RAYO && !rayos.isEmpty()) {
+            apagarRayo();               // algo lo interrumpió a medio rayo
         }
         if (m != CURA && !curas.isEmpty()) {
             curas.forEach(Efecto::apagar);

@@ -170,8 +170,22 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
         float llega = suave(0, s.a, s.edad), k = llega * suave(0, 14, s.dura - s.edad), late = 0.5F + 0.5F * (float) Math.sin(s.edad * 0.25F + s.id);
         Vec3 c = s.hasta.scale(1 - llega).add(0, 1.9 + 0.22 * Math.sin(s.edad * 0.09F + s.id), 0), arriba = new Vec3(0.10, 1, 0.06).normalize();
         float gira = s.edad * 0.07F + s.id;
-        cristal(ps, d, c, arriba, 2.1 * k, 0.86 * k, s.v.claro, 0.55F + 0.35F * late, gira);
-        cristal(ps, d, c, arriba.scale(-1), 1.7 * k, 0.86 * k, s.v.claro, 0.55F + 0.35F * late, gira);
+        cristal(ps, d, c.subtract(arriba.scale(0.62 * k)), arriba, 2.6 * k, 0.86 * k, s.v.claro, 0.50F + 0.35F * late, gira);
+        cristal(ps, d, c.add(arriba.scale(0.62 * k)), arriba.scale(-1), 2.2 * k, 0.87 * k, s.v.claro, 0.50F + 0.35F * late, gira);
+        Pincel anillo = new Pincel(d.luz(RAYO), ps.last(), true);
+        for (int j = 0; j < 2; j++) {
+            // dos aros finos que suben y bajan alrededor
+            double alto = 0.9 * Math.sin(s.edad * 0.07 + j * Math.PI);
+            Vec3 antes = null;
+            for (int i = 0; i <= 24; i++) {
+                double g = i * Math.PI / 12;
+                Vec3 q = c.add(Math.cos(g) * 1.35 * k, alto, Math.sin(g) * 1.35 * k);
+                if (antes != null) {
+                    anillo.color(0x7CFFC0, 0.7F * k).tira(antes, q, 0.12, 0.12, s.cam, 0, 1);
+                }
+                antes = q;
+            }
+        }
         for (int i = 0; i < 5; i++) {
             double g = s.edad * 0.06 + i * Math.PI * 2 / 5, r = 1.75 + 0.2 * Math.sin(s.edad * 0.1 + i);
             Vec3 q = c.add(Math.cos(g) * r, 0.5 * Math.sin(g * 2 + i), Math.sin(g) * r);
@@ -690,14 +704,29 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
         }
         for (int capa = 0; capa < 3; capa++) {
             double R = r * (1 - capa * 0.045), alto = (18 - capa * 4) * (1 - 0.35 * k);
-            p.color(capa == 0 ? 0xFFFFFF : capa == 1 ? s.v.claro : s.v.fuerte, (1.0F - 0.2F * capa) * queda);
+            p.color(capa == 0 ? s.v.claro : capa == 1 ? s.v.fuerte : s.v.peligro, (0.80F - 0.12F * capa) * queda);
             for (int i = 0; i < n; i++) {
                 if (!pasa[i]) {
                     continue;
                 }
                 double g0 = i * Math.PI * 2 / n, g1 = (i + 1) * Math.PI * 2 / n;
                 Vec3 a = new Vec3(Math.cos(g0) * R, -7, Math.sin(g0) * R), b = new Vec3(Math.cos(g1) * R, -7, Math.sin(g1) * R), h = new Vec3(0, alto, 0);
-                p.cuadro(a.add(h), b.add(h), b, a, (i % 4) / 4F, 0, (i % 4) / 4F + 0.25F, 1);
+                p.cuadro(a.add(h), b.add(h), b, a, (i % 9) / 9F, 0, (i % 9 + 1) / 9F, 1);
+            }
+        }
+        // el filo de adelante, a ras del piso, y el polvo que levanta: así se ve por dónde viene aunque el piso sea claro
+        Pincel filo = new Pincel(d.luz(RAYO), ps.last(), true), polvo = new Pincel(d.luz(BRILLO), ps.last(), true);
+        for (int i = 0; i < n; i++) {
+            if (!pasa[i]) {
+                continue;
+            }
+            double g0 = i * Math.PI * 2 / n, g1 = (i + 1) * Math.PI * 2 / n;
+            Vec3 a = new Vec3(Math.cos(g0) * r, -5.4, Math.sin(g0) * r), c = new Vec3(Math.cos(g1) * r, -5.4, Math.sin(g1) * r);
+            filo.color(0xFFFFFF, 0.9F * queda).tira(a, c, 0.55, 0.55, s.cam, 0, 1);
+            filo.color(s.v.fuerte, 0.8F * queda).tira(a, c, 2.2, 2.2, s.cam, 0, 1);
+            if (i % 4 == 0) {
+                double sube = 1.5 + 3 * azar(s.id, i + 900);
+                polvo.color(i % 8 == 0 ? s.v.claro : s.v.fuerte, 0.42F * queda).frente(a.scale(0.985).add(0, sube, 0), 5 + 5 * azar(s.id, i + 950), i + s.edad * 0.1F, s.cam, 0, 0, 1, 1);
             }
         }
         // las estelas: van detrás de la pared y se quedan un momento más

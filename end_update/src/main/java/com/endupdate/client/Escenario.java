@@ -46,6 +46,7 @@ public final class Escenario {
         ClientTest.scenario("end_update_peligros_ultra", t -> peligros(t, true));
         ClientTest.scenario("end_update_nuevo", t -> nuevo(t, false));
         ClientTest.scenario("end_update_nuevo_ultra", t -> nuevo(t, true));
+        ClientTest.scenario("end_update_detalles", Escenario::detalles);
         ClientTest.scenario("end_update_variantes", Escenario::variantes);
         ClientTest.scenario("end_update_objetos", Escenario::objetos);
         ClientTest.scenario("end_update_alas", Escenario::alas);
@@ -1165,7 +1166,7 @@ public final class Escenario {
         }
         t.add("se salvó", 1500, () -> t.check(yo().isAlive() && yo().getHealth() > 10, "cubierto no le pasa nada: " + yo().getHealth()));
         t.add("a la vista", 500, () -> MC.getSingleplayerServer().execute(() -> {
-            Vec3 q = piso(-26, 12);
+            Vec3 q = piso(-14, 7);
             Ver.llevar(yo(), fin(), q.x, q.y + 0.1, q.z, 0, 0);
             yo().setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.TOTEM_OF_UNDYING));
             g().forzar("nova");
@@ -1392,6 +1393,64 @@ public final class Escenario {
                 t.add("golpe foto " + f, 110, () -> t.shot("n_golpe_" + golpes[k] + "_" + n));
             }
         }
+        t.add("fin", 200, Escenario::ojos);
+    }
+
+    /** Para revisar con lupa: la daga y el fragmento en la mano, el ala rota al volar en cada variante, y su muerte con los premios. */
+    private static void detalles(ClientTest.Script t) {
+        alEnd(t);
+        for (String q : new String[] {"daga", "fragmento", "colmillo"}) {
+            t.add("dar " + q, 900, () -> {
+                t.cmd("clear @a");
+                t.cmd("give @a end_update:" + q);
+                ojos();
+                MC.player.setYRot(0);
+                MC.player.setXRot(6);
+            });
+            t.add("con mano", 300, () -> t.hud(true));
+            t.add("en primera", 300, () -> t.shot("d_" + q + "_mano"));
+            t.add("de lado", 700, () -> {
+                t.hud(false);
+                Vec3 p = MC.player.position();
+                ver(p.add(1.7, 1.5, 1.9), p.add(0, 1.0, 0));
+            });
+            t.add("en tercera", 200, () -> t.shot("d_" + q + "_tercera"));
+        }
+        t.add("lo llama el comando", 500, () -> t.cmd("end_update dragon"));
+        t.waitFor("lo veo", 40000, () -> cliente() != null);
+        t.waitFor("termina la entrada", 40000, () -> g().momento() != Guardian.ENTRA && g().listo() && !com.axeliscore.cine.client.CamaraCine.activa());
+        for (String v : new String[] {"normal", "brasa", "escarcha", "tormenta"}) {
+            t.add("variante " + v, 900, () -> sv(d -> {
+                d.probarVariante(v);
+                d.probarFase(0.24F);
+                d.forzar("vuela");
+            }));
+            for (int i = 0; i < 2; i++) {
+                int n = i;
+                t.add("volando " + v + i, 500, () -> verDragon(13, n == 0 ? 15 : -15, 9, 3));
+                t.add("volando foto", 120, () -> t.shot("d_vuela_" + v + "_" + n));
+            }
+        }
+        t.add("al suelo", 2500, () -> sv(d -> {
+            d.probarVariante("normal");
+            Vec3 q = piso(16, 10);
+            Ver.llevar(yo(), fin(), q.x, q.y + 0.1, q.z, 0, 0);
+            d.forzar("agotado");
+        }));
+        t.add("muere", 1200, () -> sv(d -> Plat.hurt(d, fin().damageSources().genericKill(), 1.0E9F)));
+        for (int i = 0; i < 4; i++) {
+            int n = i;
+            t.add("muere mira", 1400, () -> verDragon(16, 14, 9, 2));
+            t.add("muere foto", 100, () -> t.shot("d_muere_" + n));
+        }
+        t.waitFor("se fue", 20000, () -> g() == null || g().isRemoved());
+        t.add("premios", 600, () -> {
+            ojos();
+            t.hud(true);
+        });
+        t.add("premios foto", 500, () -> t.shot("d_premios"));
+        t.add("premios 2", 3500, () -> t.shot("d_premios_2"));
+        t.add("premios 3", 300, () -> t.shot("d_premios_3"));
         t.add("fin", 200, Escenario::ojos);
     }
 
