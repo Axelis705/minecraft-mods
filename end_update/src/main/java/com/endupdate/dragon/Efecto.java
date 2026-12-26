@@ -25,7 +25,7 @@ import java.util.UUID;
  * dibujo está en {@code client/EfectoRenderer}. No se guarda con el mundo.
  */
 public class Efecto extends Entity {
-    public static final int AGUJA = 0, ESPINA = 1, RAYO = 2, NOVA = 3, ONDA = 4, FUEGO = 5, LLAMA = 6, ESTALLIDO = 7, COLUMNA = 8, ABISMO = 9, PINCHO = 10, GRIETA = 11, CURA = 12, TAJO = 13, LATIGO = 14, CHOQUE = 16;
+    public static final int AGUJA = 0, ESPINA = 1, RAYO = 2, NOVA = 3, ONDA = 4, FUEGO = 5, LLAMA = 6, ESTALLIDO = 7, COLUMNA = 8, ABISMO = 9, PINCHO = 10, GRIETA = 11, CURA = 12, TAJO = 13, LATIGO = 14, CHOQUE = 16, MUERTE = 17;
     /** Cuánto tarda en llegar un cristal desde que lo lanza (antes, crece en su ala). */
     public static final int VUELO = 15;
     private static final EntityDataAccessor<Integer> TIPO = SynchedEntityData.defineId(Efecto.class, EntityDataSerializers.INT);
@@ -180,6 +180,11 @@ public class Efecto extends Entity {
         nuevo(g, CHOQUE, p, 22, 0, radio, 0);
     }
 
+    /** Su final: la luz se le sale por las grietas y a los {@code espera} ticks revienta en una columna hasta el cielo. Sigue aunque él ya no esté. */
+    static void muerte(Guardian g, Vec3 p, int espera) {
+        nuevo(g, MUERTE, p, espera + 64, espera, 0, 0);
+    }
+
     /** Un cristal que flota en el cielo y lo cura: hay que romperlo de un flechazo. {@code sale}: de dónde lo lanza. */
     static Efecto cura(Guardian g, Vec3 arriba, Vec3 sale) {
         Efecto e = nuevo(g, CURA, arriba, Guardian.T_CURA + 60, 26, 0, 0);
@@ -319,11 +324,27 @@ public class Efecto extends Entity {
             return;
         }
         ServerLevel l = (ServerLevel) level();
-        if ((dueno == null || dueno.isRemoved()) && (mano == null || mano.isRemoved()) || tickCount > dura()) {
+        if ((dueno == null || dueno.isRemoved()) && (mano == null || mano.isRemoved()) && tipo() != MUERTE || tickCount > dura()) {
             discard();
             return;
         }
         int t = tipo();
+        if (t == MUERTE) {
+            if (dueno != null && !dueno.isRemoved()) {
+                setPos(dueno.getX(), dueno.getY(), dueno.getZ());
+            }
+            if (tickCount == (int) a()) {
+                Combate.sonido(l, position(), "end_update:nova.estalla", 12F, 1.25F);
+                Combate.sonido(l, position(), "end_update:cristal.canta", 9F, 0.7F);
+                Fx.shakeNear(this, 150, 1.2F, 34);
+                for (Player p : l.players()) {
+                    if (p instanceof net.minecraft.server.level.ServerPlayer sp && sp.distanceTo(this) < 150) {
+                        Fx.flash(sp, 0x90F4E6FF, 16);
+                    }
+                }
+            }
+            return;
+        }
         if (mano != null && t == RAYO) {
             if (!mano.isAlive() || mano.level() != l) {
                 discard();

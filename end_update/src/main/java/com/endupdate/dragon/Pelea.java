@@ -104,6 +104,7 @@ public final class Pelea {
     // ------------------------------------------------------------------ cada tick del servidor
 
     public static void tick(net.minecraft.server.MinecraftServer s) {
+        premios(s);
         ServerLevel l = s.getLevel(Level.END);
         if (l == null || !EndUpdate.dragonNuevo()) {
             return;
@@ -276,6 +277,36 @@ public final class Pelea {
         net.minecraft.world.entity.ExperienceOrb.award(l, g.position().add(0, 2, 0), primera ? 12000 : 2000);
         l.getDragonFight().setDragonKilled(d);
         EndUpdate.LOGGER.info("END_UPDATE el dragón murió (primera vez: {})", primera);
+    }
+
+    /** Un premio que todavía no se le anuncia. */
+    private record Premio(java.util.UUID quien, net.minecraft.world.item.ItemStack que, int color, long cuando) {
+    }
+
+    private static final List<Premio> PREMIOS = new ArrayList<>();
+
+    /** El objeto ya lo tiene; el letrero sale cuando se quitan los de los logros, que lo taparían. */
+    static void avisarLuego(ServerPlayer p, net.minecraft.world.item.ItemStack st, int color) {
+        long ya = p.level().getServer().getTickCount() + 130L;
+        for (Premio q : PREMIOS) {
+            if (q.quien.equals(p.getUUID())) {
+                ya = Math.max(ya, q.cuando + 22);
+            }
+        }
+        PREMIOS.add(new Premio(p.getUUID(), st, color, ya));
+    }
+
+    private static void premios(net.minecraft.server.MinecraftServer s) {
+        for (java.util.Iterator<Premio> i = PREMIOS.iterator(); i.hasNext(); ) {
+            Premio q = i.next();
+            ServerPlayer p = s.getPlayerList().getPlayer(q.quien);
+            if (p == null || q.cuando - s.getTickCount() > 1200) {
+                i.remove();                     // se fue, o es de otro mundo
+            } else if (s.getTickCount() >= q.cuando) {
+                Fx.toastAxelis(p, q.que, Component.translatable("end_update.premio"), q.que.getHoverName(), q.color);
+                i.remove();
+            }
+        }
     }
 
     /** Un letrero para todos los que están en el End. */

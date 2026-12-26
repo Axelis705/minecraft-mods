@@ -93,6 +93,7 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
             case Efecto.TAJO -> tajo(s, ps, d);
             case Efecto.LATIGO -> latigo(s, ps, d);
             case Efecto.CHOQUE -> choque(s, ps, d);
+            case Efecto.MUERTE -> muerte(s, ps, d);
             case Efecto.RAYO -> rayo(s, ps, d);
             case Efecto.LLAMA -> llama(s, ps, d);
             case Efecto.FUEGO -> fuego(s, ps, d);
@@ -303,6 +304,81 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
             double g = azar(s.id, i + 90) * 6.28, l = (0.25 + 0.6 * azar(s.id, i + 120)) * s.b * Math.min(1, 0.4 + t / 20);
             return new Vec3(Math.cos(g) * l, 0, Math.sin(g) * l);
         }, 0xB9B48A);
+    }
+
+    /** Su final: rayos de luz que se le escapan cada vez más, el piso que se raja, y al reventar una columna hasta el cielo, anillos y pedazos de cristal. */
+    private static void muerte(Snap s, PoseStack ps, Draw d) {
+        Vec3 c = new Vec3(0, 2.4, 0);
+        Pincel b = new Pincel(d.luz(BRILLO), ps.last(), true), p = new Pincel(d.luz(RAYO), ps.last(), true);
+        float t = s.edad - s.a;
+        if (t < 0) {
+            float k = Mth.clamp(s.edad / s.a, 0, 1), late = 0.75F + 0.25F * (float) Math.sin(s.edad * (0.4F + k));
+            int n = 3 + (int) (k * k * 30);
+            for (int i = 0; i < n; i++) {
+                double g = azar(s.id, i) * 6.28 + s.edad * 0.012 * (i % 2 == 0 ? 1 : -1), f = azar(s.id, i + 50) * 1.9 - 0.35, l = (5 + 16 * azar(s.id, i + 100)) * (0.35 + 0.65 * k) * late;
+                Vec3 u = new Vec3(Math.cos(g) * Math.cos(f), Math.sin(f), Math.sin(g) * Math.cos(f));
+                float a = suave(0, 0.18F, k - 0.9F * i / 33F) * 0.62F;
+                p.color(i % 3 == 0 ? 0xFFFFFF : i % 3 == 1 ? s.v.claro : s.v.fuerte, a).tira(c.add(u.scale(1.2)), c.add(u.scale(l)), 0.5, 1.6 + 1.6 * k, s.cam, 0, 1);
+            }
+            b.color(s.v.fuerte, 0.55F * k * late).frente(c, 9 + 16 * k, s.edad * 0.02F, s.cam, 0, 0, 1, 1);
+            b.color(0xFFFFFF, 0.85F * k * k).frente(c, 2 + 8 * k * k, -s.edad * 0.03F, s.cam, 0, 0, 1, 1);
+            rajas(s, p, 4 + 11 * k, 0.9F * k, 11);
+            // motas que suben en espiral
+            for (int i = 0; i < 26; i++) {
+                float u = (s.edad * 0.013F + azar(s.id, i + 300)) % 1;
+                double g = azar(s.id, i + 330) * 6.28 + u * 4, r = 6.5 * (1 - u * 0.75);
+                b.color(i % 2 == 0 ? s.v.claro : s.v.hielo, k * (float) Math.sin(u * Math.PI)).frente(new Vec3(Math.cos(g) * r, u * 17, Math.sin(g) * r), 0.8 + 0.6 * azar(s.id, i + 360), 0, s.cam, 0, 0, 1, 1);
+            }
+            return;
+        }
+        float se = 1 - suave(14, 60, t), q = Mth.clamp(t / 30F, 0, 1);
+        // la columna
+        double abre = suave(0, 4, t) * (1 - 0.75 * suave(10, 60, t));
+        p.color(s.v.fuerte, 0.7F * se).tira(new Vec3(0, -1, 0), new Vec3(0, 150, 0), 15 * abre, 9 * abre, s.cam, -s.edad * 0.08F, 9 - s.edad * 0.08F);
+        p.color(s.v.claro, 0.9F * se).tira(new Vec3(0, -1, 0), new Vec3(0, 150, 0), 7 * abre, 4 * abre, s.cam, -s.edad * 0.13F, 12 - s.edad * 0.13F);
+        p.color(0xFFFFFF, se).tira(new Vec3(0, -1, 0), new Vec3(0, 150, 0), 2.6 * abre, 1.4 * abre, s.cam, 0, 6);
+        b.color(0xFFFFFF, 1.1F * (1 - suave(0, 16, t))).frente(c, 14 + 34 * q, 0, s.cam, 0, 0, 1, 1);
+        b.color(s.v.fuerte, 0.8F * se).frente(c, 26 + 12 * q, s.edad * 0.01F, s.cam, 0, 0, 1, 1);
+        // tres anillos que se van por el piso, uno tras otro
+        Pincel o = new Pincel(d.luz(ONDA), ps.last(), true);
+        for (int j = 0; j < 3; j++) {
+            float u = Mth.clamp((t - j * 6) / 34F, 0, 1);
+            if (u <= 0 || u >= 1) {
+                continue;
+            }
+            double r = 46 * (1 - Math.pow(1 - u, 2)), alto = (5 - j) * (1 - u * 0.5);
+            int n = 72;
+            for (int i = 0; i < n; i++) {
+                double g0 = i * Math.PI * 2 / n, g1 = (i + 1) * Math.PI * 2 / n;
+                Vec3 a = new Vec3(Math.cos(g0) * r, 0.05, Math.sin(g0) * r), e = new Vec3(Math.cos(g1) * r, 0.05, Math.sin(g1) * r);
+                o.color(j == 1 ? s.v.fuerte : s.v.claro, 0.7F * (1 - u)).cuadro(a.add(0, alto, 0), e.add(0, alto, 0), e, a, (i % 4) / 4F, 0, (i % 4 + 1) / 4F, 1);
+            }
+        }
+        rajas(s, p, 15, se, 11);
+        // lo que queda de él: cristales y placas que salen volando
+        for (int i = 0; i < 54; i++) {
+            double g = azar(s.id, i + 400) * 6.28, va = 0.25 + 0.75 * azar(s.id, i + 430), sube = 0.45 + 0.85 * azar(s.id, i + 460), h = 1.5 + sube * t - 0.028 * t * t, r = 0.16 + 0.34 * azar(s.id, i + 490);
+            if (h < 0) {
+                continue;
+            }
+            Vec3 a = new Vec3(Math.cos(g) * (2 + va * t), h, Math.sin(g) * (2 + va * t)), eje = new Vec3(Math.sin(t * 0.31 + i), Math.cos(t * 0.23 + i * 2), Math.sin(t * 0.27 + i * 3));
+            cristal(ps, d, a, eje, r * 3.4, r, i % 3 == 0 ? 0x3A2C55 : i % 3 == 1 ? s.v.claro : s.v.hielo, i % 3 == 0 ? 0 : 0.7F * se, i);
+        }
+    }
+
+    /** Rajas en estrella que se abren desde el centro, a ras del piso. */
+    private static void rajas(Snap s, Pincel p, double largo, float fuerza, int cuantas) {
+        for (int i = 0; i < cuantas; i++) {
+            double g = i * Math.PI * 2 / cuantas + azar(s.id, i + 520) * 0.5;
+            Vec3 antes = new Vec3(Math.cos(g) * 1.2, 0.07, Math.sin(g) * 1.2);
+            for (int j = 1; j <= 5; j++) {
+                g += (azar(s.id, i * 5 + j + 540) - 0.5) * 0.45;
+                double lejos = 1.2 + (largo - 1.2) * j / 5.0;
+                Vec3 a = new Vec3(Math.cos(g) * lejos, 0.07, Math.sin(g) * lejos), w = new Vec3(-Math.sin(g), 0, Math.cos(g)).scale(0.5 * (1.12 - j * 0.2));
+                p.color(j < 3 ? s.v.claro : s.v.fuerte, (1.05F - 0.15F * j) * fuerza).cuadro(antes.subtract(w), antes.add(w), a.add(w.scale(0.7)), a.subtract(w.scale(0.7)), 0, 0, 1, 1);
+                antes = a;
+            }
+        }
     }
 
     /** Pedazos del piso que saltan, giran y vuelven a caer. */

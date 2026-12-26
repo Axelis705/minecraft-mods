@@ -473,7 +473,7 @@ public class Guardian extends Jefe {
 
     private void dar(ServerPlayer p, net.minecraft.world.item.Item i, int cuantos) {
         net.minecraft.world.item.ItemStack st = new net.minecraft.world.item.ItemStack(i, cuantos);
-        Fx.toastAxelis(p, st.copy(), Component.translatable("end_update.premio"), st.getHoverName(), variante().claro);
+        Pelea.avisarLuego(p, st.copy(), variante().claro);
         if (!p.getInventory().add(st)) {
             p.level().addFreshEntity(new net.minecraft.world.entity.item.ItemEntity(p.level(), p.getX(), p.getY() + 0.5, p.getZ(), st));
         }
@@ -2349,8 +2349,10 @@ public class Guardian extends Jefe {
                 setPos(getX() + c.x, getY(), getZ() + c.z);
             }
             setPos(getX(), Math.max(h, getY() - 0.75), getZ());
+            if (deathTime == 44) {
+                Efecto.muerte(this, position(), T_MUERTE - 45);
+            }
             if (deathTime > 60 && deathTime % 12 == 0) {
-                Fx.rayosCerca(l, position().add(0, 2.5, 0), 120, 0xFFE9A8FF, 40);
                 l.sendParticles(net.minecraft.core.particles.ParticleTypes.END_ROD, getX(), getY() + 2, getZ(), 40, 4, 1.5, 4, 0.12);
             }
             if (deathTime == T_MUERTE - 24) {
@@ -2363,7 +2365,6 @@ public class Guardian extends Jefe {
                 }
             }
             if (deathTime + 1 >= T_MUERTE && !isRemoved()) {
-                l.sendParticles(net.minecraft.core.particles.ParticleTypes.EXPLOSION_EMITTER, getX(), getY() + 2, getZ(), 6, 5, 1, 5, 0);
                 Pelea.murio(this, l);
                 premiar(l);
             }
