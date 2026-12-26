@@ -1,0 +1,11 @@
+35	end_update:sounds/cadena/arrastra_1.ogg	1.200	1.080	22.25	59.13	8.50	false	LINEAR	0.76	60.50	5.40	-75.2	48.0	hostile
+53	end_update:sounds/cadena/arrastra_3.ogg	1.200	1.037	22.25	59.13	9.63	false	LINEAR	0.75	60.50	5.40	-75.2	48.0	hostile
+62	end_update:sounds/rayo/carga.ogg	0.600	1.350	6.25	59.00	6.25	false	LINEAR	0.74	60.50	5.39	-75.2	160.0	hostile
+71	end_update:sounds/cadena/arrastra_2.ogg	1.200	1.090	22.25	59.13	10.75	false	LINEAR	0.73	60.50	5.39	-75.2	48.0	hostile
+89	end_update:sounds/cadena/arrastra_3.ogg	1.200	1.048	22.25	59.13	11.75	false	LINEAR	0.70	60.50	5.38	-75.2	48.0	hostile
+107	end_update:sounds/cadena/arrastra_2.ogg	1.200	1.034	22.25	59.13	12.75	false	LINEAR	0.66	60.50	5.37	-75.2	48.0	hostile
+113	end_update:sounds/cristal/brota_1.ogg	0.600	1.600	6.25	59.00	6.25	false	LINEAR	0.64	60.50	5.36	-75.2	40.0	hostile
+125	end_update:sounds/cadena/arrastra_2.ogg	1.200	1.071	22.25	59.13	13.63	false	LINEAR	0.61	60.50	5.35	-75.2	48.0	hostile
+143	end_update:sounds/cadena/arrastra_3.ogg	1.200	0.935	22.25	59.13	14.38	false	LINEAR	0.55	60.50	5.33	-75.1	48.0	hostile
+148	end_update:sounds/rayo/dispara.ogg	0.800	1.500	6.25	59.00	6.25	false	LINEAR	0.53	60.50	5.32	-75.1	160.0	hostile
+161	end_update:sounds/cadena/arrastra_3.ogg	1.200	1.012	22.25	60.13	15.00	false	LINEAR	0.48	60.50	5.31	-75.1	48.0	hostile
