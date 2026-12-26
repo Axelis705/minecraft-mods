@@ -897,8 +897,9 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
         for (int cae : Guardian.T_TRUENOS) {
             float u = t - cae;
             if (u >= 0 && u < 9) {
-                int cual = (int) (azar(s.id, cae) * 10);
-                double w = Math.round(Math.toDegrees(s.b) / 36 - 0.5) * Math.PI / 5 + cual * Math.PI / 5;
+                // solo a las torres del lado del portal: los que iban a las de atrás le pasaban a la cámara por encima
+                int cual = (int) (azar(s.id, cae) * 5.99);
+                double w = s.b + Math.PI + (cual - 2.5) * Math.PI / 5;
                 Vec3 de = t < rompe ? e[2 + (cae & 1)][cae % GAJOS] : e[AROS][cae % GAJOS], hasta = piso.add(Math.cos(w) * 42, 16, Math.sin(w) * 42);
                 trueno(p, s, de, hasta, cae * 17 + (int) (u / 2), (1 - u / 9) * (u < 2 || (int) u % 3 != 0 ? 1 : 0.45F));
                 cuantos++;
@@ -1079,13 +1080,13 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
             for (int a = 0; a < AROS; a++) {
                 int i = g * AROS + a;
                 Vec3 q0 = esquina(s, x, y, g, a, 1), q1 = esquina(s, x, y, g + 1, a, 1), q2 = esquina(s, x, y, g + 1, a + 1, 1), q3 = esquina(s, x, y, g, a + 1, 1), m = q0.add(q1).add(q2).add(q3).scale(0.25);
-                double empuja = 0.30 + 0.75 * azar(s.id, i + 1400), lado = (a < 2 ? 0.38 : 0.18) + 0.36 * azar(s.id, i + 1500), baja = 0.5 * 0.030 * t * t;
+                double empuja = 0.30 + 0.75 * azar(s.id, i + 1400), lado = (a < 2 ? 0.38 : 0.28) + 0.36 * azar(s.id, i + 1500), baja = 0.5 * 0.030 * t * t;
                 Vec3 fuera = m.lengthSqr() < 0.01 ? Vec3.ZERO : m.normalize(), va = m.add(n.scale(empuja * t * (1 - t * 0.0035))).add(fuera.scale(lado * t)).add(0, -baja, 0);
                 Vec3 eje = new Vec3(azar(s.id, i + 1600) - 0.5, azar(s.id, i + 1700) - 0.5, azar(s.id, i + 1800) - 0.5).normalize();
                 double w = t * (0.05 + 0.13 * azar(s.id, i + 1900));
                 Vec3[] v = {q0, q1, q2, q3};
                 for (int j = 0; j < 4; j++) {
-                    v[j] = va.add(girar(v[j].subtract(m).scale(0.96 * queda), eje, w));
+                    v[j] = va.add(girar(v[j].subtract(m).scale(0.96 * (a < 2 ? queda * (1 - suave(12, 26, t)) : queda)), eje, w));
                 }
                 c[i] = v;
             }
