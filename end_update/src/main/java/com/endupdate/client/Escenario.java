@@ -1374,7 +1374,11 @@ public final class Escenario {
         });
         // y mientras esté tirado le duele hasta el tope; al llegar ahí se levanta (nunca se queda tirado sin que le duela)
         t.add("otra supernova", 300, () -> MC.getSingleplayerServer().execute(() -> {
+            var s = Ver.torres(fin()).get(2);
+            double k = 1 + (s.radio() + 2.6) / Math.hypot(s.x(), s.z());
+            Vec3 q = piso((s.x() + 0.5) * k, (s.z() + 0.5) * k);
             aguanta(yo());
+            Ver.llevar(yo(), fin(), q.x, q.y + 0.1, q.z, 0, 0);
             g().probarFase(0.49F);
             g().forzar("nova");
         }));
@@ -1485,6 +1489,15 @@ public final class Escenario {
         }));
     }
 
+    /** Aprieta «Reaparecer», como lo haría el jugador. */
+    private static boolean reaparecer() {
+        if (MC.player != null && MC.player.isDeadOrDying() && MC.player.deathTime > 15) {
+            MC.player.respawn();
+            return false;
+        }
+        return true;
+    }
+
     private static int cosas(ServerPlayer p) {
         return p.getInventory().countItem(Items.DIAMOND);
     }
@@ -1501,7 +1514,7 @@ public final class Escenario {
         t.waitFor("termina la entrada", 40000, () -> g().momento() != Guardian.ENTRA && g().listo() && !com.axeliscore.cine.client.CamaraCine.activa());
         cae(t, "uno", donde, cuando);
         // (con los mods que dejan a la gente tirada antes de morir, puede tardar un par de minutos)
-        t.waitFor("mira como espectador", 200000, () -> yo().isSpectator() && yo().level() == fin() && MC.player.isSpectator());
+        t.waitFor("mira como espectador", 200000, () -> reaparecer() && yo().isSpectator() && yo().level() == fin() && MC.player.isSpectator());
         t.add("mirando", 1500, () -> {
             antes[0] = restos(donde[0]);
             t.log("a los " + (System.currentTimeMillis() - cuando[0]) / 1000.0 + " s ya mira. Donde cayó quedó: " + antes[0] + "; trae " + cosas(yo()) + " diamantes");
@@ -1532,7 +1545,7 @@ public final class Escenario {
         t.waitFor("lo veo 2", 40000, () -> cliente() != null);
         t.waitFor("termina la entrada 2", 40000, () -> g().momento() != Guardian.ENTRA && g().listo() && !com.axeliscore.cine.client.CamaraCine.activa());
         cae(t, "dos", donde, cuando);
-        t.waitFor("mira otra vez", 200000, () -> yo().isSpectator() && yo().level() == fin());
+        t.waitFor("mira otra vez", 200000, () -> reaparecer() && yo().isSpectator() && yo().level() == fin());
         t.add("cae el último", 500, () -> MC.getSingleplayerServer().execute(() -> fin().players().removeAll(FALSOS)));
         t.waitFor("lo regresa a casa", 60000, () -> !yo().isSpectator());
         t.add("en casa", 1500, () -> {
@@ -1556,7 +1569,7 @@ public final class Escenario {
         t.waitFor("lo veo 3", 40000, () -> cliente() != null);
         t.waitFor("termina la entrada 3", 40000, () -> g().momento() != Guardian.ENTRA && g().listo() && !com.axeliscore.cine.client.CamaraCine.activa());
         cae(t, "tres", donde, cuando);
-        t.waitFor("reaparece", 200000, () -> yo().isAlive() && yo().level() != fin());
+        t.waitFor("reaparece", 200000, () -> reaparecer() && yo().isAlive() && yo().level() != fin());
         t.add("no mira", 3000, () -> {
         });
         t.add("sigue normal", 100, () -> t.check(!yo().isSpectator() && yo().level() != fin(), "desactivado: reaparece como siempre"));
