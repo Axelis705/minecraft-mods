@@ -204,8 +204,8 @@ final class Tomas {
                 p[0] = s(13.5, 4);
             }
             return a ? p[0].add(U.scale(-9.6 + 1.3 * suave(0, 7.5, x))).add(L.scale(0.5)).add(0, 1.15, 0)
-                    : p[0].add(U.scale(-7.4 + 0.8 * suave(0, 7.5, x))).add(L.scale(5.6 - 1.2 * suave(0, 7.5, x))).add(0, 0.9, 0);
-        }, x -> a ? e(27, 4, 8.5 - 1.2 * suave(1.2, 3, x)) : e(25, 4.6, 8.3 - 1.2 * suave(1.2, 3, x))).conJugador().fov(a ? 52 : 56);
+                    : p[0].add(U.scale(-7.4 + 0.8 * suave(0, 7.5, x))).add(L.scale(3.3 - 0.7 * suave(0, 7.5, x))).add(0, 0.9, 0);
+        }, x -> a ? e(27, 4, 8.5 - 1.2 * suave(1.2, 3, x)) : e(25, 3.0, 8.3 - 1.2 * suave(1.2, 3, x))).conJugador().fov(a ? 55 : 60);
         q.en(0.3F, () -> sv(d -> d.videoAterriza(e(35, 4, 17), s(27, 4))));
         boolean[] ya = {false};
         for (int i = 10; i < 70; i++) {
@@ -229,35 +229,40 @@ final class Tomas {
         }
         boolean a = c.equals("A");
         nuevo("air");
-        // corre por una línea recta a 27 del centro, con las torres de fondo
-        double x0 = 27, z0 = -19, z1 = 19;
-        t.add("en su lugar", 1500, () -> {
-            lleva(new Vec3(x0, suelo(x0, z0), z0), new Vec3(x0, suelo(x0, z0) + 1.6, 40));
+        // corre por una línea recta sobre el mosaico (parejo), con las torres de fondo; él lo persigue volando atrás
+        t.add("en su lugar", 2500, () -> {
+            lleva(s(-20, 9), e(20, 9, 1.6));
+            Guardian.videoEspera = true;
             Guardian.videoSitio = () -> {
                 ServerPlayer p = yo();
-                return new Vec3(p.getX(), 0, p.getZ()).add(a ? 0 : 2.5, 0, a ? -16.5 : -19).add(0, suelo(14, 12) + (a ? 10.5 : 9), 0);
+                return new Vec3(p.getX(), 0, p.getZ()).add(U.scale(a ? -13.5 : -17)).add(L.scale(a ? 0 : 1.2)).add(0, suelo(14, 12) + (a ? 11 : 9), 0);
             };
             sv(d -> {
                 Vec3 q = Guardian.videoSitio.get();
-                d.setPos(q.x, q.y, q.z - 6);
-                d.videoMira(new Vec3(x0, 0, 30));
+                d.setPos(q.x, q.y, q.z);
+                d.videoMira(q.add(U));
                 d.forzar("rayo");
             });
         });
-        t.waitFor("lo enciende", 20000, () -> g().momento() == Guardian.RAYO && g().etapa() == 1);
-        Grabadora.Toma q = hacer(n, 6.5F, 0.22, x -> {
+        t.waitFor("listo", 20000, () -> g().momento() == Guardian.RAYO);
+        Grabadora.Toma q = hacer(n, 7.5F, 0, x -> {
             Vec3 p = jugador();
-            double y = suelo(14, 12);
-            return a ? new Vec3(x0 - 24 + 1.5 * suave(0, 6.5, x), y + 5.6, p.z - 5) : new Vec3(x0 - 2.6 + 0.8 * suave(0, 6.5, x), y + 1.0, p.z + 8.2);
+            double y = suelo(14, 12) - p.y, k = suave(0, 7.5, x);
+            return a ? p.add(U.scale(-6.4)).add(L.scale(-23 + 1.5 * k)).add(0, y + 6, 0) : p.add(U.scale(8.0 - 0.8 * k)).add(L.scale(-2.2 + 0.9 * k)).add(0, y + 1.1, 0);
         }, x -> {
             Vec3 p = jugador();
-            double y = suelo(14, 12);
-            return a ? new Vec3(x0, y + 7.6, p.z - 5) : new Vec3(x0 + 0.9, y + 6.4, p.z - 9);
-        }).conJugador().fov(a ? 60 : 62);
-        q.en(0.15F, () -> {
-            marca("corre");
-            Protagonista.get().correr(new Vec3(x0, suelo(x0, z1), z1));
+            double y = suelo(14, 12) - p.y;
+            return a ? p.add(U.scale(-6.4)).add(0, y + 8.2, 0) : p.add(U.scale(-9)).add(L.scale(0.9)).add(0, y + 6.6, 0);
+        }).conJugador().fov(a ? 68 : 64);
+        q.en(0.2F, () -> {
+            marca("apunta");
+            sv(d -> Guardian.videoEspera = false);
         });
+        q.en(0.9F, () -> {
+            marca("corre");
+            Protagonista.get().correr(s(17, 9));
+        });
+        q.en(1.7F, () -> marca("el rayo se enciende (1.5 s después de apuntar)"));
         Grabadora.grabar(t, q);
     }
 
@@ -287,7 +292,7 @@ final class Tomas {
         Grabadora.Toma q = hacer(n, 6F, 0, x -> {
             double k = suave(0, 6, x);
             return a ? e(1.5 + 2.5 * k, 5.5 - 2.5 * k, 1.4 + 0.6 * k) : e(12 + 3 * k, 13 - 3 * k, 1.5);
-        }, x -> a ? e(16, 0, 18.2) : e(17, 0, 18.5)).fov(a ? 66 : 74);
+        }, x -> a ? e(16, -1.2, 18.0) : e(17, 0.8, 18.5)).fov(a ? 76 : 78);
         Grabadora.grabar(t, q);
     }
 
@@ -315,13 +320,16 @@ final class Tomas {
         Vec3[] cristal = {null};
         Grabadora.Toma q = hacer(n, 8F, 0.12, x -> {
             double k = suave(1.2, 8, x);
-            return a ? e(5.5 - 0.5 * k, 9.5 - 3.5 * k, 2.6) : e(5.4 + 0.8 * k, -9.4 + 1.2 * k, 2.3);
+            return a ? e(4.6 - 0.4 * k, 5.4 - 2.2 * k, 2.4) : e(4.8 + 0.6 * k, -9.0 + 1.6 * k, 2.2);
         }, x -> {
-            Vec3 d = dragon(), fijo = a ? e(16.5, -1.2, 3.4) : e(17.5, -0.8, 3.6);
+            Vec3 d = dragon(), fijo = a ? e(14.5, -1.7, 3.3) : e(14.5, -1.6, 3.3);
             double k = suave(0.9, 2.1, x);
             return d == null ? fijo : d.add(0, 4, 0).add(U.scale(-5)).lerp(fijo, k);
         }).conJugador().fov(a ? 60 : 58);
-        q.en(0.4F, () -> sv(d -> d.videoCae(s(24, 0))));
+        q.en(0.4F, () -> sv(d -> {
+            d.videoCae(s(24, 0));
+            d.videoMira(e(-20, 0, 0));
+        }));
         q.en(2.1F, () -> {
             Vec3 k = Escenario.cliente().cristal(7), o = k.subtract(s(24, 0));
             cristal[0] = k;
@@ -371,8 +379,8 @@ final class Tomas {
             return a ? e(3.5 - 1.0 * k, -7.5 + 1.0 * k, 1.8) : e(12 + 1 * k, 19 - 5 * k, 3.2);
         }, x -> {
             double k = suave(0.4, 2.2, x), z = suave(7.6, 9.2, x);
-            return a ? e(26, 0.5, 14 - 7.5 * k + 6 * z) : e(24, 0, 14 - 8 * k + 6 * z);
-        }).conJugador().fov(a ? 62 : 66);
+            return a ? e(26, 0.5, 14 - 7.5 * k + 6 * z) : e(20.5 + 3 * z, 0, 14 - 8 * k + 6 * z);
+        }).conJugador().fov(a ? 62 : 72);
         q.en(0.4F, () -> sv(d -> {
             marca("muere");
             Plat.hurt(d, fin().damageSources().genericKill(), 1.0E9F);
@@ -402,7 +410,7 @@ final class Tomas {
         t.add("sin dragón", 1500, () -> sv(d -> d.discard()));
         t.add("al aire", 700, () -> {
             altoVuelo = e(0, 0, 27).y;
-            Vec3 q = e(66, 0, 30);
+            Vec3 q = e(96, 0, 30);
             lleva(q, new Vec3(0, q.y + 1.6, 0));
         });
         t.add("abre", 100, () -> MC.getSingleplayerServer().execute(() -> yo().startFallFlying()));
@@ -413,9 +421,9 @@ final class Tomas {
             MC.player.setXRot(4);
         });
         Vec3 f = U.scale(-1);
-        Grabadora.Toma q = hacer(n, 7.5F, 0.10, x -> {
+        Grabadora.Toma q = hacer(n, 7.5F, 0, x -> {
             double k = suave(0, 7.5, x);
-            return a ? jugador().add(f.scale(-7.2)).add(L.scale(3.0 - 5.0 * k)).add(0, 3.4 - 0.8 * k, 0) : jugador().add(f.scale(7.5 - 1.0 * k)).add(L.scale(-3.8 + 1.2 * k)).add(0, -0.9 + 1.6 * k, 0);
+            return a ? jugador().add(f.scale(-5.8)).add(L.scale(2.4 - 4.0 * k)).add(0, 2.4 - 0.6 * k, 0) : jugador().add(f.scale(7.5 - 1.0 * k)).add(L.scale(-3.8 + 1.2 * k)).add(0, -0.9 + 1.6 * k, 0);
         }, x -> jugador().add(0, 0.7, 0).add(f.scale(a ? 1.5 : 0))).conJugador().fov(60);
         for (float s : new float[] {1.0F, 3.2F, 5.4F}) {
             q.en(s, () -> {
@@ -452,8 +460,8 @@ final class Tomas {
                 p[0] = s(8, 4);
             }
             double k = suave(0, 6.5, x);
-            return a ? p[0].add(U.scale(-4.6 - 0.9 * k)).add(L.scale(1.7)).add(0, 1.5, 0) : p[0].add(U.scale(-4.2 + 0.8 * k)).add(L.scale(-4.4 + 0.8 * k)).add(0, 0.9, 0);
-        }, x -> a ? e(24, 3.6, 9.5) : e(18, 4.6, 6.8)).conJugador().fov(a ? 58 : 62);
+            return a ? p[0].add(U.scale(-5.6 - 0.9 * k)).add(L.scale(0.9)).add(0, 1.5, 0) : p[0].add(U.scale(-6.0 + 0.8 * k)).add(L.scale(-3.4 + 0.6 * k)).add(0, 0.9, 0);
+        }, x -> a ? e(24, 3.7, 9.0) : e(20, 3.4, 7.6)).conJugador().fov(a ? 58 : 62);
         q.en(0F, () -> {
             Vec3 o = MC.player.getEyePosition(), d = e(20, 4, 12.5).subtract(o);
             MC.player.setYRot((float) Math.toDegrees(Math.atan2(-d.x, d.z)));

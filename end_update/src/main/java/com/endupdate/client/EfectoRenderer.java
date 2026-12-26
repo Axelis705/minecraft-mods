@@ -343,11 +343,11 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
         float se = 1 - suave(14, 60, t), q = Mth.clamp(t / 30F, 0, 1);
         // la columna
         double abre = suave(0, 4, t) * (1 - 0.75 * suave(10, 60, t));
-        p.color(s.v.fuerte, 0.7F * se).tira(new Vec3(0, -1, 0), new Vec3(0, 150, 0), 15 * abre, 9 * abre, s.cam, -s.edad * 0.08F, 9 - s.edad * 0.08F);
-        p.color(s.v.claro, 0.9F * se).tira(new Vec3(0, -1, 0), new Vec3(0, 150, 0), 7 * abre, 4 * abre, s.cam, -s.edad * 0.13F, 12 - s.edad * 0.13F);
-        p.color(0xFFFFFF, 0.55F * se).tira(new Vec3(0, -1, 0), new Vec3(0, 150, 0), 2.6 * abre, 1.4 * abre, s.cam, 0, 6);
-        b.color(0xFFFFFF, 0.3F * (1 - suave(0, 16, t))).frente(c, 14 + 34 * q, 0, s.cam, 0, 0, 1, 1);
-        b.color(s.v.fuerte, 0.8F * se).frente(c, 26 + 12 * q, s.edad * 0.01F, s.cam, 0, 0, 1, 1);
+        p.color(s.v.fuerte, 0.42F * se).tira(new Vec3(0, -1, 0), new Vec3(0, 150, 0), 15 * abre, 9 * abre, s.cam, -s.edad * 0.08F, 9 - s.edad * 0.08F);
+        p.color(s.v.claro, 0.38F * se).tira(new Vec3(0, -1, 0), new Vec3(0, 150, 0), 7 * abre, 4 * abre, s.cam, -s.edad * 0.13F, 12 - s.edad * 0.13F);
+        p.color(0xFFFFFF, 0.30F * se).tira(new Vec3(0, -1, 0), new Vec3(0, 150, 0), 2.6 * abre, 1.4 * abre, s.cam, 0, 6);
+        b.color(s.v.claro, 0.12F * (1 - suave(0, 16, t))).frente(c, 14 + 34 * q, 0, s.cam, 0, 0, 1, 1);
+        b.color(s.v.fuerte, 0.28F * se).frente(c, 26 + 12 * q, s.edad * 0.01F, s.cam, 0, 0, 1, 1);
         // tres anillos que se van por el piso, uno tras otro
         Pincel o = new Pincel(d.luz(ONDA), ps.last(), true);
         for (int j = 0; j < 3; j++) {
@@ -360,14 +360,14 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
             for (int i = 0; i < n; i++) {
                 double g0 = i * Math.PI * 2 / n, g1 = (i + 1) * Math.PI * 2 / n;
                 Vec3 a = new Vec3(Math.cos(g0) * r, 0.05, Math.sin(g0) * r), e = new Vec3(Math.cos(g1) * r, 0.05, Math.sin(g1) * r);
-                o.color(j == 1 ? s.v.fuerte : s.v.claro, 0.7F * (1 - u)).cuadro(a.add(0, alto, 0), e.add(0, alto, 0), e, a, (i % 4) / 4F, 0, (i % 4 + 1) / 4F, 1);
+                o.color(j == 1 ? s.v.fuerte : s.v.claro, 0.32F * (1 - u)).cuadro(a.add(0, alto, 0), e.add(0, alto, 0), e, a, (i % 4) / 4F, 0, (i % 4 + 1) / 4F, 1);
             }
         }
         rajas(s, p, 15, se, 11);
         // lo que queda de él: cristales y placas que salen volando
         for (int i = 0; i < 54; i++) {
             double g = azar(s.id, i + 400) * 6.28, va = 0.25 + 0.75 * azar(s.id, i + 430), sube = 0.45 + 0.85 * azar(s.id, i + 460), h = 1.5 + sube * t - 0.028 * t * t, r = 0.16 + 0.34 * azar(s.id, i + 490);
-            if (h < 0) {
+            if (h < 0 || new Vec3(Math.cos(g) * (2 + va * t), h, Math.sin(g) * (2 + va * t)).distanceTo(s.cam) < 11) {
                 continue;
             }
             Vec3 a = new Vec3(Math.cos(g) * (2 + va * t), h, Math.sin(g) * (2 + va * t)), eje = new Vec3(Math.sin(t * 0.31 + i), Math.cos(t * 0.23 + i * 2), Math.sin(t * 0.27 + i * 3));

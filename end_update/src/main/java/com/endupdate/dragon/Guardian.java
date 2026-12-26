@@ -416,6 +416,7 @@ public class Guardian extends Jefe {
     // ---- (solo para grabar el video; esta rama no se une)
     public static java.util.function.Supplier<Vec3> videoSitio;
     public static Vec3[] videoCuras;
+    public static boolean videoEspera;
 
     public void videoAterriza(Vec3 antes, Vec3 fin) {
         empezar(ATERRIZA);
@@ -1347,6 +1348,9 @@ public class Guardian extends Jefe {
             playSonido("end_update:dragon.aleteo", 5F, 0.8F);
         }
         if (etapa() == 0) {
+            if (videoEspera) {
+                return;
+            }
             if (position().distanceToSqr(picaA) < 12 || va > 90) {
                 encenderRayos();
             }
@@ -1367,7 +1371,7 @@ public class Guardian extends Jefe {
         if (va > AVISA_RAYO && va % 9 == 0) {
             Fx.shakeNear(this, 40, 0.1F, 4);
         }
-        if (va > AVISA_RAYO + 90 || !alguno) {
+        if (va > AVISA_RAYO + (videoSitio != null ? 190 : 90) || !alguno) {
             if (va > AVISA_RAYO) {
                 rayos.forEach(r -> grieta(r.fin));
             }
@@ -1394,9 +1398,12 @@ public class Guardian extends Jefe {
             r.prisa = (0.205 + 0.02 * fase()) * (repite == 0 ? 1 : 0.9);
             r.aparte = repite == 0 ? 0 : 7 + 1.4 * ((repite - 1) % 2);
             r.lado = giro + i * Math.PI * 2 / n;
-            double lejos = 12 + repite * 1.5;
+            if (videoSitio != null) {
+                r.lado = Math.atan2(getZ() - r.presa.getZ(), getX() - r.presa.getX());
+            }
+            double lejos = videoSitio != null ? 8 : 12 + repite * 1.5;
             r.fin = piso(r.presa.getX() + Math.cos(r.lado) * lejos, r.presa.getZ() + Math.sin(r.lado) * lejos);
-            r.luz = Efecto.rayo(this, boca(), r.fin, AVISA_RAYO, AVISA_RAYO + 95, i);
+            r.luz = Efecto.rayo(this, boca(), r.fin, AVISA_RAYO, AVISA_RAYO + (videoSitio != null ? 195 : 95), i);
             rayos.add(r);
         }
         playSonido("end_update:rayo.carga", 7F, 1F);
