@@ -40,6 +40,8 @@ public final class Escenario {
         ClientTest.scenario(EndUpdate.MODID, Escenario::pelea);
         ClientTest.scenario("end_update_dos", Escenario::fases);
         ClientTest.scenario("end_update_ultra", Escenario::ultra);
+        ClientTest.scenario("end_update_peligros", t -> peligros(t, false));
+        ClientTest.scenario("end_update_peligros_ultra", t -> peligros(t, true));
         ClientTest.scenario("end_update_variantes", Escenario::variantes);
         ClientTest.scenario("end_update_objetos", Escenario::objetos);
         ClientTest.scenario("end_update_alas", Escenario::alas);
@@ -1036,6 +1038,128 @@ public final class Escenario {
             t.check(com.axeliscore.shaders.client.ShadersCore.aviso() == null, "los shaders siguen bien");
             ojos();
         });
+    }
+
+    /** Lo que pidió Axelis el 25 de diciembre: cristales que salen de las alas, varios rayos, pinchos, grietas, y la onda de la Supernova. */
+    private static void peligros(ClientTest.Script t, boolean ultra) {
+        alEnd(t);
+        if (ultra) {
+            t.add("shaders", 5000, () -> {
+                com.axeliscore.shaders.client.ShadersCore.calidad(com.axeliscore.shaders.client.ShadersCore.ULTRA);
+                com.axeliscore.shaders.client.ShadersCore.prender(true);
+            });
+        }
+        t.add("lo llama el comando", 500, () -> t.cmd("end_update dragon"));
+        t.waitFor("lo veo", 40000, () -> cliente() != null);
+        t.waitFor("termina la entrada", 40000, () -> g().momento() != Guardian.ENTRA && g().listo() && !com.axeliscore.cine.client.CamaraCine.activa());
+        // el daño por porcentaje: con armadura normal, exagerada y con mucha vida
+        for (double[] q : new double[][] {{0, 0, 20}, {20, 12, 20}, {100, 100, 20}, {1000, 1000, 200}}) {
+            t.add("armadura " + (int) q[0], 300, () -> MC.getSingleplayerServer().execute(() -> {
+                ServerPlayer p = yo();
+                p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(q[2]);
+                p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR).setBaseValue(q[0]);
+                p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR_TOUGHNESS).setBaseValue(q[1]);
+                p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+                p.setHealth(p.getMaxHealth());
+                float antes = p.getHealth();
+                g().probarGolpe(p, 10);
+                float parte = (antes - p.getHealth()) / p.getMaxHealth();
+                t.log("golpe de 10 con armadura " + p.getArmorValue() + " y vida " + p.getMaxHealth() + ": quita " + Math.round(parte * 100) + " %");
+                t.check(parte > 0.2F, "la armadura no lo vuelve intocable (" + parte + ")");
+                p.setHealth(p.getMaxHealth());
+            }));
+        }
+        t.add("como antes", 300, () -> MC.getSingleplayerServer().execute(() -> {
+            ServerPlayer p = yo();
+            p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(20);
+            p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR).setBaseValue(0);
+            p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR_TOUGHNESS).setBaseValue(0);
+            p.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
+            Vec3 q = piso(18, 14);
+            Ver.llevar(p, fin(), q.x, q.y + 0.1, q.z, 0, 0);
+        }));
+        // los cristales: le crecen en las alas, salen y se clavan
+        t.add("vuela", 1500, () -> sv(d -> d.forzar("flota")));
+        t.waitFor("llegó", 15000, () -> g().cadena() != null && g().position().distanceTo(yo().position()) < 26);
+        t.add("agujas", 0, () -> sv(d -> d.probarAgujas()));
+        for (int i = 0; i < 7; i++) {
+            int n = i;
+            t.add("agujas " + i, 330, () -> {
+                verDragon(20, 17, 3, 5);
+                t.shot("p_agujas_" + n);
+            });
+        }
+        for (int f = 1; f <= 3; f++) {
+            int n = f;
+            t.add("fase " + (f + 1), 700, () -> sv(d -> {
+                d.probarFase(0.99F - n * 0.25F);
+                d.forzar("rayo");
+            }));
+            t.waitFor("se planta " + f, 15000, () -> g().momento() == Guardian.RAYO && g().etapa() == 1);
+            t.add("dispara", 2600, () -> {
+            });
+            t.add("rayos", 100, () -> {
+                t.log("fase " + (n + 1) + ": " + g().resumenRayos());
+                t.check(g().resumenRayos().startsWith((n == 1 ? 1 : n) + " rayos"), "los rayos de la fase " + (n + 1));
+                Vec3 c = MC.player.position(), d = cliente().position(), l = new Vec3(-(d.z - c.z), 0, d.x - c.x).normalize();
+                ver(c.add(l.scale(26)).add(0, 11, 0), c.lerp(d, 0.35));
+            });
+            t.add("rayos foto", 120, () -> t.shot("p_rayos_" + (n + 1)));
+            t.waitFor("acaba " + f, 15000, () -> g().momento() != Guardian.RAYO);
+            t.add("quedó", 300, () -> t.log("después: " + g().resumenRayos()));
+        }
+        t.add("pinchos", 0, () -> MC.getSingleplayerServer().execute(() -> {
+            g().brotar(fin());
+            g().probarGrieta(yo().getX() + 6, yo().getZ() + 2);
+            g().probarGrieta(yo().getX() - 2, yo().getZ() + 9);
+        }));
+        t.add("pinchos avisan", 700, () -> {
+            Vec3 c = MC.player.position();
+            ver(c.add(-7, 7, -10), c.add(1, 0, 2));
+        });
+        t.add("pinchos aviso foto", 120, () -> t.shot("p_pinchos_aviso"));
+        t.add("pinchos salen", 2300, () -> {
+        });
+        t.add("pinchos foto", 120, () -> t.shot("p_pinchos"));
+        t.add("cerca", 200, () -> {
+            Vec3 c = MC.player.position();
+            ver(c.add(9.5, 2.2, 6), c.add(5, 0.6, 1.5));
+        });
+        t.add("grieta foto", 120, () -> t.shot("p_grieta"));
+        // la Supernova, detrás de una torre
+        t.add("detrás de la torre", 500, () -> MC.getSingleplayerServer().execute(() -> {
+            ServerPlayer p = yo();
+            var s = Ver.torres(fin()).get(2);
+            double k = 1 + (s.radio() + 3.2) / Math.hypot(s.x(), s.z());
+            Vec3 q = piso((s.x() + 0.5) * k, (s.z() + 0.5) * k);
+            Ver.llevar(p, fin(), q.x, q.y + 0.1, q.z, 0, 0);
+            p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+            g().forzar("nova");
+        }));
+        t.add("avisa desde que sale", 900, () -> {
+            t.hud(true);
+            ojos();
+            mirar(new Vec3(0, MC.player.getY() + 6, 0));
+            t.check(cliente().cuenta() > 0, "avisa desde que vuela al centro");
+        });
+        t.add("aviso foto", 120, () -> t.shot("p_nova_avisa"));
+        t.waitFor("la carga", 25000, () -> g().etapa() == 1);
+        t.waitFor("estalla", 30000, () -> g().momento() != Guardian.NOVA);
+        for (int i = 0; i < 8; i++) {
+            int n = i;
+            t.add("onda " + i, 130, () -> t.shot("p_onda_" + n));
+        }
+        t.add("se salvó", 1500, () -> t.check(yo().isAlive() && yo().getHealth() > 10, "cubierto no le pasa nada: " + yo().getHealth()));
+        t.add("a la vista", 500, () -> MC.getSingleplayerServer().execute(() -> {
+            Vec3 q = piso(-26, 12);
+            Ver.llevar(yo(), fin(), q.x, q.y + 0.1, q.z, 0, 0);
+            yo().setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.TOTEM_OF_UNDYING));
+            g().forzar("nova");
+        }));
+        t.waitFor("la carga 2", 25000, () -> g().momento() == Guardian.NOVA && g().etapa() == 1);
+        t.waitFor("estalla 2", 30000, () -> g().momento() != Guardian.NOVA);
+        t.add("lo mató", 2500, () -> t.check(yo().getItemInHand(InteractionHand.OFF_HAND).isEmpty(), "sin cubrirse gastó el tótem"));
+        t.add("fin", 200, Escenario::ojos);
     }
 
     private static int altoPortal() {

@@ -25,7 +25,9 @@ import java.util.UUID;
  * dibujo está en {@code client/EfectoRenderer}. No se guarda con el mundo.
  */
 public class Efecto extends Entity {
-    public static final int AGUJA = 0, ESPINA = 1, RAYO = 2, NOVA = 3, ONDA = 4, FUEGO = 5, LLAMA = 6, ESTALLIDO = 7, COLUMNA = 8, ABISMO = 9;
+    public static final int AGUJA = 0, ESPINA = 1, RAYO = 2, NOVA = 3, ONDA = 4, FUEGO = 5, LLAMA = 6, ESTALLIDO = 7, COLUMNA = 8, ABISMO = 9, PINCHO = 10, GRIETA = 11;
+    /** Cuánto tarda en llegar un cristal desde que lo lanza (antes, crece en su ala). */
+    public static final int VUELO = 15;
     private static final EntityDataAccessor<Integer> TIPO = SynchedEntityData.defineId(Efecto.class, EntityDataSerializers.INT);
     /** De qué variante es (los colores, y si la columna es de fuego, de hielo o un rayo). */
     private static final EntityDataAccessor<Integer> VARIANTE = SynchedEntityData.defineId(Efecto.class, EntityDataSerializers.INT);
@@ -42,6 +44,9 @@ public class Efecto extends Entity {
     /** Si lo soltó un jugador (con el Colmillo): les pega a las criaturas, no a los jugadores, y cada quien recibe uno solo por golpe. */
     private net.minecraft.server.level.ServerPlayer mano;
     private float dano, alcance;
+    /** De qué ala sale el cristal, y en qué parte de ella. */
+    private int ala;
+    private Vec3 puesto = Vec3.ZERO;
     private Set<UUID> tocados = new HashSet<>();
     // ---- (cliente) para dibujar sin saltos
     public Vec3 hastaAntes;
@@ -104,9 +109,33 @@ public class Efecto extends Entity {
         return e;
     }
 
-    /** Una aguja que cae del cielo y llega al piso a los {@code ticks}; luego se queda clavada un momento y se rompe. */
+    /** Un cristal que le crece en un ala, sale volando y se clava en el piso a los {@code ticks}; se queda ahí un momento y se rompe. */
     static Efecto aguja(Guardian g, Vec3 piso, int ticks, float alto) {
-        return nuevo(g, AGUJA, piso, ticks + 46, ticks, alto, 0);
+        Efecto e = nuevo(g, AGUJA, piso, ticks + 46, ticks, alto, 0);
+        e.ala = 1 + (e.getId() & 1);
+        e.puesto = new Vec3((e.random.nextDouble() - 0.5) * 6, e.random.nextDouble() * 2.4, (e.random.nextDouble() - 0.5) * 6);
+        e.hasta(g.sale(e.ala).add(e.puesto));
+        return e;
+    }
+
+    /** Un cristal que brota del piso y se queda ahí: lastima a quien lo toca. */
+    static Efecto pincho(Guardian g, Vec3 piso, int ticks, float alto, int queda) {
+        return nuevo(g, PINCHO, piso, ticks + queda, ticks, alto, 5);
+    }
+
+    /** El piso abierto y ardiendo, que se queda. */
+    static Efecto grieta(Guardian g, Vec3 piso, float radio) {
+        return nuevo(g, GRIETA, piso, 12000, radio, 0, 4);
+    }
+
+    /** Se acaba en un momento (no de golpe). */
+    void apagar() {
+        entityData.set(DURA, Math.min(dura(), tickCount + 16));
+    }
+
+    /** Hasta dónde llegó la onda de un estallido grande a esa edad. */
+    public static float frente(float radio, float edad, float dura) {
+        return radio * (1 - (float) Math.pow(1 - Math.max(0, Math.min(1, edad / dura)), 1.7));
     }
 
     /** Una espina que brota del piso a los {@code ticks}. */
@@ -129,8 +158,9 @@ public class Efecto extends Entity {
         return nuevo(g, COLUMNA, piso, ticks + (g.variante() == Variante.ESCARCHA ? 44 : 18), ticks, alto, 0);
     }
 
-    static Efecto rayo(Guardian g, Vec3 boca, Vec3 hasta, int avisa, int ticks) {
-        Efecto e = nuevo(g, RAYO, boca, ticks, avisa, 0, 0);
+    /** {@code sale}: 0 la boca, 1 y 2 las alas. */
+    static Efecto rayo(Guardian g, Vec3 boca, Vec3 hasta, int avisa, int ticks, int sale) {
+        Efecto e = nuevo(g, RAYO, boca, ticks, avisa, sale, 0);
         e.hasta(hasta);
         return e;
     }
@@ -152,7 +182,7 @@ public class Efecto extends Entity {
     }
 
     static Efecto estallido(Guardian g, Vec3 p, float radio) {
-        return nuevo(g, ESTALLIDO, p, 34, radio, 0, 0);
+        return nuevo(g, ESTALLIDO, p, 48, radio, 0, 0);
     }
 
     void hasta(Vec3 v) {
@@ -213,13 +243,35 @@ public class Efecto extends Entity {
                 herir(l, alcance, 1.2);
             }
         }
-        if ((t == AGUJA || t == ESPINA) && tickCount == (int) a()) {
+        if (t == AGUJA && dueno != null && tickCount <= (int) a() - VUELO) {
+            hasta(dueno.sale(ala).add(puesto));
+            if (tickCount == (int) a() - VUELO) {
+                Combate.sonido(l, hasta(), "end_update:cristal.lanza", 5F, 0.9F + random.nextFloat() * 0.25F);
+            }
+        }
+        if (t == ESTALLIDO && dueno != null) {
+            double r = frente(a(), tickCount, dura());
+            for (Player p : java.util.List.copyOf(l.players())) {
+                if (p instanceof net.minecraft.server.level.ServerPlayer sp && p.position().distanceTo(position()) <= r + 1 && tocados.add(p.getUUID())) {
+                    dueno.alcanzar(l, position(), sp);
+                }
+            }
+        }
+        if (t == PINCHO && dueno != null && tickCount > a() + 3 && tickCount % 10 == 0 && tickCount < dura() - 6) {
+            for (Player p : l.players()) {
+                if (Combate.blanco(dueno, p) && Math.hypot(p.getX() - getX(), p.getZ() - getZ()) < 0.95 && p.getY() - getY() < b() * 0.8 && p.getY() - getY() > -1.5) {
+                    dueno.pegar(p, dano);
+                    Combate.empujarDesde(p, position(), 0.4, 0.2);
+                }
+            }
+        }
+        if ((t == AGUJA || t == ESPINA || t == PINCHO) && tickCount == (int) a()) {
             Combate.sonido(l, position(), t == AGUJA ? "end_update:cristal.clava" : "end_update:cristal.brota", 1.6F, 0.85F + random.nextFloat() * 0.3F);
             Fx.shakeNear(this, 9, 0.35F, 8);
             if (t == AGUJA && dueno != null && variante() != Variante.NORMAL) {
                 Ataques.alClavarse(dueno, l, position());
             }
-        } else if ((t == AGUJA || t == ESPINA) && tickCount == dura() - 1) {
+        } else if ((t == AGUJA || t == ESPINA || t == PINCHO) && tickCount == dura() - 1) {
             Combate.sonido(l, position(), "end_update:cristal.rompe", 0.9F, 0.9F + random.nextFloat() * 0.3F);
         } else if (t == COLUMNA && tickCount == (int) a()) {
             Variante v = variante();
@@ -228,7 +280,7 @@ public class Efecto extends Entity {
             Fx.shakeNear(this, 14, v == Variante.TORMENTA ? 0.7F : 0.4F, 8);
         } else if (t == COLUMNA && variante() == Variante.ESCARCHA && tickCount == dura() - 1) {
             Combate.sonido(l, position(), "end_update:cristal.rompe", 1.2F, 0.8F + random.nextFloat() * 0.2F);
-        } else if (t == FUEGO && dueno != null && tickCount > 6 && tickCount % 10 == 0) {
+        } else if ((t == FUEGO || t == GRIETA) && dueno != null && tickCount > (t == GRIETA ? 20 : 6) && tickCount % 10 == 0) {
             for (Player p : l.players()) {
                 double dx = p.getX() - getX(), dz = p.getZ() - getZ();
                 if (Combate.blanco(dueno, p) && dx * dx + dz * dz < (a() + 0.3) * (a() + 0.3) && Math.abs(p.getY() - getY()) < 1.3) {

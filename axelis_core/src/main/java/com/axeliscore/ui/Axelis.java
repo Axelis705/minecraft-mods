@@ -171,14 +171,18 @@ public final class Axelis {
     /** Etiqueta con contorno oscuro (para lo que va encima del mundo sin panel). */
     public static int etiquetaContorno(G g, String s, int x, int y, int col, int sep, float a) {
         int b = Ui.alpha(NEGRO, 0.70F * a);
-        for (int dx = -1; dx <= 1; dx++) {
-            for (int dy = -1; dy <= 1; dy++) {
-                if (dx != 0 || dy != 0) {
-                    etiqueta(g, s, x + dx, y + dy, b, sep);
+        int[] fin = {0};
+        g.junto(() -> {
+            for (int dx = -1; dx <= 1; dx++) {
+                for (int dy = -1; dy <= 1; dy++) {
+                    if (dx != 0 || dy != 0) {
+                        etiqueta(g, s, x + dx, y + dy, b, sep);
+                    }
                 }
             }
-        }
-        return etiqueta(g, s, x, y, Ui.alpha(col, a), sep);
+            fin[0] = etiqueta(g, s, x, y, Ui.alpha(col, a), sep);
+        });
+        return fin[0];
     }
 
     public static int anchoEtiqueta(String s, int sep) {
@@ -201,14 +205,16 @@ public final class Axelis {
     public static void contorno(G g, Component c, int x, int y, int col, float a) {
         Font f = Ui.font();
         int b = Ui.alpha(NEGRO, 0.70F * a);
-        for (int dx = -1; dx <= 1; dx++) {
-            for (int dy = -1; dy <= 1; dy++) {
-                if (dx != 0 || dy != 0) {
-                    g.drawString(f, c, x + dx, y + dy, b, false);
+        g.junto(() -> {
+            for (int dx = -1; dx <= 1; dx++) {
+                for (int dy = -1; dy <= 1; dy++) {
+                    if (dx != 0 || dy != 0) {
+                        g.drawString(f, c, x + dx, y + dy, b, false);
+                    }
                 }
             }
-        }
-        g.drawString(f, c, x, y, Ui.alpha(col, a), false);
+            g.drawString(f, c, x, y, Ui.alpha(col, a), false);
+        });
     }
 
     // ------------------------------------------------------------------------------------------------ piezas

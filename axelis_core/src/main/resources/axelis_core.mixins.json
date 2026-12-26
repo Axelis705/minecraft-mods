@@ -8,7 +8,9 @@
     "AcabadoMixin",
     "BloquesMixin",
     "CriaturasMixin",
-    "HojasMixin"
+    "HojasMixin",
+    "ProgramasMixin",
+    "UniformesMixin"
   ],
   "injectors": {
     "defaultRequire": 0

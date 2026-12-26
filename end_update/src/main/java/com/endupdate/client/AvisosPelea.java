@@ -53,7 +53,8 @@ public final class AvisosPelea {
             }
         }
         if (e == null) {
-            return;
+            // todavía va volando hacia el centro: se mira desde donde va a quedar la estrella
+            e = new Vec3(0.5, mc.level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, 12, 0) + 6.5, 0.5);
         }
         boolean seVe = false;
         for (double h : new double[] {0.9, 1.45}) {

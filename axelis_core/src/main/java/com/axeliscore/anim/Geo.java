@@ -142,6 +142,8 @@ public final class Geo {
          */
         public int bendBone = -1;
         public float bendY;
+        /** Las 24 esquinas ya calculadas (x, y, z, u, v y la normal de cada una), para no hacer la misma cuenta en cada cuadro. La arma quien lo dibuja. */
+        public float[] hecho;
 
         public Cube(float x0, float y0, float z0, float sx, float sy, float sz, float inflate, float u, float v, boolean mirror, float crx,
                 float cry, float crz, float cpx, float cpy, float cpz, float[][] faces) {

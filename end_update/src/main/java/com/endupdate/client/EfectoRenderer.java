@@ -45,7 +45,7 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
         s.cam = Draw.camPos().subtract(yo);
         Vec3 h = e.hasta();
         s.hasta = (e.hastaAntes == null ? h : e.hastaAntes.lerp(h, 0.55 * pt)).subtract(yo);
-        if (s.tipo == Efecto.RAYO || s.tipo == Efecto.LLAMA) {
+        if (s.tipo == Efecto.RAYO && s.b == 0 || s.tipo == Efecto.LLAMA) {
             // sale de su boca de verdad, donde la tenga la animación en este cuadro
             var g = BarraDragon.actual(net.minecraft.client.Minecraft.getInstance());
             Vec3 b = g == null ? null : g.bocaCliente(pt);
@@ -78,6 +78,8 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
         switch (s.tipo) {
             case Efecto.AGUJA -> aguja(s, ps, d);
             case Efecto.ESPINA -> espina(s, ps, d);
+            case Efecto.PINCHO -> pincho(s, ps, d);
+            case Efecto.GRIETA -> grieta(s, ps, d);
             case Efecto.RAYO -> rayo(s, ps, d);
             case Efecto.LLAMA -> llama(s, ps, d);
             case Efecto.FUEGO -> fuego(s, ps, d);
@@ -95,7 +97,7 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
     private static void cristal(PoseStack ps, Draw d, Vec3 pie, Vec3 eje, double alto, double r, int color, float brilla, float giro) {
         Vec3 u = eje.normalize(), x = Math.abs(u.y) > 0.95 ? new Vec3(1, 0, 0) : new Vec3(0, 1, 0).cross(u).normalize(), z = u.cross(x).normalize();
         double[] hs = {0, 0.30, 0.74, 1}, rs = {0.62, 1, 0.80, 0};
-        for (int capa = 0; capa < 2; capa++) {
+        for (int capa = 0; capa < (brilla < 0.04F ? 1 : 2); capa++) {
             Pincel p = new Pincel(capa == 0 ? d.cutout(CRISTAL) : d.luz(CRISTAL), ps.last(), capa == 1);
             for (int i = 0; i < 6; i++) {
                 double g0 = giro + i * Math.PI / 3, g1 = g0 + Math.PI / 3;
@@ -112,21 +114,35 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
     }
 
     private static void aguja(Snap s, PoseStack ps, Draw d) {
-        float cae = s.a, k = s.edad / cae;
-        Vec3 dir = new Vec3((azar(s.id, 1) - 0.5) * 0.5, 1, (azar(s.id, 2) - 0.5) * 0.5).normalize();
+        float cae = s.a, sale = cae - Efecto.VUELO;
+        // de dónde viene: el ala que lo lanzó
+        Vec3 o = s.hasta.length() < 2 || s.hasta.length() > 220 ? new Vec3(4, 46, 3) : s.hasta, dir = o.normalize();
         double alto = s.b, r = 0.30 + alto * 0.052;
-        if (k < 1) {
-            // cae desde muy arriba, cada vez más rápido, con una estela
-            double y = 46 * (1 - Math.pow(Math.max(0, (k - 0.35F) / 0.65F), 1.7));
-            if (k < 0.35F) {
+        if (s.edad < cae) {
+            if (s.edad < sale) {
+                // le crece en el ala, ya apuntando a donde va, y tiembla antes de salir
+                float k = Mth.clamp(s.edad / Math.max(1, sale), 0, 1), crece = suave(0, 0.75F, k);
+                Vec3 tiembla = new Vec3(Math.sin(s.edad * 2.7), Math.sin(s.edad * 3.3 + 1), Math.sin(s.edad * 2.1 + 2)).scale(0.12 * k * k);
+                cristal(ps, d, o.add(dir.scale(alto * 0.5)).add(tiembla), dir.scale(-1), alto * crece, r * crece, s.v.claro, 0.35F + 0.75F * k, s.edad * 0.15F);
+                new Pincel(d.luz(BRILLO), ps.last(), true).color(s.v.fuerte, 0.35F + 0.65F * k).frente(o, 1.4 + 3.4 * k, s.edad * 0.2F, s.cam, 0, 0, 1, 1);
                 return;
             }
-            Vec3 punta = dir.scale(y);
-            cristal(ps, d, punta.add(dir.scale(alto)), dir.scale(-1), alto, r, s.v.claro, 0.55F, s.edad * 0.4F);
-            Pincel p = new Pincel(d.luz(RAYO), ps.last(), true).color(s.v.fuerte, 0.55F);
-            p.tira(punta.add(dir.scale(alto)), punta.add(dir.scale(alto + 11)), 0.9, 0.1, s.cam, 0, 1);
+            // sale disparado: gira sobre sí mismo y deja una estela
+            float k = Mth.clamp((s.edad - sale) / Efecto.VUELO, 0, 1);
+            double va = Math.pow(k, 1.25);
+            Vec3 punta = o.scale(1 - va), cola = punta.add(dir.scale(alto));
+            cristal(ps, d, cola, dir.scale(-1), alto, r, s.v.claro, 0.75F, s.edad * 0.7F);
+            double estela = Math.min(16, o.length() * va);
+            Pincel p = new Pincel(d.luz(RAYO), ps.last(), true);
+            p.color(s.v.fuerte, 0.85F).tira(cola, cola.add(dir.scale(estela)), 1.5, 0.15, s.cam, 0, 1);
+            p.color(0xFFFFFF, 0.7F).tira(cola, cola.add(dir.scale(estela * 0.6)), 0.5, 0.05, s.cam, 0, 1);
+            if (k < 0.25F) {
+                new Pincel(d.luz(BRILLO), ps.last(), true).color(s.v.claro, 1 - k * 4).frente(o, 4 + 14 * k, 0, s.cam, 0, 0, 1, 1);
+            }
             return;
         }
+        // clavado: queda inclinado como llegó, pero nunca tan acostado que no se vea
+        dir = new Vec3(dir.x, Math.max(dir.y, 0.62), dir.z).normalize();
         float queda = s.dura - s.edad, encoge = suave(0, 5, queda), hunde = 0.35F + 0.25F * azar(s.id, 5);
         float tiembla = s.edad - cae < 5 ? (float) Math.sin(s.edad * 5) * 0.05F * (5 - s.edad + cae) / 5F : 0;
         Vec3 e = new Vec3(dir.x + tiembla, dir.y, dir.z).normalize();
@@ -152,6 +168,52 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
         }
         if (t < 8) {
             golpe(s, ps, d, t, 1.8F, s.v.hielo);
+        }
+    }
+
+    /** Un cristal bajo que se queda en el piso. Son muchos a la vez: solo brilla al salir. */
+    private static void pincho(Snap s, PoseStack ps, Draw d) {
+        float t = s.edad - s.a;
+        if (t < 0) {
+            plano(new Pincel(d.luz(BRILLO), ps.last(), true).color(s.v.peligro, 0.6F * suave(0, s.a, s.edad)), 0.7 + 0.5 * s.edad / s.a, 0.06, s.edad * 0.05);
+            return;
+        }
+        float k = (1 - (float) Math.pow(1 - Math.min(1, t / 3.2F), 3)) * suave(0, 6, s.dura - s.edad), brilla = 0.8F * (1 - suave(0, 14, t));
+        for (int i = 0; i < 3; i++) {
+            double g = azar(s.id, i * 3) * Math.PI * 2, inc = i == 0 ? 0.12 : 0.5 + azar(s.id, i * 3 + 1) * 0.3, alto = s.b * (i == 0 ? 1 : 0.45 + 0.25 * azar(s.id, i * 3 + 2));
+            Vec3 eje = new Vec3(Math.cos(g) * inc, 1, Math.sin(g) * inc).normalize();
+            cristal(ps, d, eje.scale(-0.35), eje, (alto + 0.35) * k, (0.20 + alto * 0.09) * (0.5 + 0.5 * k), i == 1 ? s.v.hielo : s.v.claro, brilla, (float) g);
+        }
+        plano(new Pincel(d.luz(BRILLO), ps.last(), true).color(s.v.peligro, 0.22F * k), 1.15, 0.05, s.id);
+    }
+
+    /** El piso abierto: rajas que arden desde el centro y llamas bajas, sin parar. */
+    private static void grieta(Snap s, PoseStack ps, Draw d) {
+        float k = suave(0, 18, s.edad) * suave(0, 14, s.dura - s.edad), late = 0.82F + 0.18F * (float) Math.sin(s.edad * 0.22F + s.id);
+        double r = s.a;
+        plano(new Pincel(d.luz(BRILLO), ps.last(), true).color(s.v.fuerte, 0.5F * k * late), r * 1.35, 0.045, s.id);
+        Pincel p = new Pincel(d.luz(RAYO), ps.last(), true);
+        for (int i = 0; i < 7; i++) {
+            double g = i * 0.898 + azar(s.id, i) * 0.6, x = 0, z = 0, ancho = 0.42;
+            for (int j = 0; j < 3; j++) {
+                g += (azar(s.id, i * 5 + j + 30) - 0.5) * 1.3;
+                double l = r * (0.28 + 0.16 * azar(s.id, i * 5 + j + 60)) * k, X = x + Math.cos(g) * l, Z = z + Math.sin(g) * l, w = ancho * 0.62;
+                Vec3 n = new Vec3(-Math.sin(g), 0, Math.cos(g));
+                p.color(j == 0 ? s.v.claro : s.v.fuerte, (1.0F - 0.22F * j) * late);
+                p.cuadro(new Vec3(x, 0.055, z).subtract(n.scale(ancho / 2)), new Vec3(x, 0.055, z).add(n.scale(ancho / 2)), new Vec3(X, 0.055, Z).add(n.scale(w / 2)),
+                        new Vec3(X, 0.055, Z).subtract(n.scale(w / 2)), 0, 0, 1, 1);
+                x = X;
+                z = Z;
+                ancho = w;
+            }
+        }
+        Pincel q = new Pincel(d.luz(LLAMA), ps.last(), true);
+        for (int i = 0; i < 8; i++) {
+            double g = i * 2.4 + azar(s.id, i), lejos = r * 0.8 * Math.sqrt((i + 0.4) / 8);
+            int f = (int) (s.edad * 0.45F + azar(s.id, i + 20) * 4) & 3;
+            float alto = (0.55F + 0.55F * azar(s.id, i + 40)) * k;
+            q.color(fuego(s.v, i % 3 == 0 ? 0 : i % 3 == 1 ? 0.3F : 0.55F), 0.85F);
+            q.parado(new Vec3(Math.cos(g) * lejos, 0.02, Math.sin(g) * lejos), 0.75 * (0.6 + 0.4 * k), alto * 1.25, s.cam, 0, f / 4F, 1, (f + 1) / 4F);
         }
     }
 
@@ -442,7 +504,44 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
         plano(g, 9 + 12 * k, -6.2, s.edad * 0.02);
     }
 
+    /**
+     * La onda de la Supernova: una pared de luz que barre la isla con miles de estelas saliendo del centro. Quien está detrás de una torre
+     * la ve pasar por los dos lados.
+     */
+    private static void barrido(Snap s, PoseStack ps, Draw d) {
+        float k = Mth.clamp(s.edad / s.dura, 0, 1), queda = 1 - suave(0.55F, 1, k);
+        double r = Efecto.frente(s.a, s.edad, s.dura);
+        // la bola blanca del centro
+        esfera(new Pincel(d.luz(BRILLO), ps.last(), true).color(0xFFFFFF, 1.2F * Math.max(0, 1 - k * 2.4F)), 5 + 16 * Math.min(1, k * 4), 0, 0.02F, s.edad);
+        esfera(new Pincel(d.luz(ONDA), ps.last(), true).color(s.v.fuerte, 0.45F * queda), r * 0.96, s.edad * 0.02F, 0.03F, s.edad);
+        // la pared
+        Pincel p = new Pincel(d.luz(ONDA), ps.last(), true);
+        int n = 80;
+        for (int capa = 0; capa < 3; capa++) {
+            double R = r * (1 - capa * 0.045), alto = (18 - capa * 4) * (1 - 0.35 * k);
+            p.color(capa == 0 ? 0xFFFFFF : capa == 1 ? s.v.claro : s.v.fuerte, (1.0F - 0.2F * capa) * queda);
+            for (int i = 0; i < n; i++) {
+                double g0 = i * Math.PI * 2 / n, g1 = (i + 1) * Math.PI * 2 / n;
+                Vec3 a = new Vec3(Math.cos(g0) * R, -7, Math.sin(g0) * R), b = new Vec3(Math.cos(g1) * R, -7, Math.sin(g1) * R), h = new Vec3(0, alto, 0);
+                p.cuadro(a.add(h), b.add(h), b, a, (i % 4) / 4F, 0, (i % 4) / 4F + 0.25F, 1);
+            }
+        }
+        // las estelas: van detrás de la pared y se quedan un momento más
+        Pincel q = new Pincel(d.luz(RAYO), ps.last(), true);
+        for (int i = 0; i < 130; i++) {
+            double g = i * 2.39996 + azar(s.id, i) * 0.2, y = -5.6 + Math.pow(azar(s.id, i + 200), 1.8) * 17, largo = 18 + 30 * azar(s.id, i + 400), punta = r * (0.86 + 0.14 * azar(s.id, i + 600));
+            Vec3 u = new Vec3(Math.cos(g), 0, Math.sin(g));
+            double ancho = 0.35 + 1.5 * azar(s.id, i + 800);
+            q.color(i % 4 == 0 ? 0xFFFFFF : i % 4 == 1 ? s.v.hielo : i % 4 == 2 ? s.v.claro : s.v.fuerte, 0.95F * queda);
+            q.tira(u.scale(Math.max(2, punta - largo)).add(0, y * 0.75, 0), u.scale(Math.max(2.5, punta)).add(0, y, 0), ancho * 0.2, ancho, s.cam, 0, 1);
+        }
+    }
+
     private static void estallido(Snap s, PoseStack ps, Draw d) {
+        if (s.a > 50) {
+            barrido(s, ps, d);
+            return;
+        }
         float k = Mth.clamp(s.edad / s.dura, 0, 1), sale = 1 - (float) Math.pow(1 - k, 2.6), fuerza = (1 - k) * (1 - k);
         double r = s.a * sale;
         // desde adentro (el que lo hizo) se ve la onda irse, no una pantalla blanca

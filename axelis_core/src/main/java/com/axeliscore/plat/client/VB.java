@@ -28,10 +28,23 @@ public final class VB {
     public VB v(PoseStack.Pose p, float x, float y, float z, int r, int g, int b, int a, float u, float w, int overlay, int light, float nx, float ny,
             float nz) {
         if (vc != null) {
+            // el vértice completo de una vez: Minecraft tiene un camino mucho más rápido para eso que dato por dato
+            Matrix4f m = p.pose();
+            Matrix3f q = p.normal();
+            float X = m.m00() * x + m.m10() * y + m.m20() * z + m.m30(), Y = m.m01() * x + m.m11() * y + m.m21() * z + m.m31(), Z = m.m02() * x + m.m12() * y + m.m22() * z + m.m32();
+            float A = q.m00() * nx + q.m10() * ny + q.m20() * nz, B = q.m01() * nx + q.m11() * ny + q.m21() * nz, C = q.m02() * nx + q.m12() * ny + q.m22() * nz;
             //#if MC >= 1.21
-            //$$ vc.addVertex(p.pose(), x, y, z).setColor(r, g, b, a).setUv(u, w).setOverlay(overlay).setLight(light).setNormal(p, nx, ny, nz);
+            //$$ // (como PoseStack.Pose.transformNormal: si la pose está escalada, la normal se vuelve a poner a su largo)
+            //$$ float l = A * A + B * B + C * C;
+            //$$ if (l > 1.0E-8F && Math.abs(l - 1) > 1.0E-4F) {
+            //$$     l = 1F / (float) Math.sqrt(l);
+            //$$     A *= l;
+            //$$     B *= l;
+            //$$     C *= l;
+            //$$ }
+            //$$ vc.addVertex(X, Y, Z, (a & 255) << 24 | (r & 255) << 16 | (g & 255) << 8 | b & 255, u, w, overlay, light, A, B, C);
             //#else
-            vc.vertex(p.pose(), x, y, z).color(r, g, b, a).uv(u, w).overlayCoords(overlay).uv2(light).normal(p.normal(), nx, ny, nz).endVertex();
+            vc.vertex(X, Y, Z, r / 255F, g / 255F, b / 255F, a / 255F, u, w, overlay, light, A, B, C);
             //#endif
             return this;
         }

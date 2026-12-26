@@ -179,8 +179,24 @@ public final class GeoRenderer {
                 ga = g * ((tb >> 8) & 255) / 255;
                 ba = bl * (tb & 255) / 255;
             }
+            float mu = pose.du[b] / geo.texW, mv = pose.dv[b] / geo.texH;
+            PoseStack.Pose p = f.poses[b];
             for (Geo.Cube c : bone.cubes) {
-                cube(geo, bone, c, f, b, vb, light, overlay, ra, ga, ba, aa, pose.du[b], pose.dv[b]);
+                if (c.bendBone >= 0) {
+                    cube(geo, bone, c, f, b, vb, light, overlay, ra, ga, ba, aa, pose.du[b], pose.dv[b]);
+                    continue;
+                }
+                float[] h = c.hecho;
+                if (h == null) {
+                    armando = new float[24 * 8];
+                    armados = 0;
+                    cube(geo, bone, c, f, b, vb, 0, 0, 0, 0, 0, 0, 0, 0);
+                    h = c.hecho = java.util.Arrays.copyOf(armando, armados);
+                    armando = null;
+                }
+                for (int i = 0; i < h.length; i += 8) {
+                    vb.v(p, h[i], h[i + 1], h[i + 2], ra, ga, ba, aa, h[i + 3] + mu, h[i + 4] + mv, overlay, light, h[i + 5], h[i + 6], h[i + 7]);
+                }
             }
         }
     }
@@ -300,6 +316,9 @@ public final class GeoRenderer {
     }
 
     private static final Vector3f TMP = new Vector3f();
+    /** Mientras se arma un cubo por primera vez: aquí caen sus esquinas en vez de dibujarse. */
+    private static float[] armando;
+    private static int armados;
 
     /** Un vértice: posición del modelo (píxeles) relativa al punto de giro del hueso {@code rel}. */
     private static void put(VB vb, PoseStack.Pose p, Geo.Bone rel, Geo.Cube c, float[] mp, float u, float w, float nx, float ny, float nz,
@@ -316,6 +335,20 @@ public final class GeoRenderer {
             nx = nn.x;
             ny = nn.y;
             nz = nn.z;
+        }
+        if (armando != null) {
+            float[] h = armando;
+            int o = armados;
+            h[o] = (x - rel.px) / 16F;
+            h[o + 1] = (y - rel.py) / 16F;
+            h[o + 2] = (z - rel.pz) / 16F;
+            h[o + 3] = u;
+            h[o + 4] = w;
+            h[o + 5] = nx;
+            h[o + 6] = ny;
+            h[o + 7] = nz;
+            armados = o + 8;
+            return;
         }
         vb.v(p, (x - rel.px) / 16F, (y - rel.py) / 16F, (z - rel.pz) / 16F, r, g, bl, a, u, w, ov, light, nx, ny, nz);
     }

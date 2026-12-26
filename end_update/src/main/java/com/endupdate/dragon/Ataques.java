@@ -219,7 +219,8 @@ final class Ataques {
             for (int i = 0; i < cuantas; i++) {
                 double a = g.getRandom().nextDouble() * Math.PI * 2, r = i == 0 ? 0 : 2.5 + g.getRandom().nextDouble() * 8;
                 Vec3 q = Combate.alSuelo(l, p.position().add(Math.cos(a) * r, 2, Math.sin(a) * r));
-                int ticks = 28 + i * 4;
+                // se le forman en las alas, uno tras otro, y salen volando hacia ahí
+                int ticks = 40 - g.fase() * 3 + i * 5;
                 Efecto.aguja(g, q, ticks, 5F + g.getRandom().nextFloat() * 2.5F);
                 Aviso.circulo(l, q, 2.4F, ticks).encendido().color(marca(g)).dano(g, g.dano(8)).empuje(0.6, 0.3).sonido("", 0, 1).particulas("").lanzar();
             }

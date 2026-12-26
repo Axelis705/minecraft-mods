@@ -86,6 +86,15 @@ public final class G {
         //#endif
     }
 
+    /** Lo que se escriba ahí dentro se manda junto a la pantalla, en un solo viaje: un texto con contorno son nueve textos encimados. */
+    public void junto(Runnable r) {
+        //#if MC >= 1.21.2
+        //$$ r.run();
+        //#else
+        raw.drawManaged(r);
+        //#endif
+    }
+
     public void drawCenteredString(Font f, String s, int x, int y, int color) {
         drawString(f, s, x - f.width(s) / 2, y, color, true);
     }

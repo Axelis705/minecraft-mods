@@ -86,7 +86,7 @@ public class Guardian extends Jefe {
     /** La entrada: hasta cuándo sube del Vacío, hasta cuándo vuela al centro, y todo. */
     public static final int T_SUBE = 56, T_CENTRO = 112, T_ENTRA = 190;
     /** Cuánto se carga la Supernova. */
-    public static final int[] T_NOVA = {160, 160, 160, 130};
+    public static final int[] T_NOVA = {240, 240, 240, 210};
     /** Las vueltas que hay que darle a la torre, qué tan rápido se desenreda él (radianes por tick) y cada cuánto da un tirón. */
     /** Por fase: cuántas vueltas pide, cuánto se desenreda él (radianes por tick; corriendo se dan unos 0.030) y cuánto aguanta la cadena. */
     static final double[] VUELTAS = {1.2, 1.4, 1.6, 1.6}, DESENREDA = {0.005, 0.007, 0.0085, 0.0085};
@@ -102,7 +102,14 @@ public class Guardian extends Jefe {
     /** Con más jugadores aguanta más: su vida no puede pasar de 1024, así que cada golpe le hace menos. */
     static final float POR_JUGADOR = 0.65F;
     /** Lo que hace en el aire en cada fase, en orden: a = agujas, p = picada, r = rayo. */
-    static final String[] PLANES = {"ap", "arp", "rap", "ppa"};
+    static final String[] PLANES = {"ap", "arp", "rapa", "prapr"};
+    /** Cuántos rayos echa en cada fase: uno por jugador; si hay menos jugadores que rayos, los que sobran van a los mismos. */
+    static final int[] RAYOS = {1, 1, 2, 3};
+    /** Qué tan rápido vuela y ataca desde el aire en cada fase, y cuánto descansa entre un ataque y otro. */
+    static final double[] PRISA_AIRE = {0.94, 1.08, 1.24, 1.42};
+    static final int[] DESCANSA = {60, 46, 35, 27};
+    /** Lo que deja en el piso: cuántas grietas ardiendo aguanta la isla a la vez, y cada cuánto brotan pinchos. */
+    static final int[] GRIETAS = {3, 5, 7, 9}, CADA_PINCHOS = {0, 260, 200, 150};
 
     private final Parte[] partes;
     private final Parte cabeza, cuello, pecho, cadera, cola1, cola2, alaI, alaD;
@@ -137,9 +144,22 @@ public class Guardian extends Jefe {
     // ---- los ataques del aire
     private boolean agotado, novaPendiente;
     private int vuelos;
-    private Vec3 picaA, picaB, rayoFin;
+    private Vec3 picaA, picaB;
+    private final List<Rayo> rayos = new ArrayList<>();
+    // ---- lo que deja en el piso
+    private final List<Efecto> grietas = new ArrayList<>(), pinchos = new ArrayList<>();
+    private int faltaPinchos = 200;
     private Efecto efecto;
     private final java.util.Set<java.util.UUID> tocados = new java.util.HashSet<>();
+
+    /** Uno de sus rayos: a quién persigue, por dónde va y de dónde sale (0 la boca, 1 y 2 las alas). */
+    private static final class Rayo {
+        ServerPlayer presa;
+        Vec3 fin;
+        Efecto luz;
+        double prisa;
+        int sale;
+    }
 
     /** Una torre que se está cayendo. */
     private static final class Derrumbe {
@@ -216,7 +236,7 @@ public class Guardian extends Jefe {
 
     private static List<Fase> crearFases(Variante v) {
         List<Fase> l = List.of(
-                new Fase(1F).color(BossEvent.BossBarColor.PURPLE).nombre(t("fase1")).musica("end_update:musica.dragon_1")
+                new Fase(1F).color(BossEvent.BossBarColor.PURPLE).nombre(t("fase1")).musica("end_update:musica.dragon_1").dano(0.9F)
                         .ataque(Ataques.ZARPAZO).ataque(Ataques.MORDIDA).ataque(Ataques.COLETAZO).ataque(Ataques.ALETAZO).ataque(Ataques.LLAMARADA),
                 new Fase(0.75F).color(BossEvent.BossBarColor.PINK).nombre(t("fase2")).musica("end_update:musica.dragon_1")
                         .titulo(t("fase2"), 0xE08CFF).subtitulo(t("fase2.pista")).entrada("rugido", 56).sonidoEntrada("end_update:dragon.rugido").dano(1.1F).rapidez(1.15F)
@@ -322,6 +342,8 @@ public class Guardian extends Jefe {
             super.cambiarFase(Math.min(n, fase() + 1));
             va = 0;
             perdido = 0;
+            grietas.forEach(Efecto::apagar);        // cada fase empieza con el piso limpio
+            grietas.clear();
         }
     }
 
@@ -382,6 +404,10 @@ public class Guardian extends Jefe {
     }
 
     private int f(int[] t) {
+        return t[Math.min(t.length - 1, fase())];
+    }
+
+    private double f(double[] t) {
         return t[Math.min(t.length - 1, fase())];
     }
 
@@ -462,6 +488,16 @@ public class Guardian extends Jefe {
         }
     }
 
+    /** (Pruebas) Un golpe suyo de ese tamaño a ese jugador. */
+    public void probarGolpe(Player p, float base) {
+        pegar(p, base);
+    }
+
+    /** (Pruebas) Una grieta ahí. */
+    public void probarGrieta(double x, double z) {
+        grieta(piso(x, z));
+    }
+
     /** Les dice a los clientes qué torres le quedan en pie (para marcarle el camino a quien lleva la cadena y dónde cubrirse de la Supernova). */
     private void avisarTorres() {
         StringBuilder b = new StringBuilder();
@@ -525,6 +561,15 @@ public class Guardian extends Jefe {
                 soltarCadena();
                 avisarTorres();
                 playSonido("end_update:dragon.grunido", 6F, 0.7F);
+                // se avisa desde que sale hacia el centro, no hasta que llega: hay que alcanzar a leer y a correr
+                entityData.set(CUENTA, f(T_NOVA));
+                pinchos.forEach(Efecto::apagar);
+                pinchos.clear();
+                for (Player p : level().players()) {
+                    if (Math.hypot(p.getX(), p.getZ()) < 200) {
+                        Plat.msg(p, t("cubrete"), true);
+                    }
+                }
             }
             case DERRIBADO, AGOTADO -> {
                 soltarCadena();
@@ -615,12 +660,12 @@ public class Guardian extends Jefe {
                     }
                     entityData.set(LISTO, true);
                 }
-                angulo += sentido * 1.0 / RADIO_VUELO;
+                angulo += sentido * f(PRISA_AIRE) / RADIO_VUELO;
                 aire(new Vec3(Math.cos(angulo) * RADIO_VUELO, 92 + Math.sin(tickCount * 0.02) * 5, Math.sin(angulo) * RADIO_VUELO), 1.0, 0.07);
                 if (va % 27 == 3) {
                     playSonido("end_update:dragon.aleteo", 5F, 0.8F);
                 }
-                if (va < 46 || presa() == null) {
+                if (va < f(DESCANSA) || presa() == null) {
                     break;
                 }
                 String plan = PLANES[Math.min(PLANES.length - 1, fase())];
@@ -631,7 +676,7 @@ public class Guardian extends Jefe {
                         default -> {
                             playSonido("end_update:dragon.grunido", 7F, 1.2F);
                             Ataques.agujas(this, l, 4 + fase() * 2);
-                            va = -46;
+                            va = -20;
                         }
                     }
                     break;
@@ -723,6 +768,7 @@ public class Guardian extends Jefe {
         } else {
             soltarCadena();
         }
+        peligros(l, m);
         if (m != NOVA && cuenta() != 0) {
             entityData.set(CUENTA, 0);
         }
@@ -963,7 +1009,7 @@ public class Guardian extends Jefe {
         float mira = Combate.giro(picaA, picaB);
         switch (etapa()) {
             case 0 -> {
-                aire(picaA, 1.45, 0.10);
+                aire(picaA, 1.45 * f(PRISA_AIRE), 0.10);
                 if (position().distanceToSqr(picaA) < 49 || va > 90) {
                     etapa(1);
                     Vec3 o = new Vec3(picaA.x, picaA.y - 20, picaA.z);
@@ -979,8 +1025,8 @@ public class Guardian extends Jefe {
                 }
             }
             default -> {
-                double k = va * 2.35 / todo, bajo = 20 - 18.2 * Math.sin(Math.PI * Math.min(1, k * 0.96 + 0.02));
-                Vec3 q = picaA.add(d.scale(va * 2.35)), suelo = piso(q.x, q.z);
+                double corre = 2.35 * (0.5 + 0.5 * f(PRISA_AIRE)), k = va * corre / todo, bajo = 20 - 18.2 * Math.sin(Math.PI * Math.min(1, k * 0.96 + 0.02));
+                Vec3 q = picaA.add(d.scale(va * corre)), suelo = piso(q.x, q.z);
                 double y = Math.max(suelo.y + 1.6, picaA.y - 20 + bajo);
                 Vec3 antes = position();
                 ir(new Vec3(q.x, Mth.lerp(0.6, getY(), y), q.z));
@@ -990,6 +1036,9 @@ public class Guardian extends Jefe {
                     l.sendParticles(net.minecraft.core.particles.ParticleTypes.CLOUD, q.x, suelo.y + 0.4, q.z, 14, 2.5, 0.2, 2.5, 0.12);
                     if (fase() >= 1 && va % 3 == 0) {
                         Efecto.fuego(this, suelo, 2.1F, 90, 3);
+                    }
+                    if (va % 12 == 6) {
+                        grieta(suelo);
                     }
                     for (Player p : l.players()) {
                         if (Combate.blanco(this, p) && !tocados.contains(p.getUUID()) && Math.hypot(p.getX() - q.x, p.getZ() - q.z) < 4.7 && Math.abs(p.getY() - getY()) < 6) {
@@ -1028,71 +1077,207 @@ public class Guardian extends Jefe {
         }
     }
 
-    /** El rayo persigue a un jugador por el piso; las torres y las paredes lo detienen. */
+    /** Los rayos persiguen por el piso, cada uno a un jugador (si faltan jugadores, varios al mismo); las torres y las paredes los detienen. */
     private void rayo(ServerLevel l) {
-        if (presa == null || !presa.isAlive() || presa.level() != l) {
-            presa = presa();
-        }
-        if (presa == null || picaA == null) {
+        if (picaA == null || etapa() == 0 && presa() == null) {
             apagarRayo();
             empezar(VUELA);
             return;
         }
-        aire(picaA.add(0, Math.sin(tickCount * 0.3) * 0.5, 0), etapa() == 0 ? 1.3 : 0.4, 0.12);
+        aire(picaA.add(0, Math.sin(tickCount * 0.3) * 0.5, 0), etapa() == 0 ? 1.3 * f(PRISA_AIRE) : 0.4, 0.12);
         if (va % 19 == 4) {
             playSonido("end_update:dragon.aleteo", 5F, 0.8F);
         }
         if (etapa() == 0) {
             if (position().distanceToSqr(picaA) < 12 || va > 90) {
-                etapa(1);
-                double a = random.nextDouble() * Math.PI * 2;
-                rayoFin = piso(presa.getX() + Math.cos(a) * 11, presa.getZ() + Math.sin(a) * 11);
-                efecto = Efecto.rayo(this, boca(), rayoFin, AVISA_RAYO, AVISA_RAYO + 95);
-                playSonido("end_update:rayo.carga", 7F, 1F);
+                encenderRayos();
             }
             return;
         }
-        girar(Combate.giro(position(), rayoFin), 5F);
-        Vec3 q = presa.position(), d = new Vec3(q.x - rayoFin.x, 0, q.z - rayoFin.z);
-        double prisa = va < AVISA_RAYO ? 0.10 : 0.205 + 0.02 * fase(), lejos = d.length();
-        if (lejos > 0.05) {
-            Vec3 n = rayoFin.add(d.scale(Math.min(prisa, lejos) / lejos));
-            rayoFin = piso(n.x, n.z);
+        Vec3 medio = Vec3.ZERO;
+        for (Rayo r : rayos) {
+            medio = medio.add(r.fin.scale(1.0 / rayos.size()));
         }
-        Vec3 o = boca(), hacia = rayoFin.subtract(o).normalize();
-        var c = l.clip(new net.minecraft.world.level.ClipContext(o, rayoFin.add(hacia.scale(3)), net.minecraft.world.level.ClipContext.Block.COLLIDER,
-                net.minecraft.world.level.ClipContext.Fluid.NONE, this));
-        Vec3 fin = c.getLocation();
-        if (efecto != null) {
-            efecto.setPos(o.x, o.y, o.z);
-            efecto.hasta(fin);
-        }
+        girar(Combate.giro(position(), medio), 5F);
         if (va == AVISA_RAYO) {
             playSonido("end_update:rayo.dispara", 8F, 1F);
         }
-        if (va > AVISA_RAYO) {
-            if (va % 6 == 0) {
-                Ataques.alLargo(this, o, fin, 1.7, 5);
-            }
-            if (va % 2 == 0) {
-                l.sendParticles(net.minecraft.core.particles.ParticleTypes.END_ROD, fin.x, fin.y + 0.3, fin.z, 3, 0.4, 0.2, 0.4, 0.12);
-            }
-            if (va % 9 == 0) {
-                Fx.shakeNear(efecto == null ? this : efecto, 1, 0.1F, 4);
-                if (fin.distanceTo(rayoFin) < 2.5) {
-                    Efecto.fuego(this, rayoFin, 1.6F, 80, 3);
-                }
-            }
+        boolean alguno = false;
+        for (Rayo r : rayos) {
+            alguno |= seguir(l, r);
         }
-        if (va > AVISA_RAYO + 90) {
+        if (va > AVISA_RAYO && va % 9 == 0) {
+            Fx.shakeNear(this, 40, 0.1F, 4);
+        }
+        if (va > AVISA_RAYO + 90 || !alguno) {
+            if (va > AVISA_RAYO) {
+                rayos.forEach(r -> grieta(r.fin));
+            }
             apagarRayo();
             empezar(VUELA);
         }
     }
 
+    private void encenderRayos() {
+        List<ServerPlayer> quienes = presas();
+        if (quienes.isEmpty()) {
+            empezar(VUELA);
+            return;
+        }
+        etapa(1);
+        int n = f(RAYOS);
+        double giro = random.nextDouble() * Math.PI * 2;
+        for (int i = 0; i < n; i++) {
+            Rayo r = new Rayo();
+            r.presa = quienes.get(i % quienes.size());
+            r.sale = i;
+            int repite = i / quienes.size();
+            // los que van al mismo jugador empiezan de lados distintos y son más lentos: siempre queda por dónde salir
+            r.prisa = (0.205 + 0.02 * fase()) * (repite == 0 ? 1 : repite == 1 ? 0.80 : 0.66);
+            double a = giro + i * Math.PI * 2 / n, lejos = 11 + repite * 3;
+            r.fin = piso(r.presa.getX() + Math.cos(a) * lejos, r.presa.getZ() + Math.sin(a) * lejos);
+            r.luz = Efecto.rayo(this, sale(i), r.fin, AVISA_RAYO, AVISA_RAYO + 95, i);
+            rayos.add(r);
+        }
+        playSonido("end_update:rayo.carga", 7F, 1F);
+    }
+
+    /** Mueve un rayo hacia su presa y quema lo que toca. */
+    private boolean seguir(ServerLevel l, Rayo r) {
+        if (!r.presa.isAlive() || r.presa.level() != l || r.presa.isSpectator()) {
+            ServerPlayer otro = presa();
+            if (otro == null) {
+                return false;
+            }
+            r.presa = otro;
+        }
+        Vec3 q = r.presa.position(), d = new Vec3(q.x - r.fin.x, 0, q.z - r.fin.z);
+        double prisa = va < AVISA_RAYO ? 0.10 : r.prisa, lejos = d.length();
+        if (lejos > 0.05) {
+            Vec3 n = r.fin.add(d.scale(Math.min(prisa, lejos) / lejos));
+            r.fin = piso(n.x, n.z);
+        }
+        Vec3 o = sale(r.sale), hacia = r.fin.subtract(o).normalize();
+        var c = l.clip(new net.minecraft.world.level.ClipContext(o, r.fin.add(hacia.scale(3)), net.minecraft.world.level.ClipContext.Block.COLLIDER,
+                net.minecraft.world.level.ClipContext.Fluid.NONE, this));
+        Vec3 fin = c.getLocation();
+        if (r.luz != null) {
+            r.luz.setPos(o.x, o.y, o.z);
+            r.luz.hasta(fin);
+        }
+        if (va > AVISA_RAYO) {
+            if (va % 6 == r.sale * 2) {
+                Ataques.alLargo(this, o, fin, 1.7, r.sale == 0 ? 5 : 4);
+            }
+            if (va % 2 == 0) {
+                l.sendParticles(net.minecraft.core.particles.ParticleTypes.END_ROD, fin.x, fin.y + 0.3, fin.z, 3, 0.4, 0.2, 0.4, 0.12);
+            }
+            if (va % 9 == 0 && fin.distanceTo(r.fin) < 2.5) {
+                Efecto.fuego(this, r.fin, 1.6F, 80, 3);
+            }
+        }
+        return true;
+    }
+
     public static final int AVISA_RAYO = 30;
 
+    /** (Pruebas) Cuántos rayos tiene encendidos y a cuántas personas distintas siguen. */
+    public String resumenRayos() {
+        return rayos.size() + " rayos, " + rayos.stream().map(r -> r.presa).distinct().count() + " presas; " + grietas.size() + " grietas, " + pinchos.size() + " pinchos";
+    }
+
+    /** Todos los que están peleando, en desorden. */
+    private List<ServerPlayer> presas() {
+        List<ServerPlayer> l = new ArrayList<>();
+        for (Player p : level().players()) {
+            if (p instanceof ServerPlayer sp && Combate.blanco(this, sp) && Math.hypot(sp.getX(), sp.getZ()) < 90) {
+                l.add(sp);
+            }
+        }
+        java.util.Collections.shuffle(l, new java.util.Random(random.nextLong()));
+        return l;
+    }
+
+    /** De dónde sale un rayo o un cristal: su boca (0) o la mitad de cada ala (1 y 2). */
+    Vec3 sale(int cual) {
+        if (cual == 0) {
+            return boca();
+        }
+        Parte a = cual == 1 ? alaI : alaD;
+        Vec3 fuera = new Vec3(a.getX() - getX(), 0, a.getZ() - getZ());
+        return a.position().add(fuera.scale(0.55)).add(0, 1.6, 0);
+    }
+
+    // ------------------------------------------------------------------ lo que deja en el piso
+
+    /** ¿Se puede dejar algo ahí? Nunca junto a una torre (ahí se cubren), ni en el portal, ni fuera de la isla. */
+    private boolean despejado(Vec3 p, double cerca) {
+        if (Math.hypot(p.x, p.z) < 9 || alto(p.x, p.z) < 0 || Math.abs(alto(p.x, p.z) - p.y) > 3) {
+            return false;
+        }
+        for (Ver.Torre s : torres()) {
+            if (Math.hypot(p.x - s.x(), p.z - s.z()) < s.radio() + cerca) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /** El piso se queda abierto y ardiendo hasta que cambie la fase (o hasta que haya demasiadas: entonces se apaga la más vieja). */
+    void grieta(Vec3 p) {
+        if (!despejado(p, 8)) {
+            return;
+        }
+        grietas.removeIf(Entity::isRemoved);
+        for (Efecto e : grietas) {
+            if (e.position().distanceTo(p) < 6) {
+                return;
+            }
+        }
+        grietas.add(Efecto.grieta(this, p, 2.0F + random.nextFloat() * 0.9F));
+        while (grietas.size() > f(GRIETAS)) {
+            grietas.remove(0).apagar();
+        }
+    }
+
+    /** Desde la segunda fase, cada tanto brotan pinchos cerca de los jugadores y se quedan un rato: hay que fijarse dónde se pisa. */
+    private void peligros(ServerLevel l, int m) {
+        if (f(CADA_PINCHOS) == 0 || m == ENTRA || m == NOVA || m == CAE || m == DERRIBADO || m == AGOTADO || m == LEVANTA || m == FORCEJEO || entrando() || --faltaPinchos > 0) {
+            return;
+        }
+        faltaPinchos = f(CADA_PINCHOS) + random.nextInt(60);
+        brotar(l);
+    }
+
+    public void brotar(ServerLevel l) {
+        pinchos.removeIf(Entity::isRemoved);
+        List<ServerPlayer> quienes = presas();
+        for (ServerPlayer p : quienes.subList(0, Math.min(4, quienes.size()))) {
+            // una hilera curva que le corta el paso, un poco adelante de donde va
+            Vec3 v = new Vec3(p.getX() - p.xo, 0, p.getZ() - p.zo).scale(14);
+            double a = v.lengthSqr() > 0.2 ? Math.atan2(v.z, v.x) : random.nextDouble() * Math.PI * 2, lejos = 5 + random.nextDouble() * 3;
+            Vec3 c = p.position().add(v);
+            int n = 5 + fase();
+            for (int i = 0; i < n && pinchos.size() < 30; i++) {
+                double b = a + (i - (n - 1) / 2.0) * 2.1 / lejos, r = lejos + (random.nextDouble() - 0.5) * 1.4;
+                Vec3 q = Combate.alSuelo(l, c.add(Math.cos(b) * r, 2.5, Math.sin(b) * r));
+                if (!despejado(q, 6)) {
+                    continue;
+                }
+                int ticks = 28 + i * 2;
+                pinchos.add(Efecto.pincho(this, q, ticks, 1.5F + random.nextFloat() * 1.5F, 260 + random.nextInt(80)));
+                Aviso.circulo(l, q, 1.2F, ticks).encendido().color(Ataques.marca(this)).dano(this, dano(7)).empuje(0.3, 0.45).sonido("", 0, 1).particulas("").lanzar();
+            }
+        }
+    }
+
     private void apagarRayo() {
+        for (Rayo r : rayos) {
+            if (r.luz != null) {
+                r.luz.discard();
+            }
+        }
+        rayos.clear();
         if (efecto != null) {
             efecto.discard();
             efecto = null;
@@ -1105,6 +1290,9 @@ public class Guardian extends Jefe {
             return;
         }
         if (k < 22 || k > 60) {
+            if (k == 61 && efecto != null) {
+                grieta(piso(efecto.hasta().x, efecto.hasta().z));
+            }
             if (k > 60) {
                 apagarRayo();
             }
@@ -1146,13 +1334,8 @@ public class Guardian extends Jefe {
                 etapa(1);
                 entityData.set(CUENTA, f(T_NOVA));
                 efecto = Efecto.nova(this, e, f(T_NOVA), 5.2F);
-                playSonido("end_update:nova.carga", 12F, 160F / f(T_NOVA));
+                playSonido("end_update:nova.carga", 12F, Math.max(0.5F, 160F / f(T_NOVA)));
                 Fx.shakeNear(this, 160, 0.4F, f(T_NOVA));
-                for (Player p : l.players()) {
-                    if (Math.hypot(p.getX(), p.getZ()) < 200) {
-                        Plat.msg(p, t("cubrete"), true);
-                    }
-                }
             }
             return;
         }
@@ -1180,29 +1363,8 @@ public class Guardian extends Jefe {
     private void estallar(ServerLevel l, Vec3 e) {
         apagarRayo();
         entityData.set(CUENTA, 0);
-        Efecto.estallido(this, e, 95F);
+        Efecto.estallido(this, e, 95F);         // la onda va llegando a cada quien: ver alcanzar()
         Combate.sonido(l, e, "end_update:nova.estalla", 16F, 1F);
-        int muertos = 0, salvos = 0;
-        for (ServerPlayer p : List.copyOf(l.players())) {
-            if (p.distanceToSqr(e) > 130 * 130) {
-                continue;
-            }
-            Fx.shake(p, 1.2F, 50);
-            Fx.flash(p, 0xD0F4E6FF, 26);
-            if (!Combate.blanco(this, p)) {
-                continue;
-            }
-            if (Ataques.aLaVista(l, e, p, 0.9, 1.45)) {
-                muertos++;
-                Plat.sinInvulnerable(p);
-                Plat.hurt(p, Combate.fuente(l, this), 1.0E6F);
-            } else {
-                salvos++;
-                EndUpdate.logro(p, "cubierto");
-                romperPared(l, e, p);
-            }
-        }
-        EndUpdate.LOGGER.info("END_UPDATE supernova: alcanzados {}, cubiertos {}", muertos, salvos);
         // queda sin fuerzas y se cae
         agotado = true;
         desde = position();
@@ -1210,6 +1372,26 @@ public class Guardian extends Jefe {
         hasta = piso(Math.cos(a) * 14, Math.sin(a) * 14);
         pasar(CAE);
         playSonido("end_update:dragon.dolor", 6F, 0.7F);
+    }
+
+    /** La onda de la Supernova acaba de llegar a donde está este jugador: si no hay nada que lo tape, lo mata. */
+    void alcanzar(ServerLevel l, Vec3 e, ServerPlayer p) {
+        Fx.shake(p, 1.2F, 40);
+        if (!Combate.blanco(this, p)) {
+            return;
+        }
+        boolean cae = Ataques.aLaVista(l, e, p, 0.9, 1.45);
+        EndUpdate.LOGGER.info("END_UPDATE supernova: {} {}", p.getName().getString(), cae ? "alcanzado" : "cubierto");
+        if (cae) {
+            Fx.flash(p, 0xD0F4E6FF, 26);
+            Plat.sinInvulnerable(p);
+            Plat.hurt(p, Combate.fuente(l, this), 1.0E6F);
+        } else {
+            // (apenas un destello: así alcanza a ver la onda pasar a los lados de lo que lo tapa)
+            Fx.flash(p, 0x30F4E6FF, 8);
+            EndUpdate.logro(p, "cubierto");
+            romperPared(l, e, p);
+        }
     }
 
     /** La pared que salvó a alguien no aguanta otra: lo que no es obsidiana se rompe. */

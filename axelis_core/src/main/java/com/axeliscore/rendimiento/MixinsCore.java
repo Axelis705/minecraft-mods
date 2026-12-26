@@ -18,6 +18,13 @@ public final class MixinsCore implements IMixinConfigPlugin {
         if (mixin.endsWith(".CriaturasMixin") || mixin.endsWith(".BloquesMixin")) {
             return !hay("entityculling");
         }
+        if (mixin.endsWith(".UniformesMixin") || mixin.endsWith(".ProgramasMixin")) {
+            //#if MC >= 1.21.2
+            //$$ return false;
+            //#else
+            return !hay("immediatelyfast");
+            //#endif
+        }
         if (mixin.endsWith(".HojasMixin") || mixin.endsWith(".HojasEmbeddiumMixin")) {
             //#if MC >= 1.21.2
             //$$ return false;
