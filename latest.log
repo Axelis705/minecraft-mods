@@ -1,0 +1,432 @@
+[26Dec2026 02:23:35.560] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--gameDir, ., --launchTarget, forge_userdev_client, --version, MOD_DEV, --assetIndex, 34, --assetsDir, /home/runner/.minecraft/assets, --mixin.config, axelis_core.mixins.json, --quickPlaySingleplayer, prueba, --width, 1280, --height, 720]
+[26Dec2026 02:23:35.562] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 25.0.5.1+2-LTS
+[26Dec2026 02:23:35.562] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher 10.2.6 starting: java version 25.0.5.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1021-aws
+[26Dec2026 02:23:35.625] [main/WARN] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Configuration file /home/runner/work/minecraft-mods/minecraft-mods/gen/axelis_core-26.3/run/config/fml.toml is not correct. Correcting
+[26Dec2026 02:23:35.626] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowHeight] was corrected from null to 480
+[26Dec2026 02:23:35.626] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [versionCheck] was corrected from null to true
+[26Dec2026 02:23:35.626] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowFBScale] was corrected from null to 1
+[26Dec2026 02:23:35.626] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowProvider] was corrected from null to fmlearlywindow
+[26Dec2026 02:23:35.626] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowWidth] was corrected from null to 854
+[26Dec2026 02:23:35.626] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowMaximized] was corrected from null to false
+[26Dec2026 02:23:35.626] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [defaultConfigPath] was corrected from null to defaultconfigs
+[26Dec2026 02:23:35.626] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [disableOptimizedDFU] was corrected from null to true
+[26Dec2026 02:23:35.627] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[26Dec2026 02:23:35.627] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowLogHelpMessage] was corrected from null to true
+[26Dec2026 02:23:35.627] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [maxThreads] was corrected from null to -1
+[26Dec2026 02:23:35.628] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[26Dec2026 02:23:35.628] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[26Dec2026 02:23:35.638] [main/INFO] [net.minecraftforge.fml.loading.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because splash screen is disabled
+[26Dec2026 02:23:35.706] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=jar:file:///home/runner/.gradle/caches/modules-2/files-2.1/org.spongepowered/mixin/0.8.7/8ab114ac385e6dbdad5efafe28aba4df8120915f/mixin-0.8.7.jar!/ Service=ModLauncher Env=CLIENT
+[26Dec2026 02:23:36.436] [main/INFO] [net.minecraftforge.fml.loading.moddiscovery.JarInJarDependencyLocator/JAR-JAR]: JarJar Candidated for com.github.LlamaLad7:MixinExtras
+[26Dec2026 02:23:36.437] [main/INFO] [net.minecraftforge.fml.loading.moddiscovery.JarInJarDependencyLocator/JAR-JAR]: 	*mixinextras-forge-0.5.4.jar!/META-INF/jars/MixinExtras-0.5.4.jar
+[26Dec2026 02:23:36.437] [main/INFO] [net.minecraftforge.fml.loading.moddiscovery.JarInJarDependencyLocator/JAR-JAR]: JarJar Candidated for io.github.llamalad7:mixinextras-forge
+[26Dec2026 02:23:36.437] [main/INFO] [net.minecraftforge.fml.loading.moddiscovery.JarInJarDependencyLocator/JAR-JAR]: 	*mixinextras-forge-0.5.4.jar
+[26Dec2026 02:23:36.437] [main/INFO] [net.minecraftforge.fml.loading.moddiscovery.JarInJarDependencyLocator/JAR-JAR]: Found 2 dependencies adding them to mods collection
+[26Dec2026 02:23:36.582] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[26Dec2026 02:23:36.586] [main/INFO] [cpw.mods.modlauncher.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forge_userdev_client' with arguments [--version, MOD_DEV, --gameDir, ., --assetsDir, /home/runner/.minecraft/assets, --assetIndex, 34, --quickPlaySingleplayer, prueba, --width, 1280, --height, 720]
+[26Dec2026 02:23:38.170] [Datafixer Bootstrap #0/INFO] [com.mojang.datafixers.DataFixerBuilder/]: 307 Datafixer optimizations took 418 milliseconds
+[26Dec2026 02:23:41.029] [Render thread/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.4).
+[26Dec2026 02:23:41.174] [Render thread/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/home/runner/work/minecraft-mods/minecraft-mods/gen/axelis_core-26.3/.gradle/mavenizer/repo/net/minecraftforge/forge/26.3-66.1.5/forge-26.3-66.1.5.jar%230!/assets/.mcassetsroot' uses unexpected schema
+[26Dec2026 02:23:41.175] [Render thread/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/home/runner/work/minecraft-mods/minecraft-mods/gen/axelis_core-26.3/.gradle/mavenizer/repo/net/minecraftforge/forge/26.3-66.1.5/forge-26.3-66.1.5.jar%230!/data/.mcassetsroot' uses unexpected schema
+[26Dec2026 02:23:41.201] [Render thread/INFO] [com.mojang.authlib.services.MinecraftServicesDiscoveryService/]: Environment: Environment[discoveryUrl=https://discovery.minecraftservices.com/minecraft/client, name=PROD]
+[26Dec2026 02:23:41.221] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Setting user: Dev
+[26Dec2026 02:23:41.346] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Backend library: LWJGL version 3.4.3+4
+[26Dec2026 02:23:41.403] [Render thread/INFO] [com.mojang.blaze3d.platform.SdlDebug/]: SDL [SYSTEM]: App name: Minecraft
+[26Dec2026 02:23:41.403] [Render thread/INFO] [com.mojang.blaze3d.platform.SdlDebug/]: SDL [SYSTEM]: App version: 26.3
+[26Dec2026 02:23:41.403] [Render thread/INFO] [com.mojang.blaze3d.platform.SdlDebug/]: SDL [SYSTEM]: App ID: com.mojang.minecraft
+[26Dec2026 02:23:41.403] [Render thread/INFO] [com.mojang.blaze3d.platform.SdlDebug/]: SDL [SYSTEM]: SDL revision: SDL-3.4.14--128-NOTFOUND
+[26Dec2026 02:23:42.741] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Using graphics backend OpenGL, using drivers: 4.6 (Core Profile) Mesa 26.2.4-1ubuntu1~26.04.1
+[26Dec2026 02:23:42.741] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Using graphics device: llvmpipe (LLVM 22.1.2, 256 bits) (Mesa)
+[26Dec2026 02:23:42.741] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Using graphics device extensions: GL_ARB_multi_draw_indirect, GL_ARB_buffer_storage, GL_ARB_shader_draw_parameters, GL_ARB_base_instance, GL_KHR_debug, GL_ARB_draw_indirect, GL_ARB_clip_control, GL_ARB_vertex_attrib_binding, GL_ARB_direct_state_access, GL_EXT_texture_filter_anisotropic
+[26Dec2026 02:23:42.749] [Render thread/INFO] [com.mojang.blaze3d.platform.Window/]: Created window using SDL video driver: x11
+[26Dec2026 02:23:42.828] [modloading-worker-0/INFO] [net.minecraftforge.common.ForgeMod/FORGEMOD]: Forge mod loading, version 66.1.5, for MC 26.3 with MCP 20260918.230105
+[26Dec2026 02:23:42.832] [modloading-worker-0/INFO] [net.minecraftforge.common.MinecraftForge/FORGE]: MinecraftForge v66.1.5 Initialized
+[26Dec2026 02:23:42.845] [modloading-worker-0/INFO] [net.minecraftforge.common.ForgeMod/FORGEMOD]: Opening jdk.naming.dns/com.sun.jndi.dns to java.naming
+[26Dec2026 02:23:42.870] [modloading-worker-0/INFO] [com.axeliscore.AxelisCore/]: Axelis Core 2.1.0 (API 26)
+[26Dec2026 02:23:43.488] [Render thread/WARN] [net.minecraftforge.client.gui.overlay.ForgeLayeredDraw/]: Expected layer minecraft:crosshair was not found in stack minecraft:vanilla_root, no layer modifications have been made.
+[26Dec2026 02:23:43.705] [Download-1/INFO] [com.mojang.realmsclient.client.RealmsClient/]: Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: 0
+[26Dec2026 02:23:43.705] [Download-1/ERROR] [com.mojang.realmsclient.client.RealmsClient/]: Failed to fetch Realms feature flags
+com.mojang.realmsclient.exception.RealmsServiceException: Realms authentication error with message 'java.lang.RuntimeException: Failed to parse into SignedJWT: 0'
+	at TRANSFORMER/minecraft@26.3/com.mojang.realmsclient.client.RealmsClient.execute(RealmsClient.java:622) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/com.mojang.realmsclient.client.RealmsClient.fetchFeatureFlags(RealmsClient.java:177) [forge-26.3-66.1.5.jar%230!/:?]
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1789) [?:?]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090) [?:?]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614) [?:?]
+	at java.base/java.lang.Thread.run(Thread.java:1474) [?:?]
+[26Dec2026 02:23:43.762] [Render thread/INFO] [net.minecraft.server.packs.resources.ReloadableResourceManager/]: Reloading ResourceManager: vanilla, vanilla, mod:forge, mod:axelis_core
+[26Dec2026 02:23:43.792] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Configuration file /home/runner/work/minecraft-mods/minecraft-mods/gen/axelis_core-26.3/run/config/forge-client.toml is not correct. Correcting
+[26Dec2026 02:23:43.795] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client was corrected from null to its default, SynchronizedConfig{DataHolder:{}}. 
+[26Dec2026 02:23:43.796] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.showLoadWarnings was corrected from null to its default, true. 
+[26Dec2026 02:23:43.796] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.allowMipmapLowering was corrected from null to its default, false. 
+[26Dec2026 02:23:43.991] [Forge Version Check/INFO] [net.minecraftforge.fml.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[26Dec2026 02:23:44.209] [Worker-Main-2/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_all_no_pua-17.0.01.hex, loading
+[26Dec2026 02:23:44.209] [Worker-Main-3/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_pua-17.0.01.hex, loading
+[26Dec2026 02:23:44.397] [Worker-Main-2/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_jp_patch-17.0.01.hex, loading
+[26Dec2026 02:23:44.445] [Forge Version Check/INFO] [net.minecraftforge.fml.VersionChecker/]: [forge] Found status: OUTDATED Current: 66.1.5 Target: 66.1.13
+[26Dec2026 02:23:45.113] [Worker-Main-1/WARN] [net.minecraft.client.resources.model.ModelDiscovery/]: Missing block model: minecraft:builtin/entity
+[26Dec2026 02:23:47.334] [Render thread/ERROR] [net.minecraft.client.sounds.SoundEngine/SOUNDS]: Error starting SoundSystem. Turning off sounds & music
+java.lang.IllegalStateException: Failed to open OpenAL device
+	at TRANSFORMER/minecraft@26.3/com.mojang.blaze3d.audio.Library.openDeviceOrFallback(Library.java:185) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/com.mojang.blaze3d.audio.Library.init(Library.java:66) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.sounds.SoundEngine.loadLibrary(SoundEngine.java:112) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.sounds.SoundEngine.reload(SoundEngine.java:103) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:120) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:43) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.server.packs.resources.SimplePreparableReloadListener.lambda$reload$1(SimplePreparableReloadListener.java:19) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at java.base/java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:739) ~[?:?]
+	at java.base/java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:503) ~[?:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.server.packs.resources.SimpleReloadInstance.lambda$prepareTasks$3(SimpleReloadInstance.java:75) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:160) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:24) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:135) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:116) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.runTick(Minecraft.java:1190) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.run(Minecraft.java:928) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.main.Main.main(Main.java:286) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:96) ~[fmlloader-26.3-66.1.5.jar:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.lambda$makeService$0(CommonLaunchHandler.java:79) ~[fmlloader-26.3-66.1.5.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:84) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:104) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.run(Launcher.java:151) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.main(Launcher.java:110) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.BootstrapEntry.main(BootstrapEntry.java:17) ~[modlauncher-10.2.6.jar:?]
+	at net.minecraftforge.bootstrap@2.1.7/net.minecraftforge.bootstrap.Bootstrap.moduleMain(Bootstrap.java:188) ~[bootstrap-2.1.8.jar:2.1.8]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at net.minecraftforge.bootstrap.Bootstrap.bootstrapMain(Bootstrap.java:133) ~[bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.Bootstrap.start(Bootstrap.java:53) ~[bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.ForgeBootstrap.main(ForgeBootstrap.java:19) ~[bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.launcher.Main$Launcher.run(Main.java:282) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main$Launcher.access$000(Main.java:268) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main.main(Main.java:57) [slime-launcher-0.2.3.jar:0.2.3]
+[26Dec2026 02:23:47.338] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[26Dec2026 02:23:47.415] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x128x0 minecraft:textures/atlas/celestials.png-atlas
+[26Dec2026 02:23:47.416] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 128x128x0 minecraft:textures/atlas/decorated_pot.png-atlas
+[26Dec2026 02:23:47.417] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[26Dec2026 02:23:47.431] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x512x0 minecraft:textures/atlas/shield_patterns.png-atlas
+[26Dec2026 02:23:47.433] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x512x0 minecraft:textures/atlas/banner_patterns.png-atlas
+[26Dec2026 02:23:47.434] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 2048x2048x4 minecraft:textures/atlas/blocks.png-atlas
+[26Dec2026 02:23:47.619] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x512x0 minecraft:textures/atlas/items.png-atlas
+[26Dec2026 02:23:47.630] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x1024x0 minecraft:textures/atlas/gui.png-atlas
+[26Dec2026 02:23:47.637] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 128x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[26Dec2026 02:23:47.637] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x0 minecraft:textures/atlas/chest.png-atlas
+[26Dec2026 02:23:47.638] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x0 minecraft:textures/atlas/shulker_boxes.png-atlas
+[26Dec2026 02:23:49.306] [Worker-Main-2/INFO] [com.axeliscore.AxelisCore/]: DIAG_AXCORE_REGISTRO INTEGRATED
+[26Dec2026 02:23:49.310] [Worker-Main-2/INFO] [com.axeliscore.AxelisCore/]: AXCORE_COMANDOS galeria* criaturas* probar emocion ir efecto datos* combate npc estudio* vestir desvestir luces* particulas
+[26Dec2026 02:23:49.338] [Worker-Main-2/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 1866 advancements
+[26Dec2026 02:23:49.699] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Starting integrated minecraft server version 26.3
+[26Dec2026 02:23:49.700] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Generating keypair
+[26Dec2026 02:23:49.971] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Loading 0 persistent chunks...
+[26Dec2026 02:23:49.984] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[26Dec2026 02:23:50.004] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[26Dec2026 02:23:50.019] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[26Dec2026 02:23:50.080] [Server thread/INFO] [net.minecraftforge.server.permission.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[26Dec2026 02:23:51.249] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Loading 48 chunks for player spawn...
+[26Dec2026 02:23:51.249] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Preparing spawn area: 16%
+[26Dec2026 02:23:51.283] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Preparing spawn area: 18%
+[26Dec2026 02:23:51.331] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Preparing spawn area: 22%
+[26Dec2026 02:23:51.481] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Preparing spawn area: 58%
+[26Dec2026 02:23:51.531] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Time elapsed: 1560 ms
+[26Dec2026 02:23:51.782] [Server thread/INFO] [net.minecraft.server.players.PlayerList/]: Dev[local:E:b2e6eabd] logged in with entity id 1 at (-6.5, -60.0, 6.5)
+[26Dec2026 02:23:51.809] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev joined the game
+[26Dec2026 02:23:51.921] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST inicio pasos=100
+[26Dec2026 02:23:51.954] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Changing view distance to 6, from 10
+[26Dec2026 02:23:51.961] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Changing simulation distance to 5, from 0
+[26Dec2026 02:23:51.977] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set Dev's game mode to Creative Mode
+[26Dec2026 02:23:52.010] [Render thread/WARN] [net.minecraft.client.renderer.ShaderManager/]: Requested post effect does not exist: minecraft:end_of_frame
+[26Dec2026 02:23:52.198] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Dynamic Transforms UBO, capacity limit of 2 reached during a single frame. New capacity will be 4.
+[26Dec2026 02:23:52.378] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 2 advancements
+[26Dec2026 02:23:52.408] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Your game mode has been updated to Creative Mode
+[26Dec2026 02:23:52.602] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Dynamic Transforms UBO, capacity limit of 4 reached during a single frame. New capacity will be 8.
+[26Dec2026 02:23:52.852] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Dynamic Transforms UBO, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[26Dec2026 02:23:53.328] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Chunk Sections Command Buffer, capacity limit of 2 reached during a single frame. New capacity will be 8.
+[26Dec2026 02:23:53.329] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageNonMapped/]: Resizing Chunk Sections Instanced, capacity limit of 2 reached during a single frame. New capacity will be 8.
+[26Dec2026 02:23:53.783] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_ESTUDIO recargado modelos=0 animaciones=0 texturas=0 errores=0
+[26Dec2026 02:23:53.865] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Chunk Sections Command Buffer, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[26Dec2026 02:23:53.866] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageNonMapped/]: Resizing Chunk Sections Instanced, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[26Dec2026 02:23:53.929] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Chunk Sections Command Buffer, capacity limit of 16 reached during a single frame. New capacity will be 32.
+[26Dec2026 02:23:53.929] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageNonMapped/]: Resizing Chunk Sections Instanced, capacity limit of 16 reached during a single frame. New capacity will be 32.
+[26Dec2026 02:23:54.183] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Chunk Sections Command Buffer, capacity limit of 32 reached during a single frame. New capacity will be 64.
+[26Dec2026 02:23:54.183] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageNonMapped/]: Resizing Chunk Sections Instanced, capacity limit of 32 reached during a single frame. New capacity will be 64.
+[26Dec2026 02:23:54.405] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Chunk Sections Command Buffer, capacity limit of 64 reached during a single frame. New capacity will be 128.
+[26Dec2026 02:23:54.405] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageNonMapped/]: Resizing Chunk Sections Instanced, capacity limit of 64 reached during a single frame. New capacity will be 128.
+[26Dec2026 02:24:01.957] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Reloading!
+[26Dec2026 02:24:02.360] [Worker-Main-1/INFO] [com.axeliscore.AxelisCore/]: DIAG_AXCORE_REGISTRO INTEGRATED
+[26Dec2026 02:24:02.362] [Worker-Main-1/INFO] [com.axeliscore.AxelisCore/]: AXCORE_COMANDOS galeria* criaturas* probar emocion ir efecto datos* combate npc estudio* vestir desvestir luces* particulas
+[26Dec2026 02:24:02.373] [Worker-Main-1/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 1866 advancements
+[26Dec2026 02:24:02.461] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 2 advancements
+[26Dec2026 02:24:07.965] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Incorrect argument for command
+[26Dec2026 02:24:07.966] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: gamerule doMobSpawning false<--[HERE]
+[26Dec2026 02:24:07.966] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Incorrect argument for command
+[26Dec2026 02:24:07.966] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: gamerule doDaylightCycle false<--[HERE]
+[26Dec2026 02:24:07.966] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Incorrect argument for command
+[26Dec2026 02:24:07.966] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: gamerule doWeatherCycle false<--[HERE]
+[26Dec2026 02:24:07.966] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Incorrect argument for command
+[26Dec2026 02:24:07.966] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: gamerule randomTickSpeed 0<--[HERE]
+[26Dec2026 02:24:07.969] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set minecraft:overworld to 3000 tick(s)
+[26Dec2026 02:24:07.969] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set the weather to clear
+[26Dec2026 02:24:08.001] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Killed 70 entities
+[26Dec2026 02:24:08.042] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Successfully filled 1292 block(s)
+[26Dec2026 02:24:08.055] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Successfully filled 323 block(s)
+[26Dec2026 02:24:08.091] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Successfully filled 585 block(s)
+[26Dec2026 02:24:08.100] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Successfully filled 35 block(s)
+[26Dec2026 02:24:08.102] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at -2, -63, 21
+[26Dec2026 02:24:08.102] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at -3, -63, 23
+[26Dec2026 02:24:08.102] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at -6, -62, 22
+[26Dec2026 02:24:08.107] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Successfully filled 290 block(s)
+[26Dec2026 02:24:08.108] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Successfully filled 5 block(s)
+[26Dec2026 02:24:08.108] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Successfully filled 5 block(s)
+[26Dec2026 02:24:08.116] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Successfully filled 121 block(s)
+[26Dec2026 02:24:08.117] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Successfully filled 4 block(s)
+[26Dec2026 02:24:08.118] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Successfully filled 6 block(s)
+[26Dec2026 02:24:08.118] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 15, -60, 14
+[26Dec2026 02:24:08.118] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 15, -59, 14
+[26Dec2026 02:24:08.118] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 14, -57, 13
+[26Dec2026 02:24:08.119] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 16, -57, 13
+[26Dec2026 02:24:08.119] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 13, -56, 18
+[26Dec2026 02:24:08.121] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 7, -60, 12
+[26Dec2026 02:24:08.121] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 20, -60, 12
+[26Dec2026 02:24:08.122] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Successfully filled 12 block(s)
+[26Dec2026 02:24:08.123] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 5, -60, 13
+[26Dec2026 02:24:08.123] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 5, -59, 13
+[26Dec2026 02:24:08.123] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Unknown block type 'minecraft:grass'
+[26Dec2026 02:24:08.124] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: ...-16 -60 4 minecraft:grass<--[HERE]
+[26Dec2026 02:24:08.124] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at -9, -60, 6
+[26Dec2026 02:24:08.124] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at -2, -60, 8
+[26Dec2026 02:24:08.129] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 5, -60, 10
+[26Dec2026 02:24:08.129] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 12, -60, 12
+[26Dec2026 02:24:08.130] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 19, -60, 5
+[26Dec2026 02:24:08.131] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Unknown block type 'minecraft:grass'
+[26Dec2026 02:24:08.131] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: ...-14 -60 7 minecraft:grass<--[HERE]
+[26Dec2026 02:24:08.131] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at -7, -60, 9
+[26Dec2026 02:24:08.132] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 0, -60, 11
+[26Dec2026 02:24:08.132] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 7, -60, 4
+[26Dec2026 02:24:08.132] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 14, -60, 6
+[26Dec2026 02:24:08.132] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 21, -60, 8
+[26Dec2026 02:24:08.132] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Unknown block type 'minecraft:grass'
+[26Dec2026 02:24:08.134] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: ...12 -60 10 minecraft:grass<--[HERE]
+[26Dec2026 02:24:08.134] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at -5, -60, 12
+[26Dec2026 02:24:08.134] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2, -60, 5
+[26Dec2026 02:24:08.134] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 9, -60, 7
+[26Dec2026 02:24:08.136] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 16, -60, 9
+[26Dec2026 02:24:08.137] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 23, -60, 11
+[26Dec2026 02:24:08.137] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Unknown block type 'minecraft:grass'
+[26Dec2026 02:24:08.137] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: ...-10 -60 4 minecraft:grass<--[HERE]
+[26Dec2026 02:24:08.137] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at -3, -60, 6
+[26Dec2026 02:24:08.137] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 4, -60, 8
+[26Dec2026 02:24:08.137] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 11, -60, 10
+[26Dec2026 02:24:08.137] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 18, -60, 12
+[26Dec2026 02:24:08.138] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at -15, -60, 5
+[26Dec2026 02:24:08.138] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Unknown block type 'minecraft:grass'
+[26Dec2026 02:24:08.138] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: ... -8 -60 7 minecraft:grass<--[HERE]
+[26Dec2026 02:24:08.138] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at -1, -60, 9
+[26Dec2026 02:24:08.138] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 6, -60, 11
+[26Dec2026 02:24:08.138] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 13, -60, 4
+[26Dec2026 02:24:08.139] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 20, -60, 6
+[26Dec2026 02:24:08.140] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at -13, -60, 8
+[26Dec2026 02:24:08.140] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Unknown block type 'minecraft:grass'
+[26Dec2026 02:24:08.141] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: ...-6 -60 10 minecraft:grass<--[HERE]
+[26Dec2026 02:24:08.141] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 1, -60, 12
+[26Dec2026 02:24:08.141] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 8, -60, 5
+[26Dec2026 02:24:08.141] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 15, -60, 7
+[26Dec2026 02:24:08.141] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 22, -60, 9
+[26Dec2026 02:24:08.141] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at -11, -60, 11
+[26Dec2026 02:24:08.141] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Unknown block type 'minecraft:grass'
+[26Dec2026 02:24:08.142] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: ... -4 -60 4 minecraft:grass<--[HERE]
+[26Dec2026 02:24:08.142] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 3, -60, 6
+[26Dec2026 02:24:08.142] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 10, -60, 8
+[26Dec2026 02:24:08.142] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 17, -60, 10
+[26Dec2026 02:24:08.142] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at -3, -60, 12
+[26Dec2026 02:24:08.142] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at -3, -59, 12
+[26Dec2026 02:24:08.142] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at -1, -60, 12
+[26Dec2026 02:24:08.143] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at -1, -59, 12
+[26Dec2026 02:24:08.143] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 1, -60, 12
+[26Dec2026 02:24:08.143] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 1, -59, 12
+[26Dec2026 02:24:08.143] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 3, -60, 12
+[26Dec2026 02:24:08.143] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 3, -59, 12
+[26Dec2026 02:24:08.144] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 5, -60, 12
+[26Dec2026 02:24:08.144] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 5, -59, 12
+[26Dec2026 02:24:08.144] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 7, -60, 12
+[26Dec2026 02:24:08.144] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 7, -59, 12
+[26Dec2026 02:24:08.160] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Placed "minecraft:oak" at -14, -60, 11
+[26Dec2026 02:24:08.180] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Placed "minecraft:birch" at -17, -60, 20
+[26Dec2026 02:24:08.196] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Placed "minecraft:fancy_oak" at 5, -60, 27
+[26Dec2026 02:24:08.201] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Placed "minecraft:spruce" at 21, -60, 27
+[26Dec2026 02:24:08.204] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Placed "minecraft:oak" at 1, -60, 33
+[26Dec2026 02:24:08.209] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Placed "minecraft:birch" at -8, -60, 33
+[26Dec2026 02:24:08.228] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Summoned new Cow
+[26Dec2026 02:24:08.330] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Summoned new Villager
+[26Dec2026 02:24:08.335] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Successfully filled 847 block(s)
+[26Dec2026 02:24:08.338] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Successfully filled 450 block(s)
+[26Dec2026 02:24:08.338] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 30, -60, 12
+[26Dec2026 02:24:08.343] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 2.500000, -58.000000, -3.500000
+[26Dec2026 02:24:08.832] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Player Dev standing on air - force-sending blocks below
+[26Dec2026 02:24:13.762] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_0_sin_shaders
+[26Dec2026 02:24:19.071] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST FPS sin shaders = 66.4
+[26Dec2026 02:24:19.223] [Render thread/INFO] [com.axeliscore.AxelisCore/]: Shaders del Core: 343 dibujos de bloques reconocidos (99 dan luz) de un atlas de 2048x2048 en 33 ms
+[26Dec2026 02:24:19.236] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Chunk Sections Command Buffer, capacity limit of 128 reached during a single frame. New capacity will be 256.
+[26Dec2026 02:24:31.205] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: los shaders están prendidos y sin fallos
+[26Dec2026 02:24:31.205] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: salen cuadros completos (40)
+[26Dec2026 02:24:31.205] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: sin avisos: null
+[26Dec2026 02:24:31.206] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST pedazos en el mapa de sombras: 882, programas cambiados: 5
+[26Dec2026 02:24:40.988] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST FPS con shaders (patata) = 44.3
+[26Dec2026 02:24:48.627] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST FPS con shaders (media) = 15.1
+[26Dec2026 02:24:48.759] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageNonMapped/]: Resizing Chunk Sections Instanced, capacity limit of 128 reached during a single frame. New capacity will be 256.
+[26Dec2026 02:24:56.798] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST FPS con shaders (ultra) = 4.8
+[26Dec2026 02:24:57.876] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_1_dia_patata
+[26Dec2026 02:24:59.116] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_1_dia_media
+[26Dec2026 02:25:04.383] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_1_dia_ultra
+[26Dec2026 02:25:05.252] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 2.500000, -58.000000, -3.500000
+[26Dec2026 02:25:07.171] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_1_nubes_patata
+[26Dec2026 02:25:08.442] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_1_nubes_media
+[26Dec2026 02:25:13.503] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_1_nubes_ultra
+[26Dec2026 02:25:14.347] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 13.500000, -58.500000, 5.500000
+[26Dec2026 02:25:16.267] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_2_casa_patata
+[26Dec2026 02:25:17.543] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_2_casa_media
+[26Dec2026 02:25:22.676] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_2_casa_ultra
+[26Dec2026 02:25:23.529] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Summoned new Horse
+[26Dec2026 02:25:23.531] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Summoned new Sheep
+[26Dec2026 02:25:23.532] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 7, -60, 11
+[26Dec2026 02:25:23.533] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 7.000000, -58.600000, 3.500000
+[26Dec2026 02:25:24.182] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Player Dev standing on air - force-sending blocks below
+[26Dec2026 02:25:25.777] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_2_criaturas_patata
+[26Dec2026 02:25:27.040] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_2_criaturas_media
+[26Dec2026 02:25:32.030] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_2_criaturas_ultra
+[26Dec2026 02:25:32.576] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to -5.000000, -58.800000, 12.000000
+[26Dec2026 02:25:34.519] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_3_lago_patata
+[26Dec2026 02:25:35.770] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_3_lago_media
+[26Dec2026 02:25:40.876] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_3_lago_ultra
+[26Dec2026 02:25:41.840] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to -5.000000, -63.000000, 18.000000
+[26Dec2026 02:25:42.202] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 13 advancements
+[26Dec2026 02:25:43.678] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_3_bajo_el_agua
+[26Dec2026 02:25:44.573] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 31.000000, -60.000000, 5.500000
+[26Dec2026 02:25:45.969] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_4_cueva
+[26Dec2026 02:25:46.413] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 15.500000, -59.000000, 20.500000
+[26Dec2026 02:25:48.359] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_4_dentro_casa_patata
+[26Dec2026 02:25:49.617] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_4_dentro_casa_media
+[26Dec2026 02:25:54.563] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_4_dentro_casa_ultra
+[26Dec2026 02:25:55.108] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set minecraft:overworld to 12200 tick(s)
+[26Dec2026 02:25:55.109] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 10.000000, -58.000000, 8.500000
+[26Dec2026 02:25:57.655] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_5_atardecer_patata
+[26Dec2026 02:25:58.865] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_5_atardecer_media
+[26Dec2026 02:26:03.978] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_5_atardecer_ultra
+[26Dec2026 02:26:04.496] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set minecraft:overworld to 11000 tick(s)
+[26Dec2026 02:26:04.497] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to -7.000000, -59.000000, 13.500000
+[26Dec2026 02:26:04.782] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Player Dev standing on air - force-sending blocks below
+[26Dec2026 02:26:07.056] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_5_contraluz_patata
+[26Dec2026 02:26:08.348] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_5_contraluz_media
+[26Dec2026 02:26:13.295] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_5_contraluz_ultra
+[26Dec2026 02:26:13.823] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set minecraft:overworld to 12200 tick(s)
+[26Dec2026 02:26:13.824] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 6.500000, -59.500000, 22.000000
+[26Dec2026 02:26:15.206] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_5_atardecer_lago
+[26Dec2026 02:26:15.554] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set minecraft:overworld to 18000 tick(s)
+[26Dec2026 02:26:15.558] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 10.000000, -58.000000, 2.500000
+[26Dec2026 02:26:18.072] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_6_noche_patata
+[26Dec2026 02:26:19.290] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_6_noche_media
+[26Dec2026 02:26:24.294] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_6_noche_ultra
+[26Dec2026 02:26:25.209] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set minecraft:overworld to 6000 tick(s)
+[26Dec2026 02:26:25.210] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set the weather to rain
+[26Dec2026 02:26:25.211] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 2.500000, -58.000000, -3.500000
+[26Dec2026 02:26:31.931] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_7_lluvia_patata
+[26Dec2026 02:26:33.233] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_7_lluvia_media
+[26Dec2026 02:26:38.715] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_7_lluvia_ultra
+[26Dec2026 02:26:39.056] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set the weather to clear
+[26Dec2026 02:26:44.360] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev has made the advancement [We Need to Go Deeper]
+[26Dec2026 02:26:44.361] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, 61.000000, -3.500000
+[26Dec2026 02:26:44.899] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev has made the advancement [We Need to Go Deeper]
+[26Dec2026 02:26:45.786] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 40 advancements
+[26Dec2026 02:26:46.131] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 40 advancements
+[26Dec2026 02:26:53.568] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Successfully filled 4061 block(s)
+[26Dec2026 02:26:53.580] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Successfully filled 29 block(s)
+[26Dec2026 02:26:53.587] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Successfully filled 195 block(s)
+[26Dec2026 02:26:53.587] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 6, 63, 12
+[26Dec2026 02:26:53.588] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, 61.000000, -3.500000
+[26Dec2026 02:26:53.883] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Player Dev standing on air - force-sending blocks below
+[26Dec2026 02:26:57.058] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_9_nether
+[26Dec2026 02:26:57.564] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 10.500000, -58.000000, 2.500000
+[26Dec2026 02:26:57.565] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set minecraft:overworld to 18000 tick(s)
+[26Dec2026 02:26:57.574] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Replaced 1 slot(s) on Dev with [Torch]
+[26Dec2026 02:27:02.967] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_9_mano
+[26Dec2026 02:27:05.747] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_9_ajustes
+[26Dec2026 02:27:07.618] [Render thread/INFO] [net.minecraft.server.packs.resources.ReloadableResourceManager/]: Reloading ResourceManager: vanilla, vanilla, mod:forge, mod:axelis_core
+[26Dec2026 02:27:07.968] [Worker-Main-2/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_all_no_pua-17.0.01.hex, loading
+[26Dec2026 02:27:07.998] [Worker-Main-3/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_pua-17.0.01.hex, loading
+[26Dec2026 02:27:08.139] [Worker-Main-1/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_jp_patch-17.0.01.hex, loading
+[26Dec2026 02:27:08.283] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Saving and pausing game...
+[26Dec2026 02:27:08.295] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[26Dec2026 02:27:08.317] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[26Dec2026 02:27:08.320] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[26Dec2026 02:27:08.704] [Worker-Main-2/WARN] [net.minecraft.client.resources.model.ModelDiscovery/]: Missing block model: minecraft:builtin/entity
+[26Dec2026 02:27:10.170] [Render thread/ERROR] [net.minecraft.client.sounds.SoundEngine/SOUNDS]: Error starting SoundSystem. Turning off sounds & music
+java.lang.IllegalStateException: Failed to open OpenAL device
+	at TRANSFORMER/minecraft@26.3/com.mojang.blaze3d.audio.Library.openDeviceOrFallback(Library.java:185) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/com.mojang.blaze3d.audio.Library.init(Library.java:66) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.sounds.SoundEngine.loadLibrary(SoundEngine.java:112) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.sounds.SoundEngine.reload(SoundEngine.java:103) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:120) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:43) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.server.packs.resources.SimplePreparableReloadListener.lambda$reload$1(SimplePreparableReloadListener.java:19) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at java.base/java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:739) ~[?:?]
+	at java.base/java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:503) ~[?:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.server.packs.resources.SimpleReloadInstance.lambda$prepareTasks$3(SimpleReloadInstance.java:75) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:160) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:24) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:135) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:116) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.runTick(Minecraft.java:1190) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.run(Minecraft.java:928) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.main.Main.main(Main.java:286) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:96) ~[fmlloader-26.3-66.1.5.jar:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.lambda$makeService$0(CommonLaunchHandler.java:79) ~[fmlloader-26.3-66.1.5.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:84) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:104) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.run(Launcher.java:151) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.main(Launcher.java:110) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.BootstrapEntry.main(BootstrapEntry.java:17) ~[modlauncher-10.2.6.jar:?]
+	at net.minecraftforge.bootstrap@2.1.7/net.minecraftforge.bootstrap.Bootstrap.moduleMain(Bootstrap.java:188) ~[bootstrap-2.1.8.jar:2.1.8]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at net.minecraftforge.bootstrap.Bootstrap.bootstrapMain(Bootstrap.java:133) ~[bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.Bootstrap.start(Bootstrap.java:53) ~[bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.ForgeBootstrap.main(ForgeBootstrap.java:19) ~[bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.launcher.Main$Launcher.run(Main.java:282) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main$Launcher.access$000(Main.java:268) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main.main(Main.java:57) [slime-launcher-0.2.3.jar:0.2.3]
+[26Dec2026 02:27:10.173] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[26Dec2026 02:27:10.183] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x128x0 minecraft:textures/atlas/celestials.png-atlas
+[26Dec2026 02:27:10.185] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 128x128x0 minecraft:textures/atlas/decorated_pot.png-atlas
+[26Dec2026 02:27:10.186] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[26Dec2026 02:27:10.188] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x512x0 minecraft:textures/atlas/shield_patterns.png-atlas
+[26Dec2026 02:27:10.190] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x512x0 minecraft:textures/atlas/banner_patterns.png-atlas
+[26Dec2026 02:27:10.191] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 2048x2048x4 minecraft:textures/atlas/blocks.png-atlas
+[26Dec2026 02:27:10.313] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x512x0 minecraft:textures/atlas/items.png-atlas
+[26Dec2026 02:27:10.330] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x1024x0 minecraft:textures/atlas/gui.png-atlas
+[26Dec2026 02:27:10.342] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 128x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[26Dec2026 02:27:10.343] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x0 minecraft:textures/atlas/chest.png-atlas
+[26Dec2026 02:27:10.345] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x0 minecraft:textures/atlas/shulker_boxes.png-atlas
+[26Dec2026 02:27:10.565] [Render thread/INFO] [com.axeliscore.AxelisCore/]: Shaders del Core: 343 dibujos de bloques reconocidos (99 dan luz) de un atlas de 2048x2048 en 34 ms
+[26Dec2026 02:27:11.144] [Render thread/WARN] [net.minecraft.client.renderer.ShaderManager/]: Requested post effect does not exist: minecraft:end_of_frame
+[26Dec2026 02:27:22.636] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: siguen activos después de recargar los recursos
+[26Dec2026 02:27:22.641] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set minecraft:overworld to 6000 tick(s)
+[26Dec2026 02:27:22.645] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Removed 1 item(s) from player Dev
+[26Dec2026 02:27:25.459] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_9_recargado
+[26Dec2026 02:27:26.411] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: llegaron al final sin fallos
+[26Dec2026 02:27:26.415] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set minecraft:overworld to 3000 tick(s)
+[26Dec2026 02:27:26.416] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: No items were found on player Dev
+[26Dec2026 02:27:26.417] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 2.500000, -58.000000, -3.500000
+[26Dec2026 02:27:29.463] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_9_apagados
+[26Dec2026 02:27:29.768] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST AXCORE_AUTOTEST_FIN fotos=39 fallos=0
+[26Dec2026 02:27:29.806] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Stopping!
+[26Dec2026 02:27:29.834] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Stopping server
+[26Dec2026 02:27:29.835] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving players
+[26Dec2026 02:27:29.846] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Dev lost connection: Disconnected
+[26Dec2026 02:27:29.847] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev left the game
+[26Dec2026 02:27:29.858] [Server thread/INFO] [net.minecraft.server.network.ServerCommonPacketListenerImpl/]: Stopping singleplayer server as player logged out
+[26Dec2026 02:27:29.859] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving worlds
+[26Dec2026 02:27:29.908] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[26Dec2026 02:27:29.946] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[26Dec2026 02:27:29.948] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
