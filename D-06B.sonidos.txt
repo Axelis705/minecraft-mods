@@ -1,0 +1,3 @@
+22	end_update:sounds/dragon/aleteo_1.ogg	0.900	1.450	23.63	71.63	7.63	false	LINEAR	19.16	70.69	2.26	-45.2	40.0	hostile
+66	end_update:sounds/dragon/aleteo_2.ogg	0.900	1.450	-7.13	74.25	-2.25	false	LINEAR	-11.43	73.96	-7.25	-46.7	40.0	hostile
+110	end_update:sounds/dragon/aleteo_1.ogg	0.900	1.450	-37.88	77.00	-12.25	false	LINEAR	-41.94	77.49	-16.53	-49.4	40.0	hostile
