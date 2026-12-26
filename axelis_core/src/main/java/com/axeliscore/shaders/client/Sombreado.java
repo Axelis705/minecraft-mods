@@ -567,6 +567,7 @@ public final class Sombreado {
             }
         }
         fijo = obra = conCriaturas = mapa = null;
+        copiaDe = -1;
         va = -1;
         listo = new Desde();
         haciendo = new Desde();
@@ -638,8 +639,10 @@ public final class Sombreado {
                 if (conCriaturas == null) {
                     conCriaturas = nuevoMapa(lado);
                 }
-                // (los colores del mapa solo los lee ultra: dicen qué tan lejos está lo que tapa)
-                pasar(fijo, conCriaturas, calidad == ShadersCore.ULTRA ? 16384 | 256 : 256);
+                limpiarCriaturas(calidad == ShadersCore.ULTRA);
+                for (net.minecraft.world.entity.Entity e : criaturas) {
+                    MANCHAS.agregar(listo.todo, listo.ancla, e, lado);
+                }
                 prepararSombra(conCriaturas);
                 sombrasDe(listo, parcial, criaturas, List.of());
                 acabarSombra();
@@ -647,6 +650,31 @@ public final class Sombreado {
             }
         }
     }
+
+    /** Deja la copia igual que el terreno: completa si hay un mapa nuevo; si no, solo donde había criaturas. */
+    private static void limpiarCriaturas(boolean ultra) {
+        // (los colores del mapa solo los lee ultra: dicen qué tan lejos está lo que tapa)
+        int que = ultra ? 16384 | 256 : 256;
+        List<int[]> cajas = copiaDe == mapaNumero && copiaUltra == ultra ? MANCHAS.cajas(fijo.width) : null;
+        if (cajas == null) {
+            pasar(fijo, conCriaturas, que);
+        } else {
+            GlStateManager._glBindFramebuffer(36008, fijo.frameBufferId);
+            GlStateManager._glBindFramebuffer(36009, conCriaturas.frameBufferId);
+            for (int[] r : cajas) {
+                GlStateManager._glBlitFrameBuffer(r[0], r[1], r[2], r[3], r[0], r[1], r[2], r[3], que, 9728);
+            }
+            GlStateManager._glBindFramebuffer(36160, 0);
+        }
+        copiaDe = mapaNumero;
+        copiaUltra = ultra;
+        MANCHAS.olvidar();
+    }
+
+    private static final Manchas MANCHAS = new Manchas();
+    /** Qué número de mapa del terreno va, y de cuál es la copia con criaturas. */
+    private static int mapaNumero, copiaDe = -1;
+    private static boolean copiaUltra;
 
     /** ¿Cambió algo del terreno que ya está en el mapa (se puso o se quitó un bloque, o llegó un pedazo nuevo)? */
     private static boolean cambio() {
@@ -790,6 +818,7 @@ public final class Sombreado {
             TextureTarget t = fijo;
             fijo = obra;
             obra = t;
+            mapaNumero++;
         }
         acabarSombra();
         return completo;

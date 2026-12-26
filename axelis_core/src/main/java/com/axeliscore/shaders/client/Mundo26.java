@@ -552,6 +552,7 @@ package com.axeliscore.shaders.client;
 //$$             }
 //$$         }
 //$$         fijo = obra = conCriaturas = mapa = null;
+//$$         copiaDe = -1;
 //$$         va = -1;
 //$$         listo = new Desde();
 //$$         haciendo = new Desde();
@@ -715,12 +716,42 @@ package com.axeliscore.shaders.client;
 //$$         TextureTarget t = fijo;
 //$$         fijo = obra;
 //$$         obra = t;
+//$$         mapaNumero++;
 //$$         return true;
+//$$     }
+//$$
+//$$     private static final Manchas MANCHAS = new Manchas();
+//$$     /** Qué número de mapa del terreno va, y de cuál es la copia con criaturas. */
+//$$     private static int mapaNumero, copiaDe = -1;
+//$$
+//$$     /** Deja la copia igual que el terreno: completa si hay un mapa nuevo; si no, solo donde había criaturas. */
+//$$     private static void limpiarCriaturas() {
+//$$         int lado = fijo.width;
+//$$         List<int[]> cajas = copiaDe == mapaNumero ? MANCHAS.cajas(lado) : null;
+//$$         if (cajas == null) {
+//$$             conCriaturas.copyDepthFrom(fijo);
+//$$         } else if (!cajas.isEmpty()) {
+//$$             var e = RenderSystem.getDevice().createCommandEncoder();
+//$$             for (int[] r : cajas) {
+//$$                 // (también de cabeza: con Vulkan el mapa puede quedar guardado al revés)
+//$$                 for (int y : new int[]{r[1], lado - r[3]}) {
+//$$                     e.copyTextureToTexture(fijo.getDepthTexture(), conCriaturas.getDepthTexture(), 0, r[0], y, r[0], y, r[2] - r[0], r[3] - r[1]);
+//$$                 }
+//$$             }
+//$$         }
+//$$         copiaDe = mapaNumero;
+//$$         MANCHAS.olvidar();
+//$$         Minecraft mc = Minecraft.getInstance();
+//$$         for (var e : mc.level.entitiesForRendering()) {
+//$$             if (e.position().distanceToSqr(listo.ancla) < 130 * 130) {
+//$$                 MANCHAS.agregar(listo.todo, listo.ancla, e, lado);
+//$$             }
+//$$         }
 //$$     }
 //$$
 //$$     /** Las criaturas que se ven, encima de una copia del terreno. */
 //$$     private static void sombrasDeCriaturas(FeatureRenderDispatcher.PreparedFrame criaturas) {
-//$$         conCriaturas.copyDepthFrom(fijo);
+//$$         limpiarCriaturas();
 //$$         RenderSystem.resizeAllAutoStorageIndexBuffers();
 //$$         modo = MAPA;
 //$$         RenderPass r = RenderSystem.getDevice().createCommandEncoder().createRenderPass(RenderPassDescriptor.builder(() -> "Axelis: sombras de criaturas")
