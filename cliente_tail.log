@@ -1,0 +1,400 @@
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+[01:44:21] [Render thread/ERROR] [minecraft/SoundEngine]: Error starting SoundSystem. Turning off sounds & music
+java.lang.IllegalStateException: Failed to open OpenAL device
+	at com.mojang.blaze3d.audio.Library.openDeviceOrFallback(Library.java:283) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?] {re:classloading,pl:runtimedistcleaner:A}
+	at com.mojang.blaze3d.audio.Library.init(Library.java:153) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?] {re:classloading,pl:runtimedistcleaner:A}
+	at net.minecraft.client.sounds.SoundEngine.loadLibrary(SoundEngine.java:104) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?] {re:classloading,pl:accesstransformer:B,pl:runtimedistcleaner:A}
+	at net.minecraft.client.sounds.SoundEngine.reload(SoundEngine.java:96) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?] {re:classloading,pl:accesstransformer:B,pl:runtimedistcleaner:A}
+	at net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:125) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?] {re:classloading,pl:runtimedistcleaner:A}
+	at net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:40) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?] {re:classloading,pl:runtimedistcleaner:A}
+	at net.minecraft.server.packs.resources.SimplePreparableReloadListener.lambda$reload$1(SimplePreparableReloadListener.java:13) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?] {re:classloading}
+	at java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:718) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:482) ~[?:?] {}
+	at net.minecraft.server.packs.resources.SimpleReloadInstance.lambda$new$3(SimpleReloadInstance.java:69) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?] {re:classloading}
+	at net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:156) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?] {re:classloading,pl:accesstransformer:B}
+	at net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:23) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?] {re:classloading}
+	at net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:130) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?] {re:classloading,pl:accesstransformer:B}
+	at net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:115) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?] {re:classloading,pl:accesstransformer:B}
+	at net.minecraft.client.Minecraft.runTick(Minecraft.java:1106) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?] {re:classloading,pl:accesstransformer:B,pl:runtimedistcleaner:A}
+	at net.minecraft.client.Minecraft.run(Minecraft.java:718) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?] {re:classloading,pl:accesstransformer:B,pl:runtimedistcleaner:A}
+	at net.minecraft.client.main.Main.main(Main.java:218) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?] {re:classloading,pl:runtimedistcleaner:A}
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:?] {}
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[?:?] {}
+	at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:?] {}
+	at java.lang.reflect.Method.invoke(Method.java:569) ~[?:?] {}
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:111) ~[fmlloader-1.20.1-47.4.10.jar:?] {}
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:99) ~[fmlloader-1.20.1-47.4.10.jar:?] {}
+	at net.minecraftforge.fml.loading.targets.ForgeClientUserdevLaunchHandler.devService(ForgeClientUserdevLaunchHandler.java:19) ~[fmlloader-1.20.1-47.4.10.jar:?] {}
+	at net.minecraftforge.fml.loading.targets.CommonDevLaunchHandler.lambda$makeService$7(CommonDevLaunchHandler.java:135) ~[fmlloader-1.20.1-47.4.10.jar:?] {}
+	at cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) ~[modlauncher-10.0.9.jar:?] {}
+	at cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) ~[modlauncher-10.0.9.jar:?] {}
+	at cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) ~[modlauncher-10.0.9.jar:?] {}
+	at cpw.mods.modlauncher.Launcher.run(Launcher.java:108) ~[modlauncher-10.0.9.jar:?] {}
+	at cpw.mods.modlauncher.Launcher.main(Launcher.java:78) ~[modlauncher-10.0.9.jar:?] {}
+	at cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) ~[modlauncher-10.0.9.jar:?] {}
+	at cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) ~[modlauncher-10.0.9.jar:?] {}
+	at cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:141) ~[bootstraplauncher-1.1.2.jar:?] {}
+[01:44:21] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x512x4 minecraft:textures/atlas/blocks.png-atlas
+[01:44:21] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x256x4 minecraft:textures/atlas/signs.png-atlas
+[01:44:21] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x512x4 minecraft:textures/atlas/banner_patterns.png-atlas
+[01:44:21] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x512x4 minecraft:textures/atlas/shield_patterns.png-atlas
+[01:44:21] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x1024x4 minecraft:textures/atlas/armor_trims.png-atlas
+[01:44:21] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x256x4 minecraft:textures/atlas/chest.png-atlas
+[01:44:21] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 128x64x4 minecraft:textures/atlas/decorated_pot.png-atlas
+[01:44:21] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x4 minecraft:textures/atlas/beds.png-atlas
+[01:44:21] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x4 minecraft:textures/atlas/shulker_boxes.png-atlas
+[01:44:21] [Render thread/INFO] [co.ax.AxelisCore/]: Rendimiento: 29712 de 73256 caras de modelos comparten sus datos (4178 KB menos) en 23 ms
+[01:44:21] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_MEMORIA modelos: 3549 KB menos
+[01:44:22] [Render thread/WARN] [minecraft/ShaderInstance]: Shader rendertype_entity_translucent_emissive could not find sampler named Sampler2 in the specified shader program.
+[01:44:22] [Render thread/WARN] [minecraft/ShaderInstance]: Shader axelis_core:ax_cosa_solida could not find sampler named Escena in the specified shader program.
+[01:44:22] [Render thread/WARN] [minecraft/ShaderInstance]: Shader axelis_core:ax_cosa_solida could not find sampler named Fondo in the specified shader program.
+[01:44:22] [Render thread/WARN] [minecraft/ShaderInstance]: Shader axelis_core:ax_cosa_solida could not find uniform named PasadaMat in the specified shader program.
+[01:44:22] [Render thread/WARN] [minecraft/ShaderInstance]: Shader axelis_core:ax_cosa_solida could not find uniform named PasadaInv in the specified shader program.
+[01:44:22] [Render thread/WARN] [minecraft/ShaderInstance]: Shader axelis_core:ax_cosa_solida could not find uniform named Camara in the specified shader program.
+[01:44:22] [Render thread/WARN] [minecraft/ShaderInstance]: Shader axelis_core:ax_cosa_recorte could not find sampler named Escena in the specified shader program.
+[01:44:22] [Render thread/WARN] [minecraft/ShaderInstance]: Shader axelis_core:ax_cosa_recorte could not find sampler named Fondo in the specified shader program.
+[01:44:22] [Render thread/WARN] [minecraft/ShaderInstance]: Shader axelis_core:ax_cosa_recorte could not find uniform named PasadaMat in the specified shader program.
+[01:44:22] [Render thread/WARN] [minecraft/ShaderInstance]: Shader axelis_core:ax_cosa_recorte could not find uniform named PasadaInv in the specified shader program.
+[01:44:22] [Render thread/WARN] [minecraft/ShaderInstance]: Shader axelis_core:ax_cosa_recorte could not find uniform named Camara in the specified shader program.
+[01:44:22] [Render thread/WARN] [minecraft/ShaderInstance]: Shader axelis_core:ax_cosa_armadura could not find sampler named Escena in the specified shader program.
+[01:44:22] [Render thread/WARN] [minecraft/ShaderInstance]: Shader axelis_core:ax_cosa_armadura could not find sampler named Fondo in the specified shader program.
+[01:44:22] [Render thread/WARN] [minecraft/ShaderInstance]: Shader axelis_core:ax_cosa_armadura could not find uniform named PasadaMat in the specified shader program.
+[01:44:22] [Render thread/WARN] [minecraft/ShaderInstance]: Shader axelis_core:ax_cosa_armadura could not find uniform named PasadaInv in the specified shader program.
+[01:44:22] [Render thread/WARN] [minecraft/ShaderInstance]: Shader axelis_core:ax_cosa_armadura could not find uniform named Camara in the specified shader program.
+[01:44:22] [Render thread/WARN] [minecraft/ShaderInstance]: Shader axelis_core:ax_u_nubes could not find uniform named SolDir in the specified shader program.
+[01:44:22] [Render thread/WARN] [minecraft/ShaderInstance]: Shader axelis_core:ax_u_nubes could not find uniform named SolColor in the specified shader program.
+[01:44:22] [Render thread/WARN] [minecraft/ShaderInstance]: Shader axelis_core:ax_u_nubes could not find uniform named SolBrillo in the specified shader program.
+[01:44:22] [Render thread/WARN] [minecraft/ShaderInstance]: Shader axelis_core:ax_u_nubes could not find uniform named NeblinaColor in the specified shader program.
+[01:44:22] [Render thread/WARN] [minecraft/ShaderInstance]: Shader axelis_core:ax_u_nubes could not find uniform named SombraFuerza in the specified shader program.
+[01:44:22] [Render thread/WARN] [minecraft/ShaderInstance]: Shader axelis_core:ax_u_nubes could not find uniform named Dim in the specified shader program.
+[01:44:22] [Render thread/WARN] [minecraft/ShaderInstance]: Shader axelis_core:ax_u_nubes could not find uniform named AireFuerza in the specified shader program.
+[01:44:22] [Render thread/WARN] [minecraft/ShaderInstance]: Shader axelis_core:ax_u_nubes could not find uniform named Ojo in the specified shader program.
+[01:44:22] [Render thread/WARN] [minecraft/ShaderInstance]: Shader axelis_core:ax_u_nubes could not find uniform named EnAgua in the specified shader program.
+[01:44:22] [Render thread/WARN] [minecraft/ShaderInstance]: Shader axelis_core:ax_u_nubes could not find uniform named Fase in the specified shader program.
+[01:44:22] [Render thread/WARN] [minecraft/ShaderInstance]: Shader axelis_core:ax_u_cielo could not find uniform named SolColor in the specified shader program.
+[01:44:22] [Render thread/WARN] [minecraft/ShaderInstance]: Shader axelis_core:ax_u_cielo could not find uniform named SolBrillo in the specified shader program.
+[01:44:22] [Render thread/WARN] [minecraft/ShaderInstance]: Shader axelis_core:ax_u_cielo could not find uniform named SombraFuerza in the specified shader program.
+[01:44:22] [Render thread/WARN] [minecraft/ShaderInstance]: Shader axelis_core:ax_u_cielo could not find uniform named Nubes in the specified shader program.
+[01:44:22] [Render thread/WARN] [minecraft/ShaderInstance]: Shader axelis_core:ax_u_aire could not find uniform named Nubes in the specified shader program.
+[01:44:22] [Render thread/WARN] [minecraft/ShaderInstance]: Shader axelis_core:ax_u_aire could not find uniform named Fase in the specified shader program.
+[01:44:22] [Render thread/WARN] [minecraft/ShaderInstance]: Shader axelis_core:ax_u_escena could not find uniform named SolDir in the specified shader program.
+[01:44:22] [Render thread/WARN] [minecraft/ShaderInstance]: Shader axelis_core:ax_u_escena could not find uniform named SolColor in the specified shader program.
+[01:44:22] [Render thread/WARN] [minecraft/ShaderInstance]: Shader axelis_core:ax_u_escena could not find uniform named SombraFuerza in the specified shader program.
+[01:44:22] [Render thread/WARN] [minecraft/ShaderInstance]: Shader axelis_core:ax_u_escena could not find uniform named Nubes in the specified shader program.
+[01:44:22] [Render thread/WARN] [minecraft/ShaderInstance]: Shader axelis_core:ax_u_escena could not find uniform named Fase in the specified shader program.
+[01:44:22] [Render thread/INFO] [co.ax.AxelisCore/]: Shaders del Core: listos (13 propios, 13 de Minecraft que se pueden cambiar)
+[01:44:22] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x256x0 minecraft:textures/atlas/particles.png-atlas
+[01:44:22] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x256x0 minecraft:textures/atlas/paintings.png-atlas
+[01:44:22] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 128x128x0 minecraft:textures/atlas/mob_effects.png-atlas
+[01:44:22] [Render thread/INFO] [ne.mi.re.GameData/REGISTRIES]: Injecting existing registry data into this CLIENT instance
+[01:44:22] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block Sync: ACTIVE -> STAGING
+[01:44:22] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:fluid Sync: ACTIVE -> STAGING
+[01:44:22] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item Sync: ACTIVE -> STAGING
+[01:44:22] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:mob_effect Sync: ACTIVE -> STAGING
+[01:44:22] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event Sync: ACTIVE -> STAGING
+[01:44:22] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:potion Sync: ACTIVE -> STAGING
+[01:44:22] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:enchantment Sync: ACTIVE -> STAGING
+[01:44:22] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:entity_type Sync: ACTIVE -> STAGING
+[01:44:22] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block_entity_type Sync: ACTIVE -> STAGING
+[01:44:22] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:particle_type Sync: ACTIVE -> STAGING
+[01:44:22] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:menu Sync: ACTIVE -> STAGING
+[01:44:22] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:painting_variant Sync: ACTIVE -> STAGING
+[01:44:22] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:recipe_type Sync: ACTIVE -> STAGING
+[01:44:22] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:recipe_serializer Sync: ACTIVE -> STAGING
+[01:44:22] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:attribute Sync: ACTIVE -> STAGING
+[01:44:22] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:stat_type Sync: ACTIVE -> STAGING
+[01:44:22] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:command_argument_type Sync: ACTIVE -> STAGING
+[01:44:22] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:villager_profession Sync: ACTIVE -> STAGING
+[01:44:22] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:point_of_interest_type Sync: ACTIVE -> STAGING
+[01:44:22] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:memory_module_type Sync: ACTIVE -> STAGING
+[01:44:22] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sensor_type Sync: ACTIVE -> STAGING
+[01:44:22] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:schedule Sync: ACTIVE -> STAGING
+[01:44:22] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:activity Sync: ACTIVE -> STAGING
+[01:44:22] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/carver Sync: ACTIVE -> STAGING
+[01:44:22] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/feature Sync: ACTIVE -> STAGING
+[01:44:22] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:chunk_status Sync: ACTIVE -> STAGING
+[01:44:22] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/block_state_provider_type Sync: ACTIVE -> STAGING
+[01:44:22] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/foliage_placer_type Sync: ACTIVE -> STAGING
+[01:44:22] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/tree_decorator_type Sync: ACTIVE -> STAGING
+[01:44:22] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/biome Sync: ACTIVE -> STAGING
+[01:44:22] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:entity_data_serializers Sync: ACTIVE -> STAGING
+[01:44:22] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:global_loot_modifier_serializers Sync: ACTIVE -> STAGING
+[01:44:22] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:biome_modifier_serializers Sync: ACTIVE -> STAGING
+[01:44:22] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:fluid_type Sync: ACTIVE -> STAGING
+[01:44:22] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:structure_modifier_serializers Sync: ACTIVE -> STAGING
+[01:44:22] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:holder_set_type Sync: ACTIVE -> STAGING
+[01:44:22] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:display_contexts Sync: ACTIVE -> STAGING
+[01:44:23] [Render thread/DEBUG] [ne.mi.re.ObjectHolderRegistry/REGISTRIES]: Applying holder lookups
+[01:44:23] [Render thread/DEBUG] [ne.mi.re.ObjectHolderRegistry/REGISTRIES]: Holder lookups applied
+[01:44:23] [Render thread/DEBUG] [ne.mi.se.ServerLifecycleHooks/CORE]: Generating PackInfo named mod:forge for mod file /
+[01:44:23] [Render thread/DEBUG] [ne.mi.se.ServerLifecycleHooks/CORE]: Generating PackInfo named mod:axelis_core for mod file /home/runner/work/minecraft-mods/minecraft-mods/axelis_core/build/libs/axelis_core-2.1.0-dev.jar
+[01:44:23] [Render thread/DEBUG] [ne.mi.se.ServerLifecycleHooks/CORE]: Generating PackInfo named mod:end_update for mod file /home/runner/work/minecraft-mods/minecraft-mods/end_update/build/resources/main
+[01:44:23] [Render thread/DEBUG] [ne.mi.co.tr.CoreModBaseTransformer/COREMOD]: Transforming net/minecraft/server/commands/SummonCommand
+[01:44:23] [Render thread/INFO] [co.ax.AxelisCore/]: DIAG_AXCORE_REGISTRO INTEGRATED
+[01:44:23] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_COMANDOS galeria* criaturas* probar emocion ir efecto datos* combate npc estudio* vestir desvestir luces* particulas
+[01:44:23] [Worker-Main-2/DEBUG] [ne.mi.co.tr.CoreModBaseTransformer/COREMOD]: Transforming net/minecraft/world/entity/raid/Raid
+[01:44:24] [Render thread/INFO] [minecraft/RecipeManager]: Loaded 7 recipes
+[01:44:24] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 1281 advancements
+[01:44:24] [Render thread/DEBUG] [ne.mi.co.ForgeHooks/WP]: Gathering id map for writing to world save world
+[01:44:24] [Render thread/DEBUG] [ne.mi.co.ForgeHooks/WP]: ID Map collection complete world
+[01:44:24] [Server thread/INFO] [minecraft/IntegratedServer]: Starting integrated minecraft server version 1.20.1
+[01:44:24] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[01:44:24] [Server thread/DEBUG] [ne.mi.fm.co.ConfigTracker/CONFIG]: Loading configs type SERVER
+[01:44:24] [Server thread/DEBUG] [ne.mi.fm.co.ConfigFileTypeHandler/CONFIG]: Built TOML config for ./saves/prueba/serverconfig/forge-server.toml
+[01:44:24] [Server thread/DEBUG] [ne.mi.fm.co.ConfigFileTypeHandler/CONFIG]: Loaded TOML config file ./saves/prueba/serverconfig/forge-server.toml
+[01:44:24] [Server thread/DEBUG] [ne.mi.fm.co.ConfigFileTypeHandler/CONFIG]: Watching TOML config file ./saves/prueba/serverconfig/forge-server.toml for changes
+[01:44:24] [Server thread/DEBUG] [ne.mi.co.ForgeConfig/FORGEMOD]: Loaded forge config file forge-server.toml
+[01:44:24] [Thread-3/DEBUG] [ne.mi.fm.co.ConfigFileTypeHandler/CONFIG]: Config file forge-server.toml changed, sending notifies
+[01:44:24] [Thread-3/DEBUG] [ne.mi.co.ForgeConfig/FORGEMOD]: Forge config just got changed on the file system!
+[01:44:24] [Thread-3/DEBUG] [ne.mi.fm.co.ConfigFileTypeHandler/CONFIG]: Config file forge-server.toml changed, sending notifies
+[01:44:24] [Thread-3/DEBUG] [ne.mi.co.ForgeConfig/FORGEMOD]: Forge config just got changed on the file system!
+[01:44:24] [Server thread/DEBUG] [ne.mi.co.tr.CoreModBaseTransformer/COREMOD]: Transforming net/minecraft/world/level/levelgen/PhantomSpawner
+[01:44:24] [Server thread/DEBUG] [ne.mi.co.tr.CoreModBaseTransformer/COREMOD]: Transforming net/minecraft/world/level/levelgen/PatrolSpawner
+[01:44:24] [Server thread/DEBUG] [ne.mi.co.tr.CoreModBaseTransformer/COREMOD]: Transforming net/minecraft/world/entity/npc/CatSpawner
+[01:44:24] [Server thread/DEBUG] [ne.mi.co.tr.CoreModBaseTransformer/COREMOD]: Transforming net/minecraft/world/entity/ai/village/VillageSiege
+[01:44:24] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[01:44:26] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:44:26] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:44:26] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:44:26] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:44:26] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:44:27] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 39%
+[01:44:27] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[01:44:27] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 2801 ms
+[01:44:27] [Server thread/DEBUG] [io.ne.bu.AbstractByteBuf/]: -Dio.netty.buffer.checkAccessible: true
+[01:44:27] [Server thread/DEBUG] [io.ne.bu.AbstractByteBuf/]: -Dio.netty.buffer.checkBounds: true
+[01:44:27] [Server thread/DEBUG] [io.ne.ut.ResourceLeakDetectorFactory/]: Loaded default ResourceLeakDetector: io.netty.util.ResourceLeakDetector@55a46bf7
+[01:44:27] [Server thread/DEBUG] [ne.mi.co.tr.CoreModBaseTransformer/COREMOD]: Transforming net/minecraft/world/level/NaturalSpawner
+[01:44:27] [Server thread/INFO] [minecraft/IntegratedServer]: Changing view distance to 6, from 10
+[01:44:27] [Server thread/INFO] [minecraft/IntegratedServer]: Changing simulation distance to 5, from 0
+[01:44:27] [Render thread/DEBUG] [io.ne.ch.MultithreadEventLoopGroup/]: -Dio.netty.eventLoopThreads: 8
+[01:44:27] [Render thread/DEBUG] [io.ne.ut.in.InternalThreadLocalMap/]: -Dio.netty.threadLocalMap.stringBuilder.initialSize: 1024
+[01:44:27] [Render thread/DEBUG] [io.ne.ut.in.InternalThreadLocalMap/]: -Dio.netty.threadLocalMap.stringBuilder.maxSize: 4096
+[01:44:27] [Render thread/DEBUG] [io.ne.ch.ni.NioEventLoop/]: -Dio.netty.noKeySetOptimization: false
+[01:44:27] [Render thread/DEBUG] [io.ne.ch.ni.NioEventLoop/]: -Dio.netty.selectorAutoRebuildThreshold: 512
+[01:44:27] [Render thread/DEBUG] [io.ne.ut.in.PlatformDependent/]: org.jctools-core.MpscChunkedArrayQueue: available
+[01:44:27] [Render thread/DEBUG] [io.ne.ch.DefaultChannelId/]: -Dio.netty.processId: 4848 (auto-detected)
+[01:44:27] [Render thread/WARN] [io.ne.ut.in.SystemPropertyUtil/]: Unable to parse the boolean system property 'java.net.preferIPv6Addresses':system - using the default value: false
+[01:44:27] [Render thread/DEBUG] [io.ne.ut.NetUtil/]: -Djava.net.preferIPv4Stack: false
+[01:44:27] [Render thread/DEBUG] [io.ne.ut.NetUtil/]: -Djava.net.preferIPv6Addresses: false
+[01:44:27] [Render thread/DEBUG] [io.ne.ut.NetUtilInitializations/]: Loopback interface: lo (lo, 0:0:0:0:0:0:0:1%lo)
+[01:44:27] [Render thread/DEBUG] [io.ne.ut.NetUtil/]: /proc/sys/net/core/somaxconn: 4096
+[01:44:27] [Render thread/DEBUG] [io.ne.ch.DefaultChannelId/]: -Dio.netty.machineId: 00:0d:3a:ff:fe:9f:99:d6 (auto-detected)
+[01:44:27] [Render thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.numHeapArenas: 8
+[01:44:27] [Render thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.numDirectArenas: 8
+[01:44:27] [Render thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.pageSize: 8192
+[01:44:27] [Render thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.maxOrder: 9
+[01:44:27] [Render thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.chunkSize: 4194304
+[01:44:27] [Render thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.smallCacheSize: 256
+[01:44:27] [Render thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.normalCacheSize: 64
+[01:44:27] [Render thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.maxCachedBufferCapacity: 32768
+[01:44:27] [Render thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.cacheTrimInterval: 8192
+[01:44:27] [Render thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.cacheTrimIntervalMillis: 0
+[01:44:27] [Render thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.useCacheForAllThreads: false
+[01:44:27] [Render thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.maxCachedByteBuffersPerChunk: 1023
+[01:44:27] [Render thread/DEBUG] [io.ne.bu.ByteBufUtil/]: -Dio.netty.allocator.type: pooled
+[01:44:27] [Render thread/DEBUG] [io.ne.bu.ByteBufUtil/]: -Dio.netty.threadLocalDirectBufferSize: 0
+[01:44:27] [Render thread/DEBUG] [io.ne.bu.ByteBufUtil/]: -Dio.netty.maxThreadLocalCharBufferSize: 16384
+[01:44:27] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Starting local connection.
+[01:44:27] [Netty Local Client IO #0/DEBUG] [io.ne.ut.Recycler/]: -Dio.netty.recycler.maxCapacityPerThread: 4096
+[01:44:27] [Netty Local Client IO #0/DEBUG] [io.ne.ut.Recycler/]: -Dio.netty.recycler.ratio: 8
+[01:44:27] [Netty Local Client IO #0/DEBUG] [io.ne.ut.Recycler/]: -Dio.netty.recycler.chunkSize: 32
+[01:44:27] [Netty Local Client IO #0/DEBUG] [io.ne.ut.Recycler/]: -Dio.netty.recycler.blocking: false
+[01:44:27] [Netty Server IO #1/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Starting local connection.
+[01:44:27] [Server thread/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Sending ticking packet info 'net.minecraftforge.network.HandshakeMessages$S2CModData' to 'fml:handshake' sequence 0
+[01:44:27] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.LoginWrapper/FMLHANDSHAKE]: Recieved login wrapper packet event for channel fml:handshake with index 0
+[01:44:28] [Server thread/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Sending ticking packet info 'net.minecraftforge.network.HandshakeMessages$S2CModList' to 'fml:handshake' sequence 1
+[01:44:28] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.LoginWrapper/FMLHANDSHAKE]: Recieved login wrapper packet event for channel fml:handshake with index 1
+[01:44:28] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Logging into server with mod list [minecraft, forge, axelis_core, end_update]
+[01:44:28] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'fml:loginwrapper' : Version test of 'FML3' from server : ACCEPTED
+[01:44:28] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'forge:tier_sorting' : Version test of '1.0' from server : ACCEPTED
+[01:44:28] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'end_update:main' : Version test of '1' from server : ACCEPTED
+[01:44:28] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'fml:handshake' : Version test of 'FML3' from server : ACCEPTED
+[01:44:28] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'axelis_core:main' : Version test of '2' from server : ACCEPTED
+[01:44:28] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'minecraft:unregister' : Version test of 'FML3' from server : ACCEPTED
+[01:44:28] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'fml:play' : Version test of 'FML3' from server : ACCEPTED
+[01:44:28] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'minecraft:register' : Version test of 'FML3' from server : ACCEPTED
+[01:44:28] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'axelis_core:armas' : Version test of '1' from server : ACCEPTED
+[01:44:28] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'forge:split' : Version test of '1.1' from server : ACCEPTED
+[01:44:28] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Accepting channel list from server
+[01:44:28] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.LoginWrapper/FMLHANDSHAKE]: Dispatching wrapped packet reply for channel fml:handshake with index 1
+[01:44:28] [Netty Server IO #1/DEBUG] [ne.mi.ne.LoginWrapper/FMLHANDSHAKE]: Recieved login wrapper packet event for channel fml:handshake with index 1
+[01:44:28] [Netty Server IO #1/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Received client indexed reply 1 of type net.minecraftforge.network.HandshakeMessages$C2SModListReply
+[01:44:28] [Netty Server IO #1/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Received client connection with modlist [minecraft, forge, axelis_core, end_update]
+[01:44:28] [Netty Server IO #1/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'fml:loginwrapper' : Version test of 'FML3' from client : ACCEPTED
+[01:44:28] [Netty Server IO #1/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'forge:tier_sorting' : Version test of '1.0' from client : ACCEPTED
+[01:44:28] [Netty Server IO #1/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'end_update:main' : Version test of '1' from client : ACCEPTED
+[01:44:28] [Netty Server IO #1/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'fml:handshake' : Version test of 'FML3' from client : ACCEPTED
+[01:44:28] [Netty Server IO #1/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'axelis_core:main' : Version test of '2' from client : ACCEPTED
+[01:44:28] [Netty Server IO #1/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'minecraft:unregister' : Version test of 'FML3' from client : ACCEPTED
+[01:44:28] [Netty Server IO #1/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'fml:play' : Version test of 'FML3' from client : ACCEPTED
+[01:44:28] [Netty Server IO #1/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'minecraft:register' : Version test of 'FML3' from client : ACCEPTED
+[01:44:28] [Netty Server IO #1/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'axelis_core:armas' : Version test of '1' from client : ACCEPTED
+[01:44:28] [Netty Server IO #1/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'forge:split' : Version test of '1.1' from client : ACCEPTED
+[01:44:28] [Netty Server IO #1/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Accepting channel list from client
+[01:44:28] [Netty Server IO #1/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Accepted client connection mod list
+[01:44:28] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Accepted server connection
+[01:44:28] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.HandshakeHandler/REGISTRIES]: Expecting 19 registries: [minecraft:command_argument_type, minecraft:recipe_serializer, minecraft:sound_event, minecraft:particle_type, minecraft:villager_profession, minecraft:item, minecraft:potion, minecraft:painting_variant, forge:fluid_type, minecraft:block_entity_type, forge:display_contexts, minecraft:block, forge:entity_data_serializers, minecraft:mob_effect, minecraft:stat_type, minecraft:menu, minecraft:enchantment, minecraft:fluid, minecraft:entity_type]
+[01:44:28] [Server thread/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Sending ticking packet info 'Config forge-server.toml' to 'fml:handshake' sequence 2
+[01:44:28] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.LoginWrapper/FMLHANDSHAKE]: Recieved login wrapper packet event for channel fml:handshake with index 2
+[01:44:28] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Received config sync from server
+[01:44:28] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.LoginWrapper/FMLHANDSHAKE]: Dispatching wrapped packet reply for channel fml:handshake with index 2
+[01:44:28] [Netty Server IO #1/DEBUG] [ne.mi.ne.LoginWrapper/FMLHANDSHAKE]: Recieved login wrapper packet event for channel fml:handshake with index 2
+[01:44:28] [Netty Server IO #1/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Received client indexed reply 2 of type net.minecraftforge.network.HandshakeMessages$C2SAcknowledge
+[01:44:28] [Netty Server IO #1/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Received acknowledgement from client
+[01:44:28] [Server thread/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Handshake complete!
+[01:44:28] [Netty Local Client IO #0/INFO] [ne.mi.ne.NetworkHooks/]: Connected to a modded server.
+[01:44:28] [Server thread/INFO] [minecraft/PlayerList]: Dev[local:E:9f38d7bd] logged in with entity id 1 at (-1.5, -60.0, 0.5)
+[01:44:28] [Server thread/INFO] [minecraft/MinecraftServer]: Dev joined the game
+[01:44:28] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST inicio pasos=83
+[01:44:28] [Server thread/DEBUG] [io.ne.ut.in.ThreadLocalRandom/]: -Dio.netty.initialSeedUniquifier: 0xdafc615dfb18da74
+[01:44:28] [Server thread/INFO] [minecraft/MinecraftServer]: Set Dev's game mode to Creative Mode
+[01:44:28] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 2 advancements
+[01:44:28] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Your game mode has been updated to Creative Mode
+[01:44:29] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_ESTUDIO recargado modelos=0 animaciones=0 texturas=0 errores=0
+[01:44:38] [Server thread/INFO] [minecraft/MinecraftServer]: The difficulty has been set to Normal
+[01:44:38] [Server thread/INFO] [minecraft/MinecraftServer]: Gamerule doMobSpawning is now set to: false
+[01:44:38] [Server thread/INFO] [minecraft/MinecraftServer]: Incorrect argument for command
+[01:44:38] [Server thread/INFO] [minecraft/MinecraftServer]: gamerule spawn_mobs false<--[HERE]
+[01:44:38] [Server thread/INFO] [minecraft/MinecraftServer]: Gamerule doImmediateRespawn is now set to: true
+[01:44:40] [Server thread/INFO] [minecraft/MinecraftServer]: Marked [-5, -5] chunks in minecraft:the_end from [-5, -5] to [5, 5] to be force loaded
+[01:44:40] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has made the advancement [The End?]
+[01:44:40] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, 90.000000, 20.500000
+[01:44:40] [Server thread/INFO] [minecraft/IntegratedServer]: Saving and pausing game...
+[01:44:40] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[01:44:40] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[01:44:40] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[01:44:40] [Server thread/DEBUG] [ne.mi.co.ForgeHooks/WP]: Gathering id map for writing to world save world
+[01:44:40] [Server thread/DEBUG] [ne.mi.co.ForgeHooks/WP]: ID Map collection complete world
+[01:44:40] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev has made the advancement [The End?]
+[01:44:40] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 17 advancements
+[01:44:41] [Server thread/INFO] [minecraft/EndDragonFight]: Scanning for legacy world dragon fight...
+[01:44:41] [Server thread/INFO] [minecraft/EndDragonFight]: Found that the dragon has not yet been killed in this world.
+[01:44:42] [Server thread/INFO] [co.en.EndUpdate/]: END_UPDATE la campana espera en el centro, a la altura 65.0
+[01:44:42] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 22 advancements
+[01:44:44] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: aparece la campana
+[01:44:48] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: las torres cambian de aspecto
+[01:44:48] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el dragón todavía no existe
+[01:44:48] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el de Minecraft no está
+[01:44:48] [Server thread/INFO] [minecraft/MinecraftServer]: Set Dev's game mode to Survival Mode
+[01:44:48] [Server thread/INFO] [minecraft/MinecraftServer]: Applied effect Resistance to Dev
+[01:44:48] [Server thread/INFO] [minecraft/MinecraftServer]: Applied effect Saturation to Dev
+[01:44:48] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Your game mode has been updated to Survival Mode
+[01:44:49] [Server thread/INFO] [co.en.EndUpdate/]: END_UPDATE dragón nuevo en el End, vida 1000.0, variante BRASA
+[01:44:49] [Server thread/INFO] [minecraft/MinecraftServer]: END_DRAGON momento=vuela vida=1000/1000 fase=1 pos=-69.5,4.0,47.2 cadena=false portador=0 torres=0 etapa=0 cuenta=0 marca=false
+[01:44:50] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: veo la brasa
+[01:45:00] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has made the advancement [Who's calling?]
+[01:45:00] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev has made the advancement [Who's calling?]
+[01:45:00] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 23 advancements
+[01:45:00] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: termina de entrar
+[01:45:01] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: cámara v_brasa_vuela
+[01:45:02] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto end_update_variantes_v_brasa_vuela
+[01:45:04] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto end_update_variantes_v_brasa_agujas
+[01:45:05] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: cámara v_brasa_cara
+[01:45:05] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto end_update_variantes_v_brasa_cara
+[01:45:08] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: cámara s_erupcion
+[01:45:08] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto end_update_variantes_s_erupcion
+[01:45:12] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: cámara s_llamarada
+[01:45:12] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto end_update_variantes_s_llamarada
+[01:45:13] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto end_update_variantes_v_brasa_barra
+[01:45:16] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: se fue
+[01:45:16] [Server thread/INFO] [co.en.EndUpdate/]: END_UPDATE dragón nuevo en el End, vida 1000.0, variante ESCARCHA
+[01:45:16] [Server thread/INFO] [minecraft/MinecraftServer]: END_DRAGON momento=vuela vida=1000/1000 fase=1 pos=-42.9,4.0,72.2 cadena=false portador=0 torres=0 etapa=0 cuenta=0 marca=false
+[01:45:17] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: veo la escarcha
+[01:45:27] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: termina de entrar
+[01:45:28] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: cámara v_escarcha_vuela
+[01:45:28] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto end_update_variantes_v_escarcha_vuela
+[01:45:30] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto end_update_variantes_v_escarcha_agujas
+[01:45:32] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: cámara v_escarcha_cara
+[01:45:32] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto end_update_variantes_v_escarcha_cara
+[01:45:34] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: cámara s_glaciar
+[01:45:34] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto end_update_variantes_s_glaciar
+[01:45:38] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: cámara s_llamarada
+[01:45:38] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto end_update_variantes_s_llamarada
+[01:45:40] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto end_update_variantes_v_escarcha_barra
+[01:45:43] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: se fue
+[01:45:43] [Server thread/INFO] [co.en.EndUpdate/]: END_UPDATE dragón nuevo en el End, vida 1000.0, variante TORMENTA
+[01:45:43] [Server thread/INFO] [minecraft/MinecraftServer]: END_DRAGON momento=vuela vida=1000/1000 fase=1 pos=-80.7,4.0,-23.4 cadena=false portador=0 torres=0 etapa=0 cuenta=0 marca=false
+[01:45:44] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: veo la tormenta
+[01:45:53] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: termina de entrar
+[01:45:53] [Server thread/WARN] [minecraft/ServerGamePacketListenerImpl]: Dev moved wrongly!
+[01:45:55] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: cámara v_tormenta_vuela
+[01:45:55] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto end_update_variantes_v_tormenta_vuela
+[01:45:56] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto end_update_variantes_v_tormenta_agujas
+[01:45:57] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: cámara v_tormenta_cara
+[01:45:58] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto end_update_variantes_v_tormenta_cara
+[01:46:01] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: cámara s_tempestad
+[01:46:01] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto end_update_variantes_s_tempestad
+[01:46:05] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: cámara s_llamarada
+[01:46:05] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto end_update_variantes_s_llamarada
+[01:46:06] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto end_update_variantes_v_tormenta_barra
+[01:46:09] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: se fue
+[01:46:09] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST AXCORE_AUTOTEST_FIN fotos=18 fallos=0
+[01:46:09] [Render thread/INFO] [minecraft/Minecraft]: Stopping!
+[01:46:09] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Dev lost connection: Disconnected
+[01:46:09] [Server thread/INFO] [minecraft/MinecraftServer]: Dev left the game
+[01:46:09] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Stopping singleplayer server as player logged out
+[01:46:09] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[01:46:09] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[01:46:09] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[01:46:10] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[01:46:10] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[01:46:10] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[01:46:10] [Server thread/DEBUG] [ne.mi.co.ForgeHooks/WP]: Gathering id map for writing to world save world
+[01:46:10] [Server thread/DEBUG] [ne.mi.co.ForgeHooks/WP]: ID Map collection complete world
+[01:46:10] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (prueba): All chunks are saved
+[01:46:10] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[01:46:10] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[01:46:10] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[01:46:10] [Server thread/DEBUG] [ne.mi.re.GameData/REGISTRIES]: Reverting to FROZEN data state.
+[01:46:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block Sync: ACTIVE -> FROZEN
+[01:46:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:fluid Sync: ACTIVE -> FROZEN
+[01:46:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item Sync: ACTIVE -> FROZEN
+[01:46:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:mob_effect Sync: ACTIVE -> FROZEN
+[01:46:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event Sync: ACTIVE -> FROZEN
+[01:46:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:potion Sync: ACTIVE -> FROZEN
+[01:46:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:enchantment Sync: ACTIVE -> FROZEN
+[01:46:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:entity_type Sync: ACTIVE -> FROZEN
+[01:46:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block_entity_type Sync: ACTIVE -> FROZEN
+[01:46:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:particle_type Sync: ACTIVE -> FROZEN
+[01:46:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:menu Sync: ACTIVE -> FROZEN
+[01:46:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:painting_variant Sync: ACTIVE -> FROZEN
+[01:46:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:recipe_type Sync: ACTIVE -> FROZEN
+[01:46:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:recipe_serializer Sync: ACTIVE -> FROZEN
+[01:46:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:attribute Sync: ACTIVE -> FROZEN
+[01:46:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:stat_type Sync: ACTIVE -> FROZEN
+[01:46:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:command_argument_type Sync: ACTIVE -> FROZEN
+[01:46:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:villager_profession Sync: ACTIVE -> FROZEN
+[01:46:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:point_of_interest_type Sync: ACTIVE -> FROZEN
+[01:46:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:memory_module_type Sync: ACTIVE -> FROZEN
+[01:46:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sensor_type Sync: ACTIVE -> FROZEN
+[01:46:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:schedule Sync: ACTIVE -> FROZEN
+[01:46:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:activity Sync: ACTIVE -> FROZEN
+[01:46:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/carver Sync: ACTIVE -> FROZEN
+[01:46:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/feature Sync: ACTIVE -> FROZEN
+[01:46:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:chunk_status Sync: ACTIVE -> FROZEN
+[01:46:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/block_state_provider_type Sync: ACTIVE -> FROZEN
+[01:46:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/foliage_placer_type Sync: ACTIVE -> FROZEN
+[01:46:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/tree_decorator_type Sync: ACTIVE -> FROZEN
+[01:46:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/biome Sync: ACTIVE -> FROZEN
+[01:46:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:entity_data_serializers Sync: ACTIVE -> FROZEN
+[01:46:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:global_loot_modifier_serializers Sync: ACTIVE -> FROZEN
+[01:46:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:biome_modifier_serializers Sync: ACTIVE -> FROZEN
+[01:46:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:fluid_type Sync: ACTIVE -> FROZEN
+[01:46:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:structure_modifier_serializers Sync: ACTIVE -> FROZEN
+[01:46:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:holder_set_type Sync: ACTIVE -> FROZEN
+[01:46:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:display_contexts Sync: ACTIVE -> FROZEN
+[01:46:11] [Server thread/DEBUG] [ne.mi.re.ObjectHolderRegistry/REGISTRIES]: Applying holder lookups
+[01:46:11] [Server thread/DEBUG] [ne.mi.re.ObjectHolderRegistry/REGISTRIES]: Holder lookups applied
+[01:46:11] [Server thread/DEBUG] [ne.mi.re.GameData/REGISTRIES]: FROZEN state restored.
+[01:46:11] [Server thread/DEBUG] [ne.mi.fm.co.ConfigTracker/CONFIG]: Unloading configs type SERVER
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_7-1798249442880.json
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.8/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 2m 11s
+10 actionable tasks: 3 executed, 7 up-to-date
