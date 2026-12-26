@@ -1,0 +1,3 @@
+core_prueba-1.0.0.jar
+end_update-0.4.0.jar
+tombstone-1.20.1-9.1.5.jar

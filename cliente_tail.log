@@ -1,0 +1,400 @@
+[06:24:00] [Render thread] [WARN] Registry minecraft:block: Object did not get ID it asked for. Name: tombstone:white_marble_slab Expected: 1022 Got: 1024
+[06:24:00] [Render thread] [WARN] Registry minecraft:block: Object did not get ID it asked for. Name: tombstone:blue_marble_slab Expected: 1023 Got: 1025
+[06:24:00] [Render thread] [WARN] Registry minecraft:block: Object did not get ID it asked for. Name: tombstone:green_marble_slab Expected: 1024 Got: 1026
+[06:24:00] [Render thread] [WARN] Registry minecraft:block: Object did not get ID it asked for. Name: tombstone:carmin_marble_slab Expected: 1025 Got: 1027
+[06:24:00] [Render thread] [WARN] Registry minecraft:block: Object did not get ID it asked for. Name: tombstone:dark_marble_stairs Expected: 1026 Got: 1028
+[06:24:00] [Render thread] [WARN] Registry minecraft:block: Object did not get ID it asked for. Name: tombstone:white_marble_stairs Expected: 1027 Got: 1029
+[06:24:00] [Render thread] [WARN] Registry minecraft:block: Object did not get ID it asked for. Name: tombstone:blue_marble_stairs Expected: 1028 Got: 1030
+[06:24:00] [Render thread] [WARN] Registry minecraft:block: Object did not get ID it asked for. Name: tombstone:green_marble_stairs Expected: 1029 Got: 1031
+[06:24:00] [Render thread] [WARN] Registry minecraft:block: Object did not get ID it asked for. Name: tombstone:carmin_marble_stairs Expected: 1030 Got: 1032
+[06:24:00] [Render thread] [WARN] Registry minecraft:block: Object did not get ID it asked for. Name: tombstone:dark_marble_wall Expected: 1031 Got: 1033
+[06:24:00] [Render thread] [WARN] Registry minecraft:block: Object did not get ID it asked for. Name: tombstone:white_marble_wall Expected: 1032 Got: 1034
+[06:24:00] [Render thread] [WARN] Registry minecraft:block: Object did not get ID it asked for. Name: tombstone:blue_marble_wall Expected: 1033 Got: 1035
+[06:24:00] [Render thread] [WARN] Registry minecraft:block: Object did not get ID it asked for. Name: tombstone:green_marble_wall Expected: 1034 Got: 1036
+[06:24:00] [Render thread] [WARN] Registry minecraft:block: Object did not get ID it asked for. Name: tombstone:carmin_marble_wall Expected: 1035 Got: 1037
+[06:24:00] [Render thread] [WARN] Registry minecraft:block: Object did not get ID it asked for. Name: tombstone:thornveil Expected: 1036 Got: 1038
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:decorative_grave_simple Expected: 1255 Got: 1259
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:decorative_grave_normal Expected: 1256 Got: 1260
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:decorative_grave_cross Expected: 1257 Got: 1261
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:decorative_tombstone Expected: 1258 Got: 1262
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:decorative_subaraki_grave Expected: 1259 Got: 1263
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:decorative_grave_original Expected: 1260 Got: 1264
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:dark_marble Expected: 1261 Got: 1265
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:white_marble Expected: 1262 Got: 1266
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:blue_marble Expected: 1263 Got: 1267
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:green_marble Expected: 1264 Got: 1268
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:carmin_marble Expected: 1265 Got: 1269
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:dark_marble_slab Expected: 1266 Got: 1270
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:white_marble_slab Expected: 1267 Got: 1271
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:blue_marble_slab Expected: 1268 Got: 1272
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:green_marble_slab Expected: 1269 Got: 1273
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:carmin_marble_slab Expected: 1270 Got: 1274
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:dark_marble_stairs Expected: 1271 Got: 1275
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:white_marble_stairs Expected: 1272 Got: 1276
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:blue_marble_stairs Expected: 1273 Got: 1277
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:green_marble_stairs Expected: 1274 Got: 1278
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:carmin_marble_stairs Expected: 1275 Got: 1279
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:dark_marble_wall Expected: 1276 Got: 1280
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:white_marble_wall Expected: 1277 Got: 1281
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:blue_marble_wall Expected: 1278 Got: 1282
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:green_marble_wall Expected: 1279 Got: 1283
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:carmin_marble_wall Expected: 1280 Got: 1284
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:thornveil Expected: 1281 Got: 1285
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:grave_key Expected: 1282 Got: 1286
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:grave_plate Expected: 1283 Got: 1287
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:ankh_of_prayer Expected: 1284 Got: 1288
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:fishing_rod_of_misadventure Expected: 1285 Got: 1289
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:grave_dust Expected: 1286 Got: 1290
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:essence_of_undeath Expected: 1287 Got: 1291
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:impregnated_diamond Expected: 1288 Got: 1292
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:bone_needle Expected: 1289 Got: 1293
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:strange_scroll Expected: 1290 Got: 1294
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:strange_tablet Expected: 1291 Got: 1295
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:tablet_of_recall Expected: 1292 Got: 1296
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:tablet_of_home Expected: 1293 Got: 1297
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:tablet_of_assistance Expected: 1294 Got: 1298
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:tablet_of_cupidity Expected: 1295 Got: 1299
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:tablet_of_guard Expected: 1296 Got: 1300
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:lost_tablet Expected: 1297 Got: 1301
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:scroll_of_knowledge Expected: 1298 Got: 1302
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:dust_of_vanishing Expected: 1299 Got: 1303
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:dust_of_frost Expected: 1300 Got: 1304
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:book_of_disenchantment Expected: 1301 Got: 1305
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:book_of_recycling Expected: 1302 Got: 1306
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:book_of_repairing Expected: 1303 Got: 1307
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:book_of_scribe Expected: 1304 Got: 1308
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:book_of_magic_impregnation Expected: 1305 Got: 1309
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:book_of_soulbound Expected: 1306 Got: 1310
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:book_of_oblivion Expected: 1307 Got: 1311
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:voodoo_poppet Expected: 1308 Got: 1312
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:receptacle_of_familiar Expected: 1309 Got: 1313
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:receptacle_of_soul Expected: 1310 Got: 1314
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:lollipop Expected: 1311 Got: 1315
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:gift Expected: 1312 Got: 1316
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:bag_of_seeds Expected: 1313 Got: 1317
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:christmas_gift Expected: 1314 Got: 1318
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:villager_gift Expected: 1315 Got: 1319
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:seeker_rod Expected: 1316 Got: 1320
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:christmas_hat Expected: 1317 Got: 1321
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:smoke_ball Expected: 1318 Got: 1322
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:magic_scroll Expected: 1319 Got: 1323
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:gemstone_of_familiar Expected: 1320 Got: 1324
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:gemstone_of_merchant Expected: 1321 Got: 1325
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:gemstone_of_prayer Expected: 1322 Got: 1326
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:gemstone_of_guardian Expected: 1323 Got: 1327
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:readable_scroll Expected: 1324 Got: 1328
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:ritual_flute Expected: 1325 Got: 1329
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:bone_scepter Expected: 1326 Got: 1330
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:flying_carpet Expected: 1327 Got: 1331
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:scroll_of_preservation Expected: 1328 Got: 1332
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:scroll_of_unstable_intangibility Expected: 1329 Got: 1333
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:scroll_of_feather_fall Expected: 1330 Got: 1334
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:scroll_of_purification Expected: 1331 Got: 1335
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:scroll_of_true_sight Expected: 1332 Got: 1336
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:scroll_of_reach Expected: 1333 Got: 1337
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:scroll_of_lightning_resistance Expected: 1334 Got: 1338
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:scroll_of_frost_resistance Expected: 1335 Got: 1339
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:scroll_of_aquatic_life Expected: 1336 Got: 1340
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:scroll_of_mercy Expected: 1337 Got: 1341
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:advancement_0 Expected: 1338 Got: 1342
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:advancement_1 Expected: 1339 Got: 1343
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:advancement_2 Expected: 1340 Got: 1344
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:advancement_3 Expected: 1341 Got: 1345
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:advancement_4 Expected: 1342 Got: 1346
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:advancement_5 Expected: 1343 Got: 1347
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:advancement_6 Expected: 1344 Got: 1348
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:advancement_7 Expected: 1345 Got: 1349
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:advancement_8 Expected: 1346 Got: 1350
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:advancement_9 Expected: 1347 Got: 1351
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:advancement_10 Expected: 1348 Got: 1352
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:advancement_11 Expected: 1349 Got: 1353
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:advancement_12 Expected: 1350 Got: 1354
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:advancement_13 Expected: 1351 Got: 1355
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:advancement_14 Expected: 1352 Got: 1356
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:advancement_15 Expected: 1353 Got: 1357
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:advancement_16 Expected: 1354 Got: 1358
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:advancement_17 Expected: 1355 Got: 1359
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: tombstone:advancement_18 Expected: 1356 Got: 1360
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: axelis_core:sombrero Expected: 1357 Got: 1361
+[06:24:00] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: axelis_core:ballesta_cristal Expected: 1358 Got: 1362
+[06:24:00] [Render thread] [WARN] Registry minecraft:entity_type: Object did not get ID it asked for. Name: tombstone:grave_guardian Expected: 124 Got: 129
+[06:24:00] [Render thread] [WARN] Registry minecraft:entity_type: Object did not get ID it asked for. Name: tombstone:cloud Expected: 125 Got: 130
+[06:24:00] [Render thread] [WARN] Registry minecraft:entity_type: Object did not get ID it asked for. Name: tombstone:spectral_bite Expected: 126 Got: 131
+[06:24:00] [Render thread] [WARN] Registry minecraft:entity_type: Object did not get ID it asked for. Name: tombstone:spectral_wolf Expected: 127 Got: 132
+[06:24:00] [Render thread] [WARN] Registry minecraft:entity_type: Object did not get ID it asked for. Name: tombstone:flying_carpet Expected: 128 Got: 133
+[06:24:00] [Render thread] [WARN] Registry minecraft:entity_type: Object did not get ID it asked for. Name: axelis_core:persona Expected: 129 Got: 134
+[06:24:00] [Render thread] [WARN] Registry minecraft:entity_type: Object did not get ID it asked for. Name: axelis_core:bestia Expected: 130 Got: 135
+[06:24:00] [Render thread] [WARN] Registry minecraft:entity_type: Object did not get ID it asked for. Name: axelis_core:alado Expected: 131 Got: 136
+[06:24:00] [Render thread] [WARN] Registry minecraft:entity_type: Object did not get ID it asked for. Name: axelis_core:gelatina Expected: 132 Got: 137
+[06:24:00] [Render thread] [WARN] Registry minecraft:entity_type: Object did not get ID it asked for. Name: axelis_core:coloso Expected: 133 Got: 138
+[06:24:00] [Render thread] [WARN] Registry minecraft:entity_type: Object did not get ID it asked for. Name: axelis_core:acechador Expected: 134 Got: 139
+[06:24:00] [Render thread] [WARN] Registry minecraft:entity_type: Object did not get ID it asked for. Name: axelis_core:chispa Expected: 135 Got: 140
+[06:24:01] [Render thread] [INFO] DIAG_AXCORE_REGISTRO INTEGRATED
+[06:24:01] [Render thread] [INFO] AXCORE_COMANDOS galeria* criaturas* probar emocion ir efecto datos* combate npc estudio* vestir desvestir luces* particulas
+[06:24:01] [Render thread] [INFO] Loaded 7 recipes
+[06:24:01] [Render thread] [INFO] Loaded 1518 advancements
+[06:24:01] [Render thread] [INFO] Loaded 63 trades for Grave Guardian
+[06:24:01] [Server thread] [INFO] Starting integrated minecraft server version 1.20.1
+[06:24:01] [Server thread] [INFO] Generating keypair
+[06:24:02] [Server thread] [WARN] Configuration file /home/runner/juego/config/tombstone-server.toml is not correct. Correcting
+[06:24:02] [Server thread] [WARN] Incorrect key player_death was corrected from null to its default, SimpleCommentedConfig:{}.
+[06:24:02] [Server thread] [WARN] Incorrect key player_death.decay_time was corrected from null to its default, -1.
+[06:24:02] [Server thread] [WARN] Incorrect key player_death.xp_loss_on_death was corrected from null to its default, 95.
+[06:24:02] [Server thread] [WARN] Incorrect key player_death.ghostly_shape_duration was corrected from null to its default, 120.
+[06:24:02] [Server thread] [WARN] Incorrect key enchantments was corrected from null to its default, SimpleCommentedConfig:{}.
+[06:24:02] [Server thread] [WARN] Incorrect key enchantments.enable_enchantment_spectral_bite was corrected from null to its default, true.
+[06:24:02] [Server thread] [WARN] Incorrect key enchantments.enable_enchantment_soulbound was corrected from null to its default, true.
+[06:24:02] [Server thread] [WARN] Incorrect key enchantments.enable_enchantment_magic_siphon was corrected from null to its default, true.
+[06:24:02] [Server thread] [WARN] Incorrect key enchantments.enable_enchantment_plague_bringer was corrected from null to its default, true.
+[06:24:02] [Server thread] [WARN] Incorrect key enchantments.enable_enchantment_curse_of_bones was corrected from null to its default, true.
+[06:24:02] [Server thread] [WARN] Incorrect key enchantments.enable_enchantment_blessing was corrected from null to its default, true.
+[06:24:02] [Server thread] [WARN] Incorrect key enchantments.enable_enchantment_frostbite was corrected from null to its default, true.
+[06:24:02] [Server thread] [WARN] Incorrect key enchantments.enable_enchantment_spectral_conjurer was corrected from null to its default, true.
+[06:24:02] [Server thread] [WARN] Incorrect key enchantments.enable_enchantment_incurable_wounds was corrected from null to its default, true.
+[06:24:02] [Server thread] [WARN] Incorrect key enchantments.enable_enchantment_decrepitude was corrected from null to its default, true.
+[06:24:02] [Server thread] [WARN] Incorrect key enchantments.enable_enchantment_sanctified was corrected from null to its default, true.
+[06:24:02] [Server thread] [WARN] Incorrect key enchantments.enable_enchantment_ruthless_strike was corrected from null to its default, true.
+[06:24:02] [Server thread] [WARN] Incorrect key enchantments.soulbound_enchanting_table was corrected from null to its default, true.
+[06:24:02] [Server thread] [WARN] Incorrect key enchantments.spectral_bite_enchanting_table was corrected from null to its default, true.
+[06:24:02] [Server thread] [WARN] Incorrect key enchantments.magic_siphon_enchanting_table was corrected from null to its default, true.
+[06:24:02] [Server thread] [WARN] Incorrect key enchantments.plague_bringer_enchanting_table was corrected from null to its default, true.
+[06:24:02] [Server thread] [WARN] Incorrect key enchantments.curse_of_bones_enchanting_table was corrected from null to its default, true.
+[06:24:02] [Server thread] [WARN] Incorrect key enchantments.blessing_enchanting_table was corrected from null to its default, true.
+[06:24:02] [Server thread] [WARN] Incorrect key enchantments.frostbite_enchanting_table was corrected from null to its default, true.
+[06:24:02] [Server thread] [WARN] Incorrect key enchantments.spectral_conjurer_enchanting_table was corrected from null to its default, true.
+[06:24:02] [Server thread] [WARN] Incorrect key enchantments.incurable_wounds_enchanting_table was corrected from null to its default, true.
+[06:24:02] [Server thread] [WARN] Incorrect key enchantments.decrepitude_enchanting_table was corrected from null to its default, true.
+[06:24:02] [Server thread] [WARN] Incorrect key enchantments.sanctified_enchanting_table was corrected from null to its default, true.
+[06:24:02] [Server thread] [WARN] Incorrect key enchantments.ruthless_strike_enchanting_table was corrected from null to its default, true.
+[06:24:02] [Server thread] [WARN] Incorrect key potions was corrected from null to its default, SimpleCommentedConfig:{}.
+[06:24:02] [Server thread] [WARN] Incorrect key potions.allow_earthly_garden was corrected from null to its default, true.
+[06:24:02] [Server thread] [WARN] Incorrect key potions.allow_bait was corrected from null to its default, true.
+[06:24:02] [Server thread] [WARN] Incorrect key potions.allow_frostbite was corrected from null to its default, true.
+[06:24:02] [Server thread] [WARN] Incorrect key potions.allow_darkness was corrected from null to its default, true.
+[06:24:02] [Server thread] [WARN] Incorrect key potions.allow_discretion was corrected from null to its default, true.
+[06:24:02] [Server thread] [WARN] Incorrect key potions.allow_restoration was corrected from null to its default, true.
+[06:24:02] [Server thread] [WARN] Incorrect key magic_item was corrected from null to its default, SimpleCommentedConfig:{}.
+[06:24:02] [Server thread] [WARN] Incorrect key magic_item.chance_enchanted_grave_key was corrected from null to its default, 0.
+[06:24:02] [Server thread] [WARN] Incorrect key magic_item.disable_enchanted_grave_key_recipe was corrected from null to its default, false.
+[06:24:02] [Server thread] [WARN] Incorrect key magic_item.scroll_duration was corrected from null to its default, 12000.
+[06:24:02] [Server thread] [WARN] Incorrect key magic_item.scroll_of_knowledge_loss was corrected from null to its default, 0.
+[06:24:02] [Server thread] [WARN] Incorrect key magic_item.tablet_cooldown was corrected from null to its default, 300.
+[06:24:02] [Server thread] [WARN] Incorrect key magic_item.level_max_magic_scrolls was corrected from null to its default, 4.
+[06:24:02] [Server thread] [WARN] Incorrect key magic_item.cooldown_reset_perk was corrected from null to its default, 120.
+[06:24:02] [Server thread] [WARN] Incorrect key decorative_grave was corrected from null to its default, SimpleCommentedConfig:{}.
+[06:24:02] [Server thread] [WARN] Incorrect key decorative_grave.prayer_cooldown was corrected from null to its default, 60.
+[06:24:02] [Server thread] [WARN] Incorrect key allowedMagicItems was corrected from null to its default, SimpleCommentedConfig:{}.
+[06:24:02] [Server thread] [WARN] Incorrect key allowedMagicItems.allow_voodoo_poppet was corrected from null to its default, true.
+[06:24:02] [Server thread] [WARN] Incorrect key allowedMagicItems.allow_receptacle_of_familiar was corrected from null to its default, true.
+[06:24:02] [Server thread] [WARN] Incorrect key allowedMagicItems.allow_book_of_disenchantment was corrected from null to its default, true.
+[06:24:02] [Server thread] [WARN] Incorrect key allowedMagicItems.allow_scroll_of_preservation was corrected from null to its default, true.
+[06:24:02] [Server thread] [WARN] Incorrect key allowedMagicItems.allow_grave_key was corrected from null to its default, true.
+[06:24:02] [Server thread] [WARN] Incorrect key allowedMagicItems.allow_scroll_of_knowledge was corrected from null to its default, true.
+[06:24:02] [Server thread] [WARN] Incorrect key allowedMagicItems.allow_tablet_of_recall was corrected from null to its default, true.
+[06:24:02] [Server thread] [WARN] Incorrect key allowedMagicItems.allow_tablet_of_home was corrected from null to its default, true.
+[06:24:02] [Server thread] [WARN] Incorrect key allowedMagicItems.allow_tablet_of_assistance was corrected from null to its default, true.
+[06:24:02] [Server thread] [WARN] Incorrect key allowedMagicItems.allow_tablet_of_guard was corrected from null to its default, true.
+[06:24:02] [Server thread] [WARN] Incorrect key allowedMagicItems.allow_tablet_of_cupidity was corrected from null to its default, true.
+[06:24:02] [Server thread] [WARN] Incorrect key allowedMagicItems.allow_scroll_of_unstable_intangibility was corrected from null to its default, true.
+[06:24:02] [Server thread] [WARN] Incorrect key allowedMagicItems.allow_scroll_of_feather_fall was corrected from null to its default, true.
+[06:24:02] [Server thread] [WARN] Incorrect key allowedMagicItems.allow_scroll_of_purification was corrected from null to its default, true.
+[06:24:02] [Server thread] [WARN] Incorrect key allowedMagicItems.allow_scroll_of_true_sight was corrected from null to its default, true.
+[06:24:02] [Server thread] [WARN] Incorrect key allowedMagicItems.allow_lost_tablet was corrected from null to its default, true.
+[06:24:02] [Server thread] [WARN] Incorrect key allowedMagicItems.allow_scroll_of_reach was corrected from null to its default, true.
+[06:24:02] [Server thread] [WARN] Incorrect key allowedMagicItems.allow_scroll_of_lightning_resistance was corrected from null to its default, true.
+[06:24:02] [Server thread] [WARN] Incorrect key allowedMagicItems.allow_scroll_of_frost_resistance was corrected from null to its default, true.
+[06:24:02] [Server thread] [WARN] Incorrect key allowedMagicItems.allow_scroll_of_aquatic_life was corrected from null to its default, true.
+[06:24:02] [Server thread] [WARN] Incorrect key allowedMagicItems.allow_scroll_of_mercy was corrected from null to its default, true.
+[06:24:02] [Server thread] [WARN] Incorrect key allowedMagicItems.allow_dust_of_vanishing was corrected from null to its default, true.
+[06:24:02] [Server thread] [WARN] Incorrect key allowedMagicItems.allow_dust_of_frost was corrected from null to its default, true.
+[06:24:02] [Server thread] [WARN] Incorrect key allowedMagicItems.allow_enchanted_bundle was corrected from null to its default, true.
+[06:24:02] [Server thread] [WARN] Incorrect key allowedMagicItems.allow_book_of_recycling was corrected from null to its default, true.
+[06:24:02] [Server thread] [WARN] Incorrect key allowedMagicItems.allow_book_of_repairing was corrected from null to its default, true.
+[06:24:02] [Server thread] [WARN] Incorrect key allowedMagicItems.allow_book_of_magic_impregnation was corrected from null to its default, true.
+[06:24:02] [Server thread] [WARN] Incorrect key allowedMagicItems.allow_book_of_scribe was corrected from null to its default, true.
+[06:24:02] [Server thread] [WARN] Incorrect key allowedMagicItems.allow_book_of_soulbound was corrected from null to its default, true.
+[06:24:02] [Server thread] [WARN] Incorrect key allowedMagicItems.allow_book_of_oblivion was corrected from null to its default, true.
+[06:24:02] [Server thread] [WARN] Incorrect key allowedMagicItems.allow_smoke_ball was corrected from null to its default, true.
+[06:24:02] [Server thread] [WARN] Incorrect key allowedMagicItems.allow_seeker_rod was corrected from null to its default, true.
+[06:24:02] [Server thread] [WARN] Incorrect key allowedMagicItems.allow_christmas_hat was corrected from null to its default, true.
+[06:24:02] [Server thread] [WARN] Incorrect key allowedMagicItems.allow_bag_of_seeds was corrected from null to its default, true.
+[06:24:02] [Server thread] [WARN] Incorrect key allowedMagicItems.allow_magic_scroll was corrected from null to its default, true.
+[06:24:02] [Server thread] [WARN] Incorrect key allowedMagicItems.allow_gemstone_of_familiar was corrected from null to its default, true.
+[06:24:02] [Server thread] [WARN] Incorrect key allowedMagicItems.allow_gemstone_of_merchant was corrected from null to its default, true.
+[06:24:02] [Server thread] [WARN] Incorrect key allowedMagicItems.allow_gemstone_of_prayer was corrected from null to its default, true.
+[06:24:02] [Server thread] [WARN] Incorrect key allowedMagicItems.allow_gemstone_of_guardian was corrected from null to its default, true.
+[06:24:02] [Server thread] [WARN] Incorrect key compatibility was corrected from null to its default, SimpleCommentedConfig:{}.
+[06:24:02] [Server thread] [WARN] Incorrect key compatibility.fix_repair_cost_zero was corrected from null to its default, true.
+[06:24:02] [Server thread] [INFO] Preparing start region for dimension minecraft:overworld
+[06:24:04] [Render thread] [INFO] Preparing spawn area: 0%
+[06:24:04] [Render thread] [INFO] Preparing spawn area: 0%
+[06:24:04] [Render thread] [INFO] Preparing spawn area: 0%
+[06:24:04] [Render thread] [INFO] Preparing spawn area: 0%
+[06:24:04] [Render thread] [INFO] Preparing spawn area: 0%
+[06:24:04] [Render thread] [INFO] Preparing spawn area: 64%
+[06:24:05] [Server thread] [INFO] Successfully initialized permission handler forge:default_handler
+[06:24:05] [Render thread] [INFO] Time elapsed: 2634 ms
+[06:24:05] [Server thread] [INFO] Changing view distance to 6, from 10
+[06:24:05] [Server thread] [INFO] Changing simulation distance to 5, from 0
+[06:24:05] [Render thread] [WARN] Unable to parse the boolean system property 'java.net.preferIPv6Addresses':system - using the default value: false
+[06:24:05] [Netty Local Client IO #0] [INFO] Connected to a modded server.
+[06:24:05] [Server thread] [INFO] Dev[local:E:53a5f89f] logged in with entity id 193 at (9.5, -60.0, 2.5)
+[06:24:05] [Server thread] [INFO] Dev joined the game
+[06:24:05] [Server thread] [INFO] Dev has made the advancement [Christmas]
+[06:24:06] [Render thread] [INFO] AXCORE_AUTOTEST inicio pasos=40
+[06:24:06] [Server thread] [INFO] Set Dev's game mode to Creative Mode
+[06:24:06] [Render thread] [INFO] [System] [CHAT] Dev has made the advancement [Christmas]
+[06:24:06] [Render thread] [INFO] Loaded 6 advancements
+[06:24:06] [Render thread] [INFO] [System] [CHAT] Your game mode has been updated to Creative Mode
+[06:24:06] [Render thread] [INFO] AXCORE_ESTUDIO recargado modelos=0 animaciones=0 texturas=0 errores=0
+[06:24:07] [Render thread] [INFO] Loaded 28 advancements
+[06:24:16] [Server thread] [INFO] The difficulty has been set to Normal
+[06:24:16] [Server thread] [INFO] Gamerule doMobSpawning is now set to: false
+[06:24:16] [Server thread] [INFO] Incorrect argument for command
+[06:24:16] [Server thread] [INFO] gamerule spawn_mobs false<--[HERE]
+[06:24:16] [Server thread] [INFO] Gamerule doImmediateRespawn is now set to: true
+[06:24:18] [Server thread] [INFO] Marked [-5, -5] chunks in minecraft:the_end from [-5, -5] to [5, 5] to be force loaded
+[06:24:18] [Server thread] [INFO] Dev has made the advancement [The End?]
+[06:24:18] [Server thread] [INFO] Teleported Dev to 0.500000, 90.000000, 20.500000
+[06:24:18] [Server thread] [WARN] Can't keep up! Is the server overloaded? Running 2010ms or 40 ticks behind
+[06:24:18] [Server thread] [INFO] Saving and pausing game...
+[06:24:18] [Server thread] [INFO] Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[06:24:18] [Server thread] [INFO] Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[06:24:18] [Server thread] [INFO] Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[06:24:18] [Render thread] [INFO] [System] [CHAT] Dev has made the advancement [The End?]
+[06:24:18] [Render thread] [INFO] Loaded 43 advancements
+[06:24:19] [Server thread] [INFO] Scanning for legacy world dragon fight...
+[06:24:19] [Server thread] [INFO] Found that the dragon has not yet been killed in this world.
+[06:24:20] [Server thread] [INFO] END_UPDATE la campana espera en el centro, a la altura 68.0
+[06:24:20] [Render thread] [INFO] Loaded 48 advancements
+[06:24:22] [Render thread] [INFO] AXCORE_AUTOTEST ok: aparece la campana
+[06:24:25] [Render thread] [INFO] AXCORE_AUTOTEST ok: las torres cambian de aspecto
+[06:24:25] [Render thread] [INFO] AXCORE_AUTOTEST ok: el dragón todavía no existe
+[06:24:25] [Render thread] [INFO] AXCORE_AUTOTEST ok: el de Minecraft no está
+[06:24:25] [Server thread] [INFO] Set Dev's game mode to Survival Mode
+[06:24:25] [Server thread] [INFO] Applied effect Resistance to Dev
+[06:24:25] [Server thread] [INFO] Applied effect Saturation to Dev
+[06:24:25] [Render thread] [INFO] [System] [CHAT] Your game mode has been updated to Survival Mode
+[06:24:27] [Server thread] [INFO] On: whoever falls to the dragon watches the rest as a spectator
+[06:24:27] [Server thread] [INFO] END_UPDATE dragón nuevo en el End, vida 1000.0
+[06:24:27] [Server thread] [INFO] END_DRAGON momento=vuela vida=1000/1000 fase=1 pos=83.1,170.0,-12.1 cadena=false portador=0 torres=0 etapa=0 cuenta=0 marca=false
+[06:24:28] [Render thread] [INFO] AXCORE_AUTOTEST ok: lo veo
+[06:24:39] [Server thread] [INFO] Dev has made the advancement [Who's calling?]
+[06:24:39] [Render thread] [INFO] [System] [CHAT] Dev has made the advancement [Who's calling?]
+[06:24:39] [Render thread] [INFO] Loaded 49 advancements
+[06:24:39] [Render thread] [INFO] AXCORE_AUTOTEST ok: termina la entrada
+[06:24:39] [Server thread] [INFO] Dev has made the advancement [Diamonds!]
+[06:24:39] [Render thread] [INFO] [System] [CHAT] Dev has made the advancement [Diamonds!]
+[06:24:39] [Render thread] [INFO] Loaded 64 advancements
+[06:24:40] [Server thread] [INFO] Dev was slain by Ender Dragon
+[06:24:40] [Render thread] [INFO] [System] [CHAT] You died at -16, 64, 12 (End)
+[06:24:40] [Server thread] [INFO] Dev has made the advancement [Your First Grave]
+[06:24:40] [Render thread] [INFO] [System] [CHAT] Dev was slain by Ender Dragon
+[06:24:40] [Render thread] [INFO] [System] [CHAT] A new grave with your lost items was created [locked]
+[06:24:40] [Render thread] [INFO] [System] [CHAT] [x: -16, y: 64, z: 12] in minecraft:the_end
+[06:24:40] [Render thread] [INFO] [System] [CHAT] Dev has made the advancement [Your First Grave]
+[06:24:40] [Server thread] [INFO] AXCORE_AUTOTEST uno: murió=true en (-15.5, 64.0, 12.5)
+[06:24:40] [Server thread] [INFO] The player Dev has successfully been saved
+[06:24:40] [Server thread] [INFO] Dev has made the advancement [The Most Useful Key]
+[06:24:40] [Server thread] [INFO] Saving and pausing game...
+[06:24:40] [Server thread] [INFO] Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[06:24:40] [Server thread] [INFO] Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[06:24:40] [Server thread] [INFO] Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[06:24:40] [Render thread] [INFO] [System] [CHAT] Dev has made the advancement [The Most Useful Key]
+[06:24:40] [Render thread] [INFO] Loaded 104 advancements
+[06:24:40] [Server thread] [INFO] END_UPDATE Dev mira la pelea como espectador
+[06:24:40] [Server thread] [INFO] Saving and pausing game...
+[06:24:40] [Server thread] [INFO] Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[06:24:40] [Server thread] [INFO] Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[06:24:40] [Server thread] [INFO] Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[06:24:41] [Render thread] [INFO] AXCORE_AUTOTEST ok: mira como espectador
+[06:24:41] [Render thread] [INFO] AXCORE_AUTOTEST a los 0.479 s ya mira. Donde cayó quedó: {bloque tombstone:grave_simple a 1=1}; trae 0 diamantes
+[06:24:41] [Render thread] [INFO] AXCORE_AUTOTEST ok: sus cosas no se perdieron
+[06:24:41] [Render thread] [INFO] [System] [CHAT] If you don't want to keep watching, type /end_update salir
+[06:24:42] [Render thread] [INFO] AXCORE_AUTOTEST foto end_update_espectador_e_mira
+[06:24:43] [Render thread] [INFO] AXCORE_AUTOTEST foto end_update_espectador_e_cuerpo
+[06:24:44] [Render thread] [INFO] AXCORE_AUTOTEST ok: murió el dragón
+[06:24:51] [Server thread] [INFO] Dev has made the advancement [Free the End]
+[06:24:51] [Server thread] [INFO] Dev has made the advancement [Monster Hunter]
+[06:24:51] [Server thread] [INFO] END_UPDATE el dragón murió (primera vez: true)
+[06:24:51] [Render thread] [INFO] [System] [CHAT] Dev has made the advancement [Free the End]
+[06:24:51] [Render thread] [INFO] [System] [CHAT] Dev has made the advancement [Monster Hunter]
+[06:24:51] [Render thread] [INFO] Loaded 108 advancements
+[06:24:56] [Server thread] [INFO] END_UPDATE Dev regresa a la vida (arena)
+[06:24:56] [Render thread] [INFO] AXCORE_AUTOTEST ok: regresa a la vida
+[06:24:56] [Render thread] [INFO] AXCORE_AUTOTEST regresó a (-5.75664202712185, 64.1, -11.655945803390408) SURVIVAL; donde cayó: {bloque minecraft:end_gateway a 88=1, bloque minecraft:end_portal a 18=3, bloque minecraft:end_portal a 19=5, bloque minecraft:end_portal a 20=3, bloque minecraft:end_portal a 21=6, bloque minecraft:end_portal a 22=3, bloque tombstone:grave_simple a 1=1}
+[06:24:56] [Render thread] [INFO] AXCORE_AUTOTEST ok: ganaron: regresa vivo a la arena, en supervivencia
+[06:24:56] [Render thread] [INFO] AXCORE_AUTOTEST ok: cerca del centro y en un lugar libre
+[06:24:56] [Render thread] [INFO] AXCORE_AUTOTEST ok: su cuerpo sigue ahí
+[06:24:58] [Render thread] [INFO] AXCORE_AUTOTEST foto end_update_espectador_e_regresa
+[06:24:58] [Server thread] [INFO] END_UPDATE dragón nuevo en el End, vida 1000.0
+[06:25:00] [Render thread] [INFO] AXCORE_AUTOTEST ok: lo veo 2
+[06:25:10] [Render thread] [INFO] AXCORE_AUTOTEST ok: termina la entrada 2
+[06:25:11] [Server thread] [INFO] Dev was slain by Ender Dragon
+[06:25:11] [Server thread] [INFO] AXCORE_AUTOTEST dos: murió=true en (-15.5, 65.0, 12.5)
+[06:25:11] [Server thread] [INFO] The player Dev has successfully been saved
+[06:25:11] [Render thread] [INFO] [System] [CHAT] You died at -16, 64, 12 (End)
+[06:25:11] [Render thread] [INFO] [System] [CHAT] Dev was slain by Ender Dragon
+[06:25:11] [Render thread] [INFO] [System] [CHAT] Your items were stored in an existing grave [locked]
+[06:25:11] [Render thread] [INFO] [System] [CHAT] [x: -16, y: 64, z: 12] in minecraft:the_end
+[06:25:11] [Server thread] [INFO] Saving and pausing game...
+[06:25:11] [Server thread] [INFO] Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[06:25:11] [Server thread] [INFO] Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[06:25:11] [Server thread] [INFO] Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[06:25:11] [Server thread] [INFO] END_UPDATE Dev mira la pelea como espectador
+[06:25:11] [Server thread] [INFO] Saving and pausing game...
+[06:25:11] [Server thread] [INFO] Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[06:25:11] [Server thread] [INFO] Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[06:25:11] [Server thread] [INFO] Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[06:25:11] [Render thread] [INFO] [System] [CHAT] If you don't want to keep watching, type /end_update salir
+[06:25:12] [Render thread] [INFO] AXCORE_AUTOTEST ok: mira otra vez
+[06:25:25] [Server thread] [INFO] END_UPDATE la campana espera en el centro, a la altura 69.0
+[06:25:25] [Server thread] [INFO] END_UPDATE nadie quedó en la pelea: vuelve a empezar desde la campana
+[06:25:25] [Server thread] [INFO] END_UPDATE Dev regresa a la vida (casa)
+[06:25:25] [Server thread] [INFO] Saving and pausing game...
+[06:25:25] [Server thread] [INFO] Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[06:25:25] [Server thread] [INFO] Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[06:25:25] [Server thread] [INFO] Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[06:25:25] [Render thread] [INFO] AXCORE_AUTOTEST ok: lo regresa a casa
+[06:25:25] [Render thread] [INFO] AXCORE_AUTOTEST quedó en (-0.5, -60.0, 10.5) ResourceKey[minecraft:dimension / minecraft:overworld]
+[06:25:25] [Render thread] [INFO] AXCORE_AUTOTEST ok: perdieron: regresa donde había reaparecido
+[06:25:27] [Server thread] [INFO] Off: whoever falls to the dragon respawns as usual
+[06:25:27] [Server thread] [INFO] Saving and pausing game...
+[06:25:27] [Server thread] [INFO] Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[06:25:27] [Server thread] [INFO] Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[06:25:27] [Server thread] [INFO] Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[06:25:27] [Server thread] [INFO] END_UPDATE dragón nuevo en el End, vida 1000.0
+[06:25:30] [Render thread] [INFO] AXCORE_AUTOTEST ok: lo veo 3
+[06:25:39] [Render thread] [INFO] AXCORE_AUTOTEST ok: termina la entrada 3
+[06:25:40] [Server thread] [INFO] Dev has reached the goal [Chain Death]
+[06:25:40] [Server thread] [INFO] Dev was slain by Ender Dragon
+[06:25:40] [Server thread] [INFO] AXCORE_AUTOTEST tres: murió=true en (-15.5, 65.0, 12.5)
+[06:25:40] [Server thread] [INFO] The player Dev has successfully been saved
+[06:25:40] [Render thread] [INFO] [System] [CHAT] You died at -16, 64, 12 (End)
+[06:25:40] [Render thread] [INFO] [System] [CHAT] Your knowledge of death increased (+1)
+[06:25:40] [Render thread] [INFO] [System] [CHAT] Dev has reached the goal [Chain Death]
+[06:25:40] [Render thread] [INFO] [System] [CHAT] Dev was slain by Ender Dragon
+[06:25:40] [Render thread] [INFO] [System] [CHAT] Your items were stored in an existing grave [locked]
+[06:25:40] [Render thread] [INFO] [System] [CHAT] [x: -16, y: 64, z: 12] in minecraft:the_end
+[06:25:40] [Server thread] [INFO] Saving and pausing game...
+[06:25:40] [Server thread] [INFO] Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[06:25:40] [Server thread] [INFO] Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[06:25:40] [Server thread] [INFO] Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[06:25:40] [Render thread] [INFO] Loaded 108 advancements
+[06:25:40] [Render thread] [INFO] AXCORE_AUTOTEST ok: reaparece
+[06:25:43] [Render thread] [INFO] AXCORE_AUTOTEST ok: desactivado: reaparece como siempre
+[06:25:44] [Render thread] [INFO] AXCORE_AUTOTEST AXCORE_AUTOTEST_FIN fotos=3 fallos=0
+[06:25:44] [Render thread] [INFO] Stopping!
+[06:25:44] [Server thread] [INFO] Dev lost connection: Disconnected
+[06:25:44] [Server thread] [INFO] Dev left the game
+[06:25:44] [Server thread] [INFO] Stopping singleplayer server as player logged out
+[06:25:44] [Server thread] [INFO] Stopping server
+[06:25:44] [Server thread] [INFO] Saving players
+[06:25:44] [Server thread] [INFO] Saving worlds
+[06:25:44] [Server thread] [INFO] Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[06:25:44] [Server thread] [INFO] Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[06:25:44] [Server thread] [INFO] Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[06:25:44] [Server thread] [INFO] ThreadedAnvilChunkStorage (prueba): All chunks are saved
+[06:25:44] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[06:25:44] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[06:25:44] [Server thread] [INFO] ThreadedAnvilChunkStorage: All dimensions are saved
