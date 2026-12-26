@@ -81,6 +81,11 @@ public final class Espectador {
         return !fin.getEntities(EndUpdate.GUARDIAN.get(), g -> !g.isRemoved()).isEmpty();
     }
 
+    /** Empieza otra pelea: lo de la anterior ya no cuenta. */
+    static void empieza() {
+        gano = Integer.MIN_VALUE;
+    }
+
     static void ganaron(ServerLevel l) {
         gano = l.getServer().getTickCount();
     }

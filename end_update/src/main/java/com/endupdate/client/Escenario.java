@@ -1402,7 +1402,10 @@ public final class Escenario {
         t.add("afuera", 1500, () -> MC.getSingleplayerServer().execute(() -> {
             ServerLevel casa = MC.getSingleplayerServer().overworld();
             aguanta(yo());
-            fin().players().add(FALSOS.get(0));
+            FALSOS.clear();
+            FALSOS.add(falso("Eva", 16, -14));
+            FALSOS.get(0).setGameMode(net.minecraft.world.level.GameType.CREATIVE);
+            fin().players().addAll(FALSOS);
             for (int x = -4; x <= 4; x++) {
                 for (int z = -4; z <= 4; z++) {
                     BlockPos q = portal.offset(x, 0, z);
@@ -1455,6 +1458,7 @@ public final class Escenario {
         t.add("llega otro " + n, 800, () -> MC.getSingleplayerServer().execute(() -> {
             FALSOS.clear();
             FALSOS.add(falso("Ana", 16, -14));
+            FALSOS.get(0).setGameMode(net.minecraft.world.level.GameType.CREATIVE);        // (para que nada la tumbe a media prueba)
             fin().players().addAll(FALSOS);
             Vec3 q = piso(-15.5, 12.5);
             normal(yo());

@@ -270,5 +270,6 @@ public final class Reglas {
 
     static void empezar() {
         CAIDOS.clear();
+        Espectador.empieza();
     }
 }
