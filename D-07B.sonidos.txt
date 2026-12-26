@@ -1,0 +1,11 @@
+4	end_update:sounds/cristal/rompe_3.ogg	0.900	1.059	13.50	58.00	18.13	false	LINEAR	1.72	58.90	1.19	-63.2	40.0	hostile
+9	end_update:sounds/cristal/rompe_1.ogg	0.900	1.078	2.63	58.00	9.00	false	LINEAR	1.72	58.90	1.19	-63.2	40.0	hostile
+11	end_update:sounds/cadena/arrastra_1.ogg	1.200	0.980	20.25	58.13	9.13	false	LINEAR	1.72	58.90	1.19	-63.2	48.0	hostile
+14	end_update:sounds/cristal/rompe_2.ogg	0.900	0.998	10.13	58.00	15.25	false	LINEAR	1.72	58.90	1.20	-63.2	40.0	hostile
+17	end_update:sounds/cadena/arrastra_1.ogg	1.200	1.048	21.13	58.13	10.13	false	LINEAR	1.73	58.90	1.20	-63.2	48.0	hostile
+21	end_update:sounds/rayo/carga.ogg	0.600	1.350	6.25	58.00	6.25	false	LINEAR	1.73	58.90	1.21	-63.2	160.0	hostile
+23	end_update:sounds/cadena/arrastra_2.ogg	1.200	0.907	22.00	58.13	11.00	false	LINEAR	1.74	58.90	1.22	-63.2	48.0	hostile
+29	end_update:sounds/cadena/arrastra_1.ogg	1.200	0.992	22.63	58.13	11.88	false	LINEAR	1.76	58.90	1.25	-63.3	48.0	hostile
+35	end_update:sounds/cadena/arrastra_2.ogg	1.200	1.024	23.38	58.13	12.63	false	LINEAR	1.78	58.90	1.28	-63.3	48.0	hostile
+38	end_update:sounds/cristal/brota_2.ogg	0.600	1.600	6.25	58.00	6.25	false	LINEAR	1.80	58.90	1.31	-63.4	40.0	hostile
+50	end_update:sounds/rayo/dispara.ogg	0.800	1.500	6.25	58.00	6.25	false	LINEAR	1.88	58.90	1.42	-63.6	160.0	hostile

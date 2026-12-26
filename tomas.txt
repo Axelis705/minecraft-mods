@@ -1,0 +1,4 @@
+D-06A 150 cuadros a 20 fps 39M
+D-06B 150 cuadros a 20 fps 27M
+D-07A 130 cuadros a 20 fps 21M
+D-07B 130 cuadros a 20 fps 20M
