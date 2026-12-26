@@ -350,9 +350,9 @@ public final class Escenario {
         t.waitFor("la cámara lo sigue", 9000, () -> com.axeliscore.cine.client.CamaraCine.activa());
         for (int i = 0; i < 12; i++) {
             int n = i;
-            t.add("entra " + i, 560, () -> t.shot("0_entra_" + (char) ('a' + n)));
+            t.add("entra " + i, i < 5 ? 60 : 380, () -> t.shot("0_entra_" + (char) ('a' + n)));
         }
-        t.waitFor("ruge", 9000, () -> g().momento() == Guardian.ENTRA && g().listo());
+        t.waitFor("ruge", 9000, () -> g().listo());
         t.add("ruge foto", 650, () -> t.hud(true));
         t.add("ruge foto", 100, () -> t.shot("0_entra_z"));
         t.waitFor("termina la entrada", 12000, () -> g().momento() != Guardian.ENTRA && !com.axeliscore.cine.client.CamaraCine.activa());
@@ -1328,9 +1328,9 @@ public final class Escenario {
             // rodea la torre y luego derecho
             for (var s : Ver.torres(fin())) {
                 double x = p.x - s.x() - 0.5, z = p.z - s.z() - 0.5, r0 = Math.hypot(x, z);
-                if (r0 < s.radio() + 3.5 && (q.x - p.x) * x + (q.z - p.z) * z < 0) {
+                if (r0 < s.radio() + 7 && (q.x - p.x) * x + (q.z - p.z) * z < 0) {
                     double a = Math.atan2(z, x) + 0.7;
-                    q = new Vec3(s.x() + 0.5 + Math.cos(a) * (s.radio() + 3), p.y, s.z() + 0.5 + Math.sin(a) * (s.radio() + 3));
+                    q = new Vec3(s.x() + 0.5 + Math.cos(a) * (s.radio() + 7), p.y, s.z() + 0.5 + Math.sin(a) * (s.radio() + 7));
                 }
             }
             MC.player.setYRot((float) Math.toDegrees(Math.atan2(-(q.x - p.x), q.z - p.z)));

@@ -978,9 +978,10 @@ public class Guardian extends Jefe {
 
     /**
      * Por dónde entra, contado desde el piso del centro y con el jugador hacia +x: sale de una grieta en el cielo, da la vuelta por afuera
-     * y por encima de las torres, y se deja caer de frente al jugador por en medio de dos. Nunca cruza el piso ni una torre.
+     * y por encima de las torres, y se deja caer de frente al jugador por en medio de dos. Nunca cruza el piso ni una torre. (Siempre a menos
+     * de 100 bloques del centro: más lejos el juego no lo mueve, y ahí se quedaría.)
      */
-    private static final double[][] RUTA = {{34, 116, 112}, {-46, 88, 90}, {-78, 40, 74}, {-66, 6, 66}, {-37, 0, 54}, {-15, 0, 27}, {0, 0, 9}};
+    private static final double[][] RUTA = {{32, 66, 92}, {-34, 70, 84}, {-72, 36, 73}, {-66, 5, 66}, {-37, 0, 54}, {-15, 0, 27}, {0, 0, 9}};
     private static final Vec3[] CAMINO = new Vec3[241];
 
     static {
