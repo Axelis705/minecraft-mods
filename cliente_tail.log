@@ -1,0 +1,400 @@
+	at TRANSFORMER/end_update@0.4.0+26.3/com.endupdate.client.Escenario.lambda$peligros$13(Escenario.java:1057) ~[main/:?]
+	at TRANSFORMER/axelis_core@2.1.0+26.3/com.axeliscore.test.ClientTest$Script.lambda$add$0(ClientTest.java:164) ~[axelis_core-2.1.0+26.3.jar!/:?]
+	at TRANSFORMER/axelis_core@2.1.0+26.3/com.axeliscore.test.ClientTest$Script.step(ClientTest.java:146) [axelis_core-2.1.0+26.3.jar!/:?]
+	at TRANSFORMER/axelis_core@2.1.0+26.3/com.axeliscore.test.ClientTest.tick(ClientTest.java:98) [axelis_core-2.1.0+26.3.jar!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:160) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:24) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:135) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:116) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.runTick(Minecraft.java:1190) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.run(Minecraft.java:928) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.main.Main.main(Main.java:286) [forge-26.3-66.1.5.jar%230!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:96) [fmlloader-26.3-66.1.5.jar!/:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.lambda$makeService$0(CommonLaunchHandler.java:79) [fmlloader-26.3-66.1.5.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:84) [modlauncher-10.2.6.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:104) [modlauncher-10.2.6.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.run(Launcher.java:151) [modlauncher-10.2.6.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.main(Launcher.java:110) [modlauncher-10.2.6.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.BootstrapEntry.main(BootstrapEntry.java:17) [modlauncher-10.2.6.jar!/:?]
+	at net.minecraftforge.bootstrap@2.1.7/net.minecraftforge.bootstrap.Bootstrap.moduleMain(Bootstrap.java:188) [bootstrap-2.1.8.jar!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at net.minecraftforge.bootstrap.Bootstrap.bootstrapMain(Bootstrap.java:133) [bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.Bootstrap.start(Bootstrap.java:53) [bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.ForgeBootstrap.main(ForgeBootstrap.java:19) [bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.launcher.Main$Launcher.run(Main.java:282) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main$Launcher.access$000(Main.java:268) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main.main(Main.java:57) [slime-launcher-0.2.3.jar:0.2.3]
+Transformer Audit:
+  com.axeliscore.test.ClientTest
+    REASON: classloading
+  com.axeliscore.test.ClientTest$Script
+    REASON: classloading
+  com.endupdate.client.Escenario
+    REASON: classloading
+  net.minecraft.client.Minecraft
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+  net.minecraft.client.main.Main
+    REASON: classloading
+  net.minecraft.util.thread.BlockableEventLoop
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+  net.minecraft.util.thread.ReentrantBlockableEventLoop
+    REASON: classloading
+[04:30:33] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST FALLO en agujas 6: java.lang.AssertionError: no veo al dragón
+[04:30:33] [Render thread/ERROR] [co.ax.AxelisCore/]: AXCORE_AUTOTEST
+java.lang.AssertionError: no veo al dragón
+	at TRANSFORMER/end_update@0.4.0+26.3/com.endupdate.client.Escenario.verDragon(Escenario.java:120) ~[main/:?]
+	at TRANSFORMER/end_update@0.4.0+26.3/com.endupdate.client.Escenario.lambda$peligros$13(Escenario.java:1057) ~[main/:?]
+	at TRANSFORMER/axelis_core@2.1.0+26.3/com.axeliscore.test.ClientTest$Script.lambda$add$0(ClientTest.java:164) ~[axelis_core-2.1.0+26.3.jar!/:?]
+	at TRANSFORMER/axelis_core@2.1.0+26.3/com.axeliscore.test.ClientTest$Script.step(ClientTest.java:146) [axelis_core-2.1.0+26.3.jar!/:?]
+	at TRANSFORMER/axelis_core@2.1.0+26.3/com.axeliscore.test.ClientTest.tick(ClientTest.java:98) [axelis_core-2.1.0+26.3.jar!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:160) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:24) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:135) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:116) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.runTick(Minecraft.java:1190) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.run(Minecraft.java:928) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.main.Main.main(Main.java:286) [forge-26.3-66.1.5.jar%230!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:96) [fmlloader-26.3-66.1.5.jar!/:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.lambda$makeService$0(CommonLaunchHandler.java:79) [fmlloader-26.3-66.1.5.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:84) [modlauncher-10.2.6.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:104) [modlauncher-10.2.6.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.run(Launcher.java:151) [modlauncher-10.2.6.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.main(Launcher.java:110) [modlauncher-10.2.6.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.BootstrapEntry.main(BootstrapEntry.java:17) [modlauncher-10.2.6.jar!/:?]
+	at net.minecraftforge.bootstrap@2.1.7/net.minecraftforge.bootstrap.Bootstrap.moduleMain(Bootstrap.java:188) [bootstrap-2.1.8.jar!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at net.minecraftforge.bootstrap.Bootstrap.bootstrapMain(Bootstrap.java:133) [bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.Bootstrap.start(Bootstrap.java:53) [bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.ForgeBootstrap.main(ForgeBootstrap.java:19) [bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.launcher.Main$Launcher.run(Main.java:282) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main$Launcher.access$000(Main.java:268) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main.main(Main.java:57) [slime-launcher-0.2.3.jar:0.2.3]
+Transformer Audit:
+  com.axeliscore.test.ClientTest
+    REASON: classloading
+  com.axeliscore.test.ClientTest$Script
+    REASON: classloading
+  com.endupdate.client.Escenario
+    REASON: classloading
+  net.minecraft.client.Minecraft
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+  net.minecraft.client.main.Main
+    REASON: classloading
+  net.minecraft.util.thread.BlockableEventLoop
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+  net.minecraft.util.thread.ReentrantBlockableEventLoop
+    REASON: classloading
+[04:30:34] [Server thread/INFO] [co.ax.AxelisCore/]: AXCORE_JEFE_FASE Ender Dragon fase=1
+[04:30:49] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST FALLO no pasó a tiempo: se planta 1
+[04:30:52] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST fase 2: 0 rayos, 0 presas; 0 grietas, 0 pinchos
+[04:30:52] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST FALLO en rayos: java.lang.AssertionError: los rayos de la fase 2
+[04:30:52] [Render thread/ERROR] [co.ax.AxelisCore/]: AXCORE_AUTOTEST
+java.lang.AssertionError: los rayos de la fase 2
+	at TRANSFORMER/axelis_core@2.1.0+26.3/com.axeliscore.test.ClientTest$Script.check(ClientTest.java:219) ~[axelis_core-2.1.0+26.3.jar!/:?]
+	at TRANSFORMER/end_update@0.4.0+26.3/com.endupdate.client.Escenario.lambda$peligros$18(Escenario.java:1072) ~[main/:?]
+	at TRANSFORMER/axelis_core@2.1.0+26.3/com.axeliscore.test.ClientTest$Script.lambda$add$0(ClientTest.java:164) ~[axelis_core-2.1.0+26.3.jar!/:?]
+	at TRANSFORMER/axelis_core@2.1.0+26.3/com.axeliscore.test.ClientTest$Script.step(ClientTest.java:146) [axelis_core-2.1.0+26.3.jar!/:?]
+	at TRANSFORMER/axelis_core@2.1.0+26.3/com.axeliscore.test.ClientTest.tick(ClientTest.java:98) [axelis_core-2.1.0+26.3.jar!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:160) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:24) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:135) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:116) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.runTick(Minecraft.java:1190) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.run(Minecraft.java:928) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.main.Main.main(Main.java:286) [forge-26.3-66.1.5.jar%230!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:96) [fmlloader-26.3-66.1.5.jar!/:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.lambda$makeService$0(CommonLaunchHandler.java:79) [fmlloader-26.3-66.1.5.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:84) [modlauncher-10.2.6.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:104) [modlauncher-10.2.6.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.run(Launcher.java:151) [modlauncher-10.2.6.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.main(Launcher.java:110) [modlauncher-10.2.6.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.BootstrapEntry.main(BootstrapEntry.java:17) [modlauncher-10.2.6.jar!/:?]
+	at net.minecraftforge.bootstrap@2.1.7/net.minecraftforge.bootstrap.Bootstrap.moduleMain(Bootstrap.java:188) [bootstrap-2.1.8.jar!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at net.minecraftforge.bootstrap.Bootstrap.bootstrapMain(Bootstrap.java:133) [bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.Bootstrap.start(Bootstrap.java:53) [bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.ForgeBootstrap.main(ForgeBootstrap.java:19) [bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.launcher.Main$Launcher.run(Main.java:282) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main$Launcher.access$000(Main.java:268) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main.main(Main.java:57) [slime-launcher-0.2.3.jar:0.2.3]
+Transformer Audit:
+  com.axeliscore.test.ClientTest
+    REASON: classloading
+  com.axeliscore.test.ClientTest$Script
+    REASON: classloading
+  com.endupdate.client.Escenario
+    REASON: classloading
+  net.minecraft.client.Minecraft
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+  net.minecraft.client.main.Main
+    REASON: classloading
+  net.minecraft.util.thread.BlockableEventLoop
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+  net.minecraft.util.thread.ReentrantBlockableEventLoop
+    REASON: classloading
+[04:30:52] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto end_update_peligros_p_rayos_2
+[04:31:08] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST FALLO no pasó a tiempo: acaba 1
+[04:31:08] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST después: 0 rayos, 0 presas; 0 grietas, 0 pinchos
+[04:31:08] [Server thread/INFO] [co.ax.AxelisCore/]: AXCORE_JEFE_FASE Ender Dragon fase=2
+[04:31:24] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST FALLO no pasó a tiempo: se planta 2
+[04:31:26] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST fase 3: 0 rayos, 0 presas; 0 grietas, 0 pinchos
+[04:31:26] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST FALLO en rayos: java.lang.AssertionError: los rayos de la fase 3
+[04:31:26] [Render thread/ERROR] [co.ax.AxelisCore/]: AXCORE_AUTOTEST
+java.lang.AssertionError: los rayos de la fase 3
+	at TRANSFORMER/axelis_core@2.1.0+26.3/com.axeliscore.test.ClientTest$Script.check(ClientTest.java:219) ~[axelis_core-2.1.0+26.3.jar!/:?]
+	at TRANSFORMER/end_update@0.4.0+26.3/com.endupdate.client.Escenario.lambda$peligros$18(Escenario.java:1072) ~[main/:?]
+	at TRANSFORMER/axelis_core@2.1.0+26.3/com.axeliscore.test.ClientTest$Script.lambda$add$0(ClientTest.java:164) ~[axelis_core-2.1.0+26.3.jar!/:?]
+	at TRANSFORMER/axelis_core@2.1.0+26.3/com.axeliscore.test.ClientTest$Script.step(ClientTest.java:146) [axelis_core-2.1.0+26.3.jar!/:?]
+	at TRANSFORMER/axelis_core@2.1.0+26.3/com.axeliscore.test.ClientTest.tick(ClientTest.java:98) [axelis_core-2.1.0+26.3.jar!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:160) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:24) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:135) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:116) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.runTick(Minecraft.java:1190) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.run(Minecraft.java:928) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.main.Main.main(Main.java:286) [forge-26.3-66.1.5.jar%230!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:96) [fmlloader-26.3-66.1.5.jar!/:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.lambda$makeService$0(CommonLaunchHandler.java:79) [fmlloader-26.3-66.1.5.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:84) [modlauncher-10.2.6.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:104) [modlauncher-10.2.6.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.run(Launcher.java:151) [modlauncher-10.2.6.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.main(Launcher.java:110) [modlauncher-10.2.6.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.BootstrapEntry.main(BootstrapEntry.java:17) [modlauncher-10.2.6.jar!/:?]
+	at net.minecraftforge.bootstrap@2.1.7/net.minecraftforge.bootstrap.Bootstrap.moduleMain(Bootstrap.java:188) [bootstrap-2.1.8.jar!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at net.minecraftforge.bootstrap.Bootstrap.bootstrapMain(Bootstrap.java:133) [bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.Bootstrap.start(Bootstrap.java:53) [bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.ForgeBootstrap.main(ForgeBootstrap.java:19) [bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.launcher.Main$Launcher.run(Main.java:282) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main$Launcher.access$000(Main.java:268) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main.main(Main.java:57) [slime-launcher-0.2.3.jar:0.2.3]
+Transformer Audit:
+  com.axeliscore.test.ClientTest
+    REASON: classloading
+  com.axeliscore.test.ClientTest$Script
+    REASON: classloading
+  com.endupdate.client.Escenario
+    REASON: classloading
+  net.minecraft.client.Minecraft
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+  net.minecraft.client.main.Main
+    REASON: classloading
+  net.minecraft.util.thread.BlockableEventLoop
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+  net.minecraft.util.thread.ReentrantBlockableEventLoop
+    REASON: classloading
+[04:31:26] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto end_update_peligros_p_rayos_3
+[04:31:42] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST FALLO no pasó a tiempo: acaba 2
+[04:31:42] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST después: 0 rayos, 0 presas; 0 grietas, 0 pinchos
+[04:31:42] [Server thread/INFO] [co.ax.AxelisCore/]: AXCORE_JEFE_FASE Ender Dragon fase=3
+[04:31:58] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST FALLO no pasó a tiempo: se planta 3
+[04:32:00] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST fase 4: 0 rayos, 0 presas; 0 grietas, 0 pinchos
+[04:32:00] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST FALLO en rayos: java.lang.AssertionError: los rayos de la fase 4
+[04:32:00] [Render thread/ERROR] [co.ax.AxelisCore/]: AXCORE_AUTOTEST
+java.lang.AssertionError: los rayos de la fase 4
+	at TRANSFORMER/axelis_core@2.1.0+26.3/com.axeliscore.test.ClientTest$Script.check(ClientTest.java:219) ~[axelis_core-2.1.0+26.3.jar!/:?]
+	at TRANSFORMER/end_update@0.4.0+26.3/com.endupdate.client.Escenario.lambda$peligros$18(Escenario.java:1072) ~[main/:?]
+	at TRANSFORMER/axelis_core@2.1.0+26.3/com.axeliscore.test.ClientTest$Script.lambda$add$0(ClientTest.java:164) ~[axelis_core-2.1.0+26.3.jar!/:?]
+	at TRANSFORMER/axelis_core@2.1.0+26.3/com.axeliscore.test.ClientTest$Script.step(ClientTest.java:146) [axelis_core-2.1.0+26.3.jar!/:?]
+	at TRANSFORMER/axelis_core@2.1.0+26.3/com.axeliscore.test.ClientTest.tick(ClientTest.java:98) [axelis_core-2.1.0+26.3.jar!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:160) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:24) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:135) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:116) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.runTick(Minecraft.java:1190) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.run(Minecraft.java:928) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.main.Main.main(Main.java:286) [forge-26.3-66.1.5.jar%230!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:96) [fmlloader-26.3-66.1.5.jar!/:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.lambda$makeService$0(CommonLaunchHandler.java:79) [fmlloader-26.3-66.1.5.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:84) [modlauncher-10.2.6.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:104) [modlauncher-10.2.6.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.run(Launcher.java:151) [modlauncher-10.2.6.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.main(Launcher.java:110) [modlauncher-10.2.6.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.BootstrapEntry.main(BootstrapEntry.java:17) [modlauncher-10.2.6.jar!/:?]
+	at net.minecraftforge.bootstrap@2.1.7/net.minecraftforge.bootstrap.Bootstrap.moduleMain(Bootstrap.java:188) [bootstrap-2.1.8.jar!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at net.minecraftforge.bootstrap.Bootstrap.bootstrapMain(Bootstrap.java:133) [bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.Bootstrap.start(Bootstrap.java:53) [bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.ForgeBootstrap.main(ForgeBootstrap.java:19) [bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.launcher.Main$Launcher.run(Main.java:282) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main$Launcher.access$000(Main.java:268) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main.main(Main.java:57) [slime-launcher-0.2.3.jar:0.2.3]
+Transformer Audit:
+  com.axeliscore.test.ClientTest
+    REASON: classloading
+  com.axeliscore.test.ClientTest$Script
+    REASON: classloading
+  com.endupdate.client.Escenario
+    REASON: classloading
+  net.minecraft.client.Minecraft
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+  net.minecraft.client.main.Main
+    REASON: classloading
+  net.minecraft.util.thread.BlockableEventLoop
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+  net.minecraft.util.thread.ReentrantBlockableEventLoop
+    REASON: classloading
+[04:32:00] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto end_update_peligros_p_rayos_4
+[04:32:16] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST FALLO no pasó a tiempo: acaba 3
+[04:32:16] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST después: 0 rayos, 0 presas; 0 grietas, 0 pinchos
+[04:32:17] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto end_update_peligros_p_pinchos_aviso
+[04:32:19] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto end_update_peligros_p_pinchos
+[04:32:20] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto end_update_peligros_p_grieta
+[04:32:20] [Render thread/INFO] [minecraft/DynamicGpuDataStorageMapped]: Resizing Chunk Sections Command Buffer, capacity limit of 128 reached during a single frame. New capacity will be 256.
+[04:32:20] [Render thread/INFO] [minecraft/DynamicGpuDataStorageNonMapped]: Resizing Chunk Sections Instanced, capacity limit of 128 reached during a single frame. New capacity will be 256.
+[04:32:20] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST FALLO en avisa desde que sale: java.lang.NullPointerException: Cannot invoke "com.endupdate.dragon.Guardian.cuenta()" because the return value of "com.endupdate.client.Escenario.cliente()" is null
+[04:32:20] [Render thread/ERROR] [co.ax.AxelisCore/]: AXCORE_AUTOTEST
+java.lang.NullPointerException: Cannot invoke "com.endupdate.dragon.Guardian.cuenta()" because the return value of "com.endupdate.client.Escenario.cliente()" is null
+	at TRANSFORMER/end_update@0.4.0+26.3/com.endupdate.client.Escenario.lambda$peligros$32(Escenario.java:1112) ~[main/:?]
+	at TRANSFORMER/axelis_core@2.1.0+26.3/com.axeliscore.test.ClientTest$Script.lambda$add$0(ClientTest.java:164) ~[axelis_core-2.1.0+26.3.jar!/:?]
+	at TRANSFORMER/axelis_core@2.1.0+26.3/com.axeliscore.test.ClientTest$Script.step(ClientTest.java:146) [axelis_core-2.1.0+26.3.jar!/:?]
+	at TRANSFORMER/axelis_core@2.1.0+26.3/com.axeliscore.test.ClientTest.tick(ClientTest.java:98) [axelis_core-2.1.0+26.3.jar!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:160) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:24) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:135) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:116) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.runTick(Minecraft.java:1190) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.run(Minecraft.java:928) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.main.Main.main(Main.java:286) [forge-26.3-66.1.5.jar%230!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:96) [fmlloader-26.3-66.1.5.jar!/:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.lambda$makeService$0(CommonLaunchHandler.java:79) [fmlloader-26.3-66.1.5.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:84) [modlauncher-10.2.6.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:104) [modlauncher-10.2.6.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.run(Launcher.java:151) [modlauncher-10.2.6.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.main(Launcher.java:110) [modlauncher-10.2.6.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.BootstrapEntry.main(BootstrapEntry.java:17) [modlauncher-10.2.6.jar!/:?]
+	at net.minecraftforge.bootstrap@2.1.7/net.minecraftforge.bootstrap.Bootstrap.moduleMain(Bootstrap.java:188) [bootstrap-2.1.8.jar!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at net.minecraftforge.bootstrap.Bootstrap.bootstrapMain(Bootstrap.java:133) [bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.Bootstrap.start(Bootstrap.java:53) [bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.ForgeBootstrap.main(ForgeBootstrap.java:19) [bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.launcher.Main$Launcher.run(Main.java:282) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main$Launcher.access$000(Main.java:268) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main.main(Main.java:57) [slime-launcher-0.2.3.jar:0.2.3]
+Transformer Audit:
+  com.axeliscore.test.ClientTest
+    REASON: classloading
+  com.axeliscore.test.ClientTest$Script
+    REASON: classloading
+  com.endupdate.client.Escenario
+    REASON: classloading
+  net.minecraft.client.Minecraft
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+  net.minecraft.client.main.Main
+    REASON: classloading
+  net.minecraft.util.thread.BlockableEventLoop
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+  net.minecraft.util.thread.ReentrantBlockableEventLoop
+    REASON: classloading
+[04:32:20] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Player Dev standing on air - force-sending blocks below
+[04:32:21] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto end_update_peligros_p_nova_avisa
+[04:32:46] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST FALLO no pasó a tiempo: la carga
+[04:33:16] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST FALLO no pasó a tiempo: estalla
+[04:33:16] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto end_update_peligros_p_onda_0
+[04:33:17] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto end_update_peligros_p_onda_1
+[04:33:17] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto end_update_peligros_p_onda_2
+[04:33:17] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto end_update_peligros_p_onda_3
+[04:33:17] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto end_update_peligros_p_onda_4
+[04:33:17] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto end_update_peligros_p_onda_5
+[04:33:17] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto end_update_peligros_p_onda_6
+[04:33:18] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto end_update_peligros_p_onda_7
+[04:33:18] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: cubierto no le pasa nada: 20.0
+[04:33:45] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST FALLO no pasó a tiempo: la carga 2
+[04:34:15] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST FALLO no pasó a tiempo: estalla 2
+[04:34:19] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST FALLO en lo mató: java.lang.AssertionError: sin cubrirse gastó el tótem
+[04:34:19] [Render thread/ERROR] [co.ax.AxelisCore/]: AXCORE_AUTOTEST
+java.lang.AssertionError: sin cubrirse gastó el tótem
+	at TRANSFORMER/axelis_core@2.1.0+26.3/com.axeliscore.test.ClientTest$Script.check(ClientTest.java:219) ~[axelis_core-2.1.0+26.3.jar!/:?]
+	at TRANSFORMER/end_update@0.4.0+26.3/com.endupdate.client.Escenario.lambda$peligros$43(Escenario.java:1138) ~[main/:?]
+	at TRANSFORMER/axelis_core@2.1.0+26.3/com.axeliscore.test.ClientTest$Script.lambda$add$0(ClientTest.java:164) ~[axelis_core-2.1.0+26.3.jar!/:?]
+	at TRANSFORMER/axelis_core@2.1.0+26.3/com.axeliscore.test.ClientTest$Script.step(ClientTest.java:146) [axelis_core-2.1.0+26.3.jar!/:?]
+	at TRANSFORMER/axelis_core@2.1.0+26.3/com.axeliscore.test.ClientTest.tick(ClientTest.java:98) [axelis_core-2.1.0+26.3.jar!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:160) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:24) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:135) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:116) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.runTick(Minecraft.java:1190) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.run(Minecraft.java:928) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.main.Main.main(Main.java:286) [forge-26.3-66.1.5.jar%230!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:96) [fmlloader-26.3-66.1.5.jar!/:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.lambda$makeService$0(CommonLaunchHandler.java:79) [fmlloader-26.3-66.1.5.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:84) [modlauncher-10.2.6.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:104) [modlauncher-10.2.6.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.run(Launcher.java:151) [modlauncher-10.2.6.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.main(Launcher.java:110) [modlauncher-10.2.6.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.BootstrapEntry.main(BootstrapEntry.java:17) [modlauncher-10.2.6.jar!/:?]
+	at net.minecraftforge.bootstrap@2.1.7/net.minecraftforge.bootstrap.Bootstrap.moduleMain(Bootstrap.java:188) [bootstrap-2.1.8.jar!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at net.minecraftforge.bootstrap.Bootstrap.bootstrapMain(Bootstrap.java:133) [bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.Bootstrap.start(Bootstrap.java:53) [bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.ForgeBootstrap.main(ForgeBootstrap.java:19) [bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.launcher.Main$Launcher.run(Main.java:282) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main$Launcher.access$000(Main.java:268) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main.main(Main.java:57) [slime-launcher-0.2.3.jar:0.2.3]
+Transformer Audit:
+  com.axeliscore.test.ClientTest
+    REASON: classloading
+  com.axeliscore.test.ClientTest$Script
+    REASON: classloading
+  com.endupdate.client.Escenario
+    REASON: classloading
+  net.minecraft.client.Minecraft
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+  net.minecraft.client.main.Main
+    REASON: classloading
+  net.minecraft.util.thread.BlockableEventLoop
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+  net.minecraft.util.thread.ReentrantBlockableEventLoop
+    REASON: classloading
+[04:34:19] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Player Dev standing on air - force-sending blocks below
+[04:34:20] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST AXCORE_AUTOTEST_FIN fotos=15 fallos=24
+[04:34:20] [Render thread/INFO] [minecraft/Minecraft]: Stopping!
+[04:34:20] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[04:34:20] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[04:34:20] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Dev lost connection: Disconnected
+[04:34:20] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Dev left the game
+[04:34:20] [Server thread/INFO] [minecraft/ServerCommonPacketListenerImpl]: Stopping singleplayer server as player logged out
+[04:34:20] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[04:34:20] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[04:34:20] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[04:34:20] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_7-1798259302763.json
+
+BUILD SUCCESSFUL in 6m 3s
+4 actionable tasks: 1 executed, 3 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.7.1/userguide/configuration_cache_enabling.html
