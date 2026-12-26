@@ -82,9 +82,9 @@ public class Guardian extends Jefe {
 
     // ---- cuánto dura cada cosa en cada fase (ticks)
     static final int[] T_FLOTA = {170, 150, 130, 130}, T_DERRIBADO = {190, 180, 170, 170}, T_SUELO = {300, 320, 340, 420};
-    static final int T_TIRON = 34, T_CAE = 20, T_LEVANTA = 38, T_DESPEGA = 24, T_MUERTE = 150, T_AGOTADO = 120;
-    /** La entrada: hasta cuándo sube del Vacío, hasta cuándo vuela al centro, y todo. */
-    public static final int T_SUBE = 56, T_CENTRO = 112, T_ENTRA = 190;
+    static final int T_TIRON = 34, T_CAE = 20, T_LEVANTA = 38, T_DESPEGA = 24, T_MUERTE = 150, T_AGOTADO = 130, T_TRAS_NOVA = 270;
+    /** La entrada: cuándo sale de la grieta del cielo, cuándo empieza la caída, cuándo llega al centro, y todo. */
+    public static final int T_SALE = 34, T_CAIDA = 122, T_CENTRO = 152, T_ENTRA = 226;
     /** Cuánto se carga la Supernova. */
     public static final int[] T_NOVA = {240, 240, 240, 210};
     /** Las vueltas que hay que darle a la torre, qué tan rápido se desenreda él (radianes por tick) y cada cuánto da un tirón. */
@@ -95,7 +95,7 @@ public class Guardian extends Jefe {
     public static final int AVISO_TIRON = 24;
     static final double LARGO_VUELA = 8, RADIO_VUELO = 58, LARGO_CADENA = 46;
     /** Lo que se le quita de vida al estrellarse, y lo más que se le puede quitar en cada caída (partes de su vida). */
-    static final float GOLPE_TORRE = 0.03F, TOPE_CAIDA = 0.13F, TOPE_AGOTADO = 0.07F;
+    static final float GOLPE_TORRE = 0.03F, TOPE_CAIDA = 0.13F, TOPE_AGOTADO = 0.07F, TOPE_TRAS_NOVA = 0.10F;
     /** Qué tan rápido camina en cada fase. */
     static final double[] PRISA = {1, 1.15, 1.3, 1.5};
     static final int VIDA = 1000;
@@ -103,8 +103,10 @@ public class Guardian extends Jefe {
     static final float POR_JUGADOR = 0.65F;
     /** Lo que hace en el aire en cada fase, en orden: a = agujas, p = picada, r = rayo. */
     static final String[] PLANES = {"ap", "arp", "rapa", "prapr"};
-    /** Cuántos rayos echa en cada fase: uno por jugador; si hay menos jugadores que rayos, los que sobran van a los mismos. */
-    static final int[] RAYOS = {1, 1, 2, 3};
+    /** Cuántos rayos le salen de la boca en cada fase: uno por jugador; si hay menos jugadores que rayos, los que sobran le cierran el paso a los mismos. */
+    static final int[] RAYOS = {1, 2, 3, 5};
+    /** Cuánto más pega por cada jugador de más, y lo más que puede subir (en un evento con mucha gente cada golpe se tiene que sentir). */
+    static final float DANO_POR_JUGADOR = 0.07F, DANO_TOPE = 0.65F;
     /** Qué tan rápido vuela y ataca desde el aire en cada fase, y cuánto descansa entre un ataque y otro. */
     static final double[] PRISA_AIRE = {0.94, 1.08, 1.24, 1.42};
     static final int[] DESCANSA = {60, 46, 35, 27};
@@ -142,7 +144,7 @@ public class Guardian extends Jefe {
     private Vuelta vuelta;
     private int torreVuelta = -1, reloj;
     // ---- los ataques del aire
-    private boolean agotado, novaPendiente;
+    private boolean agotado, novaPendiente, trasNova;
     private int vuelos;
     private Vec3 picaA, picaB;
     private final List<Rayo> rayos = new ArrayList<>();
@@ -156,13 +158,13 @@ public class Guardian extends Jefe {
     private Efecto efecto;
     private final java.util.Set<java.util.UUID> tocados = new java.util.HashSet<>();
 
-    /** Uno de sus rayos: a quién persigue, por dónde va y de dónde sale (0 la boca, 1 y 2 las alas). */
+    /** Uno de sus rayos (todos salen de la boca): a quién persigue, por dónde va, y qué tan lejos de él camina (0: derecho hacia él). */
     private static final class Rayo {
         ServerPlayer presa;
         Vec3 fin;
         Efecto luz;
-        double prisa;
-        int sale;
+        double prisa, aparte, lado;
+        int cual;
     }
 
     /** Una torre que se está cayendo. */
@@ -346,6 +348,12 @@ public class Guardian extends Jefe {
         return PROPORCIONAL;
     }
 
+    /** Mientras más jugadores empezaron la pelea, mayor es la parte de su vida que quita cada golpe. */
+    @Override
+    public float dano(float base) {
+        return super.dano(base) * (1 + Math.min(DANO_TOPE, DANO_POR_JUGADOR * (jugadores - 1)));
+    }
+
     /** Le pega a un jugador con el daño de un ataque de esta fase. */
     void pegar(Player p, float base) {
         Plat.sinInvulnerable(p);
@@ -456,6 +464,11 @@ public class Guardian extends Jefe {
     /** (Pruebas) El cristal que tocaría ese golpe. */
     public int probarCristal(DamageSource s) {
         return cual(s);
+    }
+
+    /** (Pruebas) Como si la hubieran empezado tantos. */
+    public void probarJugadores(int n) {
+        jugadores = n;
     }
 
     /** (Pruebas) Un golpe suyo de ese tamaño a ese jugador. */
@@ -598,7 +611,10 @@ public class Guardian extends Jefe {
                 Pelea.sigue(getHealth() / getMaxHealth(), l);
             }
             for (ServerPlayer p : l.players()) {
-                cayoAlguien |= p.isDeadOrDying();
+                if (p.isDeadOrDying()) {
+                    cayoAlguien = true;
+                    Reglas.cayo(l, p);
+                }
             }
             if (alguien(l)) {
                 sinNadie = 0;
@@ -624,7 +640,7 @@ public class Guardian extends Jefe {
         switch (momento()) {
             case ENTRA -> entrar(l);
             case VUELA -> {
-                if (!presentado && tickCount > 20 && presa() != null) {
+                if (!presentado && tickCount > 20 && hayPresa()) {
                     presentado = true;
                     if (EndUpdate.entrada()) {
                         empezar(ENTRA);
@@ -637,7 +653,7 @@ public class Guardian extends Jefe {
                 if (va % 27 == 3) {
                     playSonido("end_update:dragon.aleteo", 5F, 0.8F);
                 }
-                if (va < f(DESCANSA) || presa() == null) {
+                if (va < f(DESCANSA) || !hayPresa()) {
                     break;
                 }
                 String plan = PLANES[Math.min(PLANES.length - 1, fase())];
@@ -704,8 +720,8 @@ public class Guardian extends Jefe {
                 if (va % 9 == 0) {
                     l.sendParticles(net.minecraft.core.particles.ParticleTypes.CRIT, getX(), getY() + 3, getZ(), 6, 3, 1, 3, 0.1);
                 }
-                boolean harto = perdido >= getMaxHealth() * (momento() == DERRIBADO ? TOPE_CAIDA : TOPE_AGOTADO) || enLaMarca();
-                if (harto && va > 24 || va > (momento() == DERRIBADO ? f(T_DERRIBADO) : T_AGOTADO)) {
+                boolean harto = perdido >= getMaxHealth() * (momento() == DERRIBADO ? TOPE_CAIDA : trasNova ? TOPE_TRAS_NOVA : TOPE_AGOTADO) || enLaMarca();
+                if (harto && va > 24 || va > (momento() == DERRIBADO ? f(T_DERRIBADO) : trasNova ? T_TRAS_NOVA : T_AGOTADO)) {
                     empezar(LEVANTA);
                 }
             }
@@ -720,6 +736,7 @@ public class Guardian extends Jefe {
                 if (t == null && va % 20 == 1) {
                     setTarget(presa());
                 }
+                turnarse(t);
                 boolean libre = ataqueActual() == null && !entrando() && !enLaMarca();
                 suelo(libre ? t : null, 0.24 * PRISA[Math.min(2, fase())]);
                 if (libre && (va > f(T_SUELO) || t == null && va > 100 || novaPendiente && va > 60)) {
@@ -728,7 +745,7 @@ public class Guardian extends Jefe {
             }
             case DESPEGA -> {
                 if (va > 9) {
-                    ir(position().add(Combate.adelante(getYRot()).scale(0.35)).add(0, 0.75, 0));
+                    ir(rodea(position().add(Combate.adelante(getYRot()).scale(0.35)).add(0, 0.75, 0)));
                     vel = Combate.adelante(getYRot()).scale(0.5).add(0, 0.6, 0);
                 }
                 if (va >= T_DESPEGA) {
@@ -782,10 +799,38 @@ public class Guardian extends Jefe {
         double lejos = d.length();
         Vec3 quiere = lejos < 0.01 ? Vec3.ZERO : d.scale(Math.min(rapidez, lejos * 0.25) / lejos);
         vel = vel.add(quiere.subtract(vel).scale(giro));
-        ir(position().add(vel));
+        if (momento() == FORCEJEO) {
+            ir(position().add(vel));        // (atado a la torre tiene que poder pegársele)
+        } else {
+            Vec3 a = position().add(vel), b = rodea(a);
+            if (b != a) {
+                // una torre en el camino: le da la vuelta por el lado que le queda más cerca
+                Vec3 fuera = new Vec3(b.x - a.x, 0, b.z - a.z);
+                Vec3 lado = new Vec3(-fuera.z, 0, fuera.x);
+                if (lado.lengthSqr() > 1.0E-6) {
+                    lado = lado.normalize();
+                    vel = vel.add(lado.scale((lado.x * d.x + lado.z * d.z >= 0 ? 0.16 : -0.16)));
+                }
+            }
+            double piso = piso(b.x, b.z).y;
+            ir(b.y < piso ? new Vec3(b.x, piso, b.z) : b);
+        }
         if (vel.horizontalDistanceSqr() > 0.0025) {
             girar((float) Math.toDegrees(Math.atan2(-vel.x, vel.z)), 7F);
         }
+    }
+
+    /** Ese mismo punto, o el más cercano que no quede adentro de una torre que siga en pie (contando su cuerpo). */
+    private Vec3 rodea(Vec3 p) {
+        List<Ver.Torre> t = torres();
+        for (int i = 0; i < t.size(); i++) {
+            Ver.Torre s = t.get(i);
+            double dx = p.x - s.x() - 0.5, dz = p.z - s.z() - 0.5, r = Math.hypot(dx, dz), deja = s.radio() + (momento() == FLOTA ? 5.5 : 7.5);
+            if (r < deja && r > 0.01 && p.y < s.alto() + 7 && !caidas.contains(i)) {
+                return new Vec3(s.x() + 0.5 + dx / r * deja, p.y, s.z() + 0.5 + dz / r * deja);
+            }
+        }
+        return p;
     }
 
     private void girar(float yaw, float maximo) {
@@ -828,7 +873,7 @@ public class Guardian extends Jefe {
         List<Ver.Torre> torres = torres();
         for (int i = 0; i < torres.size(); i++) {
             Ver.Torre s = torres.get(i);
-            double dx = x - s.x(), dz = z - s.z(), d = Math.hypot(dx, dz), deja = s.radio() + 4;
+            double dx = x - s.x(), dz = z - s.z(), d = Math.hypot(dx, dz), deja = s.radio() + 5.5;
             if (!caidas.contains(i) && d < deja && d > 0.01) {
                 x = s.x() + dx / d * deja;
                 z = s.z() + dz / d * deja;
@@ -851,86 +896,219 @@ public class Guardian extends Jefe {
 
     // ------------------------------------------------------------------ el cielo
 
-    /** A quién le toca: alguien vivo que esté en la isla. */
-    private ServerPlayer presa() {
-        List<ServerPlayer> l = new ArrayList<>();
+    /** Quiénes faltan de recibir su atención en esta ronda, y el último que la tuvo. */
+    private final List<java.util.UUID> turnos = new ArrayList<>();
+    private java.util.UUID ultima;
+    private int golpes, siguiendo;
+    private boolean atacaba;
+
+    private boolean hayPresa() {
         for (Player p : level().players()) {
-            if (p instanceof ServerPlayer sp && Combate.blanco(this, sp) && Math.hypot(sp.getX(), sp.getZ()) < 90) {
-                l.add(sp);
+            if (Combate.blanco(this, p) && Math.hypot(p.getX(), p.getZ()) < 90) {
+                return true;
             }
         }
-        return l.isEmpty() ? null : l.get(random.nextInt(l.size()));
+        return false;
     }
 
-    /** Hacia dónde queda la orilla por la que sale (la cámara se pone de ese lado). */
+    /**
+     * A quién le toca. Les va dando turno a todos (en desorden, y nunca dos veces seguidas al mismo si hay más), pero de repente regresa con
+     * cualquiera: nadie puede confiarse porque ya le tocó.
+     */
+    private ServerPlayer presa() {
+        List<ServerPlayer> l = presas();
+        if (l.size() > 1) {
+            l.removeIf(p -> p.getUUID().equals(ultima));
+        }
+        if (l.isEmpty()) {
+            return null;
+        }
+        ServerPlayer toca = null;
+        if (random.nextInt(4) > 0) {
+            for (int vuelta = 0; vuelta < 2 && toca == null; vuelta++) {
+                for (ServerPlayer p : l) {
+                    if (turnos.contains(p.getUUID())) {
+                        toca = p;
+                        break;
+                    }
+                }
+                if (toca == null) {
+                    turnos.clear();
+                    for (ServerPlayer p : presas()) {
+                        turnos.add(p.getUUID());
+                    }
+                }
+            }
+        }
+        toca = toca == null ? l.get(0) : toca;
+        turnos.remove(toca.getUUID());
+        ultima = toca.getUUID();
+        return toca;
+    }
+
+    /** (Pruebas) A quién le tocaría ahora. */
+    public ServerPlayer probarTurno() {
+        return presa();
+    }
+
+    /** De pie, cambia de enemigo cada uno o dos ataques; y si persigue a alguien que no se deja alcanzar, se va contra el que tenga más cerca. */
+    private void turnarse(LivingEntity t) {
+        boolean ataca = ataqueActual() != null;
+        siguiendo = ataca || t == null ? 0 : siguiendo + 1;
+        if (atacaba && !ataca && --golpes <= 0) {
+            golpes = 1 + random.nextInt(2);
+            setTarget(presa());
+        } else if (siguiendo > 90) {
+            siguiendo = 0;
+            ServerPlayer cerca = null;
+            for (ServerPlayer p : presas()) {
+                cerca = cerca == null || p.distanceToSqr(this) < cerca.distanceToSqr(this) ? p : cerca;
+            }
+            if (cerca != null) {
+                setTarget(cerca);
+            }
+        }
+        atacaba = ataca;
+    }
+
+    /** Hacia dónde queda, visto desde el centro, el jugador al que mira al llegar (la cámara se pone de ese lado). */
     public float anguloDeEntrada() {
         return entityData.get(ORILLA);
     }
 
-    /** Sale del Vacío por la orilla más lejana del jugador. */
+    /**
+     * Por dónde entra, contado desde el piso del centro y con el jugador hacia +x: sale de una grieta en el cielo, da la vuelta por afuera
+     * y por encima de las torres, y se deja caer de frente al jugador por en medio de dos. Nunca cruza el piso ni una torre.
+     */
+    private static final double[][] RUTA = {{34, 116, 112}, {-46, 88, 90}, {-78, 40, 74}, {-66, 6, 66}, {-37, 0, 54}, {-15, 0, 27}, {0, 0, 9}};
+    private static final Vec3[] CAMINO = new Vec3[241];
+
+    static {
+        // la curva (Catmull-Rom), y luego los mismos puntos a distancias iguales: así la rapidez la decide solo el reloj
+        Vec3[] v = new Vec3[1201];
+        double[] largo = new double[v.length];
+        for (int i = 0; i < v.length; i++) {
+            double k = i / (double) (v.length - 1) * (RUTA.length - 1);
+            int n = Math.min(RUTA.length - 2, (int) k);
+            double u = k - n;
+            double[] q = new double[3];
+            for (int e = 0; e < 3; e++) {
+                double p0 = RUTA[Math.max(0, n - 1)][e], p1 = RUTA[n][e], p2 = RUTA[n + 1][e], p3 = RUTA[Math.min(RUTA.length - 1, n + 2)][e];
+                q[e] = 0.5 * (2 * p1 + (p2 - p0) * u + (2 * p0 - 5 * p1 + 4 * p2 - p3) * u * u + (3 * p1 - p0 - 3 * p2 + p3) * u * u * u);
+            }
+            v[i] = new Vec3(q[0], q[2], q[1]);
+            largo[i] = i == 0 ? 0 : largo[i - 1] + v[i].distanceTo(v[i - 1]);
+        }
+        for (int i = 0, j = 0; i < CAMINO.length; i++) {
+            double quiere = largo[v.length - 1] * i / (CAMINO.length - 1);
+            while (j < v.length - 2 && largo[j + 1] < quiere) {
+                j++;
+            }
+            CAMINO[i] = v[j].lerp(v[j + 1], Mth.clamp((quiere - largo[j]) / Math.max(1.0E-6, largo[j + 1] - largo[j]), 0, 1));
+        }
+    }
+
+    /** Dónde va en ese tick de la entrada (visto desde el centro del piso, ya girado hacia el jugador). */
+    public static Vec3 caminoDeEntrada(double tick, float angulo) {
+        double k = Mth.clamp((tick - T_SALE) / (T_CENTRO - T_SALE), 0, 1), s;
+        // parejo, más rápido en la caída, y frena al final con las alas abiertas
+        double c = (T_CAIDA - T_SALE) / (double) (T_CENTRO - T_SALE);
+        s = k < c ? 0.76 * k / c : 0.76 + 0.24 * (1 - Math.pow(1 - (k - c) / (1 - c), 1.7));
+        double i = s * (CAMINO.length - 1);
+        int n = Math.min(CAMINO.length - 2, (int) i);
+        Vec3 q = CAMINO[n].lerp(CAMINO[n + 1], i - n);
+        double co = Math.cos(angulo), se = Math.sin(angulo);
+        return new Vec3(q.x * co - q.z * se, q.y, q.x * se + q.z * co);
+    }
+
+    /** ¿Todavía no sale de la grieta? (no se dibuja) */
+    public boolean oculto() {
+        return !listo() && deathTime <= 0 && (momento() == VUELA || momento() == ENTRA && etapa() == 0);
+    }
+
+    /** Se abre el cielo: elige desde dónde llega para caer de frente al jugador, por el hueco entre dos torres. */
     private void prepararEntrada() {
         ServerPlayer p = presa();
-        anguloEntrada = (p == null ? 0 : Math.atan2(p.getZ(), p.getX())) + 1.7;
-        // por en medio de un hueco entre dos torres (hay una cada 36 grados)
-        anguloEntrada = Math.toRadians(Math.floor(Math.toDegrees(anguloEntrada) / 36) * 36 + 18);
+        double a = p == null ? 0 : Math.atan2(p.getZ(), p.getX());
+        // hay una torre cada 36 grados: el hueco queda a la mitad, y el de enfrente también
+        anguloEntrada = Math.toRadians(Math.floor(Math.toDegrees(a) / 36) * 36 + 18);
         entityData.set(ORILLA, (float) anguloEntrada);
         presentado = true;
-        ir(new Vec3(Math.cos(anguloEntrada) * 84, 6, Math.sin(anguloEntrada) * 84));
-        vel = new Vec3(0, 0.9, 0);
-        Efecto.abismo(this, new Vec3(Math.cos(anguloEntrada) * 82, piso(0, 0).y - 6, Math.sin(anguloEntrada) * 82), T_SUBE + 44, (float) anguloEntrada);
-        Combate.sonido(level(), new Vec3(Math.cos(anguloEntrada) * 60, piso(0, 0).y, Math.sin(anguloEntrada) * 60), "end_update:nova.carga", 9F, 0.55F);
-        float mira = Combate.giro(position(), Vec3.ZERO);
+        Vec3 c = new Vec3(0, piso(12, 0).y, 0), q = c.add(caminoDeEntrada(0, (float) anguloEntrada));
+        ir(q);
+        vel = Vec3.ZERO;
+        float mira = Combate.giro(q, c.add(caminoDeEntrada(T_SALE + 3, (float) anguloEntrada)));
         setYRot(mira);
         yBodyRot = mira;
         yHeadRot = mira;
-        for (Player q : level().players()) {
-            if (q instanceof ServerPlayer s && Combate.blanco(this, s) && Math.hypot(s.getX(), s.getZ()) < 140) {
+        Efecto.cielo(this, q, T_SALE + 74);
+        for (Player o : level().players()) {
+            if (o instanceof ServerPlayer s && Combate.blanco(this, s) && Math.hypot(s.getX(), s.getZ()) < 140) {
                 // nadie muere por ver la entrada
                 s.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE, T_ENTRA + 20, 4, false, false, false));
-                Combate.sonido(level(), s.position().add(0, -8, 0), "minecraft:entity.warden.heartbeat", 3F, 0.5F);
-                Fx.shake(s, 0.35F, T_SUBE);
+                Vec3 d = q.subtract(s.position()).normalize().scale(24);
+                Combate.sonido(level(), s.position().add(d), "end_update:nova.carga", 3F, 0.55F);
+                Fx.shake(s, 0.3F, T_SALE);
             }
         }
     }
 
     private void entrar(ServerLevel l) {
-        double c = Math.cos(anguloEntrada), s = Math.sin(anguloEntrada), piso = piso(0, 0).y;
-        if (va < T_SUBE) {
-            // sube pegado a la orilla, en vertical
-            aire(new Vec3(c * 80, piso + 46, s * 80), 1.35, 0.10);
-            if (va % 2 == 0) {
-                // arrastra el Vacío consigo
-                l.sendParticles(net.minecraft.core.particles.ParticleTypes.REVERSE_PORTAL, getX(), getY() - 2, getZ(), 40, 3, 2, 3, 0.12);
+        Vec3 c = new Vec3(0, piso(12, 0).y, 0);
+        float a = (float) anguloEntrada;
+        if (va < T_SALE) {
+            if (va == T_SALE - 12) {
+                for (ServerPlayer s : l.players()) {
+                    Combate.sonido(l, s.position().add(getX() * 0.12, 14, getZ() * 0.12), "end_update:cristal.rompe", 4F, 0.5F);
+                }
             }
-            if (va == 20) {
-                playSonido("end_update:dragon.grunido", 8F, 0.7F);
-            }
-        } else {
-            double y = piso + 9 + Math.sin(va * 0.33) * 0.5;
-            // frena con tiempo: si no, se pasa del centro y regresa
-            Vec3 m = new Vec3(0, va < T_CENTRO - 20 ? piso + 20 : y, 0);
-            aire(m, Math.min(1.6, position().distanceTo(m) * 0.09 + 0.02), va < T_SUBE + 14 ? 0.10 : 0.22);
+            return;
         }
+        if (va <= T_CENTRO) {
+            int e = va < T_CAIDA ? 1 : 2;
+            if (etapa() != e) {
+                entityData.set(ETAPA, e);
+                playSonido(e == 1 ? "end_update:dragon.rugido" : "end_update:dragon.picada", 14F, e == 1 ? 0.8F : 0.9F);
+            }
+            Vec3 antes = position(), q = c.add(caminoDeEntrada(va, a));
+            ir(q);
+            vel = q.subtract(antes);
+            if (vel.horizontalDistanceSqr() > 0.01) {
+                // siempre de frente hacia donde vuela
+                girar((float) Math.toDegrees(Math.atan2(-vel.x, vel.z)), 40F);
+            }
+            if (e == 1 && va % 24 == 8) {
+                playSonido("end_update:dragon.aleteo", 12F, 0.75F);
+            }
+            if (va == T_CENTRO) {
+                // frena de golpe encima de la campana: el puro aire de las alas la hace pedazos
+                entityData.set(ETAPA, 3);
+                Pelea.romperCampana(l);
+                playSonido("end_update:dragon.pisoton", 9F, 0.8F);
+                Efecto.choque(this, c.add(0, 0.1, 0), 15F);
+                Efecto.onda(this, c.add(0, 0.2, 0), 1.1F, 44F, 0);
+                for (ServerPlayer s : l.players()) {
+                    if (s.distanceTo(this) < 160) {
+                        Fx.shake(s, 1.1F, 18);
+                    }
+                }
+            }
+            return;
+        }
+        ir(new Vec3(0, c.y + 9 + Math.sin((va - T_CENTRO) * 0.33) * 0.5, 0));
+        vel = Vec3.ZERO;
         if (va % 21 == 5) {
             playSonido("end_update:dragon.aleteo", 6F, 0.75F);
         }
-        if (va >= T_CENTRO) {
-            ServerPlayer p = presa();
-            if (p != null) {
-                girar(Combate.giro(position(), p.position()), 6F);
-            }
-        }
-        if (va == T_CENTRO + 18) {
+        if (va == T_CENTRO + 16) {
             playSonido("end_update:dragon.rugido", 12F, 0.9F);
             entityData.set(LISTO, true);
-            Pelea.romperCampana(l);
             for (Player q : l.players()) {
                 if (q instanceof ServerPlayer sp && q.distanceTo(this) < 160) {
                     Fx.shake(sp, 1F, 46);
                     Fx.titleAxelis(sp, getDisplayName(), t("pista"), 0xC77CFF);
                 }
             }
-            Efecto.onda(this, new Vec3(0, piso + 0.2, 0), 1.1F, 44F, 0);
         }
         if (va >= T_ENTRA) {
             for (Player q : l.players()) {
@@ -1063,7 +1241,7 @@ public class Guardian extends Jefe {
 
     /** Los rayos persiguen por el piso, cada uno a un jugador (si faltan jugadores, varios al mismo); las torres y las paredes los detienen. */
     private void rayo(ServerLevel l) {
-        if (picaA == null || etapa() == 0 && presa() == null) {
+        if (picaA == null || etapa() == 0 && !hayPresa()) {
             apagarRayo();
             empezar(VUELA);
             return;
@@ -1114,13 +1292,15 @@ public class Guardian extends Jefe {
         for (int i = 0; i < n; i++) {
             Rayo r = new Rayo();
             r.presa = quienes.get(i % quienes.size());
-            r.sale = i;
+            r.cual = i;
             int repite = i / quienes.size();
-            // los que van al mismo jugador empiezan de lados distintos y son más lentos: siempre queda por dónde salir
-            r.prisa = (0.205 + 0.02 * fase()) * (repite == 0 ? 1 : repite == 1 ? 0.80 : 0.66);
-            double a = giro + i * Math.PI * 2 / n, lejos = 11 + repite * 3;
-            r.fin = piso(r.presa.getX() + Math.cos(a) * lejos, r.presa.getZ() + Math.sin(a) * lejos);
-            r.luz = Efecto.rayo(this, sale(i), r.fin, AVISA_RAYO, AVISA_RAYO + 95, i);
+            // el primero va derecho hacia su jugador; los demás del mismo jugador lo rodean de lejos y le cierran el paso: siempre queda por dónde salir
+            r.prisa = (0.205 + 0.02 * fase()) * (repite == 0 ? 1 : 0.9);
+            r.aparte = repite == 0 ? 0 : 5.5 + 1.2 * ((repite - 1) % 2);
+            r.lado = giro + i * Math.PI * 2 / n;
+            double lejos = 11 + repite * 1.5;
+            r.fin = piso(r.presa.getX() + Math.cos(r.lado) * lejos, r.presa.getZ() + Math.sin(r.lado) * lejos);
+            r.luz = Efecto.rayo(this, boca(), r.fin, AVISA_RAYO, AVISA_RAYO + 95, i);
             rayos.add(r);
         }
         playSonido("end_update:rayo.carga", 7F, 1F);
@@ -1135,13 +1315,15 @@ public class Guardian extends Jefe {
             }
             r.presa = otro;
         }
-        Vec3 q = r.presa.position(), d = new Vec3(q.x - r.fin.x, 0, q.z - r.fin.z);
+        // (los que rodean van dando la vuelta despacio)
+        double vuelta = r.lado + va * 0.012;
+        Vec3 q = r.presa.position().add(Math.cos(vuelta) * r.aparte, 0, Math.sin(vuelta) * r.aparte), d = new Vec3(q.x - r.fin.x, 0, q.z - r.fin.z);
         double prisa = va < AVISA_RAYO ? 0.10 : r.prisa, lejos = d.length();
         if (lejos > 0.05) {
             Vec3 n = r.fin.add(d.scale(Math.min(prisa, lejos) / lejos));
             r.fin = piso(n.x, n.z);
         }
-        Vec3 o = sale(r.sale), hacia = r.fin.subtract(o).normalize();
+        Vec3 o = boca(), hacia = r.fin.subtract(o).normalize();
         var c = l.clip(new net.minecraft.world.level.ClipContext(o, r.fin.add(hacia.scale(3)), net.minecraft.world.level.ClipContext.Block.COLLIDER,
                 net.minecraft.world.level.ClipContext.Fluid.NONE, this));
         Vec3 fin = c.getLocation();
@@ -1150,8 +1332,8 @@ public class Guardian extends Jefe {
             r.luz.hasta(fin);
         }
         if (va > AVISA_RAYO) {
-            if (va % 6 == r.sale * 2) {
-                Ataques.alLargo(this, o, fin, 1.7, r.sale == 0 ? 5 : 4);
+            if (va % 6 == r.cual % 6) {
+                Ataques.alLargo(this, o, fin, 1.7, r.aparte == 0 ? 5 : 4);
             }
             if (va % 2 == 0) {
                 l.sendParticles(net.minecraft.core.particles.ParticleTypes.END_ROD, fin.x, fin.y + 0.3, fin.z, 3, 0.4, 0.2, 0.4, 0.12);
@@ -1182,11 +1364,8 @@ public class Guardian extends Jefe {
         return l;
     }
 
-    /** De dónde sale un rayo o un cristal: su boca (0) o la mitad de cada ala (1 y 2). */
+    /** De dónde sale un cristal: la mitad de cada ala (1 y 2). */
     Vec3 sale(int cual) {
-        if (cual == 0) {
-            return boca();
-        }
         Parte a = cual == 1 ? alaI : alaD;
         Vec3 fuera = new Vec3(a.getX() - getX(), 0, a.getZ() - getZ());
         return a.position().add(fuera.scale(0.55)).add(0, 1.6, 0);
@@ -1304,10 +1483,11 @@ public class Guardian extends Jefe {
 
     // ------------------------------------------------------------------ los cristales que lo curan
 
-    /** Cuántos cristales manda al cielo en cada fase, cuánto duran arriba y lo más que se puede curar (parte de su vida). */
-    static final int[] CURAS = {3, 3, 4, 5};
-    static final int T_CURA = 440, T_BAJAN = 250;
-    static final float TOPE_CURA = 0.07F;
+    /** Cuántos cristales manda al cielo por cada jugador y lo más que pueden ser, y cuánto duran arriba. */
+    static final int CURAS = 3, CURAS_MAX = 15, T_CURA = 440, T_BAJAN = 250;
+    /** Lo que se cura por segundo con todos enteros (si rompen la mitad, la mitad), y lo más que se puede curar cada vez (partes de su vida). */
+    static final float SE_CURA = 0.0021F, TOPE_CURA = 0.04F;
+    private int mando;
 
     /** Vuela alto sobre la isla y manda cristales al cielo: mientras quede uno entero lo va curando. Si los rompen todos, se cae. */
     private void curarse(ServerLevel l) {
@@ -1318,21 +1498,26 @@ public class Guardian extends Jefe {
             if (position().distanceTo(sitio) < 4 || va > 120) {
                 etapa(1);
                 List<ServerPlayer> quienes = presas();
-                int n = f(CURAS) + Math.min(3, Math.max(0, quienes.size() - 1));
-                Vec3 c = quienes.isEmpty() ? Vec3.ZERO : quienes.get(0).position();
+                int n = Math.min(CURAS_MAX, CURAS * Math.max(1, quienes.size()));
                 double giro = random.nextDouble() * Math.PI * 2;
+                List<Vec3> puestos = new ArrayList<>();
                 for (int i = 0; i < n; i++) {
-                    // alrededor de quien pelea, repartidos: siempre hay que voltear a buscarlos
-                    Vec3 q = c;
-                    for (int intento = 0; intento < 24; intento++) {
-                        double a = giro + i * Math.PI * 2 / n + (random.nextDouble() - 0.5) * (0.5 + intento * 0.05), r = 11 + random.nextDouble() * 11;
-                        q = new Vec3(c.x * 0.6 + Math.cos(a) * r, 0, c.z * 0.6 + Math.sin(a) * r);
-                        if (lejosDeTorres(q, 5)) {
-                            break;          // que ninguna torre lo tape por completo
+                    // tres alrededor de cada jugador, repartidos: a todos les tocan cerca, y siempre hay que voltear a buscarlos
+                    int j = quienes.isEmpty() ? 0 : i % quienes.size(), ronda = quienes.isEmpty() ? i : i / quienes.size();
+                    Vec3 c = quienes.isEmpty() ? Vec3.ZERO : quienes.get(j).position(), q = c;
+                    double lejos = Math.hypot(c.x, c.z), centro = lejos > 34 ? 34 / lejos : 1;
+                    for (int intento = 0; intento < 30; intento++) {
+                        double a = giro + j * 1.1 + ronda * Math.PI * 2 / CURAS + (random.nextDouble() - 0.5) * (0.5 + intento * 0.12), r = 9 + random.nextDouble() * 9;
+                        q = new Vec3(c.x * centro + Math.cos(a) * r, 0, c.z * centro + Math.sin(a) * r);
+                        Vec3 este = q;
+                        if (lejosDeTorres(q, 5) && puestos.stream().noneMatch(o -> o.distanceTo(este) < 7)) {
+                            break;          // que ninguna torre lo tape por completo, ni queden dos juntos
                         }
                     }
+                    puestos.add(q);
                     curas.add(Efecto.cura(this, new Vec3(q.x, piso(q.x, q.z).y + 13 + random.nextDouble() * 5, q.z), pecho.position().add(0, 2, 0)));
                 }
+                mando = n;
                 playSonido("end_update:cristal.canta", 9F, 0.9F);
                 playSonido("end_update:cristal.lanza", 8F, 0.7F);
             }
@@ -1357,6 +1542,7 @@ public class Guardian extends Jefe {
                 }
             }
             agotado = true;
+            trasNova = false;
             desde = position();
             double a = Math.atan2(getZ(), getX());
             hasta = piso(Math.cos(a) * 15, Math.sin(a) * 15);
@@ -1364,7 +1550,7 @@ public class Guardian extends Jefe {
             return;
         }
         if (va % 20 == 0) {
-            float tope = getMaxHealth() * Math.min(FASES.get(fase()).desde, 1F) - getHealth(), n = Math.min(Math.min(getMaxHealth() * 0.0011F * curas.size(), getMaxHealth() * TOPE_CURA - curado), tope);
+            float tope = getMaxHealth() * Math.min(FASES.get(fase()).desde, 1F) - getHealth(), n = Math.min(Math.min(getMaxHealth() * SE_CURA * curas.size() / Math.max(1, mando), getMaxHealth() * TOPE_CURA - curado), tope);
             if (n > 0) {
                 curado += n;
                 setHealth(getHealth() + n);
@@ -1442,8 +1628,14 @@ public class Guardian extends Jefe {
         // queda sin fuerzas y se cae
         agotado = true;
         desde = position();
-        double a = random.nextDouble() * Math.PI * 2;
-        hasta = piso(Math.cos(a) * 14, Math.sin(a) * 14);
+        trasNova = true;
+        // cae del lado donde están los jugadores y se queda tirado un buen rato: da tiempo de salir de atrás de la torre y regresar a pegarle
+        Vec3 donde = Vec3.ZERO;
+        for (ServerPlayer p : presas()) {
+            donde = donde.add(p.getX(), 0, p.getZ());
+        }
+        double a = donde.lengthSqr() < 1 ? random.nextDouble() * Math.PI * 2 : Math.atan2(donde.z, donde.x);
+        hasta = piso(Math.cos(a) * 16, Math.sin(a) * 16);
         pasar(CAE);
         playSonido("end_update:dragon.dolor", 6F, 0.7F);
     }
@@ -1532,6 +1724,7 @@ public class Guardian extends Jefe {
         double r = Math.hypot(p.x, p.z);
         Vec3 c = r > 34 ? new Vec3(p.x * 34 / r, p.y, p.z * 34 / r) : p;
         Vec3 meta = new Vec3(c.x, 0, c.z).subtract(mira.scale(6.5)).add(0, piso(getX(), getZ()).y + 8.2 + Math.sin(va * 0.33) * 0.5, 0);
+        meta = rodea(meta);
         // al llegar se queda ahí: si siguiera al jugador, la cadena se alejaría de quien corre hacia ella. Solo se mueve si se le van lejos
         if (plantado != null && cadena != null && cadena.distanceToSqr(presa) > 15 * 15) {
             plantado = null;
@@ -1784,14 +1977,9 @@ public class Guardian extends Jefe {
     public Vec3 collar(float pt) {
         Vec3 p = new Vec3(Mth.lerp(pt, xo, getX()), Mth.lerp(pt, yo, getY()), Mth.lerp(pt, zo, getZ()));
         int m = momento();
-        boolean quieto = m == FLOTA || m == FORCEJEO || m == RAYO || m == ENTRA && flotando();
+        boolean quieto = m == FLOTA || m == FORCEJEO || m == RAYO || m == ENTRA && etapa() >= 3;
         double alto = quieto ? 6.6 : 4.3, frente = quieto ? 2.2 : 3.2;
         return p.add(Combate.adelante(Mth.rotLerp(pt, yBodyRotO, yBodyRot)).scale(frente)).add(0, alto, 0);
-    }
-
-    /** ¿Va tan despacio que aletea parado en el aire? */
-    private boolean flotando() {
-        return Math.hypot(getX() - xo, getZ() - zo) < 0.28 && Math.abs(getY() - yo) < 0.5;
     }
 
     private void soltarCadena() {
@@ -1892,7 +2080,7 @@ public class Guardian extends Jefe {
         Derrumbe q = new Derrumbe();
         q.torre = s;
         q.y = s.alto() + 11;
-        q.piso = Mth.floor(piso(s.x() * 0.8, s.z() * 0.8).y) + 2;
+        q.piso = Mth.floor(piso(s.x() * 0.8, s.z() * 0.8).y) + 3;
         derrumbes.add(q);
         Combate.sonido(level(), gancho, "end_update:cadena.enreda", 6F, 1F);
         playSonido("end_update:dragon.dolor", 6F, 1F);
@@ -2503,7 +2691,7 @@ public class Guardian extends Jefe {
             case FORCEJEO -> "forcejeo";
             case NOVA -> etapa() == 0 ? "vuelo" : "nova";
             case PICADO -> etapa() == 1 ? "flota" : etapa() == 2 ? "picada" : "vuelo";
-            case ENTRA -> flotando() ? "flota" : "vuelo";
+            case ENTRA -> etapa() >= 3 ? "flota" : etapa() == 2 ? "picada" : (tickCount / 34) % 2 == 0 ? "vuelo" : "planeo";
             case TIRON -> "tiron";
             case CAE -> "caida";
             case DERRIBADO, AGOTADO -> "derribado";
@@ -2527,14 +2715,14 @@ public class Guardian extends Jefe {
         int m = momento();
         // se ladea en las curvas y levanta o baja el cuerpo al subir o bajar
         float gira = Mth.wrapDegrees(yBodyRot - yBodyRotO), sube = (float) (getY() - yo), va = (float) Math.hypot(getX() - xo, getZ() - zo);
-        boolean vuela = m == VUELA || m == ENTRA || m == BAJA || m == PICADO && etapa() != 1 || (m == NOVA || m == CURA) && etapa() == 0 || m == DESPEGA || m == ATERRIZA;
+        boolean vuela = m == VUELA || m == ENTRA && etapa() < 3 || m == BAJA || m == PICADO && etapa() != 1 || (m == NOVA || m == CURA) && etapa() == 0 || m == DESPEGA || m == ATERRIZA;
         float ladeo = suaviza(h, "ladeo", vuela ? Mth.clamp(gira * 11F, -38, 38) : 0), cabeceo = suaviza(h, "cabeceo",
                 vuela && va + Math.abs(sube) > 0.05F ? Mth.clamp((float) Math.toDegrees(Math.atan2(sube, Math.max(0.15F, va))), -42, 38) : 0);
         pose.addRot(g.bone("cuerpo"), -cabeceo * r, 0, ladeo * r);
         // con el cuello busca al jugador más cercano
         Player p = level().getNearestPlayer(this, 60);
         float giro = 0, alza = 0;
-        if (p != null && (m == ENTRA && flotando() || m == SUELO && !entityData.get(AGACHADO) || m == FLOTA || m == FORCEJEO || m == RAYO)) {
+        if (p != null && (m == ENTRA && etapa() >= 3 || m == SUELO && !entityData.get(AGACHADO) || m == FLOTA || m == FORCEJEO || m == RAYO)) {
             Vec3 d = p.getEyePosition(pt).subtract(getX(), getY() + (m == FLOTA || m == FORCEJEO || m == RAYO ? 9 : 8), getZ());
             giro = Mth.clamp(Mth.wrapDegrees(Combate.giro(Vec3.ZERO, d) - yBodyRot), -70, 70);
             alza = Mth.clamp((float) Math.toDegrees(Math.atan2(d.y, d.horizontalDistance())), -50, 30);

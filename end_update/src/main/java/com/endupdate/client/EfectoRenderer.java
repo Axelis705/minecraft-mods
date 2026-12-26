@@ -46,7 +46,7 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
         s.yo = yo;
         Vec3 h = e.hasta();
         s.hasta = (e.hastaAntes == null ? h : e.hastaAntes.lerp(h, 0.55 * pt)).subtract(yo);
-        if (s.tipo == Efecto.RAYO && s.b == 0 || s.tipo == Efecto.LLAMA) {
+        if (s.tipo == Efecto.RAYO && s.b != 3 || s.tipo == Efecto.LLAMA) {
             // sale de su boca de verdad, donde la tenga la animación en este cuadro
             var g = BarraDragon.actual(net.minecraft.client.Minecraft.getInstance());
             Vec3 b = g == null ? null : g.bocaCliente(pt);
@@ -100,7 +100,7 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
             case Efecto.ONDA -> onda(s, ps, d);
             case Efecto.NOVA -> nova(s, ps, d);
             case Efecto.COLUMNA -> columna(s, ps, d);
-            case Efecto.ABISMO -> abismo(s, ps, d);
+            case Efecto.CIELO -> cielo(s, ps, d);
             default -> estallido(s, ps, d);
         }
     }
@@ -493,7 +493,7 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
             Pincel p = new Pincel(d.luz(RAYO), ps.last(), true).color(s.v.peligro, 0.25F + 0.45F * k * (0.7F + 0.3F * (float) Math.sin(s.edad * 1.9F)));
             p.tira(Vec3.ZERO, h, 0.12 + 0.12 * k, 0.12 + 0.12 * k, s.cam, 0, (float) largo / 4);
             Pincel g = new Pincel(d.luz(BRILLO), ps.last(), true);
-            for (int i = 0; i < 3; i++) {
+            for (int i = 0; i < (s.b == 1 ? 0 : 3); i++) {
                 g.color(i == 0 ? s.v.claro : s.v.fuerte, 0.5F + 0.5F * k).frente(Vec3.ZERO, (1.0 + i * 1.3) * (0.3 + 1.1 * k), s.edad * (0.2F + i * 0.13F), s.cam, 0, 0, 1, 1);
             }
             g.color(s.v.peligro, 0.5F * k);
@@ -529,7 +529,9 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
             }
         }
         Pincel g = new Pincel(d.luz(BRILLO), ps.last(), true);
-        g.color(s.v.claro, 1).frente(Vec3.ZERO, 3.2 * abre * late, s.edad * 0.4F, s.cam, 0, 0, 1, 1);
+        if (s.b != 1) {
+            g.color(s.v.claro, 1).frente(Vec3.ZERO, 3.2 * abre * late, s.edad * 0.4F, s.cam, 0, 0, 1, 1);
+        }
         g.color(s.v.fuerte, 1).frente(h, 5.4 * abre * late, -s.edad * 0.3F, s.cam, 0, 0, 1, 1);
         g.color(0xFFFFFF, 1).frente(h, 2.4 * abre, s.edad * 0.6F, s.cam, 0, 0, 1, 1);
     }
@@ -667,49 +669,53 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
     }
 
     /**
-     * El Vacío se abre: lienzos de luz que suben desde abajo de la isla y ondean, un resplandor grande detrás y aros que suben. {@code s.b}
-     * es el giro de la orilla: los lienzos se acomodan a lo largo de ella.
+     * La grieta del cielo: primero una raya de luz, luego se raja en pedazos y se abre; cuando él sale da un golpe de luz, y se vuelve a cerrar.
+     * Siempre da la cara a quien la ve.
      */
-    private static void abismo(Snap s, PoseStack ps, Draw d) {
-        float abre = suave(0, 26, s.edad) * (1 - suave(s.dura - 30, s.dura, s.edad)), late = 0.88F + 0.12F * (float) Math.sin(s.edad * 0.7);
-        if (abre <= 0.01F) {
-            return;
-        }
-        Vec3 lado = new Vec3(-Math.sin(s.b), 0, Math.cos(s.b)), fuera = new Vec3(Math.cos(s.b), 0, Math.sin(s.b));
+    private static void cielo(Snap s, PoseStack ps, Draw d) {
+        float sale = s.a, t = s.edad, raya = suave(0, 14, t), abre = suave(10, sale, t), cierra = 1 - suave(s.dura - 34, s.dura - 2, t);
+        float golpe = t < sale ? 0 : (float) Math.exp(-(t - sale) * 0.16), late = 0.92F + 0.08F * (float) Math.sin(t * 0.9);
+        Vec3 n = s.cam.normalize(), x = new Vec3(0, 1, 0).cross(n).normalize(), y = n.cross(x);
         Pincel g = new Pincel(d.luz(BRILLO), ps.last(), true);
-        // muchos resplandores medianos encimados, no uno enorme: de ese tamaño se le verían los cuadritos
-        for (int i = 0; i < 9; i++) {
-            double f = (i - 4) / 4.0, w = s.edad * 0.03 + i * 2.4;
-            g.color(i % 2 == 0 ? s.v.fuerte : s.v.peligro, (float) (0.17 * abre * late * (1 - f * f * 0.6)));
-            g.frente(lado.scale(f * 15).add(0, 1 + 5 * Math.sin(w) + 9 * (1 - f * f), 0), 25 * (0.6 + 0.4 * abre), (float) (w * 0.4), s.cam, 0, 0, 1, 1);
+        float luz = (0.25F * raya + 0.75F * abre) * cierra;
+        for (int i = 0; i < 5; i++) {
+            double f = (i - 2) / 2.0;
+            g.color(i % 2 == 0 ? s.v.fuerte : s.v.peligro, luz * late * (0.42F + 0.5F * golpe) * (1 - 0.35F * (float) Math.abs(f)));
+            g.frente(y.scale(f * 17).add(x.scale(f * 3)), 30 + 12 * abre + 26 * golpe, i * 1.7F + t * 0.01F, s.cam, 0, 0, 1, 1);
         }
-        g.color(s.v.claro, 0.34F * abre).frente(new Vec3(0, -5, 0), 22 * abre, s.edad * 0.02F, s.cam, 0, 0, 1, 1);
+        if (golpe > 0.02F) {
+            g.color(s.v.claro, golpe).frente(Vec3.ZERO, 90 * (0.5 + 0.5 * (1 - golpe)), t * 0.05F, s.cam, 0, 0, 1, 1);
+        }
         Pincel p = new Pincel(d.luz(RAYO), ps.last(), true);
-        int n = 13;
-        for (int i = 0; i < n; i++) {
-            double f = (i - (n - 1) / 2.0) / (n / 2.0), junto = 1 - f * f * 0.75, vive = 0.6 + 0.4 * Math.sin(s.edad * (0.16 + 0.1 * azar(s.id, i)) + i * 1.9);
-            double alto = (22 + 26 * azar(s.id, i + 20)) * junto * abre, ancho = (1.6 + 3.4 * azar(s.id, i + 40)) * (0.6 + 0.4 * abre);
-            Vec3 pie = lado.scale(f * 20 + Math.sin(s.edad * 0.05 + i) * 0.8).add(fuera.scale((azar(s.id, i + 60) - 0.5) * 9)), antes = pie.add(0, -16, 0);
-            for (int k = 1; k <= 5; k++) {
-                double u = k / 5.0, onda = Math.sin(s.edad * 0.13 + i * 2.1 + u * 3.2) * 1.8 * u;
-                Vec3 a = pie.add(lado.scale(onda)).add(0, -16 + (alto + 16) * u, 0);
-                p.color(i % 3 == 1 ? s.v.claro : i % 3 == 2 ? s.v.hielo : s.v.fuerte, (float) (0.62 * abre * vive * junto * Math.pow(1 - u * 0.92, 0.8)));
-                p.tira(antes, a, ancho * (1.1 - u * 0.5 + 0.1), ancho * (1.1 - u * 0.5), s.cam, 0, 1);
-                antes = a;
+        int m = 11;
+        Vec3[] q = new Vec3[m + 1];
+        double[] w = new double[m + 1];
+        double alto = 27 * raya * (0.25 + 0.75 * cierra);
+        for (int i = 0; i <= m; i++) {
+            double f = i / (double) m * 2 - 1;
+            // un zigzag: nunca dos quiebres iguales
+            q[i] = y.scale(f * alto).add(x.scale(((i & 1) * 2 - 1) * (0.8 + 2.4 * azar(s.id, i)) * (1 - f * f * 0.5) + f * 3));
+            w[i] = (0.5 + 11 * abre * (1 - f * f) * (0.7 + 0.5 * azar(s.id, i + 30))) * cierra + 0.12;
+        }
+        int[] tono = {s.v.fuerte, s.v.claro, 0xFFFFFF};
+        double[] gordo = {1.7, 1.0, 0.45};
+        float[] fuerza = {0.55F, 0.8F, 1};
+        for (int c = 0; c < 3; c++) {
+            p.color(tono[c], fuerza[c] * raya * Math.min(1, cierra * 2) * late);
+            for (int i = 0; i < m; i++) {
+                p.tira(q[i], q[i + 1], w[i] * gordo[c], w[i + 1] * gordo[c], s.cam, i * 0.3F, i * 0.3F + 0.3F);
             }
         }
-        for (int j = 0; j < 4; j++) {
-            float u = ((s.edad * 0.028F) + j * 0.25F) % 1;
-            double R = 5 + 15 * u, y = -10 + 40 * u;
-            float q = abre * (float) Math.sin(u * Math.PI) * 0.7F;
-            Vec3 antes = null;
-            for (int i = 0; i <= 36; i++) {
-                double w = i * Math.PI / 18 + s.edad * 0.05;
-                Vec3 a = new Vec3(Math.cos(w) * R, y + Math.sin(w * 2 + j) * 0.8, Math.sin(w) * R);
-                if (antes != null) {
-                    p.color(s.v.claro, q).tira(antes, a, 0.7, 0.7, s.cam, 0, 1);
-                }
-                antes = a;
+        // las rajas que le salen a los lados
+        for (int i = 1; i < m; i++) {
+            double lado = (i & 1) == 0 ? 1 : -1, largo = (7 + 15 * azar(s.id, i + 60)) * abre * cierra;
+            Vec3 antes = q[i];
+            for (int k = 1; k <= 4; k++) {
+                double u = k / 4.0;
+                Vec3 z = q[i].add(x.scale(lado * largo * u)).add(y.scale((azar(s.id, i * 7 + k) - 0.4) * 5 * u * abre));
+                p.color(k < 3 ? s.v.claro : s.v.fuerte, (float) (0.95 * abre * (1 - u * 0.6)));
+                p.tira(antes, z, 1.3 * (1.15 - u) * abre + 0.08, 1.3 * (0.9 - u * 0.85) * abre + 0.05, s.cam, 0, 1);
+                antes = z;
             }
         }
     }

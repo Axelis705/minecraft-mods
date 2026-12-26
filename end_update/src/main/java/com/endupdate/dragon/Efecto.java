@@ -25,7 +25,7 @@ import java.util.UUID;
  * dibujo está en {@code client/EfectoRenderer}. No se guarda con el mundo.
  */
 public class Efecto extends Entity {
-    public static final int AGUJA = 0, ESPINA = 1, RAYO = 2, NOVA = 3, ONDA = 4, FUEGO = 5, LLAMA = 6, ESTALLIDO = 7, COLUMNA = 8, ABISMO = 9, PINCHO = 10, GRIETA = 11, CURA = 12, TAJO = 13, LATIGO = 14, CHOQUE = 16, MUERTE = 17;
+    public static final int AGUJA = 0, ESPINA = 1, RAYO = 2, NOVA = 3, ONDA = 4, FUEGO = 5, LLAMA = 6, ESTALLIDO = 7, COLUMNA = 8, PINCHO = 10, GRIETA = 11, CURA = 12, TAJO = 13, LATIGO = 14, CHOQUE = 16, MUERTE = 17, CIELO = 18;
     /** Cuánto tarda en llegar un cristal desde que lo lanza (antes, crece en su ala). */
     public static final int VUELO = 15;
     private static final EntityDataAccessor<Integer> TIPO = SynchedEntityData.defineId(Efecto.class, EntityDataSerializers.INT);
@@ -246,9 +246,9 @@ public class Efecto extends Entity {
         return nuevo(g, ONDA, piso, Math.round(radio / rapidez), rapidez, radio, dano);
     }
 
-    /** {@code sale}: 0 la boca, 1 y 2 las alas. */
-    static Efecto rayo(Guardian g, Vec3 boca, Vec3 hasta, int avisa, int ticks, int sale) {
-        Efecto e = nuevo(g, RAYO, boca, ticks, avisa, sale, 0);
+    /** Uno de los rayos de su boca. {@code cual}: el primero junta más luz en la boca (si no, con cinco encimados sería una mancha). */
+    static Efecto rayo(Guardian g, Vec3 boca, Vec3 hasta, int avisa, int ticks, int cual) {
+        Efecto e = nuevo(g, RAYO, boca, ticks, avisa, cual == 0 ? 0 : 1, 0);
         e.hasta(hasta);
         return e;
     }
@@ -264,9 +264,9 @@ public class Efecto extends Entity {
         return nuevo(g, NOVA, p, ticks, radio, 0, 0);
     }
 
-    /** El Vacío que se abre por donde va a salir: una cortina de luz junto a la orilla. {@code giro}: hacia dónde queda, visto desde el centro. */
-    static Efecto abismo(Guardian g, Vec3 p, int ticks, float giro) {
-        return nuevo(g, ABISMO, p, ticks, 0, giro, 0);
+    /** La grieta que se abre en el cielo: por ahí entra. */
+    static Efecto cielo(Guardian g, Vec3 p, int ticks) {
+        return nuevo(g, CIELO, p, ticks, Guardian.T_SALE, 0, 0);
     }
 
     static Efecto estallido(Guardian g, Vec3 p, float radio) {

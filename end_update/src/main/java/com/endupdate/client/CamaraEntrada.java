@@ -11,11 +11,11 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * La entrada del dragón: la cámara lo ve subir del Vacío desde la orilla de la isla, lo sigue al centro y se queda abajo de él mientras
- * ruge. Agacharse o saltar la corta.
+ * La entrada del dragón: la cámara mira la grieta que se abre en el cielo, lo sigue mientras rodea las torres y lo recibe de frente cuando
+ * se deja caer al centro y ruge. Agacharse o saltar la corta.
  */
 public final class CamaraEntrada {
-    private static final float DURA = Guardian.T_ENTRA / 20F - 0.5F, CAMBIA = Guardian.T_SUBE / 20F - 0.3F;
+    private static final float DURA = Guardian.T_ENTRA / 20F - 0.5F;
     private static int visto = -1;
     private static boolean mia;
 
@@ -58,32 +58,26 @@ public final class CamaraEntrada {
     }
 
     private static void empezar(Minecraft mc, Guardian g) {
-        double a = g.anguloDeEntrada(), c = Math.cos(a), s = Math.sin(a);
-        Vec3 yo = mc.player.position();
-        double r = Math.max(1, Math.hypot(yo.x, yo.z));
-        // primero, afuera del círculo de torres, cerca de la orilla; luego, entre el portal y el jugador, que es hacia donde él mira al rugir
-        // siempre alrededor del centro: entra por el mismo hueco entre torres que el dragón y luego da la vuelta por dentro del círculo
-        double lado = Mth.wrapDegrees(Math.toDegrees(Math.atan2(yo.z, yo.x) - a)), y1 = piso(mc, c * 57, s * 57) + 7, y2 = piso(mc, yo.x / r * 31, yo.z / r * 31) + 8;
+        double a = g.anguloDeEntrada(), piso = piso(mc, Math.cos(a) * 28, Math.sin(a) * 28);
         float[] tarde = {0};
         CamaraCine.tomar(new CamaraCine.Toma() {
             private Vec3 mira;
 
             @Override
             public Vec3 donde(float t) {
-                float k = Mth.clamp((t - CAMBIA) / 3.2F, 0, 1), dentro = Ui.ease(Mth.clamp(k / 0.55F, 0, 1)), vuelta = Ui.ease(Mth.clamp((k - 0.35F) / 0.65F, 0, 1));
-                double g1 = a + Math.toRadians((lado > 0 ? 7 : -7) * (1 - dentro) + lado * vuelta), rr = Mth.lerp(dentro, 57, 31);
-                return new Vec3(Math.cos(g1) * rr, Mth.lerp(dentro, y1, y2) + Math.sin(dentro * Math.PI) * 5, Math.sin(g1) * rr);
+                // casi quieta, por dentro del círculo de torres: ninguna queda entre ella y él. Baja un poco mientras él se deja caer
+                float k = Ui.ease(Mth.clamp((t - 1.2F) / 6F, 0, 1));
+                double g1 = a - Math.toRadians(20 * (1 - k)), rr = Mth.lerp(k, 24, 30);
+                return new Vec3(Math.cos(g1) * rr, piso + Mth.lerp(k, 9, 5.5), Math.sin(g1) * rr);
             }
 
             @Override
             public Vec3 mira(float t) {
-                Vec3 q = g.getPosition(VerCliente.parcial(mc)).add(0, 5.5, 0);
-                // mientras sigue abajo, se mira la orilla por donde va a salir, no el piso
-                q = new Vec3(q.x, Math.max(q.y, y1 - 3), q.z);
+                Vec3 q = g.getPosition(VerCliente.parcial(mc)).add(0, g.oculto() ? 0 : 5.5, 0);
                 float dt = Math.max(0, t - tarde[0]);
                 tarde[0] = t;
                 // lo sigue con un poco de retraso, como quien voltea la cabeza
-                mira = mira == null ? q : mira.lerp(q, 1 - Math.exp(-dt * 7));
+                mira = mira == null ? q : mira.lerp(q, 1 - Math.exp(-dt * 8));
                 return mira;
             }
         }, DURA);

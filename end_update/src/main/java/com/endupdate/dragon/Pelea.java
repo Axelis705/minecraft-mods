@@ -208,9 +208,10 @@ public final class Pelea {
         if (g == null) {
             return null;
         }
-        // nace abajo, en el Vacío, donde nadie lo ve: lo primero que hace es su entrada
+        // nace allá arriba y no se dibuja hasta que sale de la grieta del cielo: lo primero que hace es su entrada
         double a = l.getRandom().nextDouble() * Math.PI * 2;
-        g.moveTo(Math.cos(a) * 84, 4, Math.sin(a) * 84, 0, 0);
+        g.moveTo(Math.cos(a) * 84, 170, Math.sin(a) * 84, 0, 0);
+        Reglas.empezar();
         g.nacer();
         l.addFreshEntity(g);
         EndUpdate.LOGGER.info("END_UPDATE dragón nuevo en el End, vida {}", g.getMaxHealth());

@@ -46,6 +46,7 @@ public final class Escenario {
         ClientTest.scenario("end_update_peligros_ultra", t -> peligros(t, true));
         ClientTest.scenario("end_update_nuevo", t -> nuevo(t, false));
         ClientTest.scenario("end_update_nuevo_ultra", t -> nuevo(t, true));
+        ClientTest.scenario("end_update_reglas", Escenario::reglas);
         ClientTest.scenario("end_update_detalles", Escenario::detalles);
         ClientTest.scenario("end_update_objetos", Escenario::objetos);
         ClientTest.scenario("end_update_alas", Escenario::alas);
@@ -347,12 +348,13 @@ public final class Escenario {
     /** Su entrada, con la cámara del juego. */
     private static void entrada(ClientTest.Script t) {
         t.waitFor("la cámara lo sigue", 9000, () -> com.axeliscore.cine.client.CamaraCine.activa());
-        t.add("sube", 1300, () -> t.shot("0_entra_a"));
-        t.add("sube foto", 1300, () -> t.shot("0_entra_b"));
-        t.add("cruza foto", 1000, () -> t.shot("0_entra_c"));
+        for (int i = 0; i < 12; i++) {
+            int n = i;
+            t.add("entra " + i, 560, () -> t.shot("0_entra_" + (char) ('a' + n)));
+        }
         t.waitFor("ruge", 9000, () -> g().momento() == Guardian.ENTRA && g().listo());
         t.add("ruge foto", 650, () -> t.hud(true));
-        t.add("ruge foto", 100, () -> t.shot("0_entra_d"));
+        t.add("ruge foto", 100, () -> t.shot("0_entra_z"));
         t.waitFor("termina la entrada", 12000, () -> g().momento() != Guardian.ENTRA && !com.axeliscore.cine.client.CamaraCine.activa());
         t.add("sin barra", 100, () -> t.hud(false));
     }
@@ -1067,7 +1069,7 @@ public final class Escenario {
             });
             t.add("rayos", 100, () -> {
                 t.log("fase " + (n + 1) + ": " + g().resumenRayos());
-                t.check(g().resumenRayos().startsWith((n == 1 ? 1 : n) + " rayos"), "los rayos de la fase " + (n + 1));
+                t.check(g().resumenRayos().startsWith(new int[] {1, 2, 3, 5}[n] + " rayos"), "los rayos de la fase " + (n + 1));
                 Vec3 c = MC.player.position(), d = cliente().position(), l = new Vec3(-(d.z - c.z), 0, d.x - c.x).normalize();
                 ver(c.add(l.scale(26)).add(0, 11, 0), c.lerp(d, 0.35));
             });
@@ -1135,6 +1137,260 @@ public final class Escenario {
         });
         t.add("lo mató", 300, () -> t.check(yo().getItemInHand(InteractionHand.OFF_HAND).isEmpty(), "sin cubrirse gastó el tótem"));
         t.add("fin", 200, Escenario::ojos);
+    }
+
+    /** Un jugador de mentira, parado ahí: para probar lo que cambia cuando hay más gente. */
+    private static ServerPlayer falso(String n, double x, double z) {
+        var quien = new com.mojang.authlib.GameProfile(java.util.UUID.nameUUIDFromBytes(n.getBytes()), n);
+        //#if MC >= 26.1
+        //$$ ServerPlayer p = new ServerPlayer(MC.getSingleplayerServer(), fin(), quien, net.minecraft.server.level.ClientInformation.createDefault());
+        //$$ new net.minecraft.server.network.ServerGamePacketListenerImpl(MC.getSingleplayerServer(), new net.minecraft.network.Connection(net.minecraft.network.protocol.PacketFlow.SERVERBOUND), p,
+        //$$         net.minecraft.server.network.CommonListenerCookie.createInitial(quien, false)) {
+        //$$     @Override
+        //$$     public void send(net.minecraft.network.protocol.Packet<?> q) {
+        //$$     }
+        //$$ };
+        //#else
+        ServerPlayer p = net.minecraftforge.common.util.FakePlayerFactory.get(fin(), quien);
+        //#endif
+        Vec3 q = piso(x, z);
+        p.setPos(q.x, q.y, q.z);
+        p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+        return p;
+    }
+
+    private static final List<ServerPlayer> FALSOS = new java.util.ArrayList<>();
+
+    private static net.minecraft.world.InteractionResult poner(ServerPlayer p, ItemStack st, BlockPos sobre) {
+        p.setItemInHand(InteractionHand.MAIN_HAND, st);
+        return p.gameMode.useItemOn(p, p.level(), st, InteractionHand.MAIN_HAND,
+                new net.minecraft.world.phys.BlockHitResult(Vec3.atCenterOf(sobre).add(0, 0.5, 0), net.minecraft.core.Direction.UP, sobre, false));
+    }
+
+    /** Lo que pidió Axelis después de ganarle: la entrada desde el cielo, no construir, no volver a entrar, turnos, cristales por jugador, daño por jugador y tiempo de regresar a pegarle. */
+    private static void reglas(ClientTest.Script t) {
+        alEnd(t);
+        BlockPos[] obra = {null};
+        t.add("antes de la pelea", 600, () -> MC.getSingleplayerServer().execute(() -> {
+            Vec3 q = piso(16.5, 6.5);
+            Ver.llevar(yo(), fin(), q.x, q.y + 0.1, q.z, 0, 0);
+        }));
+        t.add("construir antes", 700, () -> MC.getSingleplayerServer().execute(() -> {
+            obra[0] = BlockPos.containing(piso(18.5, 6.5)).below();
+            poner(yo(), new ItemStack(Items.COBBLESTONE, 8), obra[0]);
+            t.check(fin().getBlockState(obra[0].above()).is(Blocks.COBBLESTONE), "antes de la pelea se puede construir");
+            yo().gameMode.destroyBlock(obra[0].above());
+            t.check(fin().getBlockState(obra[0].above()).isAir(), "y romper");
+        }));
+        for (int i = 1; i <= 3; i++) {
+            int n = i;
+            long[] otra = {0};
+            t.waitFor("sonó " + i, 15000, () -> {
+                if (Pelea.campana(fin()).toques() < n && System.currentTimeMillis() > otra[0]) {
+                    otra[0] = System.currentTimeMillis() + 700;
+                    MC.getSingleplayerServer().execute(() -> yo().attack(Pelea.campana(fin())));
+                }
+                return Pelea.campana(fin()).toques() >= n;
+            });
+            if (i == 1) {
+                t.add("aviso", 900, () -> {
+                    t.hud(true);
+                    ojos();
+                });
+                t.add("aviso foto", 1300, () -> t.shot("r_aviso"));
+            }
+        }
+        t.waitFor("lo veo", 40000, () -> cliente() != null);
+        // la entrada, medida tick por tick: ni pisos, ni torres, ni de lado
+        double[] mide = {99, 99, 0, 0};
+        Vec3[] antes = {null};
+        t.waitFor("entra", 40000, () -> {
+            Guardian d = g();
+            if (d == null) {
+                return false;
+            }
+            Vec3 p = d.position();
+            if (d.momento() == Guardian.ENTRA && d.etapa() >= 1) {
+                for (var s : Ver.torres(fin())) {
+                    if (p.y < s.alto() + 7) {
+                        mide[0] = Math.min(mide[0], Math.hypot(p.x - s.x() - 0.5, p.z - s.z() - 0.5) - s.radio());
+                    }
+                }
+                mide[1] = Math.min(mide[1], p.y - piso(12, 0).y);
+                if (antes[0] != null && d.etapa() < 3 && p.subtract(antes[0]).horizontalDistance() > 1) {
+                    Vec3 v = p.subtract(antes[0]);
+                    float va = (float) Math.toDegrees(Math.atan2(-v.x, v.z));
+                    mide[2] = Math.max(mide[2], Math.abs(net.minecraft.util.Mth.wrapDegrees(va - d.getYRot())));
+                }
+                antes[0] = p;
+                mide[3]++;
+            }
+            return d.momento() != Guardian.ENTRA && d.listo() && !com.axeliscore.cine.client.CamaraCine.activa();
+        });
+        t.add("cómo entró", 0, () -> {
+            t.log(String.format(java.util.Locale.ROOT, "entrada: lo más cerca de una torre %.1f, lo más bajo %.1f, lo más de lado %.0f grados (%d medidas)", mide[0], mide[1], mide[2], (int) mide[3]));
+            t.check(mide[0] > 6 && mide[1] > 5 && mide[2] < 25, "no cruza torres ni el piso, y vuela de frente");
+        });
+        t.add("construir en la pelea", 500, () -> MC.getSingleplayerServer().execute(() -> {
+            poner(yo(), new ItemStack(Items.COBBLESTONE, 8), obra[0]);
+            t.check(fin().getBlockState(obra[0].above()).isAir(), "en la pelea no se puede construir");
+            t.check(yo().getMainHandItem().getCount() == 8, "ni se gastan los bloques");
+            yo().setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.LAVA_BUCKET));
+            yo().gameMode.useItem(yo(), fin(), yo().getMainHandItem(), InteractionHand.MAIN_HAND);
+            t.check(yo().getMainHandItem().is(Items.LAVA_BUCKET), "ni vaciar cubetas");
+            yo().gameMode.destroyBlock(obra[0]);
+            t.check(!fin().getBlockState(obra[0]).isAir(), "ni romper");
+            yo().setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+        }));
+        t.add("no se construye foto", 100, () -> t.shot("r_no_construir"));
+        // con más gente
+        t.add("llegan cuatro", 200, () -> MC.getSingleplayerServer().execute(() -> {
+            aguanta(yo());
+            FALSOS.clear();
+            FALSOS.add(falso("Ana", -20, 8));
+            FALSOS.add(falso("Beto", 6, -24));
+            FALSOS.add(falso("Caro", -10, 25));
+            FALSOS.add(falso("Dani", 27, -12));
+            fin().players().addAll(FALSOS);
+            java.util.Map<String, Integer> veces = new java.util.TreeMap<>();
+            String antes2 = "";
+            int seguidas = 0;
+            StringBuilder orden = new StringBuilder();
+            for (int i = 0; i < 50; i++) {
+                String n = g().probarTurno().getName().getString();
+                veces.merge(n, 1, Integer::sum);
+                seguidas += n.equals(antes2) ? 1 : 0;
+                antes2 = n;
+                orden.append(n.charAt(0));
+            }
+            t.log("turnos: " + veces + " " + orden);
+            t.check(veces.size() == 5 && seguidas == 0 && veces.values().stream().allMatch(v -> v >= 5), "ataca a todos, sin repetir dos veces seguidas");
+            float[] quita = new float[2];
+            for (int i = 0; i < 2; i++) {
+                g().probarJugadores(i == 0 ? 1 : 10);
+                yo().setHealth(1000);
+                g().probarGolpe(yo(), 6);
+                quita[i] = 1000 - yo().getHealth();
+            }
+            t.log("golpe solo " + quita[0] + ", con diez " + quita[1]);
+            t.check(quita[1] > quita[0] * 1.5F, "con más jugadores pega más");
+            g().probarJugadores(5);
+            g().probarFase(0.70F);
+            g().forzar("cura");
+        }));
+        t.waitFor("manda los cristales", 25000, () -> !curas().isEmpty());
+        t.add("cuántos", 1500, () -> MC.getSingleplayerServer().execute(() -> {
+            StringBuilder b = new StringBuilder();
+            boolean todos = true;
+            List<ServerPlayer> gente = new java.util.ArrayList<>(FALSOS);
+            gente.add(yo());
+            for (ServerPlayer p : gente) {
+                int c = 0;
+                for (var e : curas()) {
+                    c += Math.hypot(e.getX() - p.getX(), e.getZ() - p.getZ()) < 22 ? 1 : 0;
+                }
+                b.append(p.getName().getString()).append(' ').append(c).append(", ");
+                todos &= c >= 2;
+            }
+            t.log("cristales: " + curas().size() + "; cerca de cada quien: " + b);
+            t.check(curas().size() == 15 && todos, "tres por jugador, y a todos les tocan cerca");
+        }));
+        t.add("cristales vista", 700, () -> ver(piso(0, 0).add(34, 44, 34), piso(0, 0).add(0, 10, 0)));
+        t.add("cristales foto", 200, () -> t.shot("r_cristales"));
+        t.add("los rompen", 500, () -> MC.getSingleplayerServer().execute(() -> {
+            fin().players().removeAll(FALSOS);
+            curas().forEach(e -> Plat.hurt(e, fin().damageSources().playerAttack(yo()), 1));
+        }));
+        // detrás de una torre, estalla, y corre a pegarle
+        t.waitFor("se cansó", 20000, () -> g().momento() == Guardian.AGOTADO || g().momento() == Guardian.LEVANTA || g().momento() == Guardian.SUELO);
+        t.add("detrás de la torre", 500, () -> MC.getSingleplayerServer().execute(() -> {
+            var s = Ver.torres(fin()).get(2);
+            double k = 1 + (s.radio() + 2.6) / Math.hypot(s.x(), s.z());
+            Vec3 q = piso((s.x() + 0.5) * k, (s.z() + 0.5) * k);
+            normal(yo());
+            Ver.llevar(yo(), fin(), q.x, q.y + 0.1, q.z, 0, 0);
+            ojos();
+            g().forzar("nova");
+        }));
+        t.waitFor("carga", 25000, () -> g().momento() == Guardian.NOVA && g().etapa() == 1);
+        t.waitFor("estalla", 30000, () -> g().momento() != Guardian.NOVA);
+        t.add("pasa la onda", 1700, () -> {
+        });
+        long[] corre = {0, 0};
+        int[] lado = {1};
+        t.waitFor("llega con él", 20000, () -> {
+            Guardian d = cliente();
+            if (corre[0] == 0) {
+                corre[0] = System.currentTimeMillis();
+                t.check(yo().isAlive(), "la torre lo tapó");
+            }
+            Vec3 p = MC.player.position(), q = d.position();
+            // rodea la torre y luego derecho
+            for (var s : Ver.torres(fin())) {
+                double x = p.x - s.x() - 0.5, z = p.z - s.z() - 0.5, r0 = Math.hypot(x, z);
+                if (r0 < s.radio() + 3.5 && (q.x - p.x) * x + (q.z - p.z) * z < 0) {
+                    double a = Math.atan2(z, x) + 0.7;
+                    q = new Vec3(s.x() + 0.5 + Math.cos(a) * (s.radio() + 3), p.y, s.z() + 0.5 + Math.sin(a) * (s.radio() + 3));
+                }
+            }
+            MC.player.setYRot((float) Math.toDegrees(Math.atan2(-(q.x - p.x), q.z - p.z)));
+            MC.player.setXRot(0);
+            teclas(true, true, false, MC.player.horizontalCollision);
+            if (Math.hypot(d.getX() - p.x, d.getZ() - p.z) < 8) {
+                teclas(false, false, false, false);
+                corre[1] = System.currentTimeMillis();
+                return true;
+            }
+            return false;
+        });
+        t.add("llegó", 0, () -> {
+            t.log("tardó " + (corre[1] - corre[0]) / 1000.0 + " s en llegar; el dragón: " + g().resumen());
+            t.check(g().momento() == Guardian.AGOTADO, "todavía está tirado");
+            mirar(cliente().position().add(0, 2, 0));
+        });
+        t.add("llegó foto", 200, () -> t.shot("r_llego"));
+        long[] queda = {System.currentTimeMillis()};
+        t.waitFor("se levanta", 20000, () -> g().momento() != Guardian.AGOTADO);
+        t.add("le quedó", 0, () -> {
+            double seg = (System.currentTimeMillis() - corre[1]) / 1000.0;
+            t.log("tuvo " + seg + " s para pegarle");
+            t.check(seg > 4.5, "da tiempo de pegarle");
+        });
+        // el portal
+        BlockPos portal = new BlockPos(8, 100, 8);
+        t.add("afuera", 1500, () -> MC.getSingleplayerServer().execute(() -> {
+            ServerLevel casa = MC.getSingleplayerServer().overworld();
+            aguanta(yo());
+            fin().players().add(FALSOS.get(0));
+            for (int x = -4; x <= 4; x++) {
+                for (int z = -4; z <= 4; z++) {
+                    BlockPos q = portal.offset(x, 0, z);
+                    boolean hueco = Math.abs(x) <= 1 && Math.abs(z) <= 1;
+                    for (int y = 1; y < 6; y++) {
+                        casa.setBlockAndUpdate(q.above(y), Blocks.AIR.defaultBlockState());
+                    }
+                    casa.setBlock(q.below(2), Blocks.STONE.defaultBlockState(), 2);
+                    casa.setBlock(q.below(), hueco ? Blocks.LAVA.defaultBlockState() : Blocks.STONE.defaultBlockState(), 2);
+                    casa.setBlock(q, hueco ? Blocks.END_PORTAL.defaultBlockState() : Blocks.STONE_BRICKS.defaultBlockState(), 2);
+                }
+            }
+            Ver.llevar(yo(), casa, 8.5, 103, 13.5, 180, 30);
+        }));
+        t.add("al portal", 1200, () -> MC.getSingleplayerServer().execute(() -> Ver.llevar(yo(), MC.getSingleplayerServer().overworld(), 8.5, 102.5, 8.5, 180, 30)));
+        t.add("rechazado", 300, () -> {
+            ojos();
+            t.shot("r_portal");
+            Vec3 p = yo().position();
+            t.log("quedó en " + p + " " + yo().level().dimension());
+            t.check(yo().level() != fin(), "el portal no lo deja entrar mientras hay pelea");
+            t.check(p.y > 100.5 && Math.hypot(p.x - 8.5, p.z - 8.5) > 1.4, "y lo deja en tierra firme");
+        });
+        t.add("ya no queda nadie", 3500, () -> MC.getSingleplayerServer().execute(() -> {
+            fin().players().removeAll(FALSOS);
+            Ver.llevar(yo(), MC.getSingleplayerServer().overworld(), 8.5, 102.5, 8.5, 180, 30);
+        }));
+        t.waitFor("ahora sí entra", 20000, () -> yo().level() == fin() && MC.level != null && MC.level.dimension() == Level.END);
+        t.add("la pelea vuelve a empezar", 1500, () -> t.check(g() == null && Pelea.campana(fin()) != null, "sin nadie adentro, la pelea vuelve a la campana"));
     }
 
     /** Pelea de verdad (el dragón lo persigue), pero sin morirse. */

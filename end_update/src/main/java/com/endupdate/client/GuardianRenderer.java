@@ -60,6 +60,19 @@ public class GuardianRenderer extends JefeRenderer<Guardian> {
         super(c, EndUpdate.MODID, "dragon_end", 3.5F, 2.0F, 1);
     }
 
+    /** Mientras no sale de la grieta del cielo no se ve. */
+    //#if MC >= 26.1
+    //$$ @Override
+    //$$ public boolean shouldRender(Guardian e, net.minecraft.client.renderer.culling.Frustum f, double x, double y, double z, float pt) {
+    //$$     return !e.oculto() && super.shouldRender(e, f, x, y, z, pt);
+    //$$ }
+    //#else
+    @Override
+    public boolean shouldRender(Guardian e, net.minecraft.client.renderer.culling.Frustum f, double x, double y, double z) {
+        return !e.oculto() && super.shouldRender(e, f, x, y, z);
+    }
+    //#endif
+
     /** Al pegarle no se pinta de rosa entero (es enorme): solo un destello claro que se apaga. Y se anota cuánto le brilla lo que le arde. */
     @Override
     protected void fill(Guardian e, float pt, Snap s) {

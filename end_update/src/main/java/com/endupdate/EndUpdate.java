@@ -67,6 +67,7 @@ public class EndUpdate {
         com.axeliscore.AxelisCore.onServerTick(com.endupdate.dragon.Pelea::tick);
         com.axeliscore.AxelisCore.onServerTick(com.endupdate.objeto.Aletazo::tick);
         ENTIDADES.register(bus);
+        com.endupdate.dragon.Reglas.registrar();
         com.endupdate.objeto.Objetos.registrar(bus);
         dragonNuevo();
         entrada();
@@ -83,7 +84,7 @@ public class EndUpdate {
 
     /** ¿El dragón hace su entrada con la cámara? */
     public static boolean entrada() {
-        return Config.of(MODID).bool("entrada_de_cine", true, "La primera vez que entras, la cámara sigue al dragón mientras sale del Vacío");
+        return Config.of(MODID).bool("entrada_de_cine", true, "La primera vez que entras, la cámara sigue al dragón mientras llega del cielo");
     }
 
     /** ¿El dragón de Minecraft se cambia por el nuevo? (config/end_update.json; se puede apagar y dejar el de siempre) */

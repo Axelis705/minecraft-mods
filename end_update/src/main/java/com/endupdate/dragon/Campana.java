@@ -114,6 +114,9 @@ public class Campana extends Entity implements Animated {
         Combate.sonido(l, position().add(0, 2, 0), "end_update:campana.toque", 10F, 1.06F - n * 0.1F);
         Pelea.temblor(l, 0.25F + n * 0.2F, 24 + n * 8);
         Combate.anillo(l, "end_rod", position().add(0, -2.6, 0), 4 + n * 2, 24 + n * 10);
+        if (n == 1) {
+            Reglas.anunciar(l);
+        }
         Pelea.avisar(l, n < PIDE ? Component.translatable("end_update.campana.toque", n, PIDE) : Component.translatable("end_update.campana.viene"));
         if (n >= PIDE) {
             llama = 56;
