@@ -175,6 +175,8 @@ final class Tomas {
         muerte("B");
         alas("A");
         alas("B");
+        colmillo("A");
+        colmillo("B");
         t.add("fin", 500, Grabadora::soltar);
     }
 
@@ -422,6 +424,49 @@ final class Tomas {
             });
             q.en(s + 0.2F, () -> MC.options.keyJump.setDown(false));
         }
+        Grabadora.grabar(t, q);
+    }
+
+    // ------------------------------------------------------------------ D-07: el Colmillo (la daga fundida con el del dragón) lanza su Rayo del Vacío
+
+    private static void colmillo(String c) {
+        String n = "D-07" + c;
+        if (!Grabadora.quiere(n)) {
+            return;
+        }
+        boolean a = c.equals("A");
+        nuevo("air");
+        t.add("en su lugar", 2500, () -> {
+            t.cmd("item replace entity @a hotbar.0 with end_update:colmillo");
+            lleva(s(8, 4), e(27, 4, 12));
+            sv(d -> {
+                Vec3 q = e(27, 4, 7);
+                d.setPos(q.x, q.y, q.z);
+                d.videoMira(e(0, 4, 0));
+                d.videoSitioQuieto(q);
+            });
+        });
+        Vec3[] p = {null};
+        Grabadora.Toma q = hacer(n, 6.5F, 0, x -> {
+            if (p[0] == null) {
+                p[0] = s(8, 4);
+            }
+            double k = suave(0, 6.5, x);
+            return a ? p[0].add(U.scale(-4.6 - 0.9 * k)).add(L.scale(1.7)).add(0, 1.5, 0) : p[0].add(U.scale(-4.2 + 0.8 * k)).add(L.scale(-4.4 + 0.8 * k)).add(0, 0.9, 0);
+        }, x -> a ? e(24, 3.6, 9.5) : e(18, 4.6, 6.8)).conJugador().fov(a ? 58 : 62);
+        q.en(0F, () -> {
+            Vec3 o = MC.player.getEyePosition(), d = e(20, 4, 12.5).subtract(o);
+            MC.player.setYRot((float) Math.toDegrees(Math.atan2(-d.x, d.z)));
+            MC.player.setXRot((float) Math.toDegrees(-Math.atan2(d.y, d.horizontalDistance())));
+        });
+        q.en(0.6F, () -> {
+            marca("levanta la hoja y carga");
+            MC.options.keyUse.setDown(true);
+        });
+        q.en(2.4F, () -> {
+            marca("suelta el rayo");
+            MC.options.keyUse.setDown(false);
+        });
         Grabadora.grabar(t, q);
     }
 }
