@@ -313,12 +313,16 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
         float t = s.edad - s.a;
         if (t < 0) {
             float k = Mth.clamp(s.edad / s.a, 0, 1), late = 0.75F + 0.25F * (float) Math.sin(s.edad * (0.4F + k));
-            int n = 3 + (int) (k * k * 30);
+            int n = 4 + (int) (Math.pow(k, 1.3) * 34);
             for (int i = 0; i < n; i++) {
-                double g = azar(s.id, i) * 6.28 + s.edad * 0.012 * (i % 2 == 0 ? 1 : -1), f = azar(s.id, i + 50) * 1.9 - 0.35, l = (5 + 16 * azar(s.id, i + 100)) * (0.35 + 0.65 * k) * late;
+                double g = azar(s.id, i) * 6.28 + s.edad * 0.012 * (i % 2 == 0 ? 1 : -1), f = azar(s.id, i + 50) * 1.9 - 0.35, l = (8 + 22 * azar(s.id, i + 100)) * (0.35 + 0.65 * k) * late;
                 Vec3 u = new Vec3(Math.cos(g) * Math.cos(f), Math.sin(f), Math.sin(g) * Math.cos(f));
-                float a = suave(0, 0.18F, k - 0.9F * i / 33F) * 0.62F;
-                p.color(i % 3 == 0 ? 0xFFFFFF : i % 3 == 1 ? s.v.claro : s.v.fuerte, a).tira(c.add(u.scale(1.2)), c.add(u.scale(l)), 0.5, 1.6 + 1.6 * k, s.cam, 0, 1);
+                float a = Math.min(1, 0.35F + k) * 0.60F;
+                // en tramos cada vez más tenues: la punta se deshace en el aire
+                for (int j = 0; j < 5; j++) {
+                    double l0 = 1.2 + (l - 1.2) * j / 5, l1 = 1.2 + (l - 1.2) * (j + 1) / 5, w = 0.45 + (1.2 + 1.7 * k) * j / 5, w1 = 0.45 + (1.2 + 1.7 * k) * (j + 1) / 5;
+                    p.color(i % 3 == 0 ? 0xFFFFFF : i % 3 == 1 ? s.v.claro : s.v.fuerte, a * (1 - j / 5F) * (1 - j / 5F)).tira(c.add(u.scale(l0)), c.add(u.scale(l1)), w, w1, s.cam, 0, 1);
+                }
             }
             b.color(s.v.fuerte, 0.55F * k * late).frente(c, 9 + 16 * k, s.edad * 0.02F, s.cam, 0, 0, 1, 1);
             b.color(0xFFFFFF, 0.85F * k * k).frente(c, 2 + 8 * k * k, -s.edad * 0.03F, s.cam, 0, 0, 1, 1);
