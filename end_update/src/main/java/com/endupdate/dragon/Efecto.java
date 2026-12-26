@@ -629,6 +629,12 @@ public class Efecto extends Entity {
     }
     //#endif
 
+    /** Se ve desde toda la isla (de fábrica, algo tan chico deja de dibujarse a unos pasos). */
+    @Override
+    public boolean shouldRenderAtSqrDistance(double d) {
+        return d < 256 * 256;
+    }
+
     @Override
     public boolean shouldBeSaved() {
         return false;

@@ -347,6 +347,7 @@ public class ColmilloItem extends CoreItem {
             }
         }
         l.sendParticles(net.minecraft.core.particles.ParticleTypes.SNOWFLAKE, c.x, c.y + 4, c.z, 160, 6, 2, 6, 0.02);
+        l.sendParticles(net.minecraft.core.particles.ParticleTypes.SNOWFLAKE, c.x, c.y + 0.4, c.z, 90, 5, 0.1, 5, 0.05);
         Fx.shakeNear(p, 20, 0.5F, 14);
     }
 

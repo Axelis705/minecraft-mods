@@ -633,7 +633,7 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
             double g0 = giro + i * Math.PI / 2, g1 = g0 + Math.PI / 2;
             Vec3 a = pie.add(x.scale(Math.cos(g0) * r)).add(z.scale(Math.sin(g0) * r)), b = pie.add(x.scale(Math.cos(g1) * r)).add(z.scale(Math.sin(g1) * r));
             p.color(0xFFFFFF, luz * (i == 0 ? 1 : i == 2 ? 0.66F : 0.82F));
-            p.cuadro(punta, punta, b, a, 0, 0, (float) Math.min(1, r * 2), (float) Math.min(1, alto));
+            p.cuadro(punta, punta, a, b, 0, 0, (float) Math.min(1, r * 2), (float) Math.min(1, alto));
         }
     }
 
@@ -702,8 +702,9 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
             double g = i * Math.PI / 4 + azar(s.id, 5 + i) * 0.5, h = (0.35 + 0.75 * azar(s.id, 15 + i)) * Math.min(1.5, s.b * 0.55) * sube;
             pico(k, c.add(Math.cos(g) * r * 1.02, -0.1, Math.sin(g) * r * 1.02), new Vec3(Math.cos(g) * 0.55, 1, Math.sin(g) * 0.55), h + 0.1, 0.13 + r * 0.22, i, 0.95F);
         }
-        Pincel p = new Pincel(d.translucent(HIELO), ps.last(), false).alfa(1);
+        Pincel p = new Pincel(d.translucent(HIELO), ps.last(), false).alfa(0.80F);
         bloque(p, c, r, alto, r, giro, 1);
+        p.alfa(0.55F);
         // dos pedazos chuecos: no es una caja perfecta
         bloque(p, c.add(r * 0.35, 0, r * 0.3), r * 0.86, alto * 0.62, r * 0.86, giro + 0.6, 0.95F);
         bloque(p, c.add(-r * 0.25, alto * 0.45, -r * 0.2), r * 0.8, alto * 0.66 * sube, r * 0.8, giro - 0.5, 1);
@@ -764,13 +765,6 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
                 Vec3 a = new Vec3(Math.cos(g) * r, y, Math.sin(g) * r), b = new Vec3(Math.cos(h) * r, y, Math.sin(h) * r), m = b.subtract(a).normalize(), n = new Vec3(-m.z, 0, m.x).scale(w * 0.35);
                 p.cuadro(a.subtract(n), a.add(n), b.add(n), b.subtract(n), 0, 0, 1, 1);
             }
-        }
-        // la neblina helada que corre por el piso
-        Pincel b = new Pincel(d.luz(BRILLO), ps.last(), true);
-        float va = suave(0, 16, s.edad) * (1 - suave(20, 60, s.edad));
-        for (int i = 0; i < 16; i++) {
-            double g = i * Math.PI / 8 + s.edad * 0.01, r = largo * (0.25 + 0.8 * suave(0, 26, s.edad)) * (0.8 + 0.2 * azar(s.id, i));
-            b.color(s.v.hielo, 0.34F * va).frente(new Vec3(Math.cos(g) * r, 0.7, Math.sin(g) * r), 4.2, i, s.cam, 0, 0, 1, 1);
         }
     }
 
