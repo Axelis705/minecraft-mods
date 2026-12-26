@@ -85,7 +85,7 @@ final class Pincel {
             Vec3 l = (s.lengthSqr() < 1.0E-9 ? new Vec3(1, 0, 0) : s.normalize()).scale(ancho.applyAsDouble(i / (n - 1.0)) / 2 / gira);
             if (i > 0) {
                 color(rgb, (float) fuerza.applyAsDouble((i - 0.5) / (n - 1.0)));
-                cuadro(q[i - 1].subtract(l0), q[i - 1].add(l0), q[i].add(l), q[i].subtract(l), 0, 0.4F, 1, 0.6F);
+                cuadro(q[i - 1].subtract(l0), q[i - 1].add(l0), q[i].add(l), q[i].subtract(l), 0, 0.5F, 1, 0.5F);
             }
             l0 = l;
         }
