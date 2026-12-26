@@ -702,9 +702,9 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
             double g = i * Math.PI / 4 + azar(s.id, 5 + i) * 0.5, h = (0.35 + 0.75 * azar(s.id, 15 + i)) * Math.min(1.5, s.b * 0.55) * sube;
             pico(k, c.add(Math.cos(g) * r * 1.02, -0.1, Math.sin(g) * r * 1.02), new Vec3(Math.cos(g) * 0.55, 1, Math.sin(g) * 0.55), h + 0.1, 0.13 + r * 0.22, i, 0.95F);
         }
-        Pincel p = new Pincel(d.translucent(HIELO), ps.last(), false).alfa(0.80F);
+        Pincel p = new Pincel(d.translucent(HIELO), ps.last(), false).alfa(0.66F);
         bloque(p, c, r, alto, r, giro, 1);
-        p.alfa(0.55F);
+        p.alfa(0.42F);
         // dos pedazos chuecos: no es una caja perfecta
         bloque(p, c.add(r * 0.35, 0, r * 0.3), r * 0.86, alto * 0.62, r * 0.86, giro + 0.6, 0.95F);
         bloque(p, c.add(-r * 0.25, alto * 0.45, -r * 0.2), r * 0.8, alto * 0.66 * sube, r * 0.8, giro - 0.5, 1);
@@ -841,10 +841,13 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
         for (int i = 0; i < 5; i++) {
             double f = (i - 2) / 2.0;
             g.color(i % 2 == 0 ? s.v.fuerte : s.v.peligro, luz * late * (0.42F + 0.5F * golpe) * (1 - 0.35F * (float) Math.abs(f)));
-            g.frente(y.scale(f * 17).add(x.scale(f * 3)), 30 + 12 * abre + 26 * golpe, i * 1.7F + t * 0.01F, s.cam, 0, 0, 1, 1);
+            g.frente(y.scale(f * 17).add(x.scale(f * 3)), 30 + 10 * abre + 6 * golpe, i * 1.7F + t * 0.01F, s.cam, 0, 0, 1, 1);
         }
-        if (golpe > 0.02F) {
-            g.color(s.v.claro, golpe).frente(Vec3.ZERO, 90 * (0.5 + 0.5 * (1 - golpe)), t * 0.05F, s.cam, 0, 0, 1, 1);
+        if (golpe > 0.3F) {
+            // (varios medianos: uno solo tan grande enseñaría las orillas de su cuadro)
+            for (int i = 0; i < 4; i++) {
+                g.color(s.v.claro, (golpe - 0.3F) * 0.9F).frente(y.scale((i - 1.5) * 7), 40, i * 0.8F, s.cam, 0, 0, 1, 1);
+            }
         }
         Pincel p = new Pincel(d.luz(RAYO), ps.last(), true);
         int m = 11;
