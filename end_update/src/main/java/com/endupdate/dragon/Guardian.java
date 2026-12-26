@@ -1333,9 +1333,9 @@ public class Guardian extends Jefe {
             r.luz.hasta(fin);
         }
         if (va > AVISA_RAYO) {
-            if (va % 6 == r.cual % 6) {
+            if (va % 8 == r.cual) {
                 // (los que rodean caen inclinados y pasan por encima de él: esos solo queman a quien se les mete)
-                Ataques.alLargo(this, o, fin, r.aparte == 0 ? 1.6 : 1.1, r.aparte == 0 ? 5 : 4);
+                Ataques.alLargo(this, o, fin, r.aparte == 0 ? 1.6 : 1.1, r.aparte == 0 ? 5 : 3);
             }
             if (va % 2 == 0) {
                 l.sendParticles(net.minecraft.core.particles.ParticleTypes.END_ROD, fin.x, fin.y + 0.3, fin.z, 3, 0.4, 0.2, 0.4, 0.12);
