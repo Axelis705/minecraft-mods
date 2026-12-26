@@ -14,8 +14,16 @@ public class Parte extends PartEntity<Guardian> {
     /** Cuánto cuenta un golpe aquí. */
     final float cuenta;
 
+    /** Si es uno de sus cristales, cuál (-1: no lo es). */
+    final int cristal;
+
     Parte(Guardian g, String nombre, float ancho, float alto, float cuenta) {
+        this(g, nombre, ancho, alto, cuenta, -1);
+    }
+
+    Parte(Guardian g, String nombre, float ancho, float alto, float cuenta, int cristal) {
         super(g);
+        this.cristal = cristal;
         this.nombre = nombre;
         this.medida = EntityDimensions.scalable(ancho, alto);
         this.cuenta = cuenta;
@@ -26,12 +34,12 @@ public class Parte extends PartEntity<Guardian> {
     //#if MC >= 1.21.2
     //$$ @Override
     //$$ public boolean hurtServer(net.minecraft.server.level.ServerLevel l, DamageSource s, float n) {
-    //$$     return !isInvulnerableToBase(s) && getParent().hurtServer(l, s, n * getParent().enSuArmadura(s, cuenta));
+    //$$     return !isInvulnerableToBase(s) && getParent().hurtServer(l, s, n * getParent().enSuArmadura(s, cuenta, cristal));
     //$$ }
     //#else
     @Override
     public boolean hurt(DamageSource s, float n) {
-        return !isInvulnerableTo(s) && getParent().hurt(s, n * getParent().enSuArmadura(s, cuenta));
+        return !isInvulnerableTo(s) && getParent().hurt(s, n * getParent().enSuArmadura(s, cuenta, cristal));
     }
     //#endif
 

@@ -183,7 +183,12 @@ public class Guardian extends Jefe {
         cola2 = new Parte(this, "cola", 2.2F, 1.8F, 0.8F);
         alaI = new Parte(this, "ala", 5F, 1.8F, 0.7F);
         alaD = new Parte(this, "ala", 5F, 1.8F, 0.7F);
-        partes = new Parte[] {cabeza, cuello, pecho, cadera, cola1, cola2, alaI, alaD};
+        partes = new Parte[8 + TAMANO.length];
+        System.arraycopy(new Parte[] {cabeza, cuello, pecho, cadera, cola1, cola2, alaI, alaD}, 0, partes, 0, 8);
+        for (int i = 0; i < TAMANO.length; i++) {
+            // cada cristal es también un pedazo: así se le puede pegar aunque ahí no haya cuerpo
+            partes[8 + i] = new Parte(this, "cristal", (float) TAMANO[i] * 1.7F, (float) TAMANO[i] * 1.7F, 1F, i);
+        }
         // los pedazos llevan los números que siguen al del dragón, igual en el servidor y en el cliente
         //#if MC >= 26.1
         //$$ // (aquí Minecraft ya les dio números seguidos a todos; en el cliente llegan después, con el aviso del servidor)
@@ -2102,6 +2107,10 @@ public class Guardian extends Jefe {
     }
 
     private void acomodarPartes() {
+        for (int i = 0; i < TAMANO.length; i++) {
+            double[] c = CRISTALES[postura()][i];
+            poner(partes[8 + i], c[0], c[1], c[2] - TAMANO[i] * 0.85);
+        }
         switch (momento()) {
             case SUELO, LEVANTA -> {
                 boolean baja = entityData.get(AGACHADO);
@@ -2221,8 +2230,8 @@ public class Guardian extends Jefe {
     }
 
     /** Le pegaron en un pedazo ({@code parte}: lo que cuenta ese pedazo). En un cristal le duele; en las placas, casi nada. */
-    float enSuArmadura(DamageSource s, float parte) {
-        int c = cual(s);
+    float enSuArmadura(DamageSource s, float parte, int cristal) {
+        int c = cristal >= 0 ? cristal : cual(s);
         cuenta = c >= 0 ? EN_CRISTAL : c == -2 ? 0.7F * parte : EN_PLACA;
         if (level() instanceof ServerLevel l && s.getEntity() instanceof ServerPlayer p) {
             if (c >= 0) {

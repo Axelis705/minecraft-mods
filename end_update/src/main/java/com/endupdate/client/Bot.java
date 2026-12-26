@@ -358,21 +358,34 @@ final class Bot {
         }
     }
 
+    /** Va al cristal que le queda más a la mano y le pega ahí, como haría quien ya entendió dónde le duele. */
     private void pegar(Guardian d, ServerPlayer p, long ya) {
-        Vec3 c = d.getParts()[2].position();
-        if (lejos(c) > 4.4) {
+        Vec3 ojo = MC.player.getEyePosition(), c = null;
+        int cual = 0;
+        for (int i = 0; i < Guardian.cristales(); i++) {
+            Vec3 q = d.cristal(i);
+            if (q.y - MC.player.getY() < 4.2 && (c == null || q.distanceTo(ojo) < c.distanceTo(ojo))) {
+                c = q;
+                cual = i;
+            }
+        }
+        if (c == null) {
+            c = d.position();
+        }
+        if (lejos(c) > 2.6) {
             hacia(c, true);
         } else {
-            Vec3 q = c.subtract(MC.player.getEyePosition());
-            MC.player.setYRot((float) Math.toDegrees(Math.atan2(-q.x, q.z)));
             teclas(false, false, false, false);
         }
-        if (ya - golpe > 640 && d.getParts()[2].distanceTo(p) < 7) {
+        Vec3 q = c.subtract(ojo);
+        MC.player.setYRot((float) Math.toDegrees(Math.atan2(-q.x, q.z)));
+        if (ya - golpe > 640 && q.length() < 4.6) {
             golpe = ya;
+            int n = 8 + cual;
             sv(() -> {
                 Guardian x = g();
                 if (x != null) {
-                    yo().attack(x.getParts()[2]);
+                    yo().attack(x.getParts()[n]);
                 }
             });
         }
