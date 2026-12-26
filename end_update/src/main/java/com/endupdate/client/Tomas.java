@@ -291,7 +291,7 @@ final class Tomas {
         });
         Grabadora.Toma q = hacer(n, 6F, 0, x -> {
             double k = suave(0, 6, x);
-            return a ? e(1.5 + 2.5 * k, 5.5 - 2.5 * k, 1.4 + 0.6 * k) : e(12 + 3 * k, 13 - 3 * k, 1.5);
+            return a ? e(3.4 + 1.8 * k, 3.6 - 2.2 * k, 1.7 + 0.5 * k) : e(12 + 3 * k, 13 - 3 * k, 1.5);
         }, x -> a ? e(16, -1.2, 18.0) : e(17, 0.8, 18.5)).fov(a ? 76 : 78);
         Grabadora.grabar(t, q);
     }
@@ -322,7 +322,7 @@ final class Tomas {
             double k = suave(1.2, 8, x);
             return a ? e(4.6 - 0.4 * k, 5.4 - 2.2 * k, 2.4) : e(4.8 + 0.6 * k, -9.0 + 1.6 * k, 2.2);
         }, x -> {
-            Vec3 d = dragon(), fijo = a ? e(14.5, -1.7, 3.3) : e(14.5, -1.6, 3.3);
+            Vec3 d = dragon(), fijo = a ? e(12.6, -2.1, 3.2) : e(14.5, -1.6, 3.3);
             double k = suave(0.9, 2.1, x);
             return d == null ? fijo : d.add(0, 4, 0).add(U.scale(-5)).lerp(fijo, k);
         }).conJugador().fov(a ? 60 : 58);
