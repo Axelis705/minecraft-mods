@@ -350,9 +350,9 @@ public final class Escenario {
     /** Su entrada, con la cámara del juego. */
     private static void entrada(ClientTest.Script t) {
         t.waitFor("la cámara lo sigue", 9000, () -> com.axeliscore.cine.client.CamaraCine.activa());
-        for (int i = 0; i < 12; i++) {
+        for (int i = 0; i < 22; i++) {
             int n = i;
-            t.add("entra " + i, i < 5 ? 60 : 380, () -> t.shot("0_entra_" + (char) ('a' + n)));
+            t.add("entra " + i, 120, () -> t.shot("0_entra_" + (char) ('a' + n)));
         }
         t.waitFor("ruge", 9000, () -> g().listo());
         t.add("ruge foto", 650, () -> t.hud(true));
@@ -1234,7 +1234,7 @@ public final class Escenario {
                     }
                 }
                 mide[1] = Math.min(mide[1], p.y - piso(12, 0).y);
-                if (antes[0] != null && d.etapa() < 3 && p.subtract(antes[0]).horizontalDistance() > 1) {
+                if (antes[0] != null && d.etapa() < 3 && d.etapa() > 0 && p.subtract(antes[0]).horizontalDistance() > 1) {
                     Vec3 v = p.subtract(antes[0]);
                     float va = (float) Math.toDegrees(Math.atan2(-v.x, v.z));
                     mide[2] = Math.max(mide[2], Math.abs(net.minecraft.util.Mth.wrapDegrees(va - d.getYRot())));
@@ -1260,6 +1260,18 @@ public final class Escenario {
             yo().setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
         }));
         t.add("no se construye foto", 100, () -> t.shot("r_no_construir"));
+        t.add("endermans", 900, () -> {
+            for (int i = 0; i < 6; i++) {
+                t.cmd("execute at @p run summon minecraft:enderman ~" + (i * 3 - 8) + " ~1 ~6");
+            }
+        });
+        t.add("ninguno", 100, () -> {
+            int n = 0;
+            for (var e : fin().getAllEntities()) {
+                n += String.valueOf(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(e.getType())).equals("minecraft:enderman") ? 1 : 0;
+            }
+            t.check(n == 0, "en la pelea no aparecen endermans: " + n);
+        });
         // con más gente
         t.add("llegan cuatro", 200, () -> MC.getSingleplayerServer().execute(() -> {
             aguanta(yo());

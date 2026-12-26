@@ -83,8 +83,13 @@ public class Guardian extends Jefe {
     // ---- cuánto dura cada cosa en cada fase (ticks)
     static final int[] T_FLOTA = {170, 150, 130, 130}, T_DERRIBADO = {190, 180, 170, 170}, T_SUELO = {300, 320, 340, 420};
     static final int T_TIRON = 34, T_CAE = 20, T_LEVANTA = 38, T_DESPEGA = 24, T_MUERTE = 150, T_AGOTADO = 130, T_TRAS_NOVA = 270;
-    /** La entrada: cuándo sale de la grieta del cielo, cuándo empieza la caída, cuándo llega al centro, y todo. */
-    public static final int T_SALE = 40, T_CAIDA = 116, T_CENTRO = 144, T_ENTRA = 218;
+    /**
+     * La entrada: el cielo se raja y a los T_ROMPE se hace pedazos; adentro se ve venir (T_SALE), llega a la boca del portal (T_BOCA), ahí abre
+     * las alas y ruge, se deja caer (T_CAIDA), llega al centro (T_CENTRO), y todo.
+     */
+    public static final int T_ROMPE = 50, T_SALE = 66, T_BOCA = 104, T_CAIDA = 140, T_CENTRO = 168, T_ENTRA = 242;
+    /** Cuándo cae un rayo del cielo roto a una torre. */
+    public static final int[] T_TRUENOS = {9, 21, 30, 37, 43, 47, 58, 74, 93, 112};
     /** Cuánto se carga la Supernova. */
     public static final int[] T_NOVA = {240, 240, 240, 210};
     /** Las vueltas que hay que darle a la torre, qué tan rápido se desenreda él (radianes por tick) y cada cuánto da un tirón. */
@@ -982,49 +987,47 @@ public class Guardian extends Jefe {
     }
 
     /**
-     * Por dónde entra, contado desde el piso del centro y con el jugador hacia +x: sale de una grieta en el cielo, da la vuelta por afuera
-     * y por encima de las torres, y se deja caer de frente al jugador por en medio de dos. Nunca cruza el piso ni una torre. (Siempre a menos
-     * de 100 bloques del centro: más lejos el juego no lo mueve, y ahí se quedaría.)
+     * El portal, contado desde el piso del centro y con el jugador hacia +x: enfrente de él, entre dos torres y más alto que ellas. Mira hacia abajo,
+     * a donde está la cámara.
      */
-    private static final double[][] RUTA = {{12, 46, 66}, {-32, 56, 68}, {-63, 30, 66}, {-62, 4, 63}, {-37, 0, 54}, {-15, 0, 27}, {0, 0, 9}};
-    private static final Vec3[] CAMINO = new Vec3[241];
+    private static final Vec3 PORTAL = new Vec3(-42, 68, 0), FRENTE = new Vec3(0.74, -0.673, 0);
+    /** Qué tan adentro empieza. */
+    private static final double HONDO = 76;
 
-    static {
-        // la curva (Catmull-Rom), y luego los mismos puntos a distancias iguales: así la rapidez la decide solo el reloj
-        Vec3[] v = new Vec3[1201];
-        double[] largo = new double[v.length];
-        for (int i = 0; i < v.length; i++) {
-            double k = i / (double) (v.length - 1) * (RUTA.length - 1);
-            int n = Math.min(RUTA.length - 2, (int) k);
-            double u = k - n;
-            double[] q = new double[3];
-            for (int e = 0; e < 3; e++) {
-                double p0 = RUTA[Math.max(0, n - 1)][e], p1 = RUTA[n][e], p2 = RUTA[n + 1][e], p3 = RUTA[Math.min(RUTA.length - 1, n + 2)][e];
-                q[e] = 0.5 * (2 * p1 + (p2 - p0) * u + (2 * p0 - 5 * p1 + 4 * p2 - p3) * u * u + (3 * p1 - p0 - 3 * p2 + p3) * u * u * u);
-            }
-            v[i] = new Vec3(q[0], q[2], q[1]);
-            largo[i] = i == 0 ? 0 : largo[i - 1] + v[i].distanceTo(v[i - 1]);
-        }
-        for (int i = 0, j = 0; i < CAMINO.length; i++) {
-            double quiere = largo[v.length - 1] * i / (CAMINO.length - 1);
-            while (j < v.length - 2 && largo[j + 1] < quiere) {
-                j++;
-            }
-            CAMINO[i] = v[j].lerp(v[j + 1], Mth.clamp((quiere - largo[j]) / Math.max(1.0E-6, largo[j + 1] - largo[j]), 0, 1));
-        }
-    }
-
-    /** Dónde va en ese tick de la entrada (visto desde el centro del piso, ya girado hacia el jugador). */
-    public static Vec3 caminoDeEntrada(double tick, float angulo) {
-        double k = Mth.clamp((tick - T_SALE) / (T_CENTRO - T_SALE), 0, 1), s;
-        // parejo, más rápido en la caída, y frena al final con las alas abiertas
-        double c = (T_CAIDA - T_SALE) / (double) (T_CENTRO - T_SALE);
-        s = k < c ? 0.76 * k / c : 0.76 + 0.24 * (1 - Math.pow(1 - (k - c) / (1 - c), 1.7));
-        double i = s * (CAMINO.length - 1);
-        int n = Math.min(CAMINO.length - 2, (int) i);
-        Vec3 q = CAMINO[n].lerp(CAMINO[n + 1], i - n);
+    private static Vec3 girado(Vec3 q, float angulo) {
         double co = Math.cos(angulo), se = Math.sin(angulo);
         return new Vec3(q.x * co - q.z * se, q.y, q.x * se + q.z * co);
+    }
+
+    public static Vec3 portal(float angulo) {
+        return girado(PORTAL, angulo);
+    }
+
+    /** Hacia dónde da la cara el portal. */
+    public static Vec3 frenteDelPortal(float angulo) {
+        return girado(FRENTE, angulo);
+    }
+
+    /**
+     * Dónde va en ese tick de la entrada (visto desde el centro del piso, ya girado hacia el jugador). Siempre viene de frente: sale del fondo
+     * del portal, se queda en la boca y se deja caer por en medio de dos torres. Nunca cruza el piso ni una torre.
+     */
+    public static Vec3 caminoDeEntrada(double tick, float angulo) {
+        // (sus pies van más abajo que el centro del portal: su cuerpo es el que queda en medio)
+        Vec3 boca = PORTAL.add(FRENTE.scale(7)).add(0, -6, 0), q;
+        if (tick <= T_BOCA) {
+            double k = Mth.clamp((tick - T_SALE) / (T_BOCA - T_SALE), 0, 1);
+            q = boca.add(FRENTE.scale(-(HONDO + 7) * Math.pow(1 - k, 1.35)));
+        } else if (tick <= T_CAIDA) {
+            double k = (tick - T_BOCA) / (T_CAIDA - T_BOCA);
+            q = boca.add(0, Math.sin(k * Math.PI) * 2.2, 0);
+        } else {
+            double k = Mth.clamp((tick - T_CAIDA) / (T_CENTRO - T_CAIDA), 0, 1), u = k * k * (2.2 - 1.2 * k);
+            // primero se despega un poco, luego cae casi derecho y al final frena
+            Vec3 c1 = boca.add(9, 2, 0), c2 = new Vec3(-13, 10, 0), fin = new Vec3(0, 9, 0);
+            q = boca.scale((1 - u) * (1 - u) * (1 - u)).add(c1.scale(3 * u * (1 - u) * (1 - u))).add(c2.scale(3 * u * u * (1 - u))).add(fin.scale(u * u * u));
+        }
+        return girado(q, angulo);
     }
 
     /** ¿Todavía no sale de la grieta? (no se dibuja) */
@@ -1040,21 +1043,22 @@ public class Guardian extends Jefe {
         anguloEntrada = Math.toRadians(Math.floor(Math.toDegrees(a) / 36) * 36 + 18);
         entityData.set(ORILLA, (float) anguloEntrada);
         presentado = true;
-        Vec3 c = new Vec3(0, piso(12, 0).y, 0), q = c.add(caminoDeEntrada(0, (float) anguloEntrada));
+        Vec3 c = new Vec3(0, piso(12, 0).y, 0), q = c.add(caminoDeEntrada(0, (float) anguloEntrada)), portal = c.add(portal((float) anguloEntrada));
         ir(q);
         vel = Vec3.ZERO;
-        float mira = Combate.giro(q, c.add(caminoDeEntrada(T_SALE + 3, (float) anguloEntrada)));
+        float mira = Combate.giro(new Vec3(portal.x, 0, portal.z), Vec3.ZERO);
         setYRot(mira);
         yBodyRot = mira;
         yHeadRot = mira;
-        Efecto.cielo(this, q, T_SALE + 74);
+        Efecto.cielo(this, portal, T_CENTRO + 14, (float) anguloEntrada);
+        q = portal;
         for (Player o : level().players()) {
             if (o instanceof ServerPlayer s && Combate.blanco(this, s) && Math.hypot(s.getX(), s.getZ()) < 140) {
                 // nadie muere por ver la entrada
                 s.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE, T_ENTRA + 20, 4, false, false, false));
                 Vec3 d = q.subtract(s.position()).normalize().scale(24);
                 Combate.sonido(level(), s.position().add(d), "end_update:nova.carga", 3F, 0.55F);
-                Fx.shake(s, 0.3F, T_SALE);
+                Fx.shake(s, 0.22F, T_ROMPE);
             }
         }
     }
@@ -1062,28 +1066,66 @@ public class Guardian extends Jefe {
     private void entrar(ServerLevel l) {
         Vec3 c = new Vec3(0, piso(12, 0).y, 0);
         float a = (float) anguloEntrada;
-        if (va < T_SALE) {
-            if (va == T_SALE - 12) {
+        Vec3 portal = c.add(portal(a));
+        for (int i = 0; i < T_TRUENOS.length; i++) {
+            if (va == T_TRUENOS[i]) {
                 for (ServerPlayer s : l.players()) {
-                    Combate.sonido(l, s.position().add(getX() * 0.12, 14, getZ() * 0.12), "end_update:cristal.rompe", 4F, 0.5F);
+                    // (se oye del lado del portal, y cada vez más cerca)
+                    Vec3 d = portal.subtract(s.position()).normalize().scale(30 - i * 1.6);
+                    Combate.sonido(l, s.position().add(d), "end_update:rayo.golpe", 2F, 0.62F + random.nextFloat() * 0.2F);
+                    if (va < T_ROMPE) {
+                        Combate.sonido(l, s.position().add(d), "end_update:cristal.rompe", 3F, 0.42F + i * 0.05F);
+                    }
+                    Fx.shake(s, 0.25F + i * 0.05F, 9);
                 }
             }
+        }
+        if (va > 12 && va < T_BOCA && va % 2 == 0) {
+            // el portal jala lo que hay en el piso
+            for (int i = 0; i < 5; i++) {
+                double w = random.nextDouble() * Math.PI * 2, r = 4 + random.nextDouble() * 26;
+                Vec3 q = piso(Math.cos(w) * r, Math.sin(w) * r), u = portal.subtract(q).normalize().scale(0.35 + 0.5 * va / T_BOCA);
+                l.sendParticles(net.minecraft.core.particles.ParticleTypes.END_ROD, q.x, q.y + 0.4, q.z, 0, u.x, u.y, u.z, 1);
+                l.sendParticles(net.minecraft.core.particles.ParticleTypes.REVERSE_PORTAL, q.x, q.y + 0.3, q.z, 3, 0.8, 0.2, 0.8, 0.08);
+            }
+        }
+        if (va == T_ROMPE) {
+            for (ServerPlayer s : l.players()) {
+                Vec3 d = s.position().add(portal.subtract(s.position()).normalize().scale(16));
+                Combate.sonido(l, d, "end_update:cristal.rompe", 4F, 0.5F);
+                Combate.sonido(l, d, "end_update:campana.rompe", 4F, 0.62F);
+                Combate.sonido(l, d, "end_update:nova.estalla", 4F, 0.85F);
+                Fx.shake(s, 1.15F, 26);
+                Fx.flash(s, 0x58E9DCFF, 9);
+            }
+        }
+        if (va == T_ROMPE + 6) {
+            for (ServerPlayer s : l.players()) {
+                Combate.sonido(l, s.position().add(portal.subtract(s.position()).normalize().scale(24)), "end_update:dragon.grunido", 4F, 0.5F);
+            }
+        }
+        if (va < T_SALE) {
             return;
         }
         if (va <= T_CENTRO) {
-            int e = va < T_CAIDA ? 1 : 2;
+            int e = va < T_BOCA ? 1 : va < T_CAIDA ? 4 : 2;
             if (etapa() != e) {
                 entityData.set(ETAPA, e);
-                playSonido(e == 1 ? "end_update:dragon.rugido" : "end_update:dragon.picada", 14F, e == 1 ? 0.8F : 0.9F);
+                playSonido(e == 1 ? "end_update:dragon.aleteo" : e == 4 ? "end_update:dragon.rugido" : "end_update:dragon.picada", 14F, e == 4 ? 0.78F : 0.9F);
+                if (e == 4) {
+                    for (ServerPlayer s : l.players()) {
+                        Fx.shake(s, 0.9F, 30);
+                    }
+                }
             }
             Vec3 antes = position(), q = c.add(caminoDeEntrada(va, a));
             ir(q);
             vel = q.subtract(antes);
-            if (vel.horizontalDistanceSqr() > 0.01) {
-                // siempre de frente hacia donde vuela
-                girar((float) Math.toDegrees(Math.atan2(-vel.x, vel.z)), 40F);
-            }
-            if (e == 1 && va % 24 == 8) {
+            float mira = Combate.giro(new Vec3(portal.x, 0, portal.z), Vec3.ZERO);
+            setYRot(mira);
+            yBodyRot = mira;
+            yHeadRot = mira;
+            if (va % 20 == 8 && e != 2) {
                 playSonido("end_update:dragon.aleteo", 12F, 0.75F);
             }
             if (va == T_CENTRO) {
@@ -2699,7 +2741,7 @@ public class Guardian extends Jefe {
             case FORCEJEO -> "forcejeo";
             case NOVA -> etapa() == 0 ? "vuelo" : "nova";
             case PICADO -> etapa() == 1 ? "flota" : etapa() == 2 ? "picada" : "vuelo";
-            case ENTRA -> etapa() >= 3 ? "flota" : etapa() == 2 ? "picada" : (tickCount / 34) % 2 == 0 ? "vuelo" : "planeo";
+            case ENTRA -> etapa() >= 3 ? "flota" : etapa() == 2 ? "picada" : "vuelo";
             case TIRON -> "tiron";
             case CAE -> "caida";
             case DERRIBADO, AGOTADO -> "derribado";

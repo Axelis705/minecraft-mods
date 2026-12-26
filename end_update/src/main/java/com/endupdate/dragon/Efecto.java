@@ -379,8 +379,8 @@ public class Efecto extends Entity {
     }
 
     /** La grieta que se abre en el cielo: por ahí entra. */
-    static Efecto cielo(Guardian g, Vec3 p, int ticks) {
-        return nuevo(g, CIELO, p, ticks, Guardian.T_SALE, 0, 0);
+    static Efecto cielo(Guardian g, Vec3 p, int ticks, float angulo) {
+        return nuevo(g, CIELO, p, ticks, Guardian.T_SALE, angulo, 0);
     }
 
     static Efecto estallido(Guardian g, Vec3 p, float radio) {

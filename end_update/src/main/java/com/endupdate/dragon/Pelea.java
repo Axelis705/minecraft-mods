@@ -9,6 +9,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -107,18 +108,20 @@ public final class Pelea {
         premios(s);
         ServerLevel l = s.getLevel(Level.END);
         if (l == null || !EndUpdate.dragonNuevo()) {
+            hayPelea = false;
             return;
         }
         callarBarra(l);
         if (l.players().isEmpty()) {
+            hayPelea = false;
             return;
         }
         Torres.avanzar(l);
-        if (s.getTickCount() % 10 == 0) {
-            Guardian g = vivo(l);
-            if (g != null) {
-                espantar(l);
-            }
+        Campana c = campana(l);
+        boolean antes = hayPelea;
+        hayPelea = vivo(l) != null || c != null && c.toques() >= Campana.PIDE;
+        if (hayPelea && !antes) {
+            espantar(l);            // los que ya estaban se van, una sola vez
         }
     }
 
@@ -139,8 +142,19 @@ public final class Pelea {
 
     // ------------------------------------------------------------------ llamarlo
 
+    /** ¿Hay pelea ahora? (se revisa en cada tick: preguntarlo por cada criatura que quiere aparecer saldría caro) */
+    private static volatile boolean hayPelea;
+    //#if MC >= 26.1
+    //$$ private static final EntityType<?> ENDERMAN = net.minecraft.world.entity.EntityTypes.ENDERMAN;
+    //#else
+    private static final EntityType<?> ENDERMAN = EntityType.ENDERMAN;
+    //#endif
+
     /** Un dragón de Minecraft va a entrar al End: entra el nuevo en su lugar (true: el de Minecraft ya no entra). */
     public static boolean alEntrar(Entity quien, Level donde) {
+        if (hayPelea && quien.getType() == ENDERMAN && donde.dimension() == Level.END && !quien.hasCustomName() && Math.hypot(quien.getX(), quien.getZ()) < 170) {
+            return true;            // ni siquiera llegan a aparecer: antes salían y se quitaban a cada rato
+        }
         if (!(quien instanceof EnderDragon) || !(donde instanceof ServerLevel l) || l.dimension() != Level.END || l.getDragonFight() == null
                 || !EndUpdate.dragonNuevo()) {
             return false;

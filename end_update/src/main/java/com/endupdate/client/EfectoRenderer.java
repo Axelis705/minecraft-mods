@@ -5,6 +5,7 @@ import com.axeliscore.plat.client.CoreEntityRenderer;
 import com.axeliscore.plat.client.Draw;
 import com.endupdate.EndUpdate;
 import com.endupdate.dragon.Efecto;
+import com.endupdate.dragon.Guardian;
 import com.endupdate.dragon.Variante;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -828,57 +829,264 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
         return new Vec3(Math.cos(g) * Math.cos(f) * q, Math.sin(f) * q, Math.sin(g) * Math.cos(f) * q);
     }
 
+    // ------------------------------------------------------------------ el portal del cielo
+
+    /** El cielo del End de Minecraft: los pedazos que se rompen son de él. */
+    private static final ResourceLocation CIELO = Ids.rl("minecraft", "textures/environment/end_sky.png");
+    /** El cielo se raja como un vidrio: tantos gajos, y tantos aros en cada uno. */
+    private static final int GAJOS = 18, AROS = 4;
+    private static final double GRANDE = 21;
+
+    /** Una esquina de los pedazos, contada desde el centro del portal. */
+    private static Vec3 esquina(Snap s, Vec3 x, Vec3 y, int gajo, int aro, double abre) {
+        if (aro == 0) {
+            return Vec3.ZERO;
+        }
+        int g = Math.floorMod(gajo, GAJOS);
+        double w = (g + (azar(s.id, g * 5 + aro * 97) - 0.5) * 0.62) * Math.PI * 2 / GAJOS, borde = 1 + ((g & 1) * 2 - 1) * 0.10 + (azar(s.id, g + 300) - 0.5) * 0.22;
+        double r = GRANDE * borde * new double[] {0, 0.26, 0.55, 0.80, 1}[aro] * (aro < AROS ? 0.86 + 0.28 * azar(s.id, g * 7 + aro * 31) : 1) * abre;
+        return x.scale(Math.cos(w) * r).add(y.scale(Math.sin(w) * r * 1.16));
+    }
+
     /**
-     * La grieta del cielo: primero una raya de luz, luego se raja en pedazos y se abre; cuando él sale da un golpe de luz, y se vuelve a cerrar.
-     * Siempre da la cara a quien la ve.
+     * La entrada del dragón. El cielo del End se raja como un vidrio, con rayos que caen a las torres; se hace pedazos (pedazos de verdad, que
+     * salen volando y caen), y atrás queda un túnel con fondo por donde se ve venir. Al final se cierra de golpe. Todo está en su lugar del mundo:
+     * no es un dibujo que voltea a ver a la cámara.
      */
     private static void cielo(Snap s, PoseStack ps, Draw d) {
-        float sale = s.a, t = s.edad, raya = suave(0, 14, t), abre = suave(10, sale, t), cierra = 1 - suave(s.dura - 34, s.dura - 2, t);
-        float golpe = t < sale ? 0 : (float) Math.exp(-(t - sale) * 0.16), late = 0.92F + 0.08F * (float) Math.sin(t * 0.9);
-        Vec3 n = s.cam.normalize(), x = new Vec3(0, 1, 0).cross(n).normalize(), y = n.cross(x);
+        float t = s.edad, rompe = Guardian.T_ROMPE, late = 0.90F + 0.10F * (float) Math.sin(t * 0.9) * (float) Math.sin(t * 0.37);
+        Vec3 n = Guardian.frenteDelPortal(s.b), x = new Vec3(0, 1, 0).cross(n).normalize(), y = n.cross(x), piso = Guardian.portal(s.b).scale(-1);
+        float cierra = 1 - suave(Guardian.T_CAIDA + 8, Guardian.T_CAIDA + 34, t), abre = t < rompe ? 0 : (float) (cierra * (1 + 0.10 * Math.exp(-(t - rompe) * 0.25) * Math.sin((t - rompe) * 0.8)));
+        Vec3[][] e = new Vec3[AROS + 1][GAJOS + 1];
+        for (int a = 0; a <= AROS; a++) {
+            for (int g = 0; g <= GAJOS; g++) {
+                e[a][g] = esquina(s, x, y, g, a, t < rompe ? 1 : Math.max(0.001, abre));
+            }
+        }
+        if (t < rompe) {
+            rajaduras(s, ps, d, e, n, t / rompe);
+        } else if (abre > 0.01F) {
+            tunel(s, ps, d, e, n, x, y, t, abre, cierra, late);
+        }
+        if (t >= rompe) {
+            pedazos(s, ps, d, x, y, n, t - rompe);
+        }
+        // la tormenta que gira alrededor
+        float nube = suave(4, rompe, t) * cierra;
         Pincel g = new Pincel(d.luz(BRILLO), ps.last(), true);
-        float luz = (0.25F * raya + 0.75F * abre) * cierra;
-        for (int i = 0; i < 5; i++) {
-            double f = (i - 2) / 2.0;
-            g.color(i % 2 == 0 ? s.v.fuerte : s.v.peligro, luz * late * (0.42F + 0.5F * golpe) * (1 - 0.35F * (float) Math.abs(f)));
-            g.frente(y.scale(f * 17).add(x.scale(f * 3)), 30 + 10 * abre + 6 * golpe, i * 1.7F + t * 0.01F, s.cam, 0, 0, 1, 1);
+        for (int i = 0; i < 30; i++) {
+            double w = i * 2.4 + t * (0.016 + 0.012 * azar(s.id, i + 700)), r = GRANDE * (0.95 + 0.62 * azar(s.id, i + 730)) * (t < rompe ? 1.25 - 0.25 * t / rompe : 1);
+            g.color(i % 3 == 0 ? s.v.peligro : s.v.fuerte, 0.15F * nube * (0.7F + 0.3F * (float) Math.sin(t * 0.2 + i)));
+            g.frente(x.scale(Math.cos(w) * r).add(y.scale(Math.sin(w) * r * 1.16)).add(n.scale(-3)), 15 + 9 * azar(s.id, i + 760), (float) w, s.cam, 0, 0, 1, 1);
         }
-        if (golpe > 0.3F) {
-            // (varios medianos: uno solo tan grande enseñaría las orillas de su cuadro)
-            for (int i = 0; i < 4; i++) {
-                g.color(s.v.claro, (golpe - 0.3F) * 0.9F).frente(y.scale((i - 1.5) * 7), 40, i * 0.8F, s.cam, 0, 0, 1, 1);
-            }
-        }
+        // la luz que baja hasta la arena
+        float baja = (t < rompe ? 0.25F * suave(20, rompe, t) : (0.75F + 0.6F * (float) Math.exp(-(t - rompe) * 0.10)) * cierra) * late;
         Pincel p = new Pincel(d.luz(RAYO), ps.last(), true);
-        int m = 11;
-        Vec3[] q = new Vec3[m + 1];
-        double[] w = new double[m + 1];
-        double alto = 27 * raya * (0.25 + 0.75 * cierra);
-        for (int i = 0; i <= m; i++) {
-            double f = i / (double) m * 2 - 1;
-            // un zigzag: nunca dos quiebres iguales
-            q[i] = y.scale(f * alto).add(x.scale(((i & 1) * 2 - 1) * (0.8 + 2.4 * azar(s.id, i)) * (1 - f * f * 0.5) + f * 3));
-            w[i] = (0.5 + 11 * abre * (1 - f * f) * (0.7 + 0.5 * azar(s.id, i + 30))) * cierra + 0.12;
-        }
-        int[] tono = {s.v.fuerte, s.v.claro, 0xFFFFFF};
-        double[] gordo = {1.7, 1.0, 0.45};
-        float[] fuerza = {0.55F, 0.8F, 1};
-        for (int c = 0; c < 3; c++) {
-            p.color(tono[c], fuerza[c] * raya * Math.min(1, cierra * 2) * late);
-            for (int i = 0; i < m; i++) {
-                p.tira(q[i], q[i + 1], w[i] * gordo[c], w[i + 1] * gordo[c], s.cam, i * 0.3F, i * 0.3F + 0.3F);
+        for (int i = 0; i < 9; i++) {
+            double w = i * Math.PI * 2 / 9 + 0.3, vive = 0.55 + 0.45 * Math.sin(t * (0.07 + 0.05 * azar(s.id, i + 800)) + i * 2.1);
+            Vec3 o = x.scale(Math.cos(w) * GRANDE * 0.45).add(y.scale(Math.sin(w) * GRANDE * 0.5)), q = piso.add(x.scale(Math.cos(w) * 15)).add(piso.multiply(1, 0, 1).normalize().scale(Math.sin(w) * 15));
+            for (int k = 0; k < 5; k++) {
+                double u0 = k / 5.0, u1 = (k + 1) / 5.0;
+                p.color(i % 2 == 0 ? s.v.claro : s.v.fuerte, (float) (0.13 * baja * vive * (1 - 0.72 * (u0 + u1) / 2)));
+                p.tira(o.lerp(q, u0), o.lerp(q, u1), 5 + 9 * u0, 5 + 9 * u1, s.cam, 0.4F, 0.6F);
             }
         }
-        // las rajas que le salen a los lados
-        for (int i = 1; i < m; i++) {
-            double lado = (i & 1) == 0 ? 1 : -1, largo = (7 + 15 * azar(s.id, i + 60)) * abre * cierra;
-            Vec3 antes = q[i];
-            for (int k = 1; k <= 4; k++) {
-                double u = k / 4.0;
-                Vec3 z = q[i].add(x.scale(lado * largo * u)).add(y.scale((azar(s.id, i * 7 + k) - 0.4) * 5 * u * abre));
-                p.color(k < 3 ? s.v.claro : s.v.fuerte, (float) (0.95 * abre * (1 - u * 0.6)));
-                p.tira(antes, z, 1.3 * (1.15 - u) * abre + 0.08, 1.3 * (0.9 - u * 0.85) * abre + 0.05, s.cam, 0, 1);
-                antes = z;
+        // rayos del borde a las torres: caen sobre ellas (hay una cada 36 grados, a 42 del centro)
+        int cuantos = 0;
+        for (int cae : Guardian.T_TRUENOS) {
+            float u = t - cae;
+            if (u >= 0 && u < 9) {
+                int cual = (int) (azar(s.id, cae) * 10);
+                double w = Math.round(Math.toDegrees(s.b) / 36 - 0.5) * Math.PI / 5 + cual * Math.PI / 5;
+                Vec3 de = t < rompe ? e[2 + (cae & 1)][cae % GAJOS] : e[AROS][cae % GAJOS], hasta = piso.add(Math.cos(w) * 42, 16, Math.sin(w) * 42);
+                trueno(p, s, de, hasta, cae * 17 + (int) (u / 2), (1 - u / 9) * (u < 2 || (int) u % 3 != 0 ? 1 : 0.45F));
+                cuantos++;
+            }
+        }
+        float golpe = t < rompe ? 0 : (float) Math.exp(-(t - rompe) * 0.22), pega = Math.max(golpe, cuantos > 0 ? 0.25F : 0);
+        if (pega > 0.05F) {
+            Pincel b = new Pincel(d.luz(BRILLO), ps.last(), true);
+            for (int i = 0; i < 6; i++) {
+                double w = i * Math.PI / 3;
+                b.color(s.v.claro, 0.55F * pega).frente(x.scale(Math.cos(w) * 9).add(y.scale(Math.sin(w) * 10)).add(n.scale(2)), 30, i, s.cam, 0, 0, 1, 1);
+            }
+        }
+        if (t >= rompe && t < rompe + 16) {
+            // la onda del golpe, en el plano del cielo
+            double r = GRANDE * (1 + 2.4 * suave(0, 16, t - rompe));
+            aro(new Pincel(d.luz(RAYO), ps.last(), true).color(s.v.claro, 1 - (t - rompe) / 16), x, y, n.scale(1), r, 5.5 * (1 - (t - rompe) / 20), s.cam);
+        }
+        float junta = suave(Guardian.T_CAIDA + 26, Guardian.T_CAIDA + 34, t) * (1 - suave(Guardian.T_CAIDA + 34, Guardian.T_CAIDA + 42, t));
+        if (junta > 0.02F) {
+            new Pincel(d.luz(BRILLO), ps.last(), true).color(0xFFFFFF, junta).frente(Vec3.ZERO, 34 * junta, t * 0.1F, s.cam, 0, 0, 1, 1);
+        }
+    }
+
+    private static void aro(Pincel p, Vec3 x, Vec3 y, Vec3 c, double r, double ancho, Vec3 cam) {
+        Vec3 antes = null;
+        for (int i = 0; i <= 40; i++) {
+            double w = i * Math.PI / 20;
+            Vec3 q = c.add(x.scale(Math.cos(w) * r)).add(y.scale(Math.sin(w) * r * 1.1));
+            if (antes != null) {
+                p.tira(antes, q, ancho, ancho, cam, 0.4F, 0.6F);
+            }
+            antes = q;
+        }
+    }
+
+    /** Un rayo quebrado, con dos ramas. */
+    private static void trueno(Pincel p, Snap s, Vec3 a, Vec3 b, int forma, float f) {
+        int n = 16;
+        double largo = a.distanceTo(b);
+        Vec3 u = b.subtract(a).normalize(), l = Math.abs(u.y) > 0.95 ? new Vec3(1, 0, 0) : new Vec3(0, 1, 0).cross(u).normalize(), m = u.cross(l), antes = a;
+        for (int i = 1; i <= n; i++) {
+            double k = i / (double) n, abre = largo * 0.055 * Math.sin(k * Math.PI);
+            Vec3 q = a.lerp(b, k).add(l.scale((azar(s.id + forma, i) - 0.5) * 2 * abre)).add(m.scale((azar(s.id + forma, i + 50) - 0.5) * 2 * abre));
+            double w = 1.7 * (1 - 0.45 * k);
+            p.color(s.v.fuerte, 0.75F * f).tira(antes, q, w * 2.4, w * 2.4, s.cam, 0.4F, 0.6F);
+            p.color(0xFFFFFF, 1.15F * f).tira(antes, q, w * 0.75, w * 0.75, s.cam, 0.4F, 0.6F);
+            if (i == 5 || i == 9) {
+                Vec3 r0 = q;
+                for (int j = 1; j <= 5; j++) {
+                    Vec3 r1 = r0.add(u.scale(largo * 0.045)).add(l.scale((azar(s.id + forma, i * 9 + j) - 0.35 + (i == 5 ? 0 : -0.3)) * largo * 0.07)).add(m.scale((azar(s.id + forma, i * 11 + j) - 0.5) * largo * 0.05));
+                    p.color(s.v.claro, 0.7F * f * (1 - j / 6F)).tira(r0, r1, 0.9 - j * 0.13, 0.77 - j * 0.13, s.cam, 0.4F, 0.6F);
+                    r0 = r1;
+                }
+            }
+            antes = q;
+        }
+    }
+
+    /** Antes de romperse: las rajaduras corren desde el centro, y la luz de atrás empuja por ellas. */
+    private static void rajaduras(Snap s, PoseStack ps, Draw d, Vec3[][] e, Vec3 n, float k) {
+        Pincel p = new Pincel(d.luz(RAYO), ps.last(), true);
+        float tiembla = k * k * 0.22F, fuerza = 0.55F + 0.45F * k;
+        for (int g = 0; g < GAJOS; g++) {
+            // cada raja sale a su tiempo; las de los aros, cuando ya llegaron las que las cruzan
+            float nace = 0.42F * azar(s.id, g + 400);
+            for (int a = 0; a < AROS; a++) {
+                float corre = Mth.clamp((k - nace - a * 0.13F) / 0.13F, 0, 1);
+                if (corre > 0) {
+                    Vec3 q0 = e[a][g], q1 = q0.lerp(e[a + 1][g], corre), z = n.scale(Math.sin(s.edad * 2.3 + g) * tiembla);
+                    raja(p, s, q0.add(z), q1.add(z), (0.75 - a * 0.10) * (0.5 + 1.5 * k), fuerza);
+                }
+                float cruza = Mth.clamp((k - nace - a * 0.13F - 0.24F) / 0.16F, 0, 1);
+                if (a > 0 && cruza > 0 && azar(s.id, g * 3 + a + 450) > 0.16F) {
+                    raja(p, s, e[a][g], e[a][g].lerp(e[a][g + 1], cruza), 0.42 * (0.5 + 1.5 * k), fuerza * 0.85F);
+                }
+            }
+        }
+        Pincel b = new Pincel(d.luz(BRILLO), ps.last(), true);
+        b.color(s.v.claro, 0.35F + 0.65F * k).frente(Vec3.ZERO, 5 + 17 * k * k, s.edad * 0.03F, s.cam, 0, 0, 1, 1);
+        b.color(s.v.fuerte, 0.55F * k).frente(Vec3.ZERO, 30 * k + 6, -s.edad * 0.02F, s.cam, 0, 0, 1, 1);
+    }
+
+    private static void raja(Pincel p, Snap s, Vec3 a, Vec3 b, double ancho, float f) {
+        p.color(s.v.fuerte, 0.70F * f).tira(a, b, ancho * 3.0, ancho * 3.0, s.cam, 0.4F, 0.6F);
+        p.color(0xF6ECFF, f).tira(a, b, ancho, ancho * 0.9, s.cam, 0.4F, 0.6F);
+    }
+
+    /** Lo que se ve por el hoyo: un túnel de verdad, que se aleja. El dragón vuela por adentro. */
+    private static void tunel(Snap s, PoseStack ps, Draw d, Vec3[][] e, Vec3 n, Vec3 x, Vec3 y, float t, float abre, float cierra, float late) {
+        double hondo = 112;
+        // el fondo oscuro: cada orilla del hoyo se lleva hacia atrás por la línea de la vista, así tapa justo lo que se ve por él
+        Pincel f = new Pincel(d.cutout(CIELO), ps.last(), false).color(0x2A1250, 1);
+        double lejos = s.cam.length(), k = (lejos + hondo) / lejos;
+        Vec3 medio = s.cam.add(Vec3.ZERO.subtract(s.cam).scale(k));
+        for (int g = 0; g < GAJOS; g++) {
+            Vec3 a = s.cam.add(e[AROS][g].subtract(s.cam).scale(k)), b = s.cam.add(e[AROS][g + 1].subtract(s.cam).scale(k));
+            f.cuadro(medio, b, a, a, 0.5F, 0.5F, 0.5F + 0.45F * (float) Math.cos(g * 0.35), 0.5F + 0.45F * (float) Math.sin(g * 0.35));
+        }
+        double R = GRANDE * 0.90 * abre;
+        Pincel p = new Pincel(d.luz(RAYO), ps.last(), true);
+        int[] tonos = {s.v.fuerte, 0x4A55FF, s.v.peligro, 0x8A3CFF, s.v.claro, 0x3A2AD0};
+        for (int b = 0; b < 10; b++) {
+            // los brazos del remolino
+            Vec3 antes = null;
+            int m = 20;
+            for (int i = 0; i <= m; i++) {
+                double u = i / (double) m, z = hondo * 0.92 * u, r = R * (1 - 0.80 * Math.pow(u, 0.75)) * (0.80 + 0.2 * azar(s.id, b + 500)), w = b * Math.PI / 5 + u * 3.4 - t * 0.075;
+                Vec3 q = x.scale(Math.cos(w) * r).add(y.scale(Math.sin(w) * r * 1.16)).add(n.scale(-1 - z));
+                if (antes != null) {
+                    p.color(tonos[b % 6], (float) ((0.50 - 0.22 * u) * (b % 2 == 0 ? 1 : 0.7)) * late * Math.min(1, abre)).tira(antes, q, 9.5 * (1.12 - u), 9.5 * (1.07 - u), s.cam, 0.4F, 0.6F);
+                }
+                antes = q;
+            }
+        }
+        for (int j = 0; j < 9; j++) {
+            // aros que vienen hacia afuera
+            double u = 1 - ((j / 9.0 + t * 0.011) % 1), r = R * (1 - 0.80 * Math.pow(u, 0.75));
+            p.color(j % 2 == 0 ? s.v.claro : s.v.fuerte, (float) (0.42 * Math.sin(Math.PI * Math.min(1, (1 - u) * 1.15))) * cierra);
+            aro(p, x, y, n.scale(-1 - hondo * 0.92 * u), r, 1.3 * (1.2 - u), s.cam);
+        }
+        Pincel b = new Pincel(d.luz(BRILLO), ps.last(), true);
+        b.color(0xFFFFFF, 0.9F * late).frente(n.scale(-hondo * 0.93), 15 * abre, t * 0.05F, s.cam, 0, 0, 1, 1);
+        b.color(s.v.claro, 0.8F * late).frente(n.scale(-hondo * 0.90), 32 * abre, -t * 0.03F, s.cam, 0, 0, 1, 1);
+        for (int i = 0; i < 90; i++) {
+            // chispas que salen del fondo
+            double u = 1 - ((azar(s.id, i + 900) + t * (0.010 + 0.012 * azar(s.id, i + 1000))) % 1), w = azar(s.id, i + 1100) * 6.283 + u * 3 - t * 0.05, r = R * (1 - 0.80 * Math.pow(u, 0.75)) * (0.25 + 0.72 * azar(s.id, i + 1200));
+            b.color(i % 3 == 0 ? 0xFFFFFF : s.v.claro, (float) Math.min(1, (1 - u) * 4) * cierra * 0.9F);
+            b.frente(x.scale(Math.cos(w) * r).add(y.scale(Math.sin(w) * r * 1.16)).add(n.scale(-1 - hondo * 0.9 * u)), 0.7 + 1.1 * azar(s.id, i + 1300), i, s.cam, 0, 0, 1, 1);
+        }
+        float ojos = suave(Guardian.T_ROMPE + 5, Guardian.T_ROMPE + 11, t) * (1 - suave(Guardian.T_SALE + 8, Guardian.T_SALE + 20, t));
+        if (ojos > 0.01F) {
+            // dos ojos se abren en lo hondo, antes de que se le vea el cuerpo
+            for (int lado = -1; lado <= 1; lado += 2) {
+                Vec3 q = n.scale(-hondo * 0.62).add(x.scale(lado * 3.3)).add(y.scale(2));
+                p.color(0xFFFFFF, ojos).tira(q.add(x.scale(lado * 1.9)).add(y.scale(0.9)), q.subtract(x.scale(lado * 1.5)).subtract(y.scale(0.5)), 0.5, 1.9 * ojos, s.cam, 0.4F, 0.6F);
+                b.color(s.v.peligro, 0.9F * ojos).frente(q, 8, 0, s.cam, 0, 0, 1, 1);
+            }
+        }
+        // la orilla: vidrio roto al rojo blanco, con arcos que le corren
+        int forma = (int) (t / 2);
+        for (int g = 0; g < GAJOS; g++) {
+            raja(p, s, e[AROS][g], e[AROS][g + 1], 0.62 * (0.8 + 0.5 * azar(s.id + forma, g)) * Math.min(1, abre * 1.5), late);
+            if (azar(s.id + forma, g + 60) > 0.55F) {
+                Vec3 q = e[AROS][g].lerp(e[AROS][g + 1], 0.5), z = q.scale(1 + 0.10 + 0.24 * azar(s.id + forma, g + 90)).add(n.scale(1.5));
+                p.color(s.v.claro, 0.85F * cierra).tira(e[AROS][g], z, 0.45, 0.3, s.cam, 0.4F, 0.6F);
+                p.tira(z, e[AROS][g + 1], 0.3, 0.12, s.cam, 0.4F, 0.6F);
+            }
+        }
+    }
+
+    private static Vec3 girar(Vec3 v, Vec3 eje, double w) {
+        double c = Math.cos(w), q = Math.sin(w);
+        return v.scale(c).add(eje.cross(v).scale(q)).add(eje.scale(eje.dot(v) * (1 - c)));
+    }
+
+    /** Los pedazos de cielo: salen hacia la arena girando, con las orillas encendidas, y caen. */
+    private static void pedazos(Snap s, PoseStack ps, Draw d, Vec3 x, Vec3 y, Vec3 n, float t) {
+        if (t > 74) {
+            return;
+        }
+        float queda = 1 - suave(52, 74, t), arde = 0.35F + 0.65F * (float) Math.exp(-t * 0.05);
+        Vec3[][] c = new Vec3[GAJOS * AROS][];
+        for (int g = 0; g < GAJOS; g++) {
+            for (int a = 0; a < AROS; a++) {
+                int i = g * AROS + a;
+                Vec3 q0 = esquina(s, x, y, g, a, 1), q1 = esquina(s, x, y, g + 1, a, 1), q2 = esquina(s, x, y, g + 1, a + 1, 1), q3 = esquina(s, x, y, g, a + 1, 1), m = q0.add(q1).add(q2).add(q3).scale(0.25);
+                double empuja = 0.30 + 0.75 * azar(s.id, i + 1400), lado = 0.10 + 0.34 * azar(s.id, i + 1500), baja = 0.5 * 0.030 * t * t;
+                Vec3 fuera = m.lengthSqr() < 0.01 ? Vec3.ZERO : m.normalize(), va = m.add(n.scale(empuja * t * (1 - t * 0.0035))).add(fuera.scale(lado * t)).add(0, -baja, 0);
+                Vec3 eje = new Vec3(azar(s.id, i + 1600) - 0.5, azar(s.id, i + 1700) - 0.5, azar(s.id, i + 1800) - 0.5).normalize();
+                double w = t * (0.05 + 0.13 * azar(s.id, i + 1900));
+                Vec3[] v = {q0, q1, q2, q3};
+                for (int j = 0; j < 4; j++) {
+                    v[j] = va.add(girar(v[j].subtract(m).scale(0.96 * queda), eje, w));
+                }
+                c[i] = v;
+            }
+        }
+        Pincel p = new Pincel(d.cutout(CIELO), ps.last(), false);
+        for (int i = 0; i < c.length; i++) {
+            float u = azar(s.id, i + 2000) * 0.6F, w = azar(s.id, i + 2100) * 0.6F, l = 0.55F + 0.45F * azar(s.id, i + 2200);
+            p.color(0x6E5C9C, l).cuadro(c[i][0], c[i][1], c[i][2], c[i][3], u, w, u + 0.35F, w + 0.35F);
+        }
+        Pincel o = new Pincel(d.luz(RAYO), ps.last(), true);
+        for (int i = 0; i < c.length; i++) {
+            for (int j = 0; j < 4; j++) {
+                Vec3 a = c[i][j], b = c[i][(j + 1) & 3];
+                o.color(s.v.fuerte, 0.6F * arde * queda).tira(a, b, 0.75, 0.75, s.cam, 0.4F, 0.6F);
+                o.color(0xF4E8FF, arde * queda).tira(a, b, 0.2, 0.2, s.cam, 0.4F, 0.6F);
             }
         }
     }
