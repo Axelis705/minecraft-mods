@@ -1,0 +1,6 @@
+9	end_update:sounds/dragon/muere.ogg	9.000	1.000	24.63	74.00	8.00	false	LINEAR	5.65	60.80	-6.05	-52.4	1440.0	hostile
+135	end_update:sounds/campana/toque_2.ogg	3.000	0.500	12.25	47.00	-0.13	false	LINEAR	4.77	60.80	-5.60	-54.5	480.0	hostile
+158	minecraft:sounds/dig/wood3.ogg	1.000	0.800	1.50	61.50	0.50	false	LINEAR	4.57	60.80	-5.50	-55.0	16.0	block
+158	minecraft:sounds/dig/wood4.ogg	1.000	0.800	0.50	61.50	1.50	false	LINEAR	4.57	60.80	-5.50	-55.0	16.0	block
+158	end_update:sounds/nova/estalla.ogg	12.000	1.250	24.63	59.00	8.00	false	LINEAR	4.57	60.80	-5.50	-55.0	2400.0	hostile
+158	end_update:sounds/cristal/canta_2.ogg	9.000	0.700	24.63	59.00	8.00	false	LINEAR	4.57	60.80	-5.50	-55.0	810.0	hostile

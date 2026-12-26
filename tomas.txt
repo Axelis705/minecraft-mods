@@ -1,0 +1,4 @@
+D-04A 160 cuadros a 20 fps 31M
+D-04B 160 cuadros a 20 fps 35M
+D-05A 220 cuadros a 20 fps 44M
+D-05B 220 cuadros a 20 fps 38M
