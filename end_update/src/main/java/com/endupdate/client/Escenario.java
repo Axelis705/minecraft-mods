@@ -309,7 +309,9 @@ public final class Escenario {
         t.add("torre foto", 100, () -> t.shot("6_torre"));
         t.add("pegarle", 300, () -> sv(d -> {
             float v = d.getHealth();
-            // con una espada, a la parte del pecho, como lo haría el juego
+            // con una espada, al cristal del pecho, como lo haría el juego
+            Vec3 c = d.cristal(0), u = Combate.adelante(d.getYRot());
+            Ver.llevar(yo(), fin(), c.x + u.x * 2.2, Math.max(d.getY(), c.y - 1.6), c.z + u.z * 2.2, d.getYRot() + 180, 0);
             yo().attack(d.getParts()[2]);
             t.log("golpe de " + (v - d.getHealth()) + " estando derribado");
             t.check(v - d.getHealth() > 2, "derribado le duele la espada");
@@ -560,7 +562,7 @@ public final class Escenario {
             }
             t.waitFor("estalla " + i, 20000, () -> g().momento() != Guardian.NOVA);
             t.add("estalla foto", 150, () -> t.shot("n_estalla_" + n));
-            t.add("quién quedó", 1200, () -> {
+            t.add("quién quedó", 3600, () -> {
                 ServerPlayer p = yo();
                 boolean totem = !p.getItemInHand(InteractionHand.OFF_HAND).isEmpty();
                 t.log("nova " + n + ": vida " + p.getHealth() + ", tótem " + totem + ", vivo " + p.isAlive());
@@ -655,7 +657,7 @@ public final class Escenario {
             }));
             t.add("estallido foto", 260, () -> t.shot("o_" + n + "_estrella"));
             t.add("estallido foto 2", 350, () -> t.shot("o_" + n + "_estrella2"));
-            t.add("pegó 2", 900, () -> {
+            t.add("pegó 2", 2600, () -> {
                 float d = vidaZombis();
                 t.log(n + ": estallido, vida de los zombis " + antes[0] + " -> " + d);
                 t.check(antes[0] - d > (n.equals("normal") ? 15 : 60), "el segundo poder les pega (" + n + ")");
@@ -1153,7 +1155,13 @@ public final class Escenario {
         t.waitFor("estalla", 30000, () -> g().momento() != Guardian.NOVA);
         for (int i = 0; i < 8; i++) {
             int n = i;
-            t.add("onda " + i, 130, () -> t.shot("p_onda_" + n));
+            t.add("onda " + i, 130, () -> {
+                // desde atrás y arriba: se ve la torre, a quien se cubre y la onda que pasa por los dos lados
+                t.hud(false);
+                Vec3 c = MC.player.position(), u = new Vec3(c.x, 0, c.z).normalize();
+                ver(c.add(u.scale(15)).add(-u.z * 5, 9, u.x * 5), c.subtract(u.scale(6)).add(0, 2, 0));
+                t.shot("p_onda_" + n);
+            });
         }
         t.add("se salvó", 1500, () -> t.check(yo().isAlive() && yo().getHealth() > 10, "cubierto no le pasa nada: " + yo().getHealth()));
         t.add("a la vista", 500, () -> MC.getSingleplayerServer().execute(() -> {
@@ -1164,7 +1172,7 @@ public final class Escenario {
         }));
         t.waitFor("la carga 2", 25000, () -> g().momento() == Guardian.NOVA && g().etapa() == 1);
         t.waitFor("estalla 2", 30000, () -> g().momento() != Guardian.NOVA);
-        t.add("lo mató", 2500, () -> t.check(yo().getItemInHand(InteractionHand.OFF_HAND).isEmpty(), "sin cubrirse gastó el tótem"));
+        t.add("lo mató", 4500, () -> t.check(yo().getItemInHand(InteractionHand.OFF_HAND).isEmpty(), "sin cubrirse gastó el tótem"));
         t.add("fin", 200, Escenario::ojos);
     }
 

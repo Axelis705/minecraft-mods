@@ -1498,7 +1498,13 @@ public class Guardian extends Jefe {
         if (cae) {
             Fx.flash(p, 0xD0F4E6FF, 26);
             Plat.sinInvulnerable(p);
+            float antes = p.getHealth();
             Plat.hurt(p, Combate.fuente(l, this), 1.0E6F);
+            if (p.isAlive() && p.getHealth() >= antes && !Combate.recienSalvado(p, 60)) {
+                // una resistencia exagerada (de un efecto o de otro mod) no salva de esto; un tótem sí
+                Plat.sinInvulnerable(p);
+                Plat.hurt(p, l.damageSources().starve(), 1.0E6F);
+            }
         } else {
             // (apenas un destello: así alcanza a ver la onda pasar a los lados de lo que lo tapa)
             Fx.flash(p, 0x30F4E6FF, 8);
@@ -2204,7 +2210,8 @@ public class Guardian extends Jefe {
         for (int i = 0; i < TAMANO.length; i++) {
             Vec3 c = cristal(i);
             AABB b = new AABB(c, c).inflate(TAMANO[i] + (d instanceof Player ? 0.35 : 0.2));
-            Vec3 q = b.contains(o) ? o : b.clip(o, o.add(v)).orElse(null);
+            // con el cristal encima cuenta aunque no apunte justo, pero no si le da la espalda
+            Vec3 q = b.contains(o) ? c.subtract(o).dot(v) > -0.1 * v.length() ? o : null : b.clip(o, o.add(v)).orElse(null);
             if (q != null && q.distanceToSqr(o) < cerca) {
                 cerca = q.distanceToSqr(o);
                 r = i;

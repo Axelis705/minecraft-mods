@@ -300,7 +300,7 @@ public class ColmilloItem extends CoreItem {
                 for (int i = 0; i < 12; i++) {
                     double a = i * 2.4, r = 4 + (i % 4) * 2.6;
                     Vec3 q = v.isEmpty() || i >= v.size() * 4 ? Combate.alSuelo(l, c.add(Math.cos(a) * r, 2.2, Math.sin(a) * r)) : v.get(i % v.size()).position();
-                    Efecto.deJugador(p, variante, Efecto.COLUMNA, q, 4 + i * 4, 24, 2.0F, DANO_ESPINAS, new HashSet<>());
+                    Efecto.deJugador(p, variante, Efecto.COLUMNA, q, 4 + i * 3, 24, 2.0F, DANO_ESPINAS, new HashSet<>());
                 }
             }
             default -> {
