@@ -1,0 +1,4 @@
+CreativeCore_FORGE_v2.12.44_mc1.20.1.jar
+PlayerRevive_FORGE_v2.0.31_mc1.20.1.jar
+core_prueba-1.0.0.jar
+end_update-0.4.0.jar
