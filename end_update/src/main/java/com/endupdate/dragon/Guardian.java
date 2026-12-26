@@ -1297,9 +1297,9 @@ public class Guardian extends Jefe {
             int repite = i / quienes.size();
             // el primero va derecho hacia su jugador; los demás del mismo jugador lo rodean de lejos y le cierran el paso: siempre queda por dónde salir
             r.prisa = (0.205 + 0.02 * fase()) * (repite == 0 ? 1 : 0.9);
-            r.aparte = repite == 0 ? 0 : 5.5 + 1.2 * ((repite - 1) % 2);
+            r.aparte = repite == 0 ? 0 : 7 + 1.4 * ((repite - 1) % 2);
             r.lado = giro + i * Math.PI * 2 / n;
-            double lejos = 11 + repite * 1.5;
+            double lejos = 12 + repite * 1.5;
             r.fin = piso(r.presa.getX() + Math.cos(r.lado) * lejos, r.presa.getZ() + Math.sin(r.lado) * lejos);
             r.luz = Efecto.rayo(this, boca(), r.fin, AVISA_RAYO, AVISA_RAYO + 95, i);
             rayos.add(r);
@@ -1334,7 +1334,8 @@ public class Guardian extends Jefe {
         }
         if (va > AVISA_RAYO) {
             if (va % 6 == r.cual % 6) {
-                Ataques.alLargo(this, o, fin, 1.7, r.aparte == 0 ? 5 : 4);
+                // (los que rodean caen inclinados y pasan por encima de él: esos solo queman a quien se les mete)
+                Ataques.alLargo(this, o, fin, r.aparte == 0 ? 1.6 : 1.1, r.aparte == 0 ? 5 : 4);
             }
             if (va % 2 == 0) {
                 l.sendParticles(net.minecraft.core.particles.ParticleTypes.END_ROD, fin.x, fin.y + 0.3, fin.z, 3, 0.4, 0.2, 0.4, 0.12);
