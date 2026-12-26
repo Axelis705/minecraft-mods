@@ -1292,7 +1292,10 @@ public final class Escenario {
         t.add("uno menos", 900, () -> t.check(curas().size() == vida[0] - 1, "un proyectil rompe un cristal: quedan " + curas().size()));
         t.add("todos", 300, () -> MC.getSingleplayerServer().execute(() -> curas().forEach(e -> Plat.hurt(e, fin().damageSources().playerAttack(yo()), 1))));
         t.waitFor("se cae", 6000, () -> g().momento() == Guardian.AGOTADO);
-        t.add("tirado", 1500, () -> medirCristales(t, "tirado"));
+        for (int i = 1; i <= 3; i++) {
+            int n = i;
+            t.add("tirado", 900, () -> medirCristales(t, "tirado " + n + " (" + g().momento() + ")"));
+        }
         // solo en los cristales le duele
         for (int i : new int[] {0, 4, 5, 2}) {
             t.add("golpe en el cristal " + i, 700, () -> MC.getSingleplayerServer().execute(() -> {
@@ -1307,11 +1310,14 @@ public final class Escenario {
                 float a = d.getHealth();
                 Plat.hurt(d.getParts()[2], fin().damageSources().playerAttack(yo()), 10);
                 float en = a - d.getHealth();
-                yo().setXRot(-80);
+                yo().setYRot(yo().getYRot() + 180);         // le da la espalda
+                yo().setXRot(-10);
                 Plat.sinInvulnerable(d);
                 a = d.getHealth();
                 Plat.hurt(d.getParts()[2], fin().damageSources().playerAttack(yo()), 10);
                 float fuera_ = a - d.getHealth();
+                Vec3 e = yo().getEyePosition().subtract(d.position());
+                t.log("ojo " + e + " mira " + yo().getLookAngle() + " momento " + d.momento() + " toca " + d.probarCristal(fin().damageSources().playerAttack(yo())) + " cristal " + c.subtract(d.position()));
                 t.log("cristal " + i + ": " + en + "; en las placas: " + fuera_);
                 t.check(en > fuera_ * 4 && en > 3, "le duele en el cristal " + i);
             }));

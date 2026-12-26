@@ -248,6 +248,9 @@ public final class Plat {
     public static void sinInvulnerable(Entity e) {
         //#if MC >= 26.1
         //$$ e.setInvulnerableTime(0);
+        //$$ if (e instanceof net.minecraft.world.entity.LivingEntity v) {
+        //$$     v.damageCooldownTime = 0;       // en 26.3 el descanso entre golpes se cuenta aparte
+        //$$ }
         //#else
         e.invulnerableTime = 0;
         //#endif

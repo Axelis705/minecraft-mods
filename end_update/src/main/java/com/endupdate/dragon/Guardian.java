@@ -495,6 +495,11 @@ public class Guardian extends Jefe {
         }
     }
 
+    /** (Pruebas) El cristal que tocaría ese golpe. */
+    public int probarCristal(DamageSource s) {
+        return cual(s);
+    }
+
     /** (Pruebas) Un golpe suyo de ese tamaño a ese jugador. */
     public void probarGolpe(Player p, float base) {
         pegar(p, base);
@@ -1357,8 +1362,14 @@ public class Guardian extends Jefe {
                 double giro = random.nextDouble() * Math.PI * 2;
                 for (int i = 0; i < n; i++) {
                     // alrededor de quien pelea, repartidos: siempre hay que voltear a buscarlos
-                    double a = giro + i * Math.PI * 2 / n + (random.nextDouble() - 0.5) * 0.5, r = 13 + random.nextDouble() * 9;
-                    Vec3 q = new Vec3(c.x * 0.6 + Math.cos(a) * r, 0, c.z * 0.6 + Math.sin(a) * r);
+                    Vec3 q = c;
+                    for (int intento = 0; intento < 24; intento++) {
+                        double a = giro + i * Math.PI * 2 / n + (random.nextDouble() - 0.5) * (0.5 + intento * 0.05), r = 11 + random.nextDouble() * 11;
+                        q = new Vec3(c.x * 0.6 + Math.cos(a) * r, 0, c.z * 0.6 + Math.sin(a) * r);
+                        if (lejosDeTorres(q, 5)) {
+                            break;          // que ninguna torre lo tape por completo
+                        }
+                    }
                     curas.add(Efecto.cura(this, new Vec3(q.x, piso(q.x, q.z).y + 13 + random.nextDouble() * 5, q.z), pecho.position().add(0, 2, 0)));
                 }
                 playSonido("end_update:cristal.canta", 9F, 0.9F);
@@ -1409,6 +1420,15 @@ public class Guardian extends Jefe {
             playSonido("end_update:dragon.rugido", 7F, 1.05F);
             empezar(VUELA);
         }
+    }
+
+    private boolean lejosDeTorres(Vec3 p, double cerca) {
+        for (Ver.Torre s : torres()) {
+            if (Math.hypot(p.x - s.x(), p.z - s.z()) < s.radio() + cerca) {
+                return false;
+            }
+        }
+        return true;
     }
 
     // ------------------------------------------------------------------ la Supernova
@@ -2132,7 +2152,7 @@ public class Guardian extends Jefe {
             {{3.6, 0, 4.4}, {-0.4, 1.2, 7.5}, {-3.8, -2.2, 5.6}, {-3.8, 2.2, 5.6}, {1.0, -2.8, 2.1}, {1.0, 2.8, 2.1}, {-10.0, 0, 4.7}, {9.6, 1.1, 11.0}},
             {{3.7, 0, 4.2}, {-0.3, 1.2, 7.4}, {-3.7, -2.2, 5.4}, {-3.7, 2.2, 5.4}, {0.9, -2.8, 2.0}, {0.9, 2.8, 2.0}, {-9.9, 0, 4.8}, {10.8, 1.1, 5.4}},
             {{3.6, -0.1, 1.6}, {-0.3, 1.5, 4.8}, {-3.8, -2.1, 3.5}, {-3.8, 2.3, 2.9}, {3.1, -3.7, 1.9}, {3.1, 3.4, 1.0}, {-9.8, 1.2, 3.9}, {11.2, -3.4, 2.6}},
-            {{3.1, 0, 7.4}, {-2.0, 1.2, 7.7}, {-3.8, -2.2, 4.2}, {-3.8, 2.2, 4.2}, {1.4, -2.9, 4.0}, {1.4, 2.9, 4.0}, {-9.0, 0, 1.5}, {8.4, 1.1, 12.6}},
+            {{3.1, 0, 7.4}, {-2.0, 1.2, 7.7}, {-3.8, -2.2, 4.2}, {-3.8, 2.2, 4.2}, {1.4, -2.9, 4.0}, {1.4, 2.9, 4.0}, {-9.2, 0, 1.6}, {8.6, 1.1, 10.6}},
             {{3.4, 0, 6.7}, {-1.6, 1.2, 7.8}, {-3.8, -2.2, 4.5}, {-3.8, 2.2, 4.5}, {2.6, -2.3, 4.7}, {2.6, 2.3, 4.7}, {-6.3, 0, -1.6}, {9.4, 1.1, 7.9}},
             {{3.7, 0, 4.4}, {-0.4, 1.2, 7.6}, {-3.8, -2.2, 5.6}, {-3.8, 2.2, 5.6}, {-0.4, -2.7, 3.3}, {-0.4, 2.7, 3.3}, {-9.8, 0, 6.8}, {11.3, 1.1, 8.6}}};
     /** Qué tan grande es cada uno (la mitad de su caja), ya con un poco de ayuda para quien apunta. */

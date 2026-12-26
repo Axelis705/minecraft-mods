@@ -155,6 +155,9 @@ final class Anuncio {
         // grande, pero que quepa en pantallas chicas
         float e = Math.min(1.5F, Math.max(1F, w * 0.36F / ancho)) * (1 + 0.16F * golpe * golpe);
         float x = w - (ancho * e + w * 0.055F) * k, y = Math.max(50, h * 0.17F);
+        if (w - ancho * e - w * 0.055F < w / 2F + 110) {
+            y = Math.max(y, 82);            // en pantallas angostas baja: arriba van el nombre y la fase
+        }
         g.push();
         g.translate(x, y, 0);
         g.scale(e, e, 1);
