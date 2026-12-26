@@ -152,6 +152,8 @@ class Escultor:
         self.bones, self.mapa, self.items = [], {}, []
         self.luz = 0.20          # cuánto aclara mirar al cielo
         self.rincon = 0.62       # cuánto oscurece un rincón
+        self.retoque = None      # retoque(p, q, nivel): lo que se pinta encima de todo (heridas); p.m son las medidas del modelo sin girar
+        self.niveles = 1
 
     # ---------------------------------------------------------------- piezas
     def bone(self, name, pivot, parent=None, rot=None):
@@ -247,7 +249,7 @@ class Escultor:
         return max(1, int(math.ceil(v * self.D - 0.15)))
 
     def build(self, geo_path, png_path, brillo_path=None, rayos=48, lejos=9.0, extra=None):
-        from PIL import Image
+        """Con `niveles` > 1 salen además _1, _2... de las dos texturas (el mismo modelo, cada vez más lastimado)."""
         mundo = self._mundo()
         huesos = {b["name"]: i for i, b in enumerate(self.bones)}
         cajas, hu, idx = [], [], {}
@@ -313,12 +315,32 @@ class Escultor:
                 break
         else:
             raise ValueError("no cabe la textura")
+        con_brillo, uvs = set(), {}
+        for p, (u, v) in zip(vivas, lugar):
+            uvs.setdefault(p.i, {})[CLAVE[p.cara]] = {"uv": [u, v], "uv_size": [p.nu, p.nv]}
+            if p.it["lam"]:
+                otra = p.it["caras"][1]
+                du, dv = MAPA[otra][1] != MAPA[p.cara][1], MAPA[otra][3] != MAPA[p.cara][3]
+                uvs[p.i][CLAVE[otra]] = {"uv": [u + (p.nu if du else 0), v + (p.nv if dv else 0)], "uv_size": [-p.nu if du else p.nu, -p.nv if dv else p.nv]}
+        os.makedirs(os.path.dirname(png_path), exist_ok=True)
+        for nivel in range(self.niveles):
+            self._pintar(vivas, lugar, mundo, tw, th, con_brillo, nivel, png_path, brillo_path)
+        self._guardar(geo_path, uvs, None, tw, th, extra)
+        if brillo_path:
+            self._guardar(geo_path.replace(".geo.json", "_brillo.geo.json"), uvs, con_brillo, tw, th, None)
+        return {"piezas": len(self.items), "caras": len(vivas), "quitadas": len(caras) - len(vivas), "textura": (tw, th), "brillan": len(con_brillo), "uso": round(sum(a * b for a, b in rects) / tw / th, 2)}
+
+    def _pintar(self, vivas, lugar, mundo, tw, th, con_brillo, nivel, png_path, brillo_path):
+        from PIL import Image
+        self.nivel = nivel
         img = np.zeros((th, tw, 4), np.uint8)
         bri = np.zeros((th, tw, 4), np.uint8)
-        con_brillo = set()
-        uvs = {}
         for p, (u, v) in zip(vivas, lugar):
             q = p.it["p"](p)
+            if self.retoque and nivel:
+                R, T = mundo[p.it["h"]]
+                p.m = (p.W - T) @ R
+                self.retoque(p, q, nivel)
             sombra = (np.clip(p.ao, 0, 1) - 0.80) * self.rincon + p.N[1] * self.luz * 0.5
             tono = np.clip(q.tono + sombra * (1 - q.liso), 0, 0.999)
             col = np.zeros((p.nv, p.nu, 3))
@@ -332,18 +354,10 @@ class Escultor:
                 con_brillo.add(p.i)
                 bri[v:v + p.nv, u:u + p.nu, :3] = 255 * np.clip(col / 255, 0, 1) ** 1.8 * (np.clip(q.brilla, 0, 1) * ~q.hueco)[..., None]   # más saturado: se suma a lo de abajo
                 bri[v:v + p.nv, u:u + p.nu, 3] = np.where((q.brilla > 0) & ~q.hueco, 255, 0)
-            uvs.setdefault(p.i, {})[CLAVE[p.cara]] = {"uv": [u, v], "uv_size": [p.nu, p.nv]}
-            if p.it["lam"]:
-                otra = p.it["caras"][1]
-                du, dv = MAPA[otra][1] != MAPA[p.cara][1], MAPA[otra][3] != MAPA[p.cara][3]
-                uvs[p.i][CLAVE[otra]] = {"uv": [u + (p.nu if du else 0), v + (p.nv if dv else 0)], "uv_size": [-p.nu if du else p.nu, -p.nv if dv else p.nv]}
-        self._guardar(geo_path, uvs, None, tw, th, extra)
-        os.makedirs(os.path.dirname(png_path), exist_ok=True)
-        Image.fromarray(img).save(png_path)
+        fin = "_%d.png" % nivel if nivel else ".png"
+        Image.fromarray(img).save(png_path.replace(".png", fin), optimize=True)
         if brillo_path:
-            Image.fromarray(bri).save(brillo_path)
-            self._guardar(geo_path.replace(".geo.json", "_brillo.geo.json"), uvs, con_brillo, tw, th, None)
-        return {"piezas": len(self.items), "caras": len(vivas), "quitadas": len(caras) - len(vivas), "textura": (tw, th), "brillan": len(con_brillo), "uso": round(sum(a * b for a, b in rects) / tw / th, 2)}
+            Image.fromarray(bri).save(brillo_path.replace(".png", fin), optimize=True)
 
     def _guardar(self, ruta, uvs, solo, tw, th, extra):
         for b in self.bones:

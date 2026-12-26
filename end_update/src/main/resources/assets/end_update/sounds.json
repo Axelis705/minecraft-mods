@@ -2,7 +2,15 @@
  "dragon.rugido": {
   "sounds": [
    {
-    "name": "end_update:dragon/rugido",
+    "name": "end_update:dragon/rugido_1",
+    "attenuation_distance": 160
+   },
+   {
+    "name": "end_update:dragon/rugido_2",
+    "attenuation_distance": 160
+   },
+   {
+    "name": "end_update:dragon/rugido_3",
     "attenuation_distance": 160
    }
   ],
@@ -11,7 +19,19 @@
  "dragon.grunido": {
   "sounds": [
    {
-    "name": "end_update:dragon/grunido",
+    "name": "end_update:dragon/grunido_1",
+    "attenuation_distance": 160
+   },
+   {
+    "name": "end_update:dragon/grunido_2",
+    "attenuation_distance": 160
+   },
+   {
+    "name": "end_update:dragon/grunido_3",
+    "attenuation_distance": 160
+   },
+   {
+    "name": "end_update:dragon/grunido_4",
     "attenuation_distance": 160
    }
   ],
@@ -20,7 +40,15 @@
  "dragon.dolor": {
   "sounds": [
    {
-    "name": "end_update:dragon/dolor",
+    "name": "end_update:dragon/dolor_1",
+    "attenuation_distance": 160
+   },
+   {
+    "name": "end_update:dragon/dolor_2",
+    "attenuation_distance": 160
+   },
+   {
+    "name": "end_update:dragon/dolor_3",
     "attenuation_distance": 160
    }
   ],
@@ -38,7 +66,15 @@
  "dragon.aleteo": {
   "sounds": [
    {
-    "name": "end_update:dragon/aleteo",
+    "name": "end_update:dragon/aleteo_1",
+    "attenuation_distance": 40
+   },
+   {
+    "name": "end_update:dragon/aleteo_2",
+    "attenuation_distance": 40
+   },
+   {
+    "name": "end_update:dragon/aleteo_3",
     "attenuation_distance": 40
    }
   ],
@@ -47,7 +83,15 @@
  "dragon.zarpa": {
   "sounds": [
    {
-    "name": "end_update:dragon/zarpa",
+    "name": "end_update:dragon/zarpa_1",
+    "attenuation_distance": 40
+   },
+   {
+    "name": "end_update:dragon/zarpa_2",
+    "attenuation_distance": 40
+   },
+   {
+    "name": "end_update:dragon/zarpa_3",
     "attenuation_distance": 40
    }
   ],
@@ -56,7 +100,15 @@
  "dragon.muerde": {
   "sounds": [
    {
-    "name": "end_update:dragon/muerde",
+    "name": "end_update:dragon/muerde_1",
+    "attenuation_distance": 40
+   },
+   {
+    "name": "end_update:dragon/muerde_2",
+    "attenuation_distance": 40
+   },
+   {
+    "name": "end_update:dragon/muerde_3",
     "attenuation_distance": 40
    }
   ],
@@ -65,7 +117,11 @@
  "dragon.cola": {
   "sounds": [
    {
-    "name": "end_update:dragon/cola",
+    "name": "end_update:dragon/cola_1",
+    "attenuation_distance": 40
+   },
+   {
+    "name": "end_update:dragon/cola_2",
     "attenuation_distance": 40
    }
   ],
@@ -74,8 +130,12 @@
  "dragon.pisoton": {
   "sounds": [
    {
-    "name": "end_update:dragon/pisoton",
-    "attenuation_distance": 40
+    "name": "end_update:dragon/pisoton_1",
+    "attenuation_distance": 60
+   },
+   {
+    "name": "end_update:dragon/pisoton_2",
+    "attenuation_distance": 60
    }
   ],
   "subtitle": "end_update.sonido.dragon.pisoton"
@@ -102,7 +162,7 @@
   "sounds": [
    {
     "name": "end_update:dragon/llama",
-    "attenuation_distance": 40
+    "attenuation_distance": 60
    }
   ],
   "subtitle": "end_update.sonido.dragon.llama"
@@ -110,7 +170,11 @@
  "cadena.toma": {
   "sounds": [
    {
-    "name": "end_update:cadena/toma",
+    "name": "end_update:cadena/toma_1",
+    "attenuation_distance": 40
+   },
+   {
+    "name": "end_update:cadena/toma_2",
     "attenuation_distance": 40
    }
   ],
@@ -119,7 +183,15 @@
  "cadena.arrastra": {
   "sounds": [
    {
-    "name": "end_update:cadena/arrastra",
+    "name": "end_update:cadena/arrastra_1",
+    "attenuation_distance": 40
+   },
+   {
+    "name": "end_update:cadena/arrastra_2",
+    "attenuation_distance": 40
+   },
+   {
+    "name": "end_update:cadena/arrastra_3",
     "attenuation_distance": 40
    }
   ],
@@ -128,7 +200,11 @@
  "cadena.tensa": {
   "sounds": [
    {
-    "name": "end_update:cadena/tensa",
+    "name": "end_update:cadena/tensa_1",
+    "attenuation_distance": 40
+   },
+   {
+    "name": "end_update:cadena/tensa_2",
     "attenuation_distance": 40
    }
   ],
@@ -137,7 +213,11 @@
  "cadena.tiron": {
   "sounds": [
    {
-    "name": "end_update:cadena/tiron",
+    "name": "end_update:cadena/tiron_1",
+    "attenuation_distance": 40
+   },
+   {
+    "name": "end_update:cadena/tiron_2",
     "attenuation_distance": 40
    }
   ],
@@ -147,7 +227,7 @@
   "sounds": [
    {
     "name": "end_update:cadena/enreda",
-    "attenuation_distance": 40
+    "attenuation_distance": 60
    }
   ],
   "subtitle": "end_update.sonido.cadena.enreda"
@@ -156,7 +236,7 @@
   "sounds": [
    {
     "name": "end_update:cadena/rompe",
-    "attenuation_distance": 40
+    "attenuation_distance": 80
    }
   ],
   "subtitle": "end_update.sonido.cadena.rompe"
@@ -164,8 +244,16 @@
  "cadena.latigo": {
   "sounds": [
    {
-    "name": "end_update:cadena/latigo",
-    "attenuation_distance": 40
+    "name": "end_update:cadena/latigo_1",
+    "attenuation_distance": 48
+   },
+   {
+    "name": "end_update:cadena/latigo_2",
+    "attenuation_distance": 48
+   },
+   {
+    "name": "end_update:cadena/latigo_3",
+    "attenuation_distance": 48
    }
   ],
   "subtitle": "end_update.sonido.cadena.latigo"
@@ -173,7 +261,15 @@
  "cristal.clava": {
   "sounds": [
    {
-    "name": "end_update:cristal/clava",
+    "name": "end_update:cristal/clava_1",
+    "attenuation_distance": 40
+   },
+   {
+    "name": "end_update:cristal/clava_2",
+    "attenuation_distance": 40
+   },
+   {
+    "name": "end_update:cristal/clava_3",
     "attenuation_distance": 40
    }
   ],
@@ -182,7 +278,15 @@
  "cristal.brota": {
   "sounds": [
    {
-    "name": "end_update:cristal/brota",
+    "name": "end_update:cristal/brota_1",
+    "attenuation_distance": 40
+   },
+   {
+    "name": "end_update:cristal/brota_2",
+    "attenuation_distance": 40
+   },
+   {
+    "name": "end_update:cristal/brota_3",
     "attenuation_distance": 40
    }
   ],
@@ -191,7 +295,15 @@
  "cristal.rompe": {
   "sounds": [
    {
-    "name": "end_update:cristal/rompe",
+    "name": "end_update:cristal/rompe_1",
+    "attenuation_distance": 40
+   },
+   {
+    "name": "end_update:cristal/rompe_2",
+    "attenuation_distance": 40
+   },
+   {
+    "name": "end_update:cristal/rompe_3",
     "attenuation_distance": 40
    }
   ],
@@ -218,7 +330,15 @@
  "rayo.golpe": {
   "sounds": [
    {
-    "name": "end_update:rayo/golpe",
+    "name": "end_update:rayo/golpe_1",
+    "attenuation_distance": 160
+   },
+   {
+    "name": "end_update:rayo/golpe_2",
+    "attenuation_distance": 160
+   },
+   {
+    "name": "end_update:rayo/golpe_3",
     "attenuation_distance": 160
    }
   ],
@@ -228,7 +348,7 @@
   "sounds": [
    {
     "name": "end_update:nova/carga",
-    "attenuation_distance": 160
+    "attenuation_distance": 200
    }
   ],
   "subtitle": "end_update.sonido.nova.carga"
@@ -237,7 +357,7 @@
   "sounds": [
    {
     "name": "end_update:nova/estalla",
-    "attenuation_distance": 160
+    "attenuation_distance": 200
    }
   ],
   "subtitle": "end_update.sonido.nova.estalla"
@@ -245,7 +365,11 @@
  "nova.onda": {
   "sounds": [
    {
-    "name": "end_update:nova/onda",
+    "name": "end_update:nova/onda_1",
+    "attenuation_distance": 40
+   },
+   {
+    "name": "end_update:nova/onda_2",
     "attenuation_distance": 40
    }
   ],
@@ -254,7 +378,11 @@
  "campana.toque": {
   "sounds": [
    {
-    "name": "end_update:campana/toque",
+    "name": "end_update:campana/toque_1",
+    "attenuation_distance": 160
+   },
+   {
+    "name": "end_update:campana/toque_2",
     "attenuation_distance": 160
    }
   ],
@@ -263,7 +391,11 @@
  "campana.sorda": {
   "sounds": [
    {
-    "name": "end_update:campana/sorda",
+    "name": "end_update:campana/sorda_1",
+    "attenuation_distance": 40
+   },
+   {
+    "name": "end_update:campana/sorda_2",
     "attenuation_distance": 40
    }
   ],
@@ -304,5 +436,44 @@
     "volume": 0.55
    }
   ]
+ },
+ "cristal.lanza": {
+  "sounds": [
+   {
+    "name": "end_update:cristal/lanza_1",
+    "attenuation_distance": 90
+   },
+   {
+    "name": "end_update:cristal/lanza_2",
+    "attenuation_distance": 90
+   },
+   {
+    "name": "end_update:cristal/lanza_3",
+    "attenuation_distance": 90
+   }
+  ],
+  "subtitle": "end_update.sonido.cristal.lanza"
+ },
+ "cristal.canta": {
+  "sounds": [
+   {
+    "name": "end_update:cristal/canta_1",
+    "attenuation_distance": 90
+   },
+   {
+    "name": "end_update:cristal/canta_2",
+    "attenuation_distance": 90
+   }
+  ],
+  "subtitle": "end_update.sonido.cristal.canta"
+ },
+ "aviso": {
+  "sounds": [
+   {
+    "name": "end_update:aviso",
+    "attenuation_distance": 40
+   }
+  ],
+  "subtitle": "end_update.sonido.aviso"
  }
 }

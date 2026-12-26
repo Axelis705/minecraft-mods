@@ -15,9 +15,14 @@ from escultor import Escultor  # noqa: E402
 from pinceles import RAMPAS, VARIANTES, bronce, cristal, cuerno, liso, piel, placa  # noqa: E402
 
 
+# lo que no es del dragón: hierro y cuero de todos los días
+METALES = {"fierro": [(38, 40, 48), (62, 66, 76), (92, 97, 108), (126, 132, 142), (160, 166, 174), (194, 199, 204), (224, 228, 230), (246, 248, 248)],
+           "cuero": [(34, 20, 14), (56, 34, 22), (82, 51, 32), (108, 70, 44), (134, 90, 58), (160, 112, 74)]}
+
+
 def taller(nombre, variante):
     d = Dragon()
-    d.e = Escultor("geometry." + nombre, {**RAMPAS, **VARIANTES.get(variante, {})}, D=1)
+    d.e = Escultor("geometry." + nombre, {**RAMPAS, **METALES, **VARIANTES.get(variante, {})}, D=1)
     d.e.luz, d.e.rincon = 0.14, 0.55
     return d, d.e
 
@@ -80,6 +85,54 @@ def colmillo(variante=None):
     return e
 
 
+def daga(variante=None):
+    """Una daga cualquiera, de las que se hacen en la mesa de trabajo: hierro, un palo y cuero."""
+    d, e = taller("daga", variante)
+    h = "arma"
+    e.bone("root", [0, 0, 0])
+    e.bone(h, [0, 0, 0], "root")
+    ys, an = (9.4, 14.0, 18.6, 22.4, 25.2, 27.2), (4.4, 4.2, 3.6, 2.6, 1.4)
+    for k, w in enumerate(an):
+        a, b = [0, ys[k], 0], [0, ys[k + 1], 0]
+        e.tramo(h, a, b, 1.5 - 0.14 * k, w, liso("fierro", 0.52 + 0.05 * k), mas=0.4)
+        if k < 4:
+            e.tramo(h, a, b, 1.9 - 0.18 * k, w * 0.30, liso("fierro", 0.34), mas=0.2)                           # la acanaladura
+        for s in (-1, 1):
+            e.tramo(h, [0, ys[k], s * w * 0.5], [0, ys[k + 1], s * (an[k + 1] if k < 4 else 0.5) * 0.5], 0.7, 0.8, liso("fierro", 0.86), mas=0.3)      # el filo
+    e.cen(h, [0, 8.8, 0], [2.6, 1.6, 8.6], liso("fierro", 0.40))
+    for s in (-1, 1):
+        e.cen(h, [0, 9.2, s * 4.4], [2.2, 2.2, 1.8], liso("fierro", 0.58), [s * 30, 0, 0])
+    e.tramo(h, [0, 1.6, 0], [0, 8.2, 0], 2.0, 2.4, liso("cuero", 0.40), mas=0)
+    for k, y in enumerate((2.4, 4.0, 5.6, 7.2)):
+        e.cen(h, [0, y, 0], [2.5, 0.9, 2.9], liso("cuero", 0.62 - 0.06 * (k % 2)), [14, 0, 0])
+    e.cen(h, [0, 0.9, 0], [2.8, 1.8, 3.2], liso("fierro", 0.46), [0, 0, 0])
+    return e
+
+
+def fragmento(variante=None):
+    """El pedazo de colmillo que se le rompe al dragón: hueso astillado, y adentro todavía le corre la luz."""
+    d, e = taller("fragmento", variante)
+    h = "arma"
+    e.bone("root", [0, 0, 0])
+    e.bone(h, [0, 8, 0], "root")
+    ys, zs, an = (2.6, 6.2, 9.6, 12.4, 14.6, 16.0), (0.8, 0.0, -0.2, 0.4, 1.6, 2.8), (5.6, 5.0, 4.0, 2.8, 1.5)
+    for k, w in enumerate(an):
+        e.tramo(h, [0, ys[k], zs[k]], [0, ys[k + 1], zs[k + 1]], w * 0.74, w, cuerno("hueso", 0.30, 0.95, 0.30, 3, 0.4)(k / 5, (k + 1) / 5), mas=0.6)
+    for x, z, l, g in ((-1.3, -1.4, 2.6, 1.7), (1.2, 1.6, 3.2, 1.8), (1.3, -1.2, 1.6, 1.6), (-1.2, 1.8, 1.8, 1.7), (0, 0.2, 2.0, 1.8)):
+        e.tramo(h, [x, 3.2, z + 0.8], [x * 1.1, 3.0 - l, z + 0.9], g, g, cuerno("hueso", 0.2, 0.8, 0.4, 5, 0.6)(0.0, 0.3), 20, mas=0)      # astillas de donde se quebró
+    e.cen(h, [0, 2.2, 0.8], [2.6, 2.4, 3.2], cristal(1, -1, 0.95, 0.45, 0.85), [0, 45, 0])
+    for s in (-1, 1):
+        for y, z, l, g in ((6.0, 0.8, 3.6, -18), (9.0, -0.6, 3.0, 16), (11.6, 0.8, 2.0, -10)):
+            e.cen(h, [s * (2.12 - 0.10 * y), y, z], [0.5, l, 0.9], liso("cristal", 0.74, 0.95), [g, 0, 0], caras=("east", "west"))
+    for y, z, l, g, at in ((5.6, 2.6, 4.2, 1.9, 40), (8.4, 1.8, 3.0, 1.5, 58)):
+        r = np.radians(at)
+        u = np.array([0, np.cos(r), np.sin(r)])
+        q = np.array([0, y, z])
+        e.tramo(h, q - u, q + u * l * 0.62, g, g, cristal(2, 1, 0.9, 0.30, 0.65), 45, mas=0)
+        e.tramo(h, q + u * l * 0.55, q + u * l, g * 0.55, g * 0.55, cristal(2, 1, 0.95, 0.62, 0.94), 45, mas=0)
+    return e
+
+
 def corazon(variante):
     d, e = taller("corazon", variante)
     h = "arma"
@@ -130,4 +183,6 @@ if __name__ == "__main__":
             g = os.path.join(sal, "geo", n + ".geo.json")
             print(n + f, hacer(v).build(g, os.path.join(sal, "textures", n + f + ".png"), os.path.join(sal, "textures", n + f + "_brillo.png"), lejos=6))
 
+    for n, hacer in (("daga", daga), ("fragmento", fragmento)):
+        print(n, hacer().build(os.path.join(sal, "geo", n + ".geo.json"), os.path.join(sal, "textures", n + ".png"), os.path.join(sal, "textures", n + "_brillo.png"), lejos=6))
     print("escama", escama().build(os.path.join(sal, "geo", "escama.geo.json"), os.path.join(sal, "textures", "escama.png"), os.path.join(sal, "textures", "escama_brillo.png"), lejos=6))

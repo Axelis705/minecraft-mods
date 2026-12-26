@@ -33,20 +33,28 @@ final class Ataques {
                 for (int i = 0; i < 2; i++) {
                     Aviso.cono(j.level(), j.position(), j.getYRot() + (i == 0 ? 24 : -24), 11F, 64, 10 + i * 9).encendido().color(marca(j)).dano(j, j.dano(5)).empuje(0.6, 0.2)
                             .sonido("end_update:dragon.zarpa", 1.4F, 0.9F + i * 0.12F).particulas("crit").temblor(0.2F).lanzar();
+                    Efecto.tajo((Guardian) j, j.position(), 9 + i * 9, j.getYRot() + (i == 0 ? 24 : -24), i);
                 }
             });
 
     static final Ataque MORDIDA = new Ataque("mordida").clip("mordida").dura(32).golpe(16).distancia(0, 14).peso(3).espera(80).despues(26)
-            .alEmpezar((j, t) -> Aviso.cono(j.level(), j.position(), j.getYRot(), 13.5F, 40, 17).encendido().color(BRASA).dano(j, j.dano(13)).empuje(1.0, 0.35)
-                    .sonido("end_update:dragon.muerde", 2F, 0.8F).particulas("crit").temblor(0.6F).lanzar());
+            .alEmpezar((j, t) -> {
+                Aviso.cono(j.level(), j.position(), j.getYRot(), 13.5F, 40, 17).encendido().color(BRASA).dano(j, j.dano(13)).empuje(1.0, 0.35)
+                        .sonido("end_update:dragon.muerde", 2F, 1F).particulas("crit").temblor(0.6F).lanzar();
+                Efecto.tajo((Guardian) j, j.position(), 15, j.getYRot(), 2);
+            });
 
     static final Ataque COLETAZO = new Ataque("coletazo").clip("coletazo").dura(38).golpe(21).distancia(0, 14).peso(2).espera(130).despues(26)
-            .alEmpezar((j, t) -> Aviso.anillo(j.level(), j.position().add(Combate.adelante(j.getYRot()).scale(-3)), 14F, 3.5F, 22).alto(1.0)
-                    .encendido().color(marca(j)).dano(j, j.dano(11)).empuje(1.6, 0.5).sonido("end_update:dragon.cola", 2.4F, 0.8F).particulas("cloud").temblor(0.7F).lanzar());
+            .alEmpezar((j, t) -> {
+                Vec3 c = j.position().add(Combate.adelante(j.getYRot()).scale(-3));
+                Aviso.anillo(j.level(), c, 14F, 3.5F, 22).alto(1.0).encendido().color(marca(j)).dano(j, j.dano(11)).empuje(1.6, 0.5).sonido("end_update:dragon.cola", 2.4F, 1F).particulas("cloud")
+                        .temblor(0.7F).lanzar();
+                Efecto.tajo((Guardian) j, c, 17, j.getYRot(), 3);
+            });
 
     static final Ataque ALETAZO = new Ataque("aletazo").clip("aletazo").dura(36).golpe(20).distancia(4, 22).peso(2).espera(180).despues(20)
             .alEmpezar((j, t) -> Aviso.cono(j.level(), j.position(), j.getYRot(), 22F, 90, 20).encendido().color(HIELO).dano(j, j.dano(4)).empuje(2.6, 0.75)
-                    .sonido("end_update:dragon.aleteo", 4F, 0.6F).particulas("cloud").temblor(0.4F).lanzar());
+                    .sonido("end_update:dragon.aleteo", 4F, 0.85F).particulas("cloud").temblor(0.4F).lanzar());
 
     /** Su fuego: barre de lado a lado y deja el piso ardiendo. Un pilar o una pared lo detienen. */
     static final Ataque LLAMARADA = new Ataque("llamarada").clip("aliento").dura(74).golpe(20).distancia(6, 26).peso(3).espera(220).despues(30)
@@ -61,7 +69,8 @@ final class Ataques {
             .alEmpezar((j, t) -> {
                 for (int i = -1; i <= 1; i++) {
                     Aviso.linea(j.level(), j.position(), j.getYRot() + i * 24, 25F, 2.8F, 23 + Math.abs(i) * 6).encendido().color(0xFFFFA22E).dano(j, j.dano(12))
-                            .empuje(1.0, 0.6).sonido("end_update:cadena.latigo", 2.4F, 0.9F).particulas("crit").temblor(0.6F).lanzar();
+                            .empuje(1.0, 0.6).sonido("end_update:cadena.latigo", 2.4F, 1F).particulas("crit").temblor(0.6F).lanzar();
+                    Efecto.latigo((Guardian) j, j.position(), 23 + Math.abs(i) * 6, j.getYRot() + i * 24, 25F);
                 }
             });
 
@@ -70,7 +79,8 @@ final class Ataques {
             .alGolpe((j, t) -> {
                 Guardian g = (Guardian) j;
                 Fx.shakeNear(j, 60, 0.9F, 16);
-                Combate.sonido(j.level(), j.position(), "end_update:dragon.pisoton", 4F, 0.7F);
+                Combate.sonido(j.level(), j.position(), "end_update:dragon.pisoton", 4F, 0.9F);
+                Efecto.choque((Guardian) j, Combate.alSuelo(j.level(), j.position().add(0, 1, 0)), 11F);
                 int brazos = j.fase() >= 3 ? 9 : 7;
                 float giro = j.getYRot() + j.getRandom().nextFloat() * 40;
                 for (int b = 0; b < brazos; b++) {
@@ -157,7 +167,8 @@ final class Ataques {
             .alGolpe((j, t) -> {
                 Guardian g = (Guardian) j;
                 Fx.shakeNear(j, 60, 1F, 20);
-                Combate.sonido(j.level(), j.position(), "end_update:dragon.pisoton", 4F, 0.6F);
+                Combate.sonido(j.level(), j.position(), "end_update:dragon.pisoton", 4F, 0.82F);
+                Efecto.choque((Guardian) j, Combate.alSuelo(j.level(), j.position().add(0, 1, 0)), 11F);
                 double giro = j.getRandom().nextDouble() * 6.28;
                 for (int a = 0; a < 4; a++) {
                     int n = 6 + a * 3;
@@ -173,7 +184,8 @@ final class Ataques {
             .alGolpe((j, t) -> {
                 Guardian g = (Guardian) j;
                 Fx.shakeNear(j, 60, 0.9F, 18);
-                Combate.sonido(j.level(), j.position(), "end_update:dragon.pisoton", 4F, 0.8F);
+                Combate.sonido(j.level(), j.position(), "end_update:dragon.pisoton", 4F, 1F);
+                Efecto.choque((Guardian) j, Combate.alSuelo(j.level(), j.position().add(0, 1, 0)), 11F);
                 double giro = Math.toRadians(j.getYRot()), lado = j.getRandom().nextBoolean() ? 1 : -1;
                 for (int a = 0; a < 4; a++) {
                     for (int i = 0; i < 8; i++) {

@@ -1,0 +1,11 @@
+{
+ "model": {
+  "type": "minecraft:special",
+  "base": "end_update:item/daga_base",
+  "model": {
+   "type": "axelis_core:geo",
+   "geo": "end_update:geo/daga.geo.json",
+   "textura": "end_update:textures/objeto/daga.png"
+  }
+ }
+}

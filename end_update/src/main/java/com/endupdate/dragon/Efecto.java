@@ -25,7 +25,7 @@ import java.util.UUID;
  * dibujo está en {@code client/EfectoRenderer}. No se guarda con el mundo.
  */
 public class Efecto extends Entity {
-    public static final int AGUJA = 0, ESPINA = 1, RAYO = 2, NOVA = 3, ONDA = 4, FUEGO = 5, LLAMA = 6, ESTALLIDO = 7, COLUMNA = 8, ABISMO = 9, PINCHO = 10, GRIETA = 11;
+    public static final int AGUJA = 0, ESPINA = 1, RAYO = 2, NOVA = 3, ONDA = 4, FUEGO = 5, LLAMA = 6, ESTALLIDO = 7, COLUMNA = 8, ABISMO = 9, PINCHO = 10, GRIETA = 11, CURA = 12, TAJO = 13, LATIGO = 14, CHOQUE = 16;
     /** Cuánto tarda en llegar un cristal desde que lo lanza (antes, crece en su ala). */
     public static final int VUELO = 15;
     private static final EntityDataAccessor<Integer> TIPO = SynchedEntityData.defineId(Efecto.class, EntityDataSerializers.INT);
@@ -79,6 +79,43 @@ public class Efecto extends Entity {
         return e;
     }
 
+    /** El rayo del Colmillo: sale de la mano y sigue la mirada mientras dura. */
+    public static void rayoDe(net.minecraft.server.level.ServerPlayer p, Variante v, int ticks, float dano) {
+        Efecto e = Plat.create(EndUpdate.EFECTO.get(), (ServerLevel) p.level());
+        e.entityData.set(TIPO, RAYO);
+        e.entityData.set(VARIANTE, v.ordinal());
+        e.entityData.set(DURA, ticks);
+        e.entityData.set(A, 0F);
+        e.entityData.set(B, 3F);
+        e.mano = p;
+        e.dano = dano;
+        e.apunta((ServerLevel) p.level());
+        p.level().addFreshEntity(e);
+    }
+
+    private void apunta(ServerLevel l) {
+        Vec3 ojo = mano.getEyePosition(), d = mano.getLookAngle(), lado = Combate.adelante(mano.getYRot() + 90);
+        Vec3 o = ojo.add(d.scale(0.9)).add(lado.scale(0.38)).add(0, -0.34, 0);
+        setPos(o.x, o.y, o.z);
+        hasta(l.clip(new net.minecraft.world.level.ClipContext(ojo, ojo.add(d.scale(34)), net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, mano)).getLocation());
+    }
+
+    /** A todo lo que atraviesa el rayo de un jugador. */
+    private void atravesar(ServerLevel l) {
+        Vec3 a = position(), b = hasta();
+        for (net.minecraft.world.entity.LivingEntity x : l.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, new net.minecraft.world.phys.AABB(a, b).inflate(1.5))) {
+            if (x == mano || !x.isAlive() || x instanceof net.minecraft.world.entity.decoration.ArmorStand || x.isAlliedTo(mano) || x instanceof Player p && !mano.canHarmPlayer(p)
+                    || x instanceof net.minecraft.world.entity.TamableAnimal t && t.isOwnedBy(mano) || x.getBoundingBox().inflate(0.55).clip(a, b).isEmpty() && !x.getBoundingBox().inflate(0.55).contains(a)) {
+                continue;
+            }
+            Plat.sinInvulnerable(x);
+            if (Combate.danar(x, l.damageSources().playerAttack(mano), dano)) {
+                variante().dejar(x);
+            }
+        }
+        l.sendParticles(net.minecraft.core.particles.ParticleTypes.END_ROD, b.x, b.y, b.z, 4, 0.15, 0.15, 0.15, 0.10);
+    }
+
     private void herir(ServerLevel l, double r, double alto) {
         for (net.minecraft.world.entity.LivingEntity x : l.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, new net.minecraft.world.phys.AABB(position(), position()).inflate(r, alto, r))) {
             double d = Math.hypot(x.getX() - getX(), x.getZ() - getZ()) - x.getBbWidth() / 2;
@@ -126,6 +163,57 @@ public class Efecto extends Entity {
     /** El piso abierto y ardiendo, que se queda. */
     static Efecto grieta(Guardian g, Vec3 piso, float radio) {
         return nuevo(g, GRIETA, piso, 12000, radio, 0, 4);
+    }
+
+    /** Solo se ve (el daño lo pone el aviso del ataque): el filo de un golpe a los {@code espera} ticks. {@code forma}: 0 y 1 un zarpazo hacia cada lado, 2 la mordida, 3 la cola. */
+    static void tajo(Guardian g, Vec3 p, int espera, float giro, int forma) {
+        nuevo(g, TAJO, p, espera + (forma == 3 ? 14 : 9), espera, forma, 0).hasta(new Vec3(giro, 0, 0));
+    }
+
+    /** La cadena que se estrella en línea recta: truena el piso y se queda marcado un momento. */
+    static void latigo(Guardian g, Vec3 p, int espera, float giro, float largo) {
+        nuevo(g, LATIGO, p, espera + 26, espera, largo, 0).hasta(new Vec3(giro, 0, 0));
+    }
+
+    /** El piso que recibe todo su peso: un anillo de polvo y piedra que se abre, y rajas. */
+    static void choque(Guardian g, Vec3 p, float radio) {
+        nuevo(g, CHOQUE, p, 22, 0, radio, 0);
+    }
+
+    /** Un cristal que flota en el cielo y lo cura: hay que romperlo de un flechazo. {@code sale}: de dónde lo lanza. */
+    static Efecto cura(Guardian g, Vec3 arriba, Vec3 sale) {
+        Efecto e = nuevo(g, CURA, arriba, Guardian.T_CURA + 60, 26, 0, 0);
+        e.hasta(sale);
+        e.refreshDimensions();
+        return e;
+    }
+
+    @Override
+    public net.minecraft.world.entity.EntityDimensions getDimensions(net.minecraft.world.entity.Pose p) {
+        return tipo() == CURA ? net.minecraft.world.entity.EntityDimensions.scalable(2.4F, 3.6F) : super.getDimensions(p);
+    }
+
+    @Override
+    public void onSyncedDataUpdated(EntityDataAccessor<?> k) {
+        super.onSyncedDataUpdated(k);
+        if (TIPO.equals(k)) {
+            refreshDimensions();
+        }
+    }
+
+    /** Alguien le pegó: solo se rompen los que lo curan. */
+    private boolean golpeado(net.minecraft.world.damagesource.DamageSource s) {
+        if (tipo() != CURA || tickCount < 8 || !(s.getEntity() instanceof Player) || isRemoved() || !(level() instanceof ServerLevel l)) {
+            return false;
+        }
+        Vec3 c = position().add(0, 1.8, 0);
+        Combate.sonido(l, c, "end_update:cristal.rompe", 7F, 0.7F);
+        Combate.sonido(l, c, "end_update:cristal.clava", 5F, 1.2F);
+        l.sendParticles(new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK, net.minecraft.world.level.block.Blocks.AMETHYST_CLUSTER.defaultBlockState()), c.x, c.y, c.z, 90,
+                0.7, 1.0, 0.7, 0.3);
+        l.sendParticles(net.minecraft.core.particles.ParticleTypes.END_ROD, c.x, c.y, c.z, 50, 0.4, 0.8, 0.4, 0.28);
+        discard();
+        return true;
     }
 
     /** Se acaba en un momento (no de golpe). */
@@ -236,11 +324,29 @@ public class Efecto extends Entity {
             return;
         }
         int t = tipo();
-        if (mano != null) {
+        if (mano != null && t == RAYO) {
+            if (!mano.isAlive() || mano.level() != l) {
+                discard();
+                return;
+            }
+            apunta(l);
+            if (tickCount > 3 && tickCount % 5 == 0) {
+                atravesar(l);
+            }
+        } else if (mano != null) {
             if ((t == ESPINA || t == COLUMNA) && tickCount == (int) a() || t == ESTALLIDO && tickCount == 2) {
                 herir(l, alcance, t == ESTALLIDO ? 5 : 3);
             } else if (t == FUEGO && tickCount > 4 && tickCount % 10 == 0) {
                 herir(l, alcance, 1.2);
+            }
+        }
+        if (t == CURA && dueno != null) {
+            // si tardan mucho, van bajando: quien no traiga arco también alcanza a romperlos
+            if (tickCount > Guardian.T_BAJAN && getY() > Combate.suelo(l, position()) + 1.2) {
+                setPos(getX(), getY() - 0.085, getZ());
+            }
+            if (tickCount == (int) a()) {
+                Combate.sonido(l, position(), "end_update:cristal.brota", 4F, 1.2F);
             }
         }
         if (t == AGUJA && dueno != null && tickCount <= (int) a() - VUELO) {
@@ -373,8 +479,13 @@ public class Efecto extends Entity {
     //#if MC >= 1.21.2
     //$$ @Override
     //$$ public boolean hurtServer(ServerLevel l, net.minecraft.world.damagesource.DamageSource s, float n) {
-    //$$     return false;
+    //$$     return golpeado(s);
     //$$ }
+    //#else
+    @Override
+    public boolean hurt(net.minecraft.world.damagesource.DamageSource s, float n) {
+        return golpeado(s);
+    }
     //#endif
 
     //#if MC < 1.20.5
@@ -391,7 +502,7 @@ public class Efecto extends Entity {
 
     @Override
     public boolean isPickable() {
-        return false;
+        return tipo() == CURA;
     }
 
     @Override

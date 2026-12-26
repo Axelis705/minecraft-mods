@@ -20,7 +20,7 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
         int tipo, dura, id;
         float a, b, edad;
         Variante v;
-        Vec3 hasta, cam, boca;
+        Vec3 hasta, cam, boca, yo;
     }
 
     private static ResourceLocation tex(String n) {
@@ -43,6 +43,7 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
         s.edad = e.tickCount + pt;
         Vec3 yo = new Vec3(Mth.lerp(pt, e.xo, e.getX()), Mth.lerp(pt, e.yo, e.getY()), Mth.lerp(pt, e.zo, e.getZ()));
         s.cam = Draw.camPos().subtract(yo);
+        s.yo = yo;
         Vec3 h = e.hasta();
         s.hasta = (e.hastaAntes == null ? h : e.hastaAntes.lerp(h, 0.55 * pt)).subtract(yo);
         if (s.tipo == Efecto.RAYO && s.b == 0 || s.tipo == Efecto.LLAMA) {
@@ -53,6 +54,14 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
                 s.boca = b.subtract(yo);
                 s.hasta = s.hasta.subtract(s.boca);
                 s.cam = s.cam.subtract(s.boca);
+            }
+        }
+        if (s.tipo == Efecto.CURA) {
+            // el hilo llega hasta el corazón del dragón
+            var g = BarraDragon.actual(net.minecraft.client.Minecraft.getInstance());
+            Vec3 b = g == null ? null : g.cristalCliente(0, pt);
+            if (b != null) {
+                s.hasta = b.subtract(yo);
             }
         }
         return s;
@@ -80,6 +89,10 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
             case Efecto.ESPINA -> espina(s, ps, d);
             case Efecto.PINCHO -> pincho(s, ps, d);
             case Efecto.GRIETA -> grieta(s, ps, d);
+            case Efecto.CURA -> cura(s, ps, d);
+            case Efecto.TAJO -> tajo(s, ps, d);
+            case Efecto.LATIGO -> latigo(s, ps, d);
+            case Efecto.CHOQUE -> choque(s, ps, d);
             case Efecto.RAYO -> rayo(s, ps, d);
             case Efecto.LLAMA -> llama(s, ps, d);
             case Efecto.FUEGO -> fuego(s, ps, d);
@@ -149,6 +162,144 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
         cristal(ps, d, e.scale(alto * (1 - hunde * 0.6)), e.scale(-1), alto * encoge, r * encoge, s.v.claro, 0.30F + 0.5F * (1 - suave(0, 12, s.edad - cae)), azar(s.id, 3) * 6);
         if (s.edad - cae < 8) {
             golpe(s, ps, d, s.edad - cae, 2.4F, s.v.fuerte);
+        }
+    }
+
+    /** Flota y gira; un hilo de luz verde va de él al corazón del dragón. */
+    private static void cura(Snap s, PoseStack ps, Draw d) {
+        float llega = suave(0, s.a, s.edad), k = llega * suave(0, 14, s.dura - s.edad), late = 0.5F + 0.5F * (float) Math.sin(s.edad * 0.25F + s.id);
+        Vec3 c = s.hasta.scale(1 - llega).add(0, 1.9 + 0.22 * Math.sin(s.edad * 0.09F + s.id), 0), arriba = new Vec3(0.10, 1, 0.06).normalize();
+        float gira = s.edad * 0.07F + s.id;
+        cristal(ps, d, c, arriba, 2.1 * k, 0.86 * k, s.v.claro, 0.55F + 0.35F * late, gira);
+        cristal(ps, d, c, arriba.scale(-1), 1.7 * k, 0.86 * k, s.v.claro, 0.55F + 0.35F * late, gira);
+        for (int i = 0; i < 5; i++) {
+            double g = s.edad * 0.06 + i * Math.PI * 2 / 5, r = 1.75 + 0.2 * Math.sin(s.edad * 0.1 + i);
+            Vec3 q = c.add(Math.cos(g) * r, 0.5 * Math.sin(g * 2 + i), Math.sin(g) * r);
+            cristal(ps, d, q.add(0, -0.35, 0), new Vec3(Math.cos(g) * 0.4, 1, Math.sin(g) * 0.4), 0.8 * k, 0.17 * k, s.v.hielo, 0.8F, gira + i);
+        }
+        Pincel b = new Pincel(d.luz(BRILLO), ps.last(), true);
+        b.color(0x4DFFA0, 0.55F * k * (0.7F + 0.3F * late)).frente(c, 7.5, s.edad * 0.03F, s.cam, 0, 0, 1, 1);
+        b.color(s.v.claro, 0.6F * k).frente(c, 3.6, -s.edad * 0.05F, s.cam, 0, 0, 1, 1);
+        double largo = s.hasta.subtract(c).length();
+        if (s.edad > s.a && largo > 2 && largo < 160) {
+            Pincel p = new Pincel(d.luz(RAYO), ps.last(), true);
+            float corre = -s.edad * 0.16F;
+            p.color(0x2EE08A, 0.55F * k).tira(c, s.hasta, 0.95, 0.55, s.cam, corre, corre + (float) largo / 6);
+            p.color(0xD6FFE4, 0.85F * k).tira(c, s.hasta, 0.26, 0.18, s.cam, corre * 1.6F, corre * 1.6F + (float) largo / 5);
+            for (int i = 0; i < 4; i++) {
+                // las gotas de vida que le van llegando
+                float u = (s.edad * 0.022F + i * 0.25F) % 1;
+                b.color(0xA8FFD0, k * (float) Math.sin(u * Math.PI)).frente(c.lerp(s.hasta, u), 1.5, 0, s.cam, 0, 0, 1, 1);
+            }
+        }
+    }
+
+    /** El filo de luz de un golpe: tres garras, la mordida que se cierra o la cola que barre todo alrededor. */
+    private static void tajo(Snap s, PoseStack ps, Draw d) {
+        float t = s.edad - s.a;
+        if (t < 0) {
+            return;
+        }
+        int forma = Math.round(s.b), n = forma == 3 ? 40 : 18;
+        // (el giro viene como si fuera un lugar: se le quita el de la entidad)
+        double y = Math.toRadians(s.hasta.x + s.yo.x), dura = s.dura - s.a, va = Math.min(1, t / (dura * 0.55)), se = 1 - suave((float) (dura * 0.45), (float) dura, t);
+        Pincel p = new Pincel(d.luz(RAYO), ps.last(), true);
+        int filos = forma == 2 ? 2 : 3;
+        for (int j = 0; j < filos; j++) {
+            Vec3 antes = null;
+            for (int i = 0; i <= n; i++) {
+                double u = i / (double) n;
+                if (u > va) {
+                    break;
+                }
+                Vec3 q;
+                if (forma == 3) {
+                    double g = y + Math.PI + (u - 0.05) * Math.PI * 1.9, r = 10.5 + j * 1.3;
+                    q = new Vec3(-Math.sin(g) * r, 0.7 + j * 0.55, Math.cos(g) * r);
+                } else if (forma == 2) {
+                    // arriba y abajo se cierran al frente
+                    double g = y + (u - 0.5) * 1.15, r = 8.5 + 3.5 * Math.sin(u * Math.PI), abre = (j == 0 ? 1 : -1) * 2.6 * (1 - va * 0.85) * Math.sin(u * Math.PI);
+                    q = new Vec3(-Math.sin(g) * r, 2.0 + abre, Math.cos(g) * r);
+                } else {
+                    double lado = forma == 0 ? 1 : -1, g = y + lado * (u - 0.5) * 1.9, r = 6.0 + j * 1.7 + 1.6 * Math.sin(u * Math.PI);
+                    q = new Vec3(-Math.sin(g) * r, 3.9 - 3.4 * u + j * 0.25, Math.cos(g) * r);
+                }
+                if (antes != null) {
+                    // delgado en las puntas, ancho en medio, y más vivo donde va el golpe
+                    double w = Math.sin(Math.PI * Math.min(1, u / Math.max(0.05, va))) * (forma == 3 ? 1.5 : 1.15);
+                    float a = (float) (se * (0.35 + 0.65 * u / Math.max(0.05, va)));
+                    p.color(forma == 2 ? s.v.peligro : s.v.fuerte, 0.9F * a).tira(antes, q, w * 1.7, w * 1.7, s.cam, 0, 1);
+                    p.color(0xFFFFFF, a).tira(antes, q, w * 0.45, w * 0.45, s.cam, 0, 1);
+                }
+                antes = q;
+            }
+        }
+    }
+
+    /** La cadena cae de golpe en línea recta: un destello dorado, el piso rajado al rojo y piedras que saltan. */
+    private static void latigo(Snap s, PoseStack ps, Draw d) {
+        float t = s.edad - s.a;
+        if (t < 0) {
+            return;
+        }
+        double y = Math.toRadians(s.hasta.x + s.yo.x);
+        Vec3 u = new Vec3(-Math.sin(y), 0, Math.cos(y)), l = new Vec3(u.z, 0, -u.x);
+        float pega = 1 - suave(1, 8, t), queda = 1 - suave(8, 26, t);
+        Pincel p = new Pincel(d.luz(RAYO), ps.last(), true);
+        // el golpe: una pared de luz que se cae
+        Vec3 a = u.scale(4).add(0, 0.3, 0), b = u.scale(s.b).add(0, 0.3, 0), alto = new Vec3(0, 2.6 * pega, 0);
+        p.color(0xFFA22E, 0.9F * pega).cuadro(a.add(alto), b.add(alto), b, a, 0, 0, 6, 1);
+        p.color(0xFFF0C8, 0.8F * pega).tira(a, b, 1.6 * pega, 1.0 * pega, s.cam, 0, 5);
+        // la raja: quebrada, con ramitas
+        Vec3 antes = u.scale(4).add(0, 0.07, 0);
+        int n = 14;
+        for (int i = 1; i <= n; i++) {
+            Vec3 q = u.scale(4 + (s.b - 4) * i / n).add(l.scale((azar(s.id, i) - 0.5) * 1.5)).add(0, 0.07, 0), w = l.scale(0.30 + 0.16 * azar(s.id, i + 40)), r = u.add(l.scale(azar(s.id, i + 20) < 0.5 ? 1.3 : -1.3)).scale(1.1 + azar(s.id, i + 60));
+            p.color(0xFF7A1E, queda).cuadro(antes.subtract(w), antes.add(w), q.add(w), q.subtract(w), 0, 0, 1, 1);
+            p.color(0xFFB04A, 0.7F * queda).cuadro(q.subtract(w.scale(0.6)), q.add(w.scale(0.6)), q.add(r).add(w.scale(0.1)), q.add(r).subtract(w.scale(0.1)), 0, 0, 1, 1);
+            antes = q;
+        }
+        piedras(s, ps, d, t, 16, i -> u.scale(5 + (s.b - 6) * azar(s.id, i + 80)).add(l.scale((azar(s.id, i + 100) - 0.5) * 1.6)), 0x9A8F6E);
+    }
+
+    /** Un pisotón o una caída: anillo de polvo, rajas en estrella y piedras. */
+    private static void choque(Snap s, PoseStack ps, Draw d) {
+        float t = s.edad, k = Mth.clamp(t / 14F, 0, 1), se = 1 - suave(9, 22, t);
+        double r = s.b * (1 - Math.pow(1 - k, 2.4));
+        Pincel p = new Pincel(d.luz(ONDA), ps.last(), true);
+        int n = 44;
+        for (int i = 0; i < n; i++) {
+            double g0 = i * Math.PI * 2 / n, g1 = (i + 1) * Math.PI * 2 / n, h0 = (1.3 + 0.9 * azar(s.id, i % n)) * (1 - k * 0.6), h1 = (1.3 + 0.9 * azar(s.id, (i + 1) % n)) * (1 - k * 0.6);
+            Vec3 a = new Vec3(Math.cos(g0) * r, 0.05, Math.sin(g0) * r), b = new Vec3(Math.cos(g1) * r, 0.05, Math.sin(g1) * r);
+            p.color(s.v.claro, 0.55F * se).cuadro(a.add(0, h0, 0), b.add(0, h1, 0), b, a, (i % 4) / 4F, 0, (i % 4 + 1) / 4F, 1);
+        }
+        Pincel q = new Pincel(d.luz(RAYO), ps.last(), true);
+        for (int i = 0; i < 9; i++) {
+            double g = i * 0.698 + azar(s.id, i) * 0.5;
+            Vec3 antes = new Vec3(Math.cos(g) * 1.5, 0.06, Math.sin(g) * 1.5);
+            for (int j = 1; j <= 4; j++) {
+                g += (azar(s.id, i * 5 + j) - 0.5) * 0.45;
+                double lejos = 1.5 + (s.b * 0.75 - 1.5) * j / 4.0 * Math.min(1, k * 1.8);
+                Vec3 a = new Vec3(Math.cos(g) * lejos, 0.06, Math.sin(g) * lejos), w = new Vec3(-Math.sin(g), 0, Math.cos(g)).scale(0.42 * (1.15 - j * 0.24));
+                q.color(j == 1 ? s.v.claro : s.v.fuerte, (1.0F - 0.17F * j) * se).cuadro(antes.subtract(w), antes.add(w), a.add(w.scale(0.7)), a.subtract(w.scale(0.7)), 0, 0, 1, 1);
+                antes = a;
+            }
+        }
+        piedras(s, ps, d, t, 26, i -> {
+            double g = azar(s.id, i + 90) * 6.28, l = (0.25 + 0.6 * azar(s.id, i + 120)) * s.b * Math.min(1, 0.4 + t / 20);
+            return new Vec3(Math.cos(g) * l, 0, Math.sin(g) * l);
+        }, 0xB9B48A);
+    }
+
+    /** Pedazos del piso que saltan, giran y vuelven a caer. */
+    private static void piedras(Snap s, PoseStack ps, Draw d, float t, int n, java.util.function.IntFunction<Vec3> donde, int color) {
+        for (int i = 0; i < n; i++) {
+            double sube = 0.32 + 0.38 * azar(s.id, i + 150), h = sube * t - 0.036 * t * t, r = 0.10 + 0.20 * azar(s.id, i + 180);
+            if (h < -0.1) {
+                continue;
+            }
+            Vec3 q = donde.apply(i).add(0, h, 0), eje = new Vec3(Math.sin(t * 0.5 + i), Math.cos(t * 0.37 + i * 2), Math.sin(t * 0.43 + i * 3));
+            cristal(ps, d, q, eje, r * 2.4, r, color, 0, i);
         }
     }
 
@@ -258,7 +409,8 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
             ps.popPose();
             return;
         }
-        float t = s.edad - avisa, abre = suave(0, 5, t) * cierra, late = 1 + 0.10F * (float) Math.sin(s.edad * 2.3F);
+        // el de un jugador es delgado: no le tapa la vista
+        float t = s.edad - avisa, abre = suave(0, 5, t) * cierra * (s.b == 3 ? 0.26F : 1), late = 1 + 0.10F * (float) Math.sin(s.edad * 2.3F);
         Pincel p = new Pincel(d.luz(RAYO), ps.last(), true);
         double[][] capas = {{3.1, 0.34}, {1.75, 0.62}, {0.72, 1.35}};
         int[] colores = {s.v.fuerte, s.v.peligro, 0xFFF4FF};

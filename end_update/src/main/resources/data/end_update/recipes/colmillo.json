@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:smithing_transform",
+ "template": {
+  "item": "end_update:fragmento"
+ },
+ "base": {
+  "item": "end_update:daga"
+ },
+ "addition": {
+  "item": "minecraft:amethyst_shard"
+ },
+ "result": {
+  "item": "end_update:colmillo"
+ }
+}

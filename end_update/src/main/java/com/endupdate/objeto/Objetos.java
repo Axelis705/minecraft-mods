@@ -32,6 +32,11 @@ public final class Objetos {
     public static final RegistryObject<Item> ESCAMA = ITEMS.register("escama", () -> new EscamaItem(Reg.item(EndUpdate.MODID, "escama").rarity(Rarity.UNCOMMON).fireResistant())
             .modelo3d(geo("escama"), textura("escama")).brillo3d(geo("escama_brillo"), textura("escama_brillo")));
 
+    /** Una daga normal, de mesa de trabajo; con el fragmento que suelta el dragón (mesa de herrería) se vuelve el Colmillo. */
+    public static final RegistryObject<Item> DAGA = ITEMS.register("daga", () -> new DagaItem(Reg.item(EndUpdate.MODID, "daga").stacksTo(1).durability(250)).modelo3d(geo("daga"), textura("daga")));
+    public static final RegistryObject<Item> FRAGMENTO = ITEMS.register("fragmento", () -> new FragmentoItem(Reg.item(EndUpdate.MODID, "fragmento").stacksTo(16).rarity(Rarity.RARE).fireResistant())
+            .modelo3d(geo("fragmento"), textura("fragmento")).brillo3d(geo("fragmento_brillo"), textura("fragmento_brillo")));
+
     static {
         for (Variante v : Variante.values()) {
             String n = "colmillo" + v.sufijo();
@@ -52,6 +57,8 @@ public final class Objetos {
         }
         TABS.register("main", () -> CreativeModeTab.builder().title(Component.translatable("itemGroup.end_update")).icon(() -> new ItemStack(COLMILLO.get(Variante.NORMAL).get()))
                 .displayItems((p, out) -> {
+                    out.accept(DAGA.get());
+                    out.accept(FRAGMENTO.get());
                     COLMILLO.values().forEach(i -> out.accept(i.get()));
                     ALAS.values().forEach(i -> out.accept(i.get()));
                     out.accept(ESCAMA.get());
@@ -77,6 +84,19 @@ public final class Objetos {
     //#endif
         ITEMS.register(bus);
         TABS.register(bus);
+    }
+
+    /** El pedazo de colmillo que se le quiebra al dragón. */
+    public static final class FragmentoItem extends CoreItem {
+        FragmentoItem(Properties p) {
+            super(p);
+        }
+
+        @Override
+        public com.axeliscore.ui.InfoCard card(ItemStack st, boolean detalle) {
+            return new com.axeliscore.ui.InfoCard(st.getHoverName()).axelis().icon(st).color(0xFF000000 | Variante.NORMAL.fuerte).subtitle(Component.translatable("end_update.fragmento.tipo"))
+                    .text(Component.translatable("end_update.fragmento.texto")).hint(Component.translatable("end_update.daga.uso"));
+        }
     }
 
     /** Una escama del dragón. */

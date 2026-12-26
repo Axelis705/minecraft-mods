@@ -61,9 +61,9 @@ import java.util.List;
  */
 public class Guardian extends Jefe {
     public static final int VUELA = 0, BAJA = 1, FLOTA = 2, FORCEJEO = 3, TIRON = 4, CAE = 5, DERRIBADO = 6, LEVANTA = 7, SUELO = 8, DESPEGA = 9, ATERRIZA = 10, ENTRA = 11,
-            PICADO = 12, RAYO = 13, NOVA = 14, AGOTADO = 15;
+            PICADO = 12, RAYO = 13, NOVA = 14, AGOTADO = 15, CURA = 16;
     public static final String[] NOMBRES = {"vuela", "baja", "flota", "forcejeo", "tiron", "cae", "derribado", "levanta", "suelo", "despega", "aterriza", "entra", "picado", "rayo",
-            "nova", "agotado"};
+            "nova", "agotado", "cura"};
     private static final EntityDataAccessor<Integer> MOMENTO = SynchedEntityData.defineId(Guardian.class, EntityDataSerializers.INT);
     /** Tiene la cabeza abajo (muerde o echa su fuego). */
     private static final EntityDataAccessor<Boolean> AGACHADO = SynchedEntityData.defineId(Guardian.class, EntityDataSerializers.BOOLEAN);
@@ -77,6 +77,7 @@ public class Guardian extends Jefe {
     /** Está en una parte quieta de su ataque del aire (aletea en su lugar) o en la de lanzarse. */
     private static final EntityDataAccessor<Integer> ETAPA = SynchedEntityData.defineId(Guardian.class, EntityDataSerializers.INT);
 
+    private static final EntityDataAccessor<Integer> REBOTA = SynchedEntityData.defineId(Guardian.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<String> EN_PIE = SynchedEntityData.defineId(Guardian.class, EntityDataSerializers.STRING);
     private static final EntityDataAccessor<Integer> VARIANTE = SynchedEntityData.defineId(Guardian.class, EntityDataSerializers.INT);
 
@@ -149,6 +150,10 @@ public class Guardian extends Jefe {
     // ---- lo que deja en el piso
     private final List<Efecto> grietas = new ArrayList<>(), pinchos = new ArrayList<>();
     private int faltaPinchos = 200;
+    /** Los cristales que manda al cielo para curarse, y si le toca hacerlo en este vuelo. */
+    private final List<Efecto> curas = new ArrayList<>();
+    private boolean curaPendiente;
+    private float curado;
     private Efecto efecto;
     private final java.util.Set<java.util.UUID> tocados = new java.util.HashSet<>();
 
@@ -239,12 +244,15 @@ public class Guardian extends Jefe {
                 new Fase(1F).color(BossEvent.BossBarColor.PURPLE).nombre(t("fase1")).musica("end_update:musica.dragon_1").dano(0.9F)
                         .ataque(Ataques.ZARPAZO).ataque(Ataques.MORDIDA).ataque(Ataques.COLETAZO).ataque(Ataques.ALETAZO).ataque(Ataques.LLAMARADA),
                 new Fase(0.75F).color(BossEvent.BossBarColor.PINK).nombre(t("fase2")).musica("end_update:musica.dragon_1")
-                        .titulo(t("fase2"), 0xE08CFF).subtitulo(t("fase2.pista")).entrada("rugido", 56).sonidoEntrada("end_update:dragon.rugido").dano(1.1F).rapidez(1.15F)
+                        .titulo(t("fase2"), 0xE08CFF).subtitulo(t("fase2.pista")).alEntrar(j -> ((Guardian) j).curaPendiente = true).entrada("rugido", 56).sonidoEntrada("end_update:dragon.rugido").dano(1.1F).rapidez(1.15F)
                         .ataque(Ataques.ZARPAZO).ataque(Ataques.MORDIDA).ataque(Ataques.COLETAZO).ataque(Ataques.ALETAZO).ataque(Ataques.LLAMARADA).ataque(Ataques.LATIGAZO)
                         .ataque(Ataques.ESPINAS),
                 new Fase(0.50F).color(BossEvent.BossBarColor.BLUE).nombre(t("fase3")).musica("end_update:musica.dragon_2")
                         .titulo(t("fase3"), 0x9FD8FF).subtitulo(t("fase3.pista")).entrada("rugido", 56).sonidoEntrada("end_update:dragon.rugido").dano(1.2F).rapidez(1.3F)
-                        .alEntrar(j -> ((Guardian) j).novaPendiente = true)
+                        .alEntrar(j -> {
+                            ((Guardian) j).novaPendiente = true;
+                            ((Guardian) j).curaPendiente = true;
+                        })
                         .ataque(Ataques.ZARPAZO).ataque(Ataques.MORDIDA).ataque(Ataques.COLETAZO).ataque(Ataques.ALETAZO).ataque(Ataques.LLAMARADA).ataque(Ataques.LATIGAZO)
                         .ataque(Ataques.ESPINAS).ataque(Ataques.RUGIDO),
                 new Fase(0.25F).color(BossEvent.BossBarColor.RED).nombre(t("fase4")).musica("end_update:musica.dragon_3")
@@ -361,6 +369,7 @@ public class Guardian extends Jefe {
         soltarCadena();
         playSonido("end_update:cadena.rompe", 6F, 0.8F);
         novaPendiente = true;
+        curaPendiente = true;
         if (level() instanceof ServerLevel l) {
             Vec3 c = collar(1F);
             l.sendParticles(new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK,
@@ -433,7 +442,7 @@ public class Guardian extends Jefe {
         return false;
     }
 
-    /** A cada quien lo suyo: la primera vez que alguien lo vence, un Colmillo; y de cada variante, su corazón. */
+    /** A cada quien lo suyo: un pedazo de su colmillo (con una daga se hace el Colmillo), escamas y, de cada variante, su corazón. */
     /** ¿Murió algún jugador durante esta pelea? */
     private boolean cayoAlguien;
 
@@ -442,9 +451,7 @@ public class Guardian extends Jefe {
             if (p.isSpectator() || Math.hypot(p.getX(), p.getZ()) > 220) {
                 continue;
             }
-            if (p.addTag("end_update.colmillo")) {
-                dar(p, com.endupdate.objeto.Objetos.COLMILLO.get(Variante.NORMAL).get(), 1);
-            }
+            dar(p, com.endupdate.objeto.Objetos.FRAGMENTO.get(), 1);
             EndUpdate.logro(p, "guardian");
             if (!cayoAlguien) {
                 EndUpdate.logro(p, "nadie_cayo");
@@ -557,6 +564,12 @@ public class Guardian extends Jefe {
             }
             case PICADO -> prepararPicada();
             case RAYO -> prepararRayo();
+            case CURA -> {
+                curaPendiente = false;
+                curado = 0;
+                llegando = 0;
+                playSonido("end_update:dragon.rugido", 8F, 1.15F);
+            }
             case NOVA -> {
                 soltarCadena();
                 avisarTorres();
@@ -565,11 +578,6 @@ public class Guardian extends Jefe {
                 entityData.set(CUENTA, f(T_NOVA));
                 pinchos.forEach(Efecto::apagar);
                 pinchos.clear();
-                for (Player p : level().players()) {
-                    if (Math.hypot(p.getX(), p.getZ()) < 200) {
-                        Plat.msg(p, t("cubrete"), true);
-                    }
-                }
             }
             case DERRIBADO, AGOTADO -> {
                 soltarCadena();
@@ -585,6 +593,7 @@ public class Guardian extends Jefe {
                 Fx.shakeNear(this, 40, 0.5F, 14);
                 paso = 0;
                 vuelos++;
+                curaPendiente |= fase() > 0 && vuelos % 2 == 0;
                 for (Player p : level().players()) {
                     if (p.distanceTo(this) < 13 && Combate.blanco(this, p)) {
                         Combate.empujarDesde(p, position(), 1.6, 0.5);
@@ -681,6 +690,10 @@ public class Guardian extends Jefe {
                     }
                     break;
                 }
+                if (curaPendiente && !novaPendiente && getHealth() < getMaxHealth() * (FASES.get(fase()).desde - 0.03F)) {
+                    empezar(CURA);
+                    break;
+                }
                 if (novaPendiente || fase() >= 3 || fase() == 2 && vuelos % 2 == 0) {
                     novaPendiente = false;
                     empezar(NOVA);
@@ -713,6 +726,7 @@ public class Guardian extends Jefe {
             case PICADO -> picada(l);
             case RAYO -> rayo(l);
             case NOVA -> nova(l);
+            case CURA -> curarse(l);
             case TIRON -> tiron(l);
             case CAE -> {
                 double k = Math.min(1, va / (double) T_CAE);
@@ -762,11 +776,15 @@ public class Guardian extends Jefe {
             }
         }
         int m = momento();
-        boolean larga = m == VUELA || m == ENTRA || m == BAJA || m == FLOTA || m == FORCEJEO || m == TIRON || m == PICADO || m == RAYO || m == CAE && !agotado;
+        boolean larga = m == VUELA || m == ENTRA || m == BAJA || m == FLOTA || m == FORCEJEO || m == TIRON || m == PICADO || m == RAYO || m == CURA || m == CAE && !agotado;
         if (larga && fase() < 3) {
             moverCadena(l);
         } else {
             soltarCadena();
+        }
+        if (m != CURA && !curas.isEmpty()) {
+            curas.forEach(Efecto::apagar);
+            curas.clear();
         }
         peligros(l, m);
         if (m != NOVA && cuenta() != 0) {
@@ -1318,6 +1336,81 @@ public class Guardian extends Jefe {
         }
     }
 
+    // ------------------------------------------------------------------ los cristales que lo curan
+
+    /** Cuántos cristales manda al cielo en cada fase, cuánto duran arriba y lo más que se puede curar (parte de su vida). */
+    static final int[] CURAS = {3, 3, 4, 5};
+    static final int T_CURA = 440, T_BAJAN = 250;
+    static final float TOPE_CURA = 0.07F;
+
+    /** Vuela alto sobre la isla y manda cristales al cielo: mientras quede uno entero lo va curando. Si los rompen todos, se cae. */
+    private void curarse(ServerLevel l) {
+        double b = Math.atan2(getZ(), getX());
+        Vec3 sitio = new Vec3(Math.cos(b) * 15, piso(12, 0).y + 21 + Math.sin(tickCount * 0.12), Math.sin(b) * 15);
+        if (etapa() == 0) {
+            aire(sitio, 1.3, 0.12);
+            if (position().distanceTo(sitio) < 4 || va > 120) {
+                etapa(1);
+                List<ServerPlayer> quienes = presas();
+                int n = f(CURAS) + Math.min(3, Math.max(0, quienes.size() - 1));
+                Vec3 c = quienes.isEmpty() ? Vec3.ZERO : quienes.get(0).position();
+                double giro = random.nextDouble() * Math.PI * 2;
+                for (int i = 0; i < n; i++) {
+                    // alrededor de quien pelea, repartidos: siempre hay que voltear a buscarlos
+                    double a = giro + i * Math.PI * 2 / n + (random.nextDouble() - 0.5) * 0.5, r = 13 + random.nextDouble() * 9;
+                    Vec3 q = new Vec3(c.x * 0.6 + Math.cos(a) * r, 0, c.z * 0.6 + Math.sin(a) * r);
+                    curas.add(Efecto.cura(this, new Vec3(q.x, piso(q.x, q.z).y + 13 + random.nextDouble() * 5, q.z), pecho.position().add(0, 2, 0)));
+                }
+                playSonido("end_update:cristal.canta", 9F, 0.9F);
+                playSonido("end_update:cristal.lanza", 8F, 0.7F);
+            }
+            return;
+        }
+        aire(sitio, 0.3, 0.1);
+        ServerPlayer p = presa == null || !presa.isAlive() ? presa = presa() : presa;
+        if (p != null) {
+            girar(Combate.giro(position(), p.position()), 2F);
+        }
+        if (va % 23 == 4) {
+            playSonido("end_update:dragon.aleteo", 5F, 0.8F);
+        }
+        curas.removeIf(Entity::isRemoved);
+        if (curas.isEmpty()) {
+            // se los rompieron: pierde el aliento y se viene abajo
+            playSonido("end_update:dragon.dolor", 8F, 0.75F);
+            Fx.shakeNear(this, 90, 0.8F, 18);
+            for (ServerPlayer q : l.players()) {
+                if (q.distanceTo(this) < 160) {
+                    EndUpdate.logro(q, "sin_cura");
+                }
+            }
+            agotado = true;
+            desde = position();
+            double a = Math.atan2(getZ(), getX());
+            hasta = piso(Math.cos(a) * 15, Math.sin(a) * 15);
+            pasar(CAE);
+            return;
+        }
+        if (va % 20 == 0) {
+            float tope = getMaxHealth() * Math.min(FASES.get(fase()).desde, 1F) - getHealth(), n = Math.min(Math.min(getMaxHealth() * 0.0011F * curas.size(), getMaxHealth() * TOPE_CURA - curado), tope);
+            if (n > 0) {
+                curado += n;
+                setHealth(getHealth() + n);
+                l.sendParticles(net.minecraft.core.particles.ParticleTypes.HAPPY_VILLAGER, getX(), getY() + 5, getZ(), 14, 3, 2, 3, 0);
+            }
+        }
+        if (va % 50 == 10) {
+            Efecto c = curas.get(random.nextInt(curas.size()));
+            Combate.sonido(l, c.position(), "end_update:cristal.canta", 3F, 0.95F + random.nextFloat() * 0.1F);
+        }
+        if (va > T_CURA) {
+            curas.forEach(Efecto::apagar);
+            curas.clear();
+            playSonido("end_update:dragon.rugido", 7F, 1.05F);
+            empezar(VUELA);
+        }
+    }
+
     // ------------------------------------------------------------------ la Supernova
 
     /** El centro de la estrella: bajo, para que una torre o una pared de dos bloques alcancen a tapar. */
@@ -1334,7 +1427,7 @@ public class Guardian extends Jefe {
                 etapa(1);
                 entityData.set(CUENTA, f(T_NOVA));
                 efecto = Efecto.nova(this, e, f(T_NOVA), 5.2F);
-                playSonido("end_update:nova.carga", 12F, Math.max(0.5F, 160F / f(T_NOVA)));
+                playSonido("end_update:nova.carga", 12F, Math.max(0.5F, 240F / f(T_NOVA)));
                 Fx.shakeNear(this, 160, 0.4F, f(T_NOVA));
             }
             return;
@@ -1468,13 +1561,6 @@ public class Guardian extends Jefe {
         aire(meta, falta > 5 ? 0.75 : 0.16, 0.12);
         if (plantado == null) {
             girar(Combate.giro(position(), presa.position()), 3F);
-        }
-        if (va == 12) {
-            for (Player q : l.players()) {
-                if (q.distanceTo(this) < 90) {
-                    Plat.msg(q, t("agarra"), true);
-                }
-            }
         }
         if (va % 19 == 2) {
             playSonido("end_update:dragon.aleteo", 4F, 0.8F);
@@ -1871,17 +1957,13 @@ public class Guardian extends Jefe {
             setHealth(Math.max(Math.max(1F, minimo()), getHealth() - getMaxHealth() * GOLPE_TORRE));
         }
         vuelta = null;
-        for (Player p : l.players()) {
-            if (p.distanceTo(this) < 90) {
-                Plat.msg(p, t(agotado ? "agotado" : "derribado"), true);
-            }
-        }
         EndUpdate.LOGGER.info("END_UPDATE el dragón se estrelló, vida {}", getHealth());
     }
 
     private void golpeDeAterrizaje(float radio, float temblor) {
         Fx.shakeNear(this, 70, temblor, 24);
         if (level() instanceof ServerLevel l) {
+            Efecto.choque(this, position(), radio * 2.1F);
             for (int i = 0; i < 48; i++) {
                 // una nube de polvo que se abre en círculo
                 double a = i * Math.PI * 2 / 48;
@@ -2016,7 +2098,7 @@ public class Guardian extends Jefe {
                 poner(alaI, -0.6, 6, 1.4);
                 poner(alaD, -0.6, -6, 1.4);
             }
-            case FLOTA, FORCEJEO, RAYO, NOVA -> {
+            case FLOTA, FORCEJEO, RAYO, NOVA, CURA -> {
                 poner(cabeza, 5.8, 0, 9.0);
                 poner(cuello, 4.2, 0, 7.0);
                 poner(pecho, 1.2, 0, 3.6);
@@ -2039,6 +2121,113 @@ public class Guardian extends Jefe {
         }
     }
 
+    // ------------------------------------------------------------------ sus cristales: por ahí le duele
+
+    /**
+     * Dónde queda cada cristal en cada postura {frente, lado, alto}: el del pecho, los del hombro, las caderas, los antebrazos, la cola y el
+     * del ojo. (Salen de las animaciones: {@code herramientas/puntos.py}.)
+     */
+    private static final double[][][] CRISTALES = {
+            // de pie; con la cabeza abajo; tirado; aleteando en su lugar; con la estrella; volando
+            {{3.6, 0, 4.4}, {-0.4, 1.2, 7.5}, {-3.8, -2.2, 5.6}, {-3.8, 2.2, 5.6}, {1.0, -2.8, 2.1}, {1.0, 2.8, 2.1}, {-10.0, 0, 4.7}, {9.6, 1.1, 11.0}},
+            {{3.7, 0, 4.2}, {-0.3, 1.2, 7.4}, {-3.7, -2.2, 5.4}, {-3.7, 2.2, 5.4}, {0.9, -2.8, 2.0}, {0.9, 2.8, 2.0}, {-9.9, 0, 4.8}, {10.8, 1.1, 5.4}},
+            {{3.6, -0.1, 1.6}, {-0.3, 1.5, 4.8}, {-3.8, -2.1, 3.5}, {-3.8, 2.3, 2.9}, {3.1, -3.7, 1.9}, {3.1, 3.4, 1.0}, {-9.8, 1.2, 3.9}, {11.2, -3.4, 2.6}},
+            {{3.1, 0, 7.4}, {-2.0, 1.2, 7.7}, {-3.8, -2.2, 4.2}, {-3.8, 2.2, 4.2}, {1.4, -2.9, 4.0}, {1.4, 2.9, 4.0}, {-9.0, 0, 1.5}, {8.4, 1.1, 12.6}},
+            {{3.4, 0, 6.7}, {-1.6, 1.2, 7.8}, {-3.8, -2.2, 4.5}, {-3.8, 2.2, 4.5}, {2.6, -2.3, 4.7}, {2.6, 2.3, 4.7}, {-6.3, 0, -1.6}, {9.4, 1.1, 7.9}},
+            {{3.7, 0, 4.4}, {-0.4, 1.2, 7.6}, {-3.8, -2.2, 5.6}, {-3.8, 2.2, 5.6}, {-0.4, -2.7, 3.3}, {-0.4, 2.7, 3.3}, {-9.8, 0, 6.8}, {11.3, 1.1, 8.6}}};
+    /** Qué tan grande es cada uno (la mitad de su caja), ya con un poco de ayuda para quien apunta. */
+    private static final double[] TAMANO = {1.25, 1.5, 1.15, 1.15, 1.05, 1.05, 1.25, 0.95};
+    /** Lo que cuenta un golpe en un cristal, y uno en las placas. */
+    static final float EN_CRISTAL = 1.3F, EN_PLACA = 0.12F;
+    private float cuenta = -1;
+
+    private int postura() {
+        return switch (momento()) {
+            case SUELO, LEVANTA -> entityData.get(AGACHADO) ? 1 : 0;
+            case DERRIBADO, AGOTADO -> 2;
+            case FLOTA, FORCEJEO, RAYO, CURA -> 3;
+            case NOVA -> etapa() == 0 ? 5 : 4;
+            default -> 5;
+        };
+    }
+
+    /** Dónde está ese cristal ahora, en el mundo. */
+    public Vec3 cristal(int i) {
+        double[] c = CRISTALES[postura()][i];
+        double y = Math.toRadians(yBodyRot), s = Math.sin(y), k = Math.cos(y);
+        return new Vec3(getX() - s * c[0] + k * c[1], getY() + c[2], getZ() + k * c[0] + s * c[1]);
+    }
+
+    public static int cristales() {
+        return TAMANO.length;
+    }
+
+    /** El cristal que tocó ese golpe, -1 si dio en las placas, -2 si no vino de un golpe ni de un disparo (una explosión, un poder). */
+    private int cual(DamageSource s) {
+        Entity d = s.getDirectEntity();
+        Vec3 o, v;
+        if (d instanceof net.minecraft.world.entity.projectile.Projectile) {
+            Vec3 m = d.getDeltaMovement();
+            if (m.lengthSqr() < 1.0E-4) {
+                return -2;
+            }
+            o = d.position().subtract(m.scale(0.5));
+            v = m.normalize().scale(m.length() * 1.5 + 5);
+        } else if (d instanceof Player p && s.getEntity() == d && s.is(net.minecraft.world.damagesource.DamageTypes.PLAYER_ATTACK) && p.distanceToSqr(this) < 24 * 24) {
+            o = p.getEyePosition();
+            v = p.getLookAngle().scale(7);
+        } else {
+            return -2;
+        }
+        int r = -1;
+        double cerca = 1e9;
+        for (int i = 0; i < TAMANO.length; i++) {
+            Vec3 c = cristal(i);
+            AABB b = new AABB(c, c).inflate(TAMANO[i] + (d instanceof Player ? 0.35 : 0.2));
+            Vec3 q = b.contains(o) ? o : b.clip(o, o.add(v)).orElse(null);
+            if (q != null && q.distanceToSqr(o) < cerca) {
+                cerca = q.distanceToSqr(o);
+                r = i;
+            }
+        }
+        return r;
+    }
+
+    /** Le pegaron en un pedazo ({@code parte}: lo que cuenta ese pedazo). En un cristal le duele; en las placas, casi nada. */
+    float enSuArmadura(DamageSource s, float parte) {
+        int c = cual(s);
+        cuenta = c >= 0 ? EN_CRISTAL : c == -2 ? 0.7F * parte : EN_PLACA;
+        if (level() instanceof ServerLevel l && s.getEntity() instanceof ServerPlayer p) {
+            if (c >= 0) {
+                Vec3 q = cristal(c);
+                Combate.sonido(l, q, "end_update:cristal.rompe", 2F, 1.05F + random.nextFloat() * 0.25F);
+                l.sendParticles(new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK, net.minecraft.world.level.block.Blocks.AMETHYST_CLUSTER.defaultBlockState()),
+                        q.x, q.y, q.z, 26, 0.5, 0.5, 0.5, 0.15);
+                l.sendParticles(net.minecraft.core.particles.ParticleTypes.END_ROD, q.x, q.y, q.z, 10, 0.3, 0.3, 0.3, 0.16);
+            } else if (c == -1) {
+                Combate.sonido(l, p.position(), "minecraft:item.shield.block", 0.8F, 1.4F + random.nextFloat() * 0.2F);
+                entityData.set(REBOTA, entityData.get(REBOTA) + 1);
+            }
+        }
+        return cuenta;
+    }
+
+    /** Cuántos golpes le han rebotado en las placas (para explicarle al jugador dónde pegar). */
+    public int rebotes() {
+        return entityData.get(REBOTA);
+    }
+
+    /** ¿Ahora mismo le hacen algo los golpes? */
+    public boolean leDuele() {
+        int m = momento();
+        return m != ENTRA && m != NOVA && m != LEVANTA && deathTime <= 0;
+    }
+
+    /** Qué tan lastimado se ve (0 a 3): el de su fase, pero nunca sana aunque se cure. */
+    public int herida() {
+        return Mth.clamp(fase(), 0, 3);
+    }
+
     // ------------------------------------------------------------------ daño
 
     /**
@@ -2048,6 +2237,10 @@ public class Guardian extends Jefe {
     @Override
     public float alRecibirDano(DamageSource src, float n) {
         n = super.alRecibirDano(src, n);
+        if (cuenta < 0 && src != null && src.getEntity() instanceof Player) {
+            n *= 0.7F;                  // un poder o una explosión: no apunta a los cristales
+        }
+        cuenta = -1;
         if (src != null && src.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) {
             return n;
         }
@@ -2239,6 +2432,7 @@ public class Guardian extends Jefe {
     //$$     b.define(CUENTA, 0);
     //$$     b.define(ETAPA, 0);
     //$$     b.define(EN_PIE, "");
+    //$$     b.define(REBOTA, 0);
     //$$ }
     //#else
     @Override
@@ -2253,6 +2447,7 @@ public class Guardian extends Jefe {
         entityData.define(CUENTA, 0);
         entityData.define(ETAPA, 0);
         entityData.define(EN_PIE, "");
+        entityData.define(REBOTA, 0);
     }
     //#endif
 
@@ -2317,6 +2512,7 @@ public class Guardian extends Jefe {
         }
         String c = switch (momento()) {
             case FLOTA, RAYO -> "flota";
+            case CURA -> etapa() == 0 ? "vuelo" : "flota";
             case FORCEJEO -> "forcejeo";
             case NOVA -> etapa() == 0 ? "vuelo" : "nova";
             case PICADO -> etapa() == 1 ? "flota" : etapa() == 2 ? "picada" : "vuelo";
@@ -2344,7 +2540,7 @@ public class Guardian extends Jefe {
         int m = momento();
         // se ladea en las curvas y levanta o baja el cuerpo al subir o bajar
         float gira = Mth.wrapDegrees(yBodyRot - yBodyRotO), sube = (float) (getY() - yo), va = (float) Math.hypot(getX() - xo, getZ() - zo);
-        boolean vuela = m == VUELA || m == ENTRA || m == BAJA || m == PICADO && etapa() != 1 || m == NOVA && etapa() == 0 || m == DESPEGA || m == ATERRIZA;
+        boolean vuela = m == VUELA || m == ENTRA || m == BAJA || m == PICADO && etapa() != 1 || (m == NOVA || m == CURA) && etapa() == 0 || m == DESPEGA || m == ATERRIZA;
         float ladeo = suaviza(h, "ladeo", vuela ? Mth.clamp(gira * 11F, -38, 38) : 0), cabeceo = suaviza(h, "cabeceo",
                 vuela && va + Math.abs(sube) > 0.05F ? Mth.clamp((float) Math.toDegrees(Math.atan2(sube, Math.max(0.15F, va))), -42, 38) : 0);
         pose.addRot(g.bone("cuerpo"), -cabeceo * r, 0, ladeo * r);
@@ -2377,6 +2573,12 @@ public class Guardian extends Jefe {
         for (int i = 1; i <= 5; i++) {
             pose.addRot(g.bone("cuello" + i), 0, adelanta * 0.2F * r, 0);
         }
+        if (herida() >= 3) {
+            // el ala rota no se abre completa: cuelga y llega tarde
+            float w = tickCount + pt;
+            pose.addRot(g.bone("ala2_l"), 0, 0, 16 * r);
+            pose.addRot(g.bone("ala3_l"), 0, 10 * r, (26 + 7 * Mth.sin(w * 0.41F)) * r);
+        }
         // con la cadena larga colgando, el pedazo corto del modelo no se ve
         pose.hide(g.bone("cadena"), fase() >= 3 || cadena() != null);
     }
@@ -2403,6 +2605,11 @@ public class Guardian extends Jefe {
         v[0] = giro;
         v[1] = cabeceo;
         return v;
+    }
+
+    /** (Cliente) Dónde se dibujó ese cristal en el último cuadro (null si todavía no). */
+    public Vec3 cristalCliente(int i, float pt) {
+        return axHost().data.get("d" + i) instanceof Vec3 b ? new Vec3(Mth.lerp(pt, xo, getX()), Mth.lerp(pt, yo, getY()), Mth.lerp(pt, zo, getZ())).add(b) : null;
     }
 
     /** (Cliente) Dónde está su boca ahora mismo, con la animación que tenga (null si todavía no se dibuja). */

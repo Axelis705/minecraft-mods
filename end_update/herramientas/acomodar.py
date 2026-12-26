@@ -108,15 +108,15 @@ def guardar(nombre, display):
         json.dump(d, open(f, "w"), indent=1)
 
 
-def colmillo():
-    p = puntos("colmillo")
+def colmillo(n="colmillo", puno_=9.5, mide=0.62, cerca=0.35):
+    p = puntos(n)
     grados = np.radians
-    puno = (0, 9.5, 0)
-    tercera = pose(rx(grados(24)), 0.62, puno, (0, 2.2, 0.6))
+    puno = (0, puno_, 0)
+    tercera = pose(rx(grados(24)), mide, puno, (0, 2.2, 0.6))
     # en primera persona: x a la derecha, y arriba, z hacia el jugador
-    primera = pose(hacia((-0.20, 0.95, -0.22), (-0.62, 0.0, -0.78)), 0.35, puno, (2.6, -0.5, -2.2))
+    primera = pose(hacia((-0.20, 0.95, -0.22), (-0.62, 0.0, -0.78)), cerca, puno, (2.6, -0.5, -2.2))
     casilla = rz(grados(-45)) @ ry(grados(-68))
-    guardar("colmillo", {
+    guardar(n, {
         "thirdperson_righthand": tercera, "thirdperson_lefthand": espejo(tercera),
         "firstperson_righthand": primera, "firstperson_lefthand": espejo(primera),
         "ground": {"rotation": [0, 0, 0], "translation": [0, 3, 0], "scale": [0.4, 0.4, 0.4]},
@@ -140,7 +140,9 @@ def sencillo(nombre, geo, m, lado, mano, suelo, frente=0.0, primera_=0.95, alto=
 
 if __name__ == "__main__":
     colmillo()
+    colmillo("daga", 4.6, 0.72, 0.44)
     g = np.radians
+    sencillo("fragmento", "fragmento", rx(g(10)) @ rz(g(-38)) @ ry(g(-68)), 15.0, 0.46, 0.5, np.pi / 2)
     sencillo("escama", "escama", rx(g(12)) @ rz(g(-16)) @ ry(g(180 + 22)), 14.6, 0.42, 0.5, np.pi)
     # las alas se ven por atrás, que es su lado bonito
     sencillo("alas", "alas_objeto", rx(g(8)) @ ry(g(-14)), 16.4, 0.42, 0.42, 0.0, 0.62, 1.6)

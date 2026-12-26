@@ -34,20 +34,24 @@ import java.util.List;
 public class GuardianRenderer extends JefeRenderer<Guardian> {
     private static final ResourceLocation CADENA = Ids.rl(EndUpdate.MODID, "textures/entity/cadena.png");
     private static final ResourceLocation[] PIEL = texturas(""), BRILLO = texturas("_brillo");
+    /** Por variante, y mientras más herido, otra textura: cortes, el ojo, las alas rotas. */
+    private static final int HERIDAS = 4;
     private static final ResourceLocation GEO_BRILLO = Ids.rl(EndUpdate.MODID, "geo/dragon_end_brillo.geo.json");
     private static final float PASO = 0.80F;
 
     private static ResourceLocation[] texturas(String fin) {
-        ResourceLocation[] r = new ResourceLocation[Variante.values().length];
+        ResourceLocation[] r = new ResourceLocation[Variante.values().length * HERIDAS];
         for (Variante v : Variante.values()) {
-            r[v.ordinal()] = Ids.rl(EndUpdate.MODID, "textures/entity/dragon_end" + v.sufijo() + fin + ".png");
+            for (int i = 0; i < HERIDAS; i++) {
+                r[v.ordinal() * HERIDAS + i] = Ids.rl(EndUpdate.MODID, "textures/entity/dragon_end" + v.sufijo() + fin + (i == 0 ? "" : "_" + i) + ".png");
+            }
         }
         return r;
     }
 
     @Override
     protected ResourceLocation texture(Guardian e) {
-        return PIEL[e.variante().ordinal()];
+        return PIEL[e.variante().ordinal() * HERIDAS + e.herida()];
     }
 
 
@@ -65,20 +69,16 @@ public class GuardianRenderer extends JefeRenderer<Guardian> {
         super.fill(e, pt, s);
         s.overlay = OverlayTexture.pack(OverlayTexture.u(e.deathTime > 0 ? 0F : 0.34F * Math.max(0, e.hurtTime - pt) / 10F), OverlayTexture.v(false));
         s.host.data.put("brillo", e.latido(pt));
-        s.host.data.put("variante", e.variante().ordinal());
+        s.host.data.put("piel", e.variante().ordinal() * HERIDAS + e.herida());
     }
 
     @Override
     protected void drawExtra(Snap s, Geo geo, GeoRenderer.Frame f, PoseStack ps, Draw d) {
         // lo que arde (corazón, ojos, grietas, cristales, letras del collar) va encima, a plena luz
-        ArdeRenderer.arde(s, geo, f, d, GEO_BRILLO, BRILLO[s.host.data.get("variante") instanceof Integer v ? v : 0]);
-        int k = geo.bone("boca");
-        if (base != null && k >= 0) {
-            PoseStack h = new PoseStack();
-            atBone(f, k, h);
-            Vector3f q = h.last().pose().getTranslation(new Vector3f());
-            new Matrix4f(base).invert().transformPosition(q);
-            s.host.data.put("boca", new Vec3(q));
+        ArdeRenderer.arde(s, geo, f, d, GEO_BRILLO, BRILLO[s.host.data.get("piel") instanceof Integer v ? v : 0]);
+        anota(s, geo, f, "boca");
+        for (int i = 0; i < Guardian.cristales(); i++) {
+            anota(s, geo, f, NOMBRES[i]);
         }
         int b = geo.bone("cadena");
         if (base != null && b >= 0) {
@@ -86,6 +86,20 @@ public class GuardianRenderer extends JefeRenderer<Guardian> {
             atBone(f, b, h);
             h.last().pose().getTranslation(collar);
             new Matrix4f(base).invert().transformPosition(collar);
+        }
+    }
+
+    private static final String[] NOMBRES = {"d0", "d1", "d2", "d3", "d4", "d5", "d6", "d7"};
+
+    /** Guarda dónde quedó ese hueso en este cuadro, contado desde los pies del dragón. */
+    private void anota(Snap s, Geo geo, GeoRenderer.Frame f, String hueso) {
+        int k = geo.bone(hueso);
+        if (base != null && k >= 0) {
+            PoseStack h = new PoseStack();
+            atBone(f, k, h);
+            Vector3f q = h.last().pose().getTranslation(new Vector3f());
+            new Matrix4f(base).invert().transformPosition(q);
+            s.host.data.put(hueso, new Vec3(q));
         }
     }
 

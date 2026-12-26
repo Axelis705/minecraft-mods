@@ -15,13 +15,13 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Lo que la pelea le dice al jugador en la pantalla: arriba a la derecha, la cuenta de la Supernova y si ya está a cubierto; y junto a la
+ * Lo que la pelea le dice al jugador en la pantalla: el letrero grande ({@link Anuncio}), hacia dónde cubrirse de la Supernova y, junto a la
  * mira, cuánto lleva enredada la cadena y cuándo hay que agacharse.
  */
 public final class AvisosPelea {
     private static final int VERDE = 0xFF7CF0A8, ROJO = 0xFFFF5A6E;
     private static boolean cubierto;
-    private static float avance, sale, jala;
+    private static float avance, jala;
     /** Desde cuándo llevo la cadena (en ticks del jugador); -1 si no la llevo. */
     private static int desde = -1;
 
@@ -37,6 +37,7 @@ public final class AvisosPelea {
     private static void tick() {
         Minecraft mc = Minecraft.getInstance();
         Guardian g = BarraDragon.actual(mc);
+        Anuncio.tick(mc, g);
         if (g != null && mc.player != null) {
             camino(mc, g);
         }
@@ -95,10 +96,10 @@ public final class AvisosPelea {
         float t = Ui.tiempo();
         colmillo(g, w, h, mc, t);
         if (d == null) {
-            sale = 0;
             return;
         }
-        nova(g, w, h, d, t);
+        Anuncio.render(g, w, h, mc, d, cubierto, t);
+        refugio(g, w, h, mc, d, t);
         cadena(g, w, h, mc, d, t);
     }
 
@@ -122,32 +123,10 @@ public final class AvisosPelea {
         }
     }
 
-    private static void nova(G g, int w, int h, Guardian d, float t) {
-        int cuenta = d.cuenta();
-        sale += ((cuenta > 0 ? 1 : 0) - sale) * 0.18F;
-        if (sale < 0.02F) {
-            return;
-        }
-        float k = Mth.clamp(cuenta / (float) Guardian.T_NOVA[Math.min(3, d.fase())], 0, 1), late = 0.5F + 0.5F * Mth.sin(t * (6 + 16 * (1 - k)));
-        Component c = Axelis.negra(Component.translatable(cubierto ? "end_update.aviso.cubierto" : "end_update.aviso.cubrete").getString());
-        String s = String.format(java.util.Locale.ROOT, "%.1f", cuenta / 20F), abajo = Component.translatable(cubierto ? "end_update.aviso.quieto" : "end_update.aviso.detras").getString();
-        int color = cubierto ? VERDE : ROJO, ancho = Math.max(132, 20 + Math.max(Ui.font().width(abajo), Ui.font().width(c) + 14 + Ui.font().width(Axelis.negra(s)))), alto = 46,
-                x = w - Math.round((ancho + 8) * Ui.ease(sale)),
-                // en pantallas angostas baja, para no tapar la barra
-                y = w / 2 + BarraDragon.mitad(w) > w - ancho - 12 ? 70 : 8;
-        g.fill(x, y, x + ancho, y + alto, Ui.alpha(Axelis.TINTA, 0.82F));
-        g.fill(x, y, x + 3, y + alto, Ui.alpha(color, 0.7F + 0.3F * late));
-        Axelis.marco(g, x, y, ancho, alto, Ui.alpha(color, 0.35F + 0.4F * late));
-        Axelis.contorno(g, c, x + 11, y + 8, Ui.mix(color, 0xFFFFFFFF, 0.25F + 0.4F * late), 1);
-        Axelis.texto(g, abajo, x + 11, y + 21, Axelis.GRIS);
-        // la cuenta: un carril que se acaba y los segundos
-        Axelis.negraDer(g, s, x + ancho - 8, y + 8, Axelis.BLANCO);
-        g.fill(x + 11, y + 35, x + ancho - 8, y + 38, Ui.alpha(0xFFFFFFFF, 0.14F));
-        g.fill(x + 11, y + 35, x + 11 + Math.round((ancho - 19) * k), y + 38, color);
-        Minecraft mc = Minecraft.getInstance();
-        double[] torre = cubierto || cuenta <= 0 ? null : torreCerca(mc, d);
+    /** Sin cubrirse: una flecha hacia la parte de atrás de la torre más cercana, que ahí ya no te ve la estrella. */
+    private static void refugio(G g, int w, int h, Minecraft mc, Guardian d, float t) {
+        double[] torre = cubierto || d.cuenta() <= 0 ? null : torreCerca(mc, d);
         if (torre != null) {
-            // hacia la parte de atrás de la torre más cercana: ahí ya no te ve la estrella
             double r = Math.hypot(torre[0], torre[1]), f = (r + torre[2] + 3) / r;
             flecha(g, w / 2, h / 2, mc, torre[0] * f, torre[1] * f, VERDE, 17 + 2.5F * Mth.sin(t * 9));
         }

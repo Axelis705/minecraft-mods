@@ -26,12 +26,12 @@ public class Parte extends PartEntity<Guardian> {
     //#if MC >= 1.21.2
     //$$ @Override
     //$$ public boolean hurtServer(net.minecraft.server.level.ServerLevel l, DamageSource s, float n) {
-    //$$     return !isInvulnerableToBase(s) && getParent().hurtServer(l, s, n * cuenta);
+    //$$     return !isInvulnerableToBase(s) && getParent().hurtServer(l, s, n * getParent().enSuArmadura(s, cuenta));
     //$$ }
     //#else
     @Override
     public boolean hurt(DamageSource s, float n) {
-        return !isInvulnerableTo(s) && getParent().hurt(s, n * cuenta);
+        return !isInvulnerableTo(s) && getParent().hurt(s, n * getParent().enSuArmadura(s, cuenta));
     }
     //#endif
 

@@ -22,15 +22,17 @@ import java.util.Set;
 import java.util.UUID;
 
 /**
- * El Colmillo del Guardián: un espadón con los poderes del dragón. Un clic derecho rápido lo clava y brota una hilera de cristales hacia
- * adelante; mantenerlo apretado junta una estrella en la hoja y al soltarlo estalla alrededor. Con el corazón de una variante (mesa de
- * herrería) los cristales se vuelven fuego, hielo o rayos.
+ * El Colmillo del Guardián: una daga fundida con un pedazo del colmillo del dragón, que creció hasta volverse un espadón. Un clic derecho
+ * rápido lo clava y brota una hilera de cristales hacia adelante; mantenerlo apretado junta una estrella en la hoja y al soltarlo lanza el
+ * rayo del dragón hacia donde se mire. Con el corazón de una variante (mesa de herrería) tiene otros dos poderes, propios de ella.
  */
 public class ColmilloItem extends CoreItem {
     /** Ticks para que la estrella esté lista, y cuánto descansa después de cada poder. */
     public static final int CARGA = 24, DESCANSA_CORTO = 50, DESCANSA_LARGO = 240;
     public static final double DANO = 11, RAPIDEZ = 1.3;
-    private static final float DANO_ESPINAS = 9, DANO_ESTRELLA = 22, RADIO = 10;
+    private static final float DANO_ESPINAS = 9, DANO_ESTRELLA = 22, RADIO = 10, DANO_RAYO = 7;
+    /** Cuánto dura encendido su rayo (ticks). */
+    public static final int RAYO_DURA = 44;
     public final Variante variante;
 
     public ColmilloItem(Properties p, Variante v) {
@@ -201,37 +203,127 @@ public class ColmilloItem extends CoreItem {
         }
     }
 
+    // Cada variante tiene sus dos poderes: ninguno se repite.
+    //   normal: hilera de cristales / el rayo del dragón       brasa: hilera de fuego que se queda / estallido en llamas
+    //   escarcha: abanico de hielo / prisión de hielo          tormenta: un rayo que salta de uno a otro / tormenta sobre los de cerca
+
     private void espinas(ServerLevel l, ServerPlayer p) {
-        Vec3 d = Combate.adelante(p.getYRot());
-        Set<UUID> ya = new HashSet<>();
-        Combate.sonido(l, p.position(), "end_update:dragon.pisoton", 1.2F, 1.5F);
-        double y = p.getY();
-        for (int i = 0; i < 9; i++) {
-            Vec3 q = Combate.alSuelo(l, new Vec3(p.getX() + d.x * (2 + i * 1.75), y + 2.2, p.getZ() + d.z * (2 + i * 1.75)));
-            if (Math.abs(q.y - y) > 3.2) {
-                break;                      // un acantilado o una pared: hasta ahí llega
+        switch (variante) {
+            case ESCARCHA -> {
+                Combate.sonido(l, p.position(), "end_update:cristal.brota", 1.6F, 0.8F);
+                Set<UUID> ya = new HashSet<>();
+                for (int b = -2; b <= 2; b++) {
+                    hilera(l, p, p.getYRot() + b * 17, 6, 1.7, ya, i -> 1.5F + i * 0.24F);
+                }
             }
-            y = q.y;
-            Efecto.deJugador(p, variante, variante == Variante.NORMAL ? Efecto.ESPINA : Efecto.COLUMNA, q, 2 + i * 2, variante == Variante.TORMENTA ? 14 : variante == Variante.BRASA ? 4.5F : 2.4F + i * 0.12F,
-                    1.9F, DANO_ESPINAS, ya);
+            case TORMENTA -> salta(l, p);
+            default -> {
+                Combate.sonido(l, p.position(), "end_update:dragon.pisoton", 1.2F, 1.5F);
+                hilera(l, p, p.getYRot(), 9, 1.75, new HashSet<>(), i -> variante == Variante.BRASA ? 4.5F : 2.4F + i * 0.12F);
+            }
         }
         Fx.shake(p, 0.35F, 8);
     }
 
+    private void hilera(ServerLevel l, ServerPlayer p, float giro, int n, double paso, Set<UUID> ya, java.util.function.IntFunction<Float> alto) {
+        Vec3 d = Combate.adelante(giro);
+        double y = p.getY();
+        for (int i = 0; i < n; i++) {
+            Vec3 q = Combate.alSuelo(l, new Vec3(p.getX() + d.x * (2 + i * paso), y + 2.2, p.getZ() + d.z * (2 + i * paso)));
+            if (Math.abs(q.y - y) > 3.2) {
+                break;                      // un acantilado o una pared: hasta ahí llega
+            }
+            y = q.y;
+            Efecto.deJugador(p, variante, variante == Variante.NORMAL ? Efecto.ESPINA : Efecto.COLUMNA, q, 2 + i * 2, alto.apply(i), 1.9F, DANO_ESPINAS, ya);
+            if (variante == Variante.BRASA && i % 2 == 0) {
+                Efecto.deJugador(p, variante, Efecto.FUEGO, q, 80, 1.5F, 1.5F, 3, null);
+            }
+        }
+    }
+
+    /** Criaturas a las que les puede pegar, de la más cercana a la más lejana. */
+    private static java.util.List<LivingEntity> cerca(ServerLevel l, ServerPlayer p, Vec3 c, double r) {
+        java.util.List<LivingEntity> v = new java.util.ArrayList<>(l.getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(c, c).inflate(r, r * 0.7, r),
+                x -> x != p && x.isAlive() && x.isPickable() && !(x instanceof net.minecraft.world.entity.decoration.ArmorStand) && !x.isAlliedTo(p) && !(x instanceof Player q && !p.canHarmPlayer(q))
+                        && !(x instanceof net.minecraft.world.entity.TamableAnimal t && t.isOwnedBy(p))));
+        v.sort(java.util.Comparator.comparingDouble(x -> x.distanceToSqr(c)));
+        return v;
+    }
+
+    /** Tormenta: le cae un rayo a lo que esté mirando y de ahí salta a otros tres. */
+    private void salta(ServerLevel l, ServerPlayer p) {
+        Vec3 o = p.getEyePosition(), d = p.getLookAngle();
+        Vec3 fin = l.clip(new net.minecraft.world.level.ClipContext(o, o.add(d.scale(32)), net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, p)).getLocation();
+        LivingEntity a = null;
+        double mejor = 1e9;
+        for (LivingEntity x : cerca(l, p, o.lerp(fin, 0.5), o.distanceTo(fin) / 2 + 3)) {
+            var h = x.getBoundingBox().inflate(0.8).clip(o, fin);
+            if (h.isPresent() && h.get().distanceToSqr(o) < mejor) {
+                mejor = h.get().distanceToSqr(o);
+                a = x;
+            }
+        }
+        Vec3 q = a != null ? a.position() : Combate.alSuelo(l, fin.add(0, 1, 0));
+        Set<UUID> ya = new HashSet<>();
+        Efecto.deJugador(p, variante, Efecto.COLUMNA, q, 3, 20, 2.2F, 14, ya);
+        int n = 0;
+        for (LivingEntity x : cerca(l, p, q, 9)) {
+            if (x != a && n < 3) {
+                Efecto.deJugador(p, variante, Efecto.COLUMNA, x.position(), 7 + 4 * n++, 14, 1.8F, DANO_ESPINAS, ya);
+            }
+        }
+    }
+
     private void estrella(ServerLevel l, ServerPlayer p) {
         Vec3 c = p.position();
-        Set<UUID> ya = new HashSet<>();
-        Efecto.deJugador(p, variante, Efecto.ESTALLIDO, c.add(0, 1.1, 0), 0, RADIO, RADIO, DANO_ESTRELLA, ya);
-        Combate.sonido(l, c, "end_update:nova.estalla", 1.6F, 1.35F);
-        Fx.shakeNear(p, 20, 0.9F, 22);
-        int n = variante == Variante.NORMAL ? 0 : 10;
-        for (int i = 0; i < n; i++) {
-            double a = i * Math.PI * 2 / n, r = i % 2 == 0 ? 4.2 : 7.6;
-            Vec3 q = Combate.alSuelo(l, c.add(Math.cos(a) * r, 2.2, Math.sin(a) * r));
-            if (variante == Variante.BRASA && i % 2 == 0) {
-                Efecto.deJugador(p, variante, Efecto.FUEGO, q, 90, 2F, 2F, 3, null);
+        switch (variante) {
+            case NORMAL -> {
+                Efecto.rayoDe(p, variante, RAYO_DURA, DANO_RAYO);
+                Combate.sonido(l, c, "end_update:rayo.dispara", 1.6F, 1.5F);
+                Fx.shake(p, 0.5F, 12);
             }
-            Efecto.deJugador(p, variante, Efecto.COLUMNA, q, 4 + (i % 3) * 3, variante == Variante.TORMENTA ? 22 : 4, 1.9F, DANO_ESPINAS, new HashSet<>());
+            case ESCARCHA -> {
+                // a cada quien le crece su jaula de hielo; sin nadie cerca, un anillo que protege
+                Combate.sonido(l, c, "end_update:cristal.brota", 2F, 0.6F);
+                java.util.List<LivingEntity> v = cerca(l, p, c, 14);
+                for (LivingEntity x : v.subList(0, Math.min(8, v.size()))) {
+                    corona(l, p, x.position(), Math.max(1.5, x.getBbWidth() * 0.5 + 0.9), 6, DANO_ESTRELLA);
+                }
+                if (v.isEmpty()) {
+                    corona(l, p, c, 4.5, 12, DANO_ESPINAS);
+                }
+                Fx.shakeNear(p, 20, 0.7F, 16);
+            }
+            case TORMENTA -> {
+                Combate.sonido(l, c, "end_update:rayo.golpe", 2F, 0.8F);
+                java.util.List<LivingEntity> v = cerca(l, p, c, 16);
+                for (int i = 0; i < 12; i++) {
+                    double a = i * 2.4, r = 4 + (i % 4) * 2.6;
+                    Vec3 q = v.isEmpty() || i >= v.size() * 4 ? Combate.alSuelo(l, c.add(Math.cos(a) * r, 2.2, Math.sin(a) * r)) : v.get(i % v.size()).position();
+                    Efecto.deJugador(p, variante, Efecto.COLUMNA, q, 4 + i * 4, 24, 2.0F, DANO_ESPINAS, new HashSet<>());
+                }
+            }
+            default -> {
+                Efecto.deJugador(p, variante, Efecto.ESTALLIDO, c.add(0, 1.1, 0), 0, RADIO, RADIO, DANO_ESTRELLA, new HashSet<>());
+                Combate.sonido(l, c, "end_update:nova.estalla", 1.6F, 1.35F);
+                Fx.shakeNear(p, 20, 0.9F, 22);
+                for (int i = 0; i < 10; i++) {
+                    double a = i * Math.PI / 5, r = i % 2 == 0 ? 4.2 : 7.6;
+                    Vec3 q = Combate.alSuelo(l, c.add(Math.cos(a) * r, 2.2, Math.sin(a) * r));
+                    if (i % 2 == 0) {
+                        Efecto.deJugador(p, variante, Efecto.FUEGO, q, 90, 2F, 2F, 3, null);
+                    }
+                    Efecto.deJugador(p, variante, Efecto.COLUMNA, q, 4 + (i % 3) * 3, 4, 1.9F, DANO_ESPINAS, new HashSet<>());
+                }
+            }
+        }
+    }
+
+    private void corona(ServerLevel l, ServerPlayer p, Vec3 c, double r, int n, float dano) {
+        Set<UUID> ya = new HashSet<>();
+        for (int i = 0; i < n; i++) {
+            double a = i * Math.PI * 2 / n;
+            Efecto.deJugador(p, variante, Efecto.COLUMNA, Combate.alSuelo(l, c.add(Math.cos(a) * r, 2.2, Math.sin(a) * r)), 3 + i % 3 * 2, 3.4F, 1.9F, dano, ya);
         }
     }
 

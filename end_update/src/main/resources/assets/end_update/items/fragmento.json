@@ -1,0 +1,13 @@
+{
+ "model": {
+  "type": "minecraft:special",
+  "base": "end_update:item/fragmento_base",
+  "model": {
+   "type": "axelis_core:geo",
+   "geo": "end_update:geo/fragmento.geo.json",
+   "textura": "end_update:textures/objeto/fragmento.png",
+   "geo_brillo": "end_update:geo/fragmento_brillo.geo.json",
+   "textura_brillo": "end_update:textures/objeto/fragmento_brillo.png"
+  }
+ }
+}

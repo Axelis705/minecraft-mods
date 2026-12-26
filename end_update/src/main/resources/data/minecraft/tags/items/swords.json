@@ -1,6 +1,7 @@
 {
  "replace": false,
  "values": [
-  "#end_update:colmillos"
+  "#end_update:colmillos",
+  "end_update:daga"
  ]
 }

@@ -29,9 +29,15 @@ def lado(s):
     return "l" if s > 0 else "r"
 
 
-def ojo(p):
-    """Almendra encendida con pupila de rendija."""
+def ojo(p, cerrado=False):
+    """Almendra encendida con pupila de rendija. Cerrado: se lo cortaron; apenas asoma una raya de luz."""
     q = Pintura(p, "obsi", 0.05)
+    if cerrado:
+        if p.cara in ("east", "west"):
+            a, b = p.lz / p.sz * 2, p.ly / p.sy * 2
+            q.pon(np.abs(b) < 1.2, "piel", 0.34 + 0.10 * b, 0, 0.4)
+            q.pon((np.abs(b + 0.28 * a + 0.2) < 0.16) & (np.abs(a) < 0.62), "cristal", 0.52, 0.55, 1)
+        return q
     if p.cara == "north":
         q.pon(np.abs(p.ly / p.sy * 2) < 0.62, "cristal", 0.78, 1.0, 1)          # también se le ve de frente
     if p.cara in ("east", "west"):
@@ -46,6 +52,45 @@ class Dragon:
     def __init__(self, variante=None):
         self.variante = variante
         self.e = Escultor("geometry.dragon_end", {**RAMPAS, **VARIANTES.get(variante, {})})
+        self.e.nivel, self.e.niveles, self.e.retoque = 0, 4, self.heridas
+
+    # ------------------------------------------------------------------------------------------ lo que le van haciendo
+    # (desde qué nivel, hueso, de dónde a dónde, qué tan ancho): cortes en la piel por donde se le ve lo que trae adentro. El nivel es la fase
+    CORTES = [
+        (1, "cuerpo", (-12, 48, 7), (-11, 34, 17), 1.3), (1, "cuerpo", (-12, 47, 11.5), (-11, 35, 21), 1.0), (1, "pecho", (12, 51, -13), (18, 37, -3), 1.5), (1, "cuello2", (-6, 50, -38), (-8, 38, -31), 1.3),
+        (1, "pierna_l", (18, 40, 22), (18, 27, 32), 1.4), (1, "cola2", (7, 47, 51), (8, 37, 58), 1.2), (1, "ala_r", (-18, 54, -14), (-28, 53, -5), 1.3), (1, "brazo_r", (-20, 38, -14), (-20, 27, -6), 1.2),
+        (2, "cabeza", (-6.6, 54.5, -87.0), (-6.9, 38.0, -97.5), 1.25), (2, "cabeza", (-6.0, 51, -82), (-7.0, 40, -88.5), 0.75), (2, "pecho", (-10, 50, -22), (-8, 28, -27), 2.0), (2, "pecho", (-15, 49, -16), (-15, 33, -8), 1.8),
+        (2, "cadera", (14, 47, 24), (13, 33, 36), 2.0), (2, "cuello4", (5, 49, -60), (6, 37, -54), 1.5), (2, "cola4", (-6, 45, 75), (-6, 36, 83), 1.4), (2, "pierna_r", (-19, 41, 34), (-18, 27, 24), 1.6),
+        (2, "ala_l", (14, 54, -13), (26, 53, -5), 1.6), (2, "mandibula", (6.6, 41, -84), (6.2, 36, -96), 1.1),
+        (3, "cuerpo", (12, 49, 6), (11, 32, 21), 2.7), (3, "pecho", (14, 52, 2), (16, 35, -16), 2.4), (3, "cadera", (-14, 48, 24), (-13, 32, 37), 2.6), (3, "cuello3", (-6, 50, -49), (-6, 36, -43), 2.0),
+        (3, "cabeza", (6.8, 50, -76), (6.6, 38, -86), 1.4), (3, "cuello1", (9, 52, -30), (9, 36, -23), 2.0), (3, "ala2_r", (-50, 53, -13), (-66, 52, -5), 1.8), (3, "brazo_l", (20, 40, -4), (20, 26, -14), 2.0),
+        (3, "cola1", (8, 49, 38), (9, 34, 47), 2.2), (3, "cola5", (4.6, 44, 87), (4.8, 36, 94), 1.4)]
+
+    def heridas(self, p, q, nivel):
+        h, m = p.it["h"], p.m
+        x, y, z = m[..., 0], m[..., 1], m[..., 2]
+        if nivel >= 3 and h in ("ala3_l", "tela3_l"):
+            # el ala izquierda ya no llega completa: se la arrancaron a la mitad
+            r = np.hypot(x - 82, z + 9) + (nube(x, y, z, 3.0, 811) - 0.5) * 9 + 3.5 * np.sin(np.arctan2(z + 9, x - 82) * 9)
+            q.hueco |= r > 33
+            q.pon(r > 30.6, "carne", 0.42, 0.0, 0.5)
+            q.pon((r > 32.0) & (nube(x, y, z, 2.2, 812) > 0.45), "cristal", 0.7, 0.85, 1)
+        if p.it["lam"]:
+            return
+        for desde, hueso, a, b, ancho in self.CORTES:
+            if nivel < desde or h != hueso and not (hueso == "cabeza" and h == "ojos"):
+                continue
+            a, b = np.array(a, float), np.array(b, float)
+            d = b - a
+            t = np.clip(((m - a) @ d) / (d @ d), 0, 1)
+            lejos = np.sqrt((((a + t[..., None] * d) - m) ** 2).sum(-1))
+            # la herida es un corte: cuenta la distancia sobre la piel, no lo hondo que esté la pieza
+            w = ancho * (1.0 + 0.16 * (nivel - desde)) * np.sin(math.pi * np.clip(t, 0.03, 0.97)) ** 0.55
+            lejos = np.maximum(0, lejos - 1.6) + 0.45 * np.minimum(lejos, 1.6) + (nube(x, y, z, 1.7, 820) - 0.5) * (0.5 if hueso == "cabeza" else 0.9)
+            q.pon(lejos < w + 1.0, None, np.maximum(0.04, q.tono - 0.15))
+            q.pon(lejos < w + 0.35, None, np.minimum(0.9, q.tono + 0.26))        # la orilla levantada
+            q.pon(lejos < w, "carne", 0.16 + 0.34 * nube(x, y, z, 1.1, 821), 0.10, 0.5)
+            q.pon(lejos < w * 0.16 - 0.12, "cristal", 0.44 + 0.30 * nube(x, y, z, 1.5, 822), 0.60, 1)
 
     # ------------------------------------------------------------------------------------------ esqueleto
     def esqueleto(self):
@@ -131,7 +176,7 @@ class Dragon:
             # cuenca hundida
             e.cen(h, c(s * 5.0, 3.5, -15.0), [2.0, 3.4, 6.4], liso("obsi", 0.10), [8, s * 6, 0])
         # el ojo bueno, y del otro lado el cristal que le creció donde estaba el suyo
-        e.cen("ojos", c(-5.8, 3.3, -15.0), [1.2, 3.2, 6.2], ojo, [14, -8, 0], caras=("east", "west", "up", "down"))
+        e.cen("ojos", c(-5.8, 3.3, -15.0), [1.2, 3.2, 6.2], lambda p: ojo(p, self.e.nivel >= 2), [14, -8, 0], caras=("east", "west", "up", "down"))
         for x, y, z, l, g, sube, abre in ((5.4, 3.6, -15.6, 5.4, 2.2, 10, 62), (5.5, 4.4, -13.6, 4.2, 1.7, 34, 40), (5.6, 2.7, -16.6, 3.2, 1.4, -14, 104), (5.6, 2.8, -13.4, 2.8, 1.3, -20, 50)):
             e.curva("ojos", c(x, y, z), [(l * 0.62, g, sube, abre), (l * 0.38, g * 0.55, sube, abre)], lambda a, b: cristal(2, 1, 0.9, 0.30 + 0.3 * a, 0.62 + 0.36 * b), gira=45, mas=0.2)
         # cuernos. El derecho entero; el izquierdo roto a la mitad, con un remate de bronce y luz en la herida
@@ -307,7 +352,7 @@ class Dragon:
         c = "cristales"
         for x, y, z, l, g, at, la in ((7.6, 53.0, -4.4, 21, 5.6, 26, 18), (11.6, 51.4, 0.8, 15, 4.6, 40, 34), (5.0, 53.4, 2.4, 16, 4.4, 48, 8), (11.4, 51.6, -9.6, 12, 4.0, 10, 40), (8.0, 52.6, 6.4, 11, 3.6, 62, 22), (14.2, 49.0, -4.4, 9, 3.2, 24, 62),
                                          (-6.2, 53.6, 3.4, 10, 3.4, 46, -16), (-9.0, 52.6, 5.4, 7, 2.8, 56, -34)):
-            self.punta(c, x, y, z, l, g, at, la)
+            self.punta(c, x, y, z, l, g, at, la, x > 0)
         # la cintura: se le marcan las costillas
         h = "cuerpo"
         e.cen(h, [0, 39.6, 14.6], [19, 18.6, 21.6], piel(0.44, grande, sem=120))
@@ -341,14 +386,32 @@ class Dragon:
         for z, l, g in puas:
             e.curva(h, [0, y - 0.8, z], [(l * 0.36, g, 60, 0, g * 1.6), (l * 0.34, g * 0.72, 46, 0, g * 1.1), (l * 0.32, g * 0.44, 28, 0)], cuerno(sem=int(z) + 160, oscuro=0.75))
 
-    def punta(self, h, x, y, z, l, g, atras, lado_):
+    # Los cristales por donde le duele: (hueso, de quién cuelga, dónde queda el centro). Guardian.java sabe dónde quedan en cada postura
+    DEBILES = [("d0", "pecho", (0, 31.6, -28.5)), ("d1", "pecho", (9.5, 60, 1)), ("d2", "cadera", (-18.0, 44, 31)), ("d3", "cadera", (18.0, 44, 31)), ("d4", "brazo2_r", (-20.5, 13.5, -8.5)), ("d5", "brazo2_l", (20.5, 13.5, -8.5)),
+               ("d6", "cola4", (0, 51, 79)), ("d7", "cabeza", (9.0, 47.4, -94))]
+
+    def debiles(self):
+        e = self.e
+        for n, padre, c in self.DEBILES:
+            e.bone(n, c, padre)
+        vivo = lambda a, b: cristal(2, 1, 1.0, 0.34 + 0.30 * a, 0.62 + 0.38 * b)  # noqa: E731
+        for s in (-1, 1):
+            l = lado(s)
+            # en la cadera y en el antebrazo: racimos que se abren hacia afuera
+            for h, o, k in (("d2" if s < 0 else "d3", (12.6, 43.0, 31.0), 1.0), ("d4" if s < 0 else "d5", (17.4, 13.0, -8.4), 0.80)):
+                for dy, dz, largo_, g, sube, abre in ((0, 0, 11.0, 4.6, 16, 84), (3.0, 2.6, 8.6, 3.6, 46, 58), (-2.8, 1.8, 7.8, 3.4, -28, 66), (1.8, -3.0, 7.8, 3.3, 26, 122), (-1.6, -2.4, 6.4, 2.9, -20, 128), (4.4, -0.6, 6.2, 2.6, 66, 96)):
+                    e.curva(h, [s * o[0], o[1] + dy * k, o[2] + dz * k], [(largo_ * k * 0.62, g * k, sube, abre), (largo_ * k * 0.42, g * k * 0.60, sube, abre)], vivo, s=s, gira=45, mas=0.2)
+        for dx, dz, largo_, g, at, la in ((0, 0, 12, 4.4, 24, 0), (2.4, -2.4, 9, 3.4, 10, 34), (-2.4, 1.6, 9.4, 3.4, 34, -32), (0.6, 4.2, 8.4, 3.0, 56, 8), (-1.4, -3.6, 6.6, 2.8, -12, -14)):
+            self.punta("d6", dx, 45.5, 78 + dz, largo_, g, at, la, True)
+
+    def punta(self, h, x, y, z, l, g, atras, lado_, vivo=False):
         """Un cristal grande: prisma girado que se afina en tres pasos."""
         e = self.e
         a = np.array([x, y - 1.5, z], float)
         r, b = math.radians(90 - atras), math.radians(lado_)
         d = np.array([math.sin(b) * math.sin(r), math.cos(b) * math.sin(r), math.cos(r)])
         for q, (t0, t1, w) in enumerate(((0, 0.60, 1.0), (0.56, 0.84, 0.70), (0.80, 1.0, 0.36))):
-            e.tramo(h, a + d * l * t0, a + d * l * t1, g * w, g * w, cristal(2, 1, 0.7, 0.12 + 0.62 * t0, 0.16 + 0.80 * t1, sem=int(x * 7)), gira=45 if q != 1 else 22, mas=0)
+            e.tramo(h, a + d * l * t0, a + d * l * t1, g * w, g * w, cristal(2, 1, 1.0 if vivo else 0.7, (0.34 if vivo else 0.12) + 0.62 * t0 * (0.7 if vivo else 1), min(1.0, (0.40 if vivo else 0.16) + 0.80 * t1), sem=int(x * 7)), gira=45 if q != 1 else 22, mas=0)
 
     # ------------------------------------------------------------------------------------------ cola
     def cola(self):
@@ -445,9 +508,17 @@ class Dragon:
         else:
             ras = [(1, 31, 41, 12, 11, 2.8), (2, 60, 46, -12, 16, 3.6), (3, 62, 22, 204, 15, 3.4), (3, 28, 50, 268, 13, 3.0)]
             hoy = [(2, 70, 24, 2.0, 1.4), (3, 40, 24, 2.4, 1.5)]
+        # los que le van abriendo en la pelea (el primer número: desde qué nivel)
+        ras0, hoy0 = ras, hoy
+        if s > 0:
+            mas_r, mas_h = [(1, 2, 62, 50, -4, 18, 3.2), (2, 1, 18, 38, 14, 22, 4.4), (3, 2, 74, 50, 6, 34, 6.0), (3, 1, 34, 44, -8, 30, 5.0)], [(1, 1, 28, 12, 2.0, 1.3), (2, 2, 72, 16, 3.2, 1.3), (3, 2, 50, 26, 4.2, 1.2)]
+        else:
+            mas_r, mas_h = [(1, 3, 44, 42, 224, 16, 3.6), (2, 2, 50, 48, 10, 26, 4.6), (2, 1, 20, 38, -10, 18, 3.8), (3, 3, 16, 54, 280, 26, 4.8), (3, 2, 73, 50, -8, 24, 4.2)], [(1, 2, 58, 20, 2.4, 1.3), (2, 3, 28, 30, 3.0, 1.4), (3, 1, 26, 18, 3.6, 1.4), (3, 3, 48, 14, 2.4, 1.2)]
 
         def tela(cual, dentro, nace):
             def f(p):
+                nv = self.e.nivel
+                ras, hoy = ras0 + [r[1:] for r in mas_r if nv >= r[0]], hoy0 + [r[1:] for r in mas_h if nv >= r[0]]
                 x, z = np.abs(p.x), p.z - Z
                 d, fuera = dentro(x, z)                      # d: 1 junto al hueso .. 0 en la orilla
                 X, W = (x - X2, z) if cual == 3 else (x, z)
@@ -612,7 +683,7 @@ class Dragon:
         e.tramo(h, [x, piso + 2.0, z + 6.2 * k], [x, piso + 0.6, z + 9.6 * k], 1.4 * k, 1.5, garra(5)(0.2, 1.0), mas=0.2)
 
 
-PARTES = ("cabeza", "cuello", "tronco", "cola", "alas", "patas")
+PARTES = ("cabeza", "cuello", "tronco", "debiles", "cola", "alas", "patas")
 
 
 def hacer(sal, partes=PARTES, variante=None):
