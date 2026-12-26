@@ -562,7 +562,7 @@ public final class Escenario {
             }
             t.waitFor("estalla " + i, 20000, () -> g().momento() != Guardian.NOVA);
             t.add("estalla foto", 4000, () -> t.shot("n_estalla_" + n));
-            t.add("quién quedó", 3600, () -> {
+            t.add("quién quedó", 300, () -> {
                 ServerPlayer p = yo();
                 boolean totem = !p.getItemInHand(InteractionHand.OFF_HAND).isEmpty();
                 t.log("nova " + n + ": vida " + p.getHealth() + ", tótem " + totem + ", vivo " + p.isAlive());
