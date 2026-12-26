@@ -40,6 +40,7 @@ public final class Escenario {
 
     static void registrar() {
         ClientTest.scenario(EndUpdate.MODID, Escenario::pelea);
+        ClientTest.scenario("end_update_tomas", Tomas::todas);
         ClientTest.scenario("end_update_dos", Escenario::fases);
         ClientTest.scenario("end_update_ultra", Escenario::ultra);
         ClientTest.scenario("end_update_peligros", t -> peligros(t, false));
@@ -174,7 +175,7 @@ public final class Escenario {
         MC.options.keyJump.setDown(salta);
     }
 
-    private static void alEnd(ClientTest.Script t) {
+    static void alEnd(ClientTest.Script t) {
         //#if MC >= 1.21 && MC < 26.1
         //$$ t.add("recargar", 6000, () -> t.cmd("reload"));
         //#endif

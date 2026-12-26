@@ -413,6 +413,44 @@ public class Guardian extends Jefe {
         va = 0;
     }
 
+    // ---- (solo para grabar el video; esta rama no se une)
+    public static java.util.function.Supplier<Vec3> videoSitio;
+    public static Vec3[] videoCuras;
+
+    public void videoAterriza(Vec3 antes, Vec3 fin) {
+        empezar(ATERRIZA);
+        ruta.clear();
+        ruta.add(antes);
+        ruta.add(fin);
+    }
+
+    /** Aletea en ese lugar, sin atacar. */
+    private Vec3 videoQuieto;
+
+    public void videoSitioQuieto(Vec3 q) {
+        videoQuieto = q;
+        empezar(FLOTA);
+        entityData.set(MOMENTO, FLOTA);
+    }
+
+    public void videoCae(Vec3 fin) {
+        apagarRayo();
+        agotado = true;
+        trasNova = false;
+        desde = position();
+        hasta = fin;
+        pasar(CAE);
+    }
+
+    public void videoMira(Vec3 q) {
+        float y = Combate.giro(position(), q);
+        setYRot(y);
+        yRotO = y;
+        yBodyRot = y;
+        yBodyRotO = y;
+        vel = Vec3.ZERO;
+    }
+
     /** (Pruebas) Lo pone en un momento de la pelea. */
     public boolean forzar(String cual) {
         for (int i = 0; i < NOMBRES.length; i++) {
@@ -710,7 +748,13 @@ public class Guardian extends Jefe {
                     }
                 }
             }
-            case FLOTA -> flotar(l);
+            case FLOTA -> {
+                if (videoQuieto != null) {
+                    aire(videoQuieto, 0.3, 0.1);
+                } else {
+                    flotar(l);
+                }
+            }
             case FORCEJEO -> forcejear(l);
             case PICADO -> picada(l);
             case RAYO -> rayo(l);
@@ -1295,6 +1339,9 @@ public class Guardian extends Jefe {
             empezar(VUELA);
             return;
         }
+        if (videoSitio != null) {
+            picaA = videoSitio.get();
+        }
         aire(picaA.add(0, Math.sin(tickCount * 0.3) * 0.5, 0), etapa() == 0 ? 1.3 * f(PRISA_AIRE) : 0.4, 0.12);
         if (va % 19 == 4) {
             playSonido("end_update:dragon.aleteo", 5F, 0.8F);
@@ -1543,6 +1590,9 @@ public class Guardian extends Jefe {
     private void curarse(ServerLevel l) {
         double b = Math.atan2(getZ(), getX());
         Vec3 sitio = new Vec3(Math.cos(b) * 15, piso(12, 0).y + 21 + Math.sin(tickCount * 0.12), Math.sin(b) * 15);
+        if (videoSitio != null) {
+            sitio = videoSitio.get().add(0, Math.sin(tickCount * 0.12), 0);
+        }
         if (etapa() == 0) {
             aire(sitio, 1.3, 0.12);
             if (position().distanceTo(sitio) < 4 || va > 120) {
@@ -1565,7 +1615,7 @@ public class Guardian extends Jefe {
                         }
                     }
                     puestos.add(q);
-                    curas.add(Efecto.cura(this, new Vec3(q.x, piso(q.x, q.z).y + 13 + random.nextDouble() * 5, q.z), pecho.position().add(0, 2, 0)));
+                    curas.add(Efecto.cura(this, videoCuras != null && i < videoCuras.length ? videoCuras[i] : new Vec3(q.x, piso(q.x, q.z).y + 13 + random.nextDouble() * 5, q.z), pecho.position().add(0, 2, 0)));
                 }
                 mando = n;
                 playSonido("end_update:cristal.canta", 9F, 0.9F);

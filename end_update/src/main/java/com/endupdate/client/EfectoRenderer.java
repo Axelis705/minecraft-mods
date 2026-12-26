@@ -330,7 +330,7 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
                 }
             }
             b.color(s.v.fuerte, 0.55F * k * late).frente(c, 9 + 16 * k, s.edad * 0.02F, s.cam, 0, 0, 1, 1);
-            b.color(0xFFFFFF, 0.85F * k * k).frente(c, 2 + 8 * k * k, -s.edad * 0.03F, s.cam, 0, 0, 1, 1);
+            b.color(0xFFFFFF, 0.45F * k * k).frente(c, 2 + 8 * k * k, -s.edad * 0.03F, s.cam, 0, 0, 1, 1);
             rajas(s, p, 4 + 11 * k, 0.9F * k, 11);
             // motas que suben en espiral
             for (int i = 0; i < 26; i++) {
@@ -345,8 +345,8 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
         double abre = suave(0, 4, t) * (1 - 0.75 * suave(10, 60, t));
         p.color(s.v.fuerte, 0.7F * se).tira(new Vec3(0, -1, 0), new Vec3(0, 150, 0), 15 * abre, 9 * abre, s.cam, -s.edad * 0.08F, 9 - s.edad * 0.08F);
         p.color(s.v.claro, 0.9F * se).tira(new Vec3(0, -1, 0), new Vec3(0, 150, 0), 7 * abre, 4 * abre, s.cam, -s.edad * 0.13F, 12 - s.edad * 0.13F);
-        p.color(0xFFFFFF, se).tira(new Vec3(0, -1, 0), new Vec3(0, 150, 0), 2.6 * abre, 1.4 * abre, s.cam, 0, 6);
-        b.color(0xFFFFFF, 1.1F * (1 - suave(0, 16, t))).frente(c, 14 + 34 * q, 0, s.cam, 0, 0, 1, 1);
+        p.color(0xFFFFFF, 0.55F * se).tira(new Vec3(0, -1, 0), new Vec3(0, 150, 0), 2.6 * abre, 1.4 * abre, s.cam, 0, 6);
+        b.color(0xFFFFFF, 0.3F * (1 - suave(0, 16, t))).frente(c, 14 + 34 * q, 0, s.cam, 0, 0, 1, 1);
         b.color(s.v.fuerte, 0.8F * se).frente(c, 26 + 12 * q, s.edad * 0.01F, s.cam, 0, 0, 1, 1);
         // tres anillos que se van por el piso, uno tras otro
         Pincel o = new Pincel(d.luz(ONDA), ps.last(), true);
@@ -511,7 +511,7 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
         // el de un jugador es delgado: no le tapa la vista
         float t = s.edad - avisa, abre = suave(0, 5, t) * cierra * (s.b == 3 ? 0.26F : 1), late = 1 + 0.10F * (float) Math.sin(s.edad * 2.3F);
         Pincel p = new Pincel(d.luz(RAYO), ps.last(), true);
-        double[][] capas = {{3.1, 0.34}, {1.75, 0.62}, {0.72, 1.35}};
+        double[][] capas = {{3.1, 0.30}, {1.75, 0.50}, {0.72, 0.72}};
         int[] colores = {s.v.fuerte, s.v.peligro, 0xFFF4FF};
         for (int i = 0; i < 3; i++) {
             double w = capas[i][0] * abre * late;
@@ -535,10 +535,10 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
         }
         Pincel g = new Pincel(d.luz(BRILLO), ps.last(), true);
         if (s.b != 1) {
-            g.color(s.v.claro, 1).frente(Vec3.ZERO, 3.2 * abre * late, s.edad * 0.4F, s.cam, 0, 0, 1, 1);
+            g.color(s.v.claro, 0.5F).frente(Vec3.ZERO, 3.2 * abre * late, s.edad * 0.4F, s.cam, 0, 0, 1, 1);
         }
-        g.color(s.v.fuerte, 1).frente(h, 5.4 * abre * late, -s.edad * 0.3F, s.cam, 0, 0, 1, 1);
-        g.color(0xFFFFFF, 1).frente(h, 2.4 * abre, s.edad * 0.6F, s.cam, 0, 0, 1, 1);
+        g.color(s.v.fuerte, 0.7F).frente(h, 5.4 * abre * late, -s.edad * 0.3F, s.cam, 0, 0, 1, 1);
+        g.color(0xFFFFFF, 0.4F).frente(h, 2.4 * abre, s.edad * 0.6F, s.cam, 0, 0, 1, 1);
     }
 
     /** El chorro de fuego: lenguas que salen de la boca, crecen y se deshacen. */
