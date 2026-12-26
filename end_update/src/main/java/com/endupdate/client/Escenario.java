@@ -1444,7 +1444,12 @@ public final class Escenario {
         t.add("cae " + n, 300, () -> MC.getSingleplayerServer().execute(() -> {
             cuando[0] = System.currentTimeMillis();
             Plat.sinInvulnerable(yo());
+            yo().setHealth(1);
             Plat.hurt(yo(), Combate.fuente(fin(), g()), 1.0E6F);
+            if (!yo().isDeadOrDying()) {
+                Plat.sinInvulnerable(yo());
+                Plat.hurt(yo(), fin().damageSources().genericKill(), 1.0E9F);
+            }
             t.log(n + ": murió=" + yo().isDeadOrDying() + " en " + donde[0]);
         }));
     }
@@ -1477,13 +1482,7 @@ public final class Escenario {
         t.add("su cuerpo foto", 200, () -> t.shot("e_cuerpo"));
         t.add("ganan", 100, () -> {
             ojos();
-            sv(d -> {
-                d.probarFase(0.2F);
-                enPie(d);
-                Plat.sinInvulnerable(d);
-                d.setHealth(1);
-                Plat.hurt(d, fin().damageSources().genericKill(), 1.0E6F);
-            });
+            sv(d -> Plat.hurt(d, fin().damageSources().genericKill(), 1.0E9F));
         });
         t.waitFor("murió el dragón", 60000, () -> g() == null);
         t.waitFor("regresa a la vida", 60000, () -> !yo().isSpectator());
@@ -1512,7 +1511,10 @@ public final class Escenario {
         // apagado: como siempre
         t.add("desactivar", 500, () -> {
             t.cmd("end_update espectador desactivar");
-            t.cmd("execute in minecraft:the_end run tp @a 0 90 20");
+            MC.getSingleplayerServer().execute(() -> {
+                Vec3 q = piso(4.5, 18.5);
+                Ver.llevar(yo(), fin(), q.x, q.y + 0.1, q.z, 180, 0);
+            });
         });
         t.add("la tercera", 2500, () -> MC.getSingleplayerServer().execute(() -> {
             if (Pelea.campana(fin()) != null) {
