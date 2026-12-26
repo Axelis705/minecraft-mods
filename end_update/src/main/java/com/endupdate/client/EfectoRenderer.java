@@ -660,19 +660,41 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
      * La onda de la Supernova: una pared de luz que barre la isla con miles de estelas saliendo del centro. Quien está detrás de una torre
      * la ve pasar por los dos lados.
      */
+    /** Hasta dónde llega la onda hacia ese lado antes de toparse con una torre en pie (detrás de ella no pasa: se parte en dos). */
+    private static double tope(java.util.List<double[]> torres, Snap s, double g) {
+        double r = 1e9;
+        for (double[] t : torres) {
+            double x = t[0] - s.yo.x, z = t[1] - s.yo.z, lejos = Math.hypot(x, z), ancho = Math.asin(Math.min(0.9, (t[2] + 0.9) / Math.max(1, lejos)));
+            double dif = Math.abs(Mth.wrapDegrees((float) Math.toDegrees(g - Math.atan2(z, x))));
+            if (dif < Math.toDegrees(ancho)) {
+                r = Math.min(r, lejos - t[2] * 0.4);
+            }
+        }
+        return r;
+    }
+
     private static void barrido(Snap s, PoseStack ps, Draw d) {
         float k = Mth.clamp(s.edad / s.dura, 0, 1), queda = 1 - suave(0.55F, 1, k);
         double r = Efecto.frente(s.a, s.edad, s.dura);
         // la bola blanca del centro
         esfera(new Pincel(d.luz(BRILLO), ps.last(), true).color(0xFFFFFF, 1.2F * Math.max(0, 1 - k * 2.4F)), 5 + 16 * Math.min(1, k * 4), 0, 0.02F, s.edad);
-        esfera(new Pincel(d.luz(ONDA), ps.last(), true).color(s.v.fuerte, 0.45F * queda), r * 0.96, s.edad * 0.02F, 0.03F, s.edad);
+        esfera(new Pincel(d.luz(ONDA), ps.last(), true).color(s.v.fuerte, 0.22F * queda), r * 0.96, s.edad * 0.02F, 0.03F, s.edad);
         // la pared
         Pincel p = new Pincel(d.luz(ONDA), ps.last(), true);
-        int n = 80;
+        int n = 180;
+        var dragon = BarraDragon.actual(net.minecraft.client.Minecraft.getInstance());
+        java.util.List<double[]> torres = dragon == null ? java.util.List.of() : dragon.enPie();
+        boolean[] pasa = new boolean[n];
+        for (int i = 0; i < n; i++) {
+            pasa[i] = r < tope(torres, s, (i + 0.5) * Math.PI * 2 / n);
+        }
         for (int capa = 0; capa < 3; capa++) {
             double R = r * (1 - capa * 0.045), alto = (18 - capa * 4) * (1 - 0.35 * k);
             p.color(capa == 0 ? 0xFFFFFF : capa == 1 ? s.v.claro : s.v.fuerte, (1.0F - 0.2F * capa) * queda);
             for (int i = 0; i < n; i++) {
+                if (!pasa[i]) {
+                    continue;
+                }
                 double g0 = i * Math.PI * 2 / n, g1 = (i + 1) * Math.PI * 2 / n;
                 Vec3 a = new Vec3(Math.cos(g0) * R, -7, Math.sin(g0) * R), b = new Vec3(Math.cos(g1) * R, -7, Math.sin(g1) * R), h = new Vec3(0, alto, 0);
                 p.cuadro(a.add(h), b.add(h), b, a, (i % 4) / 4F, 0, (i % 4) / 4F + 0.25F, 1);
@@ -682,6 +704,10 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
         Pincel q = new Pincel(d.luz(RAYO), ps.last(), true);
         for (int i = 0; i < 130; i++) {
             double g = i * 2.39996 + azar(s.id, i) * 0.2, y = -5.6 + Math.pow(azar(s.id, i + 200), 1.8) * 17, largo = 18 + 30 * azar(s.id, i + 400), punta = r * (0.86 + 0.14 * azar(s.id, i + 600));
+            punta = Math.min(punta, tope(torres, s, g));
+            if (punta < r * 0.86 - largo) {
+                continue;
+            }
             Vec3 u = new Vec3(Math.cos(g), 0, Math.sin(g));
             double ancho = 0.35 + 1.5 * azar(s.id, i + 800);
             q.color(i % 4 == 0 ? 0xFFFFFF : i % 4 == 1 ? s.v.hielo : i % 4 == 2 ? s.v.claro : s.v.fuerte, 0.95F * queda);
