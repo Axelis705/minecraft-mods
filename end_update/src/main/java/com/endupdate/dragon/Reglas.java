@@ -57,7 +57,7 @@ public final class Reglas {
         //#if MC >= 26.1
         //$$ PlayerInteractEvent.RightClickBlock.BUS.addListener((java.util.function.Consumer<PlayerInteractEvent.RightClickBlock>) Reglas::alPoner);
         //$$ PlayerInteractEvent.RightClickItem.BUS.addListener((java.util.function.Predicate<PlayerInteractEvent.RightClickItem>) e -> cubeta(e.getEntity(), e.getItemStack().getItem()));
-        //$$ BlockEvent.EntityPlaceEvent.BUS.addListener((java.util.function.Predicate<BlockEvent.EntityPlaceEvent>) e -> e.getEntity() instanceof Player p && prohibido(p, e.getPos()));
+        //$$ BlockEvent.EntityPlaceEvent.BUS.addListener((java.util.function.Predicate<BlockEvent.EntityPlaceEvent>) e -> e.getEntity() instanceof Player p && p.isAlive() && prohibido(p, e.getPos()));
         //$$ // (en 26.x no mira si se canceló: decide con el resultado)
         //$$ BlockEvent.BreakEvent.BUS.addListener((java.util.function.Consumer<BlockEvent.BreakEvent>) e -> {
         //$$     if (prohibido(e.getPlayer(), e.getPos())) {
@@ -76,7 +76,7 @@ public final class Reglas {
             }
         });
         bus.addListener((BlockEvent.EntityPlaceEvent e) -> {
-            if (e.getEntity() instanceof Player p && prohibido(p, e.getPos())) {
+            if (e.getEntity() instanceof Player p && p.isAlive() && prohibido(p, e.getPos())) {
                 e.setCanceled(true);
             }
         });
@@ -107,6 +107,7 @@ public final class Reglas {
                 || !l.getEntitiesOfClass(Campana.class, isla, c -> c.toques() >= Campana.PIDE).isEmpty();
     }
 
+    /** (A quien acaba de morir no se le detiene nada: su lápida o su cuerpo, de otros mods, sí se puede poner.) */
     private static boolean prohibido(Player p, BlockPos q) {
         return p != null && !p.isCreative() && !p.isSpectator() && Math.hypot(q.getX(), q.getZ()) < RADIO && peleando(p.level());
     }

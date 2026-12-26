@@ -243,6 +243,9 @@ public final class Torres {
             for (int dz = -R; dz <= R; dz++) {
                 m.set(t.x() + dx, y, t.z() + dz);
                 BlockState b = bloque(t, dx, dz, y, r, sube, falta), hay = l.getBlockState(m);
+                if (hay.hasBlockEntity()) {
+                    continue;           // un cofre o la lápida de alguien: ahí hay cosas guardadas
+                }
                 if (b == null) {
                     // lo que dejó otra versión de la torre (la jaula, el cristal, su lecho de roca) se limpia; la isla no se toca
                     if (falta <= 0 && dx * dx + dz * dz <= (r + 4) * (r + 4) && !hay.isAir()) {

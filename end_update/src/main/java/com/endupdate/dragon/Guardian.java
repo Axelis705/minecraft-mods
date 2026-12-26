@@ -2189,7 +2189,8 @@ public class Guardian extends Jefe {
                     for (int z = -r; z <= r; z++) {
                         m.set(s.x() + x, d.y, s.z() + z);
                         var b = l.getBlockState(m);
-                        if (b.isAir() || x * x + z * z > (s.radio() + 1) * (s.radio() + 1) + 2 && b.is(net.minecraft.world.level.block.Blocks.END_STONE)) {
+                        // (un cofre o la lápida de alguien se quedan: ahí hay cosas guardadas)
+                        if (b.isAir() || b.hasBlockEntity() || x * x + z * z > (s.radio() + 1) * (s.radio() + 1) + 2 && b.is(net.minecraft.world.level.block.Blocks.END_STONE)) {
                             continue;
                         }
                         l.setBlock(m, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2 | 16);

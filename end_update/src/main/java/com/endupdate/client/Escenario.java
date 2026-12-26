@@ -1404,7 +1404,7 @@ public final class Escenario {
             aguanta(yo());
             FALSOS.clear();
             FALSOS.add(falso("Eva", 16, -14));
-            FALSOS.get(0).setGameMode(net.minecraft.world.level.GameType.CREATIVE);
+            FALSOS.get(0).setPos(150, 64, 150);
             fin().players().addAll(FALSOS);
             for (int x = -4; x <= 4; x++) {
                 for (int z = -4; z <= 4; z++) {
@@ -1445,9 +1445,12 @@ public final class Escenario {
                 m.merge(String.valueOf(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(e.getType())), 1, Integer::sum);
             }
         }
-        for (BlockPos b : BlockPos.betweenClosed(BlockPos.containing(q).offset(-6, -4, -6), BlockPos.containing(q).offset(6, 6, 6))) {
-            if (fin().getBlockEntity(b) != null) {
-                m.merge("bloque " + net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(fin().getBlockState(b).getBlock()), 1, Integer::sum);
+        for (int cx = -7; cx <= 7; cx++) {
+            for (int cz = -7; cz <= 7; cz++) {
+                // (algunas lápidas se ponen lejos de donde cayó)
+                for (var b : fin().getChunk(cx, cz).getBlockEntities().entrySet()) {
+                    m.merge("bloque " + net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(b.getValue().getBlockState().getBlock()) + " a " + Math.round(Math.sqrt(b.getKey().distToCenterSqr(q))), 1, Integer::sum);
+                }
             }
         }
         return m.toString();
@@ -1458,7 +1461,7 @@ public final class Escenario {
         t.add("llega otro " + n, 800, () -> MC.getSingleplayerServer().execute(() -> {
             FALSOS.clear();
             FALSOS.add(falso("Ana", 16, -14));
-            FALSOS.get(0).setGameMode(net.minecraft.world.level.GameType.CREATIVE);        // (para que nada la tumbe a media prueba)
+            FALSOS.get(0).setPos(150, 64, 150);         // (lejos: que nada la tumbe a media prueba)
             fin().players().addAll(FALSOS);
             Vec3 q = piso(-15.5, 12.5);
             normal(yo());
