@@ -1,0 +1,400 @@
+[04:51:57] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto end_update_6_estrella
+[04:51:59] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: cámara 6_derribado
+[04:51:59] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto end_update_6_derribado
+[04:52:00] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto end_update_6_torre
+[04:52:00] [Server thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST golpe de 0.85375977 estando derribado
+[04:52:00] [Server thread/ERROR] [minecraft/MinecraftServer]: Encountered an unexpected exception
+java.lang.AssertionError: derribado le duele la espada
+	at TRANSFORMER/axelis_core@2.1.0+26.3/com.axeliscore.test.ClientTest$Script.check(ClientTest.java:219) ~[axelis_core-2.1.0+26.3.jar!/:?]
+	at TRANSFORMER/end_update@0.4.0+26.3/com.endupdate.client.Escenario.lambda$pelea$37(Escenario.java:319) ~[main/:?]
+	at TRANSFORMER/end_update@0.4.0+26.3/com.endupdate.client.Escenario.lambda$sv$0(Escenario.java:79) ~[main/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.server.TickTask.run(TickTask.java:18) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:160) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:24) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.server.MinecraftServer.doRunTask(MinecraftServer.java:911) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.server.MinecraftServer.doRunTask(MinecraftServer.java:190) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:135) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.server.MinecraftServer.pollTaskInternal(MinecraftServer.java:894) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.server.MinecraftServer.pollTask(MinecraftServer.java:888) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.managedBlock(BlockableEventLoop.java:144) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.server.MinecraftServer.waitUntilNextTick(MinecraftServer.java:861) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:759) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:294) [forge-26.3-66.1.5.jar%230!/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1474) [?:?]
+Transformer Audit:
+  com.axeliscore.test.ClientTest$Script
+    REASON: classloading
+  com.endupdate.client.Escenario
+    REASON: classloading
+  net.minecraft.server.MinecraftServer
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+  net.minecraft.server.TickTask
+    REASON: classloading
+  net.minecraft.util.thread.BlockableEventLoop
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+  net.minecraft.util.thread.ReentrantBlockableEventLoop
+    REASON: classloading
+[04:52:00] [Server thread/FATAL] [ne.mi.co.ForgeMod/]: Preparing crash report with UUID 5b7d868b-83a9-4f56-a3b8-a1da4cb0db57
+[04:52:00] [Server thread/ERROR] [minecraft/MinecraftServer]: This crash report has been saved to: /home/runner/work/minecraft-mods/minecraft-mods/gen/end_update-26.3/run/./crash-reports/crash-2026-12-26_04.52.00-server.txt
+[04:52:00] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[04:52:00] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[04:52:00] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[04:52:00] [Render thread/ERROR] [minecraft/Minecraft]: Reported exception thrown!
+net.minecraft.ReportedException: Exception in server tick loop
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.throwDelayedException(BlockableEventLoop.java:182) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:125) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:116) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.runTick(Minecraft.java:1190) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.run(Minecraft.java:928) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.main.Main.main(Main.java:286) [forge-26.3-66.1.5.jar%230!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:96) [fmlloader-26.3-66.1.5.jar!/:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.lambda$makeService$0(CommonLaunchHandler.java:79) [fmlloader-26.3-66.1.5.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:84) [modlauncher-10.2.6.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:104) [modlauncher-10.2.6.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.run(Launcher.java:151) [modlauncher-10.2.6.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.main(Launcher.java:110) [modlauncher-10.2.6.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.BootstrapEntry.main(BootstrapEntry.java:17) [modlauncher-10.2.6.jar!/:?]
+	at net.minecraftforge.bootstrap@2.1.7/net.minecraftforge.bootstrap.Bootstrap.moduleMain(Bootstrap.java:188) [bootstrap-2.1.8.jar!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at net.minecraftforge.bootstrap.Bootstrap.bootstrapMain(Bootstrap.java:133) [bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.Bootstrap.start(Bootstrap.java:53) [bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.ForgeBootstrap.main(ForgeBootstrap.java:19) [bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.launcher.Main$Launcher.run(Main.java:282) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main$Launcher.access$000(Main.java:268) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main.main(Main.java:57) [slime-launcher-0.2.3.jar:0.2.3]
+Caused by: java.lang.AssertionError: derribado le duele la espada
+	at TRANSFORMER/axelis_core@2.1.0+26.3/com.axeliscore.test.ClientTest$Script.check(ClientTest.java:219) ~[axelis_core-2.1.0+26.3.jar!/:?]
+	at TRANSFORMER/end_update@0.4.0+26.3/com.endupdate.client.Escenario.lambda$pelea$37(Escenario.java:319) ~[main/:?]
+	at TRANSFORMER/end_update@0.4.0+26.3/com.endupdate.client.Escenario.lambda$sv$0(Escenario.java:79) ~[main/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.server.TickTask.run(TickTask.java:18) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:160) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:24) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.server.MinecraftServer.doRunTask(MinecraftServer.java:911) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.server.MinecraftServer.doRunTask(MinecraftServer.java:190) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:135) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.server.MinecraftServer.pollTaskInternal(MinecraftServer.java:894) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.server.MinecraftServer.pollTask(MinecraftServer.java:888) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.managedBlock(BlockableEventLoop.java:144) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.server.MinecraftServer.waitUntilNextTick(MinecraftServer.java:861) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:759) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:294) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1474) ~[?:?]
+Transformer Audit:
+  com.axeliscore.test.ClientTest$Script
+    REASON: classloading
+  com.endupdate.client.Escenario
+    REASON: classloading
+  net.minecraft.client.Minecraft
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+  net.minecraft.client.main.Main
+    REASON: classloading
+  net.minecraft.server.MinecraftServer
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+  net.minecraft.server.TickTask
+    REASON: classloading
+  net.minecraft.util.thread.BlockableEventLoop
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+  net.minecraft.util.thread.ReentrantBlockableEventLoop
+    REASON: classloading
+[04:52:01] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[04:52:01] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[04:52:01] [Render thread/ERROR] [minecraft/CrashReport]: Negative index in crash report handler (16/22)
+[04:52:01] [Render thread/FATAL] [ne.mi.co.ForgeMod/]: Preparing crash report with UUID ddb0e139-6ae4-4934-ab07-4d6080c032b1
+---- Minecraft Crash Report ----
+// There are four lights!
+
+Time: 2026-12-26 04:52:01
+Description: Exception in server tick loop
+
+java.lang.AssertionError: derribado le duele la espada
+	at TRANSFORMER/axelis_core@2.1.0+26.3/com.axeliscore.test.ClientTest$Script.check(ClientTest.java:219) ~[axelis_core-2.1.0+26.3.jar!/:?]
+	at TRANSFORMER/end_update@0.4.0+26.3/com.endupdate.client.Escenario.lambda$pelea$37(Escenario.java:319) ~[main/:?]
+	at TRANSFORMER/end_update@0.4.0+26.3/com.endupdate.client.Escenario.lambda$sv$0(Escenario.java:79) ~[main/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.server.TickTask.run(TickTask.java:18) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:160) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:24) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.server.MinecraftServer.doRunTask(MinecraftServer.java:911) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.server.MinecraftServer.doRunTask(MinecraftServer.java:190) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:135) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.server.MinecraftServer.pollTaskInternal(MinecraftServer.java:894) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.server.MinecraftServer.pollTask(MinecraftServer.java:888) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.managedBlock(BlockableEventLoop.java:144) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.server.MinecraftServer.waitUntilNextTick(MinecraftServer.java:861) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:759) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:294) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1474) ~[?:?]
+Transformer Audit:
+  com.axeliscore.test.ClientTest$Script
+    REASON: classloading
+  com.endupdate.client.Escenario
+    REASON: classloading
+  net.minecraft.server.MinecraftServer
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+  net.minecraft.server.TickTask
+    REASON: classloading
+  net.minecraft.util.thread.BlockableEventLoop
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+  net.minecraft.util.thread.ReentrantBlockableEventLoop
+    REASON: classloading
+
+
+A detailed walkthrough of the error, its code path and all known details is as follows:
+---------------------------------------------------------------------------------------
+
+-- Head --
+Thread: Render thread
+Suspected Mods: 
+	Axelis Core (axelis_core), Version: 2.1.0+26.3
+		at TRANSFORMER/axelis_core@2.1.0+26.3/com.axeliscore.test.ClientTest$Script.check(ClientTest.java:219)
+
+	End Update (prueba) (end_update), Version: 0.4.0+26.3
+		at TRANSFORMER/end_update@0.4.0+26.3/com.endupdate.client.Escenario.lambda$pelea$37(Escenario.java:319)
+Stacktrace:
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.fillReport(Minecraft.java:2468) ~[forge-26.3-66.1.5.jar%230!/:?]
+Transformer Audit:
+  net.minecraft.client.Minecraft
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+-- Uptime --
+Details:
+	JVM uptime: 199.287s
+	Wall uptime: 160.304s
+	High-res time: 160.065s
+	Client ticks: 3056 ticks / 152.800s
+Stacktrace:
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.fillReport(Minecraft.java:2468) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.emergencySaveAndCrash(Minecraft.java:970) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.run(Minecraft.java:948) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.main.Main.main(Main.java:286) [forge-26.3-66.1.5.jar%230!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:96) [fmlloader-26.3-66.1.5.jar!/:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.lambda$makeService$0(CommonLaunchHandler.java:79) [fmlloader-26.3-66.1.5.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:84) [modlauncher-10.2.6.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:104) [modlauncher-10.2.6.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.run(Launcher.java:151) [modlauncher-10.2.6.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.main(Launcher.java:110) [modlauncher-10.2.6.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.BootstrapEntry.main(BootstrapEntry.java:17) [modlauncher-10.2.6.jar!/:?]
+	at net.minecraftforge.bootstrap@2.1.7/net.minecraftforge.bootstrap.Bootstrap.moduleMain(Bootstrap.java:188) [bootstrap-2.1.8.jar!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at net.minecraftforge.bootstrap.Bootstrap.bootstrapMain(Bootstrap.java:133) [bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.Bootstrap.start(Bootstrap.java:53) [bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.ForgeBootstrap.main(ForgeBootstrap.java:19) [bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.launcher.Main$Launcher.run(Main.java:282) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main$Launcher.access$000(Main.java:268) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main.main(Main.java:57) [slime-launcher-0.2.3.jar:0.2.3]
+Transformer Audit:
+  net.minecraft.client.Minecraft
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+  net.minecraft.client.main.Main
+    REASON: classloading
+
+
+-- Window --
+Details:
+	Error section: Pre render
+
+-- Affected level --
+Details:
+	All players: 1 total; LocalPlayer{name=Dev, id=1, pos=(20.219964286764004, 72.28213713952964, 27.313576852991066), mode=SURVIVAL, permission=none}
+	Chunk stats: 361, 213
+	Level dimension: minecraft:the_end
+	Level time: 2944 game time, 2944 day time
+	Level spawn location: World: (0,-60,0), Section: (at 0,4,0 in 0,-4,0; chunk contains blocks 0,0,0 to 15,255,15), Region: (0,0; contains chunks 0,0 to 31,31, blocks 0,0,0 to 511,255,511)
+	Server brand: forge
+	Server type: Integrated singleplayer server
+	Tracked entity count: 8
+	Client weather: Raining: false, thundering: false
+
+-- Last reload --
+Details:
+	Reload number: 1
+	Reload reason: initial
+	Finished: Yes
+	Packs: vanilla, vanilla, mod:forge, mod:axelis_core, mod:end_update
+
+-- System Details --
+Details:
+	Minecraft Version: 26.3
+	Minecraft Version ID: 26.3
+	Operating System: Linux (amd64) version 7.0.0-1021-aws
+	Java Version: 25.0.5.1, Eclipse Adoptium
+	Java VM Version: OpenJDK 64-Bit Server VM (mixed mode, sharing), Eclipse Adoptium
+	Memory: 267921960 bytes (255 MiB) / 1180696576 bytes (1126 MiB) up to 4116709376 bytes (3926 MiB)
+	Memory (heap): init: 246MiB, used: 866MiB, committed: 1126MiB, max: 3926MiB
+	Memory (non-heap): init: 007MiB, used: 234MiB, committed: 259MiB, max: 000MiB
+	CPUs: 4
+	Processor Vendor: GenuineIntel
+	Processor Name: Intel(R) Xeon(R) 6975P-C
+	Identifier: Intel64 Family 6 Model 173 Stepping 1
+	Microarchitecture: unknown
+	Frequency (GHz): -0.00
+	Number of physical packages: 1
+	Number of physical CPUs: 2
+	Number of logical CPUs: 4
+	Graphics card #0 name: 82371AB/EB/MB PIIX4 ACPI
+	Graphics card #0 vendor: Intel Corporation (0x8086)
+	Graphics card #0 VRAM (MiB): 0.00
+	Graphics card #0 deviceId: 0x7113
+	Graphics card #0 versionInfo: unknown
+	Graphics card #1 name: Device
+	Graphics card #1 vendor: Amazon.com, Inc. (0x1d0f)
+	Graphics card #1 VRAM (MiB): 4.00
+	Graphics card #1 deviceId: 0x1111
+	Graphics card #1 versionInfo: unknown
+	Virtual memory max (MiB): 10922.34
+	Virtual memory used (MiB): 3870.69
+	Swap memory total (MiB): 3072.00
+	Swap memory used (MiB): 0.00
+	Space in storage for jna.tmpdir (MiB): <path not set>
+	Space in storage for org.lwjgl.system.SharedLibraryExtractPath (MiB): <path not set>
+	Space in storage for io.netty.native.workdir (MiB): <path not set>
+	Space in storage for java.io.tmpdir (MiB): available: 85018.30, total: 147813.48
+	Space in storage for workdir (MiB): available: 85018.30, total: 147813.48
+	Operating System Version: GNU/Linux Ubuntu 26.04.1 LTS (Resolute Raccoon) build 7.0.0-1021-aws
+	Process Elevated: false
+	Process Loads: Uptime: 199s, user: 457s (230.02%), kernel: 7s (3.40%), total: 464s (233.42%)
+	Process Virtual Size (MiB): 9301.76
+	Process Resident Size (MiB): 2524.09
+	JVM Flags: 2 total; -XX:+UseCompactObjectHeaders -XX:StackShadowPages=32
+	Debug Flags: 0 total; 
+	Server Running: true
+	Player Count: 1 / 8; [ServerPlayer['Dev'/1, l='ServerLevel[world]', x=20.22, y=73.05, z=27.31]]
+	Active Data Packs: vanilla, mod:forge, mod:axelis_core (incompatible), mod:end_update (incompatible)
+	Available Data Packs: minecart_improvements, mod:axelis_core (incompatible), mod:end_update (incompatible), mod:forge, redstone_experiments, trade_rebalance, vanilla
+	Enabled Feature Flags: minecraft:vanilla
+	World Generation: Stable
+	World Seed: 2358001883796261822
+	Suppressed Exceptions: ~~NONE~~
+	Type: Integrated Server
+	Is Modded: Definitely; Client brand changed to 'forge'; Server brand changed to 'forge'
+	Launched Version: MOD_DEV
+	ModLauncher: 10.2
+	ModLauncher launch target: forge_userdev_client
+	ModLauncher naming: mcp
+	ModLauncher services: 
+		/ slf4jfixer PLUGINSERVICE 
+		/ runtimedistcleaner PLUGINSERVICE 
+		/ runtime_enum_extender PLUGINSERVICE 
+		/ capability_token_subclass PLUGINSERVICE 
+		/ accesstransformer PLUGINSERVICE 
+		/ mixin PLUGINSERVICE 
+		/ fml TRANSFORMATIONSERVICE 
+		/ forge TRANSFORMATIONSERVICE 
+		/ mixin TRANSFORMATIONSERVICE 
+	FML Language Providers: 
+		lowcodefml@66.1.5
+		minecraft@66.1.5
+		javafml@66.1.5
+	Mod List: 
+		union:/home/runner/work/minecraft-mods/minecraft-m|Minecraft                     |minecraft                     |26.3                |DONE      |Manifest: NOSIGNATURE
+		union:/home/runner/work/minecraft-mods/minecraft-m|Forge                         |forge                         |66.1.5              |DONE      |Manifest: NOSIGNATURE
+		axelis_core-2.1.0+26.3.jar                        |Axelis Core                   |axelis_core                   |2.1.0+26.3          |DONE      |Manifest: NOSIGNATURE
+		/home/runner/work/minecraft-mods/minecraft-mods/ge|End Update (prueba)           |end_update                    |0.4.0+26.3          |DONE      |Manifest: NOSIGNATURE
+	Crash Report UUID: 5b7d868b-83a9-4f56-a3b8-a1da4cb0db57
+	FML: 66.1.5
+	Forge: net.minecraftforge:66.1.5
+	Launched Version: MOD_DEV
+	Backend library: LWJGL version 3.4.3+4
+	Window size: 1280x720
+	Surface Info: FIFO, 1280 x 720
+	SDL Platform: Linux
+	Graphics Device: llvmpipe (LLVM 22.1.2, 256 bits)
+	Graphics Backend: OpenGL
+	Graphics Vendor: Mesa
+	Graphics Drivers: 4.6 (Core Profile) Mesa 26.2.4-1ubuntu1~26.04.1
+	Graphics Device Extensions: GL_ARB_multi_draw_indirect, GL_ARB_buffer_storage, GL_ARB_shader_draw_parameters, GL_ARB_base_instance, GL_KHR_debug, GL_ARB_draw_indirect, GL_ARB_clip_control, GL_ARB_vertex_attrib_binding, GL_ARB_direct_state_access, GL_EXT_texture_filter_anisotropic
+	Graphics Device Type: CPU
+	Graphics Device Features: DeviceFeatures[wireframeFillMode=true, shaderDrawParameters=true, multiDrawDirectInterleaved=false, multiDrawDirectSeparate=true, multiDrawIndirect=true, drawIndirect=true, nonZeroFirstInstance=true, persistentMapping=true]
+	GL debug messages: 
+	Is Modded: Definitely; Client brand changed to 'forge'
+	Universe: 400921fb54442d18
+	Type: Client
+	Transparency: regular
+	Render Distance: 6/6 chunks
+	Narrator config: OFF
+	Narrator status: true
+	Resource Packs: vanilla, mod_resources
+	Sound Cache: 0 bytes in 0 buffers
+	Current Language: en_us
+	Locale: en
+	System encoding: UTF-8
+	File encoding: UTF-8
+	CPU: 4x Intel(R) Xeon(R) 6975P-C
+	Server Running: true
+	Player Count: 1 / 8; [ServerPlayer['Dev'/1, l='ServerLevel[world]', x=20.22, y=73.05, z=27.31]]
+	Active Data Packs: vanilla, mod:forge, mod:axelis_core (incompatible), mod:end_update (incompatible)
+	Available Data Packs: minecart_improvements, mod:axelis_core (incompatible), mod:end_update (incompatible), mod:forge, redstone_experiments, trade_rebalance, vanilla
+	Enabled Feature Flags: minecraft:vanilla
+	World Generation: Stable
+	World Seed: 2358001883796261822
+	Suppressed Exceptions: ~~NONE~~
+	Type: Integrated Server
+	Is Modded: Definitely; Client brand changed to 'forge'; Server brand changed to 'forge'
+	Launched Version: MOD_DEV
+	ModLauncher: 10.2
+	ModLauncher launch target: forge_userdev_client
+	ModLauncher naming: mcp
+	ModLauncher services: 
+		/ slf4jfixer PLUGINSERVICE 
+		/ runtimedistcleaner PLUGINSERVICE 
+		/ runtime_enum_extender PLUGINSERVICE 
+		/ capability_token_subclass PLUGINSERVICE 
+		/ accesstransformer PLUGINSERVICE 
+		/ mixin PLUGINSERVICE 
+		/ fml TRANSFORMATIONSERVICE 
+		/ forge TRANSFORMATIONSERVICE 
+		/ mixin TRANSFORMATIONSERVICE 
+	FML Language Providers: 
+		lowcodefml@66.1.5
+		minecraft@66.1.5
+		javafml@66.1.5
+	Mod List: 
+		union:/home/runner/work/minecraft-mods/minecraft-m|Minecraft                     |minecraft                     |26.3                |DONE      |Manifest: NOSIGNATURE
+		union:/home/runner/work/minecraft-mods/minecraft-m|Forge                         |forge                         |66.1.5              |DONE      |Manifest: NOSIGNATURE
+		axelis_core-2.1.0+26.3.jar                        |Axelis Core                   |axelis_core                   |2.1.0+26.3          |DONE      |Manifest: NOSIGNATURE
+		/home/runner/work/minecraft-mods/minecraft-mods/ge|End Update (prueba)           |end_update                    |0.4.0+26.3          |DONE      |Manifest: NOSIGNATURE
+	Crash Report UUID: ddb0e139-6ae4-4934-ab07-4d6080c032b1
+	FML: 66.1.5
+	Forge: net.minecraftforge:66.1.5
+#@!@# Game crashed! Crash report saved to: #@!@# /home/runner/work/minecraft-mods/minecraft-mods/gen/end_update-26.3/run/./crash-reports/crash-2026-12-26_04.52.00-server.txt
+Something went wrong! Here is some debug info.
+Args: [--main, net.minecraftforge.bootstrap.ForgeBootstrap, --cache, /home/runner/.gradle/caches/minecraftforge/forgegradle/slime-launcher/cache/net/minecraftforge/forge/26.3-66.1.5, --metadata, /home/runner/work/minecraft-mods/minecraft-mods/gen/end_update-26.3/build/minecraftforge/forgegradle/slimeLauncherMetadataForForge/metadata, --, --gameDir, ., --launchTarget, forge_userdev_client, --version, MOD_DEV, --assetIndex, {asset_index}, --assetsDir, {assets_root}, --quickPlaySingleplayer, prueba, --width, 1280, --height, 720]
+JVM Args: [-Djava.net.preferIPv6Addresses=system, -XX:+UseCompactObjectHeaders, -XX:StackShadowPages=32]
+Environment:
+	MCP_MAPPINGS: official_26.3
+System:
+	axcore.autotest: end_update
+	eventbus.api.strictRuntimeChecks: true
+	forge.enableGameTest: true
+Options: SlimeLauncherOptionsImpl{name=client, mainClass=net.minecraftforge.bootstrap.ForgeBootstrap, args=[--gameDir, ., --launchTarget, forge_userdev_client, --version, MOD_DEV, --assetIndex, {asset_index}, --assetsDir, {assets_root}, --quickPlaySingleplayer, prueba, --width, 1280, --height, 720], jvmArgs=[-Djava.net.preferIPv6Addresses=system, -XX:+UseCompactObjectHeaders, -XX:StackShadowPages=32], classpath=[], minHeapSize=null, maxHeapSize=null, systemProperties={forge.enableGameTest=true, eventbus.api.strictRuntimeChecks=true, axcore.autotest=end_update}, environment={MCP_MAPPINGS={mcp_mappings}}, workingDir=/home/runner/work/minecraft-mods/minecraft-mods/gen/end_update-26.3/run, client=true}
+
+> Task :runClient FAILED
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_7-1798260519099.json
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':runClient' (registered by plugin class 'net.minecraftforge.gradle.internal.ForgeGradlePlugin').
+> Process 'command '/usr/lib/jvm/temurin-25-jdk-amd64/bin/java'' finished with non-zero exit value 255
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 3m 26s
+4 actionable tasks: 1 executed, 3 up-to-date

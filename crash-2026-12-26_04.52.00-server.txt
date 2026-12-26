@@ -1,0 +1,124 @@
+---- Minecraft Crash Report ----
+// There are four lights!
+
+Time: 2026-12-26 04:52:00
+Description: Exception in server tick loop
+
+java.lang.AssertionError: derribado le duele la espada
+	at TRANSFORMER/axelis_core@2.1.0+26.3/com.axeliscore.test.ClientTest$Script.check(ClientTest.java:219) ~[axelis_core-2.1.0+26.3.jar!/:?]
+	at TRANSFORMER/end_update@0.4.0+26.3/com.endupdate.client.Escenario.lambda$pelea$37(Escenario.java:319) ~[main/:?]
+	at TRANSFORMER/end_update@0.4.0+26.3/com.endupdate.client.Escenario.lambda$sv$0(Escenario.java:79) ~[main/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.server.TickTask.run(TickTask.java:18) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:160) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:24) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.server.MinecraftServer.doRunTask(MinecraftServer.java:911) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.server.MinecraftServer.doRunTask(MinecraftServer.java:190) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:135) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.server.MinecraftServer.pollTaskInternal(MinecraftServer.java:894) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.server.MinecraftServer.pollTask(MinecraftServer.java:888) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.managedBlock(BlockableEventLoop.java:144) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.server.MinecraftServer.waitUntilNextTick(MinecraftServer.java:861) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:759) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:294) [forge-26.3-66.1.5.jar%230!/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1474) [?:?]
+Transformer Audit:
+  com.axeliscore.test.ClientTest$Script
+    REASON: classloading
+  com.endupdate.client.Escenario
+    REASON: classloading
+  net.minecraft.server.MinecraftServer
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+  net.minecraft.server.TickTask
+    REASON: classloading
+  net.minecraft.util.thread.BlockableEventLoop
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+  net.minecraft.util.thread.ReentrantBlockableEventLoop
+    REASON: classloading
+
+
+A detailed walkthrough of the error, its code path and all known details is as follows:
+---------------------------------------------------------------------------------------
+
+-- System Details --
+Details:
+	Minecraft Version: 26.3
+	Minecraft Version ID: 26.3
+	Operating System: Linux (amd64) version 7.0.0-1021-aws
+	Java Version: 25.0.5.1, Eclipse Adoptium
+	Java VM Version: OpenJDK 64-Bit Server VM (mixed mode, sharing), Eclipse Adoptium
+	Memory: 267921960 bytes (255 MiB) / 1180696576 bytes (1126 MiB) up to 4116709376 bytes (3926 MiB)
+	Memory (heap): init: 246MiB, used: 866MiB, committed: 1126MiB, max: 3926MiB
+	Memory (non-heap): init: 007MiB, used: 234MiB, committed: 259MiB, max: 000MiB
+	CPUs: 4
+	Processor Vendor: GenuineIntel
+	Processor Name: Intel(R) Xeon(R) 6975P-C
+	Identifier: Intel64 Family 6 Model 173 Stepping 1
+	Microarchitecture: unknown
+	Frequency (GHz): -0.00
+	Number of physical packages: 1
+	Number of physical CPUs: 2
+	Number of logical CPUs: 4
+	Graphics card #0 name: 82371AB/EB/MB PIIX4 ACPI
+	Graphics card #0 vendor: Intel Corporation (0x8086)
+	Graphics card #0 VRAM (MiB): 0.00
+	Graphics card #0 deviceId: 0x7113
+	Graphics card #0 versionInfo: unknown
+	Graphics card #1 name: Device
+	Graphics card #1 vendor: Amazon.com, Inc. (0x1d0f)
+	Graphics card #1 VRAM (MiB): 4.00
+	Graphics card #1 deviceId: 0x1111
+	Graphics card #1 versionInfo: unknown
+	Virtual memory max (MiB): 10922.34
+	Virtual memory used (MiB): 3870.69
+	Swap memory total (MiB): 3072.00
+	Swap memory used (MiB): 0.00
+	Space in storage for jna.tmpdir (MiB): <path not set>
+	Space in storage for org.lwjgl.system.SharedLibraryExtractPath (MiB): <path not set>
+	Space in storage for io.netty.native.workdir (MiB): <path not set>
+	Space in storage for java.io.tmpdir (MiB): available: 85018.30, total: 147813.48
+	Space in storage for workdir (MiB): available: 85018.30, total: 147813.48
+	Operating System Version: GNU/Linux Ubuntu 26.04.1 LTS (Resolute Raccoon) build 7.0.0-1021-aws
+	Process Elevated: false
+	Process Loads: Uptime: 199s, user: 457s (230.02%), kernel: 7s (3.40%), total: 464s (233.42%)
+	Process Virtual Size (MiB): 9301.76
+	Process Resident Size (MiB): 2524.09
+	JVM Flags: 2 total; -XX:+UseCompactObjectHeaders -XX:StackShadowPages=32
+	Debug Flags: 0 total; 
+	Server Running: true
+	Player Count: 1 / 8; [ServerPlayer['Dev'/1, l='ServerLevel[world]', x=20.22, y=73.05, z=27.31]]
+	Active Data Packs: vanilla, mod:forge, mod:axelis_core (incompatible), mod:end_update (incompatible)
+	Available Data Packs: minecart_improvements, mod:axelis_core (incompatible), mod:end_update (incompatible), mod:forge, redstone_experiments, trade_rebalance, vanilla
+	Enabled Feature Flags: minecraft:vanilla
+	World Generation: Stable
+	World Seed: 2358001883796261822
+	Suppressed Exceptions: ~~NONE~~
+	Type: Integrated Server
+	Is Modded: Definitely; Client brand changed to 'forge'; Server brand changed to 'forge'
+	Launched Version: MOD_DEV
+	ModLauncher: 10.2
+	ModLauncher launch target: forge_userdev_client
+	ModLauncher naming: mcp
+	ModLauncher services: 
+		/ slf4jfixer PLUGINSERVICE 
+		/ runtimedistcleaner PLUGINSERVICE 
+		/ runtime_enum_extender PLUGINSERVICE 
+		/ capability_token_subclass PLUGINSERVICE 
+		/ accesstransformer PLUGINSERVICE 
+		/ mixin PLUGINSERVICE 
+		/ fml TRANSFORMATIONSERVICE 
+		/ forge TRANSFORMATIONSERVICE 
+		/ mixin TRANSFORMATIONSERVICE 
+	FML Language Providers: 
+		lowcodefml@66.1.5
+		minecraft@66.1.5
+		javafml@66.1.5
+	Mod List: 
+		union:/home/runner/work/minecraft-mods/minecraft-m|Minecraft                     |minecraft                     |26.3                |DONE      |Manifest: NOSIGNATURE
+		union:/home/runner/work/minecraft-mods/minecraft-m|Forge                         |forge                         |66.1.5              |DONE      |Manifest: NOSIGNATURE
+		axelis_core-2.1.0+26.3.jar                        |Axelis Core                   |axelis_core                   |2.1.0+26.3          |DONE      |Manifest: NOSIGNATURE
+		/home/runner/work/minecraft-mods/minecraft-mods/ge|End Update (prueba)           |end_update                    |0.4.0+26.3          |DONE      |Manifest: NOSIGNATURE
+	Crash Report UUID: 5b7d868b-83a9-4f56-a3b8-a1da4cb0db57
+	FML: 66.1.5
+	Forge: net.minecraftforge:66.1.5
