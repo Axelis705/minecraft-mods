@@ -67,8 +67,8 @@ public final class CamaraEntrada {
             public Vec3 donde(float t) {
                 // enfrente del portal, por dentro del círculo de torres. Empieza pegada al piso y se acerca despacio mientras el cielo se rompe;
                 // cuando él se deja caer, se hace para atrás para recibirlo entero
-                float junto = Ui.ease(Mth.clamp(t / 5.2F, 0, 1)), atras = Ui.ease(Mth.clamp((t - Guardian.T_CAIDA / 20F + 0.3F) / 1.7F, 0, 1));
-                double rr = Mth.lerp(atras, 25 - 9 * junto, 30), g1 = a + Math.toRadians(5 * (1 - junto) - 7 * atras);
+                float junto = Ui.ease(Mth.clamp(t / 5.2F, 0, 1)), atras = Ui.ease(Mth.clamp((t - Guardian.T_CAIDA / 20F + 0.3F) / 1.1F, 0, 1));
+                double rr = Mth.lerp(atras, 25 - 5 * junto, 33), g1 = a + Math.toRadians(5 * (1 - junto) - 7 * atras);
                 return new Vec3(Math.cos(g1) * rr, piso + Mth.lerp(atras, 2.6F + 2.4F * junto, 5.5F), Math.sin(g1) * rr);
             }
 

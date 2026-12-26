@@ -766,7 +766,8 @@ public class Guardian extends Jefe {
             }
         }
         int m = momento();
-        boolean larga = m == VUELA || m == ENTRA || m == BAJA || m == FLOTA || m == FORCEJEO || m == TIRON || m == PICADO || m == RAYO || m == CURA || m == CAE && !agotado;
+        // (en la entrada, la cadena sale cuando ya está en el centro: en la caída se le venía a la cara)
+        boolean larga = m == VUELA || m == ENTRA && va > T_CENTRO + 3 || m == BAJA || m == FLOTA || m == FORCEJEO || m == TIRON || m == PICADO || m == RAYO || m == CURA || m == CAE && !agotado;
         if (larga && fase() < 3) {
             moverCadena(l);
         } else {
@@ -990,9 +991,9 @@ public class Guardian extends Jefe {
      * El portal, contado desde el piso del centro y con el jugador hacia +x: enfrente de él, entre dos torres y más alto que ellas. Mira hacia abajo,
      * a donde está la cámara.
      */
-    private static final Vec3 PORTAL = new Vec3(-42, 68, 0), FRENTE = new Vec3(0.74, -0.673, 0);
+    private static final Vec3 PORTAL = new Vec3(-30, 57, 0), FRENTE = new Vec3(0.707, -0.707, 0);
     /** Qué tan adentro empieza. */
-    private static final double HONDO = 76;
+    private static final double HONDO = 50;
 
     private static Vec3 girado(Vec3 q, float angulo) {
         double co = Math.cos(angulo), se = Math.sin(angulo);

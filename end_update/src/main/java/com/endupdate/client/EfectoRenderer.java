@@ -835,7 +835,7 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
     private static final ResourceLocation CIELO = Ids.rl("minecraft", "textures/environment/end_sky.png");
     /** El cielo se raja como un vidrio: tantos gajos, y tantos aros en cada uno. */
     private static final int GAJOS = 18, AROS = 4;
-    private static final double GRANDE = 21;
+    private static final double GRANDE = 19;
 
     /** Una esquina de los pedazos, contada desde el centro del portal. */
     private static Vec3 esquina(Snap s, Vec3 x, Vec3 y, int gajo, int aro, double abre) {
@@ -876,7 +876,7 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
         Pincel g = new Pincel(d.luz(BRILLO), ps.last(), true);
         for (int i = 0; i < 30; i++) {
             double w = i * 2.4 + t * (0.016 + 0.012 * azar(s.id, i + 700)), r = GRANDE * (0.95 + 0.62 * azar(s.id, i + 730)) * (t < rompe ? 1.25 - 0.25 * t / rompe : 1);
-            g.color(i % 3 == 0 ? s.v.peligro : s.v.fuerte, 0.15F * nube * (0.7F + 0.3F * (float) Math.sin(t * 0.2 + i)));
+            g.color(i % 3 == 0 ? s.v.peligro : s.v.fuerte, 0.34F * nube * (0.7F + 0.3F * (float) Math.sin(t * 0.2 + i)));
             g.frente(x.scale(Math.cos(w) * r).add(y.scale(Math.sin(w) * r * 1.16)).add(n.scale(-3)), 15 + 9 * azar(s.id, i + 760), (float) w, s.cam, 0, 0, 1, 1);
         }
         // la luz que baja hasta la arena
@@ -887,7 +887,7 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
             Vec3 o = x.scale(Math.cos(w) * GRANDE * 0.45).add(y.scale(Math.sin(w) * GRANDE * 0.5)), q = piso.add(x.scale(Math.cos(w) * 15)).add(piso.multiply(1, 0, 1).normalize().scale(Math.sin(w) * 15));
             for (int k = 0; k < 5; k++) {
                 double u0 = k / 5.0, u1 = (k + 1) / 5.0;
-                p.color(i % 2 == 0 ? s.v.claro : s.v.fuerte, (float) (0.13 * baja * vive * (1 - 0.72 * (u0 + u1) / 2)));
+                p.color(i % 2 == 0 ? s.v.claro : s.v.fuerte, (float) (0.27 * baja * vive * (1 - 0.72 * (u0 + u1) / 2)));
                 p.tira(o.lerp(q, u0), o.lerp(q, u1), 5 + 9 * u0, 5 + 9 * u1, s.cam, 0.4F, 0.6F);
             }
         }
@@ -988,14 +988,14 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
 
     /** Lo que se ve por el hoyo: un túnel de verdad, que se aleja. El dragón vuela por adentro. */
     private static void tunel(Snap s, PoseStack ps, Draw d, Vec3[][] e, Vec3 n, Vec3 x, Vec3 y, float t, float abre, float cierra, float late) {
-        double hondo = 112;
+        double hondo = 62;
         // el fondo oscuro: cada orilla del hoyo se lleva hacia atrás por la línea de la vista, así tapa justo lo que se ve por él
-        Pincel f = new Pincel(d.cutout(CIELO), ps.last(), false).color(0x2A1250, 1);
+        Pincel f = new Pincel(d.cutout(CIELO), ps.last(), false).color(0x1A0A36, 1);
         double lejos = s.cam.length(), k = (lejos + hondo) / lejos;
         Vec3 medio = s.cam.add(Vec3.ZERO.subtract(s.cam).scale(k));
         for (int g = 0; g < GAJOS; g++) {
             Vec3 a = s.cam.add(e[AROS][g].subtract(s.cam).scale(k)), b = s.cam.add(e[AROS][g + 1].subtract(s.cam).scale(k));
-            f.cuadro(medio, b, a, a, 0.5F, 0.5F, 0.5F + 0.45F * (float) Math.cos(g * 0.35), 0.5F + 0.45F * (float) Math.sin(g * 0.35));
+            f.cuadro(medio, b, a, a, 0.5F, 0.5F, 0.51F, 0.51F);
         }
         double R = GRANDE * 0.90 * abre;
         Pincel p = new Pincel(d.luz(RAYO), ps.last(), true);
@@ -1008,7 +1008,7 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
                 double u = i / (double) m, z = hondo * 0.92 * u, r = R * (1 - 0.80 * Math.pow(u, 0.75)) * (0.80 + 0.2 * azar(s.id, b + 500)), w = b * Math.PI / 5 + u * 3.4 - t * 0.075;
                 Vec3 q = x.scale(Math.cos(w) * r).add(y.scale(Math.sin(w) * r * 1.16)).add(n.scale(-1 - z));
                 if (antes != null) {
-                    p.color(tonos[b % 6], (float) ((0.50 - 0.22 * u) * (b % 2 == 0 ? 1 : 0.7)) * late * Math.min(1, abre)).tira(antes, q, 9.5 * (1.12 - u), 9.5 * (1.07 - u), s.cam, 0.4F, 0.6F);
+                    p.color(tonos[b % 6], (float) ((0.95 - 0.35 * u) * (b % 2 == 0 ? 1 : 0.7)) * late * Math.min(1, abre)).tira(antes, q, 10.5 * (1.12 - u), 10.5 * (1.07 - u), s.cam, 0.4F, 0.6F);
                 }
                 antes = q;
             }
@@ -1016,17 +1016,17 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
         for (int j = 0; j < 9; j++) {
             // aros que vienen hacia afuera
             double u = 1 - ((j / 9.0 + t * 0.011) % 1), r = R * (1 - 0.80 * Math.pow(u, 0.75));
-            p.color(j % 2 == 0 ? s.v.claro : s.v.fuerte, (float) (0.42 * Math.sin(Math.PI * Math.min(1, (1 - u) * 1.15))) * cierra);
+            p.color(j % 2 == 0 ? s.v.claro : s.v.fuerte, (float) (0.85 * Math.sin(Math.PI * Math.min(1, (1 - u) * 1.15))) * cierra);
             aro(p, x, y, n.scale(-1 - hondo * 0.92 * u), r, 1.3 * (1.2 - u), s.cam);
         }
         Pincel b = new Pincel(d.luz(BRILLO), ps.last(), true);
-        b.color(0xFFFFFF, 0.9F * late).frente(n.scale(-hondo * 0.93), 15 * abre, t * 0.05F, s.cam, 0, 0, 1, 1);
-        b.color(s.v.claro, 0.8F * late).frente(n.scale(-hondo * 0.90), 32 * abre, -t * 0.03F, s.cam, 0, 0, 1, 1);
+        b.color(0xFFFFFF, 0.9F * late).frente(n.scale(-hondo * 0.93), 13 * abre, t * 0.05F, s.cam, 0, 0, 1, 1);
+        b.color(s.v.claro, 0.8F * late).frente(n.scale(-hondo * 0.90), 30 * abre, -t * 0.03F, s.cam, 0, 0, 1, 1);
         for (int i = 0; i < 90; i++) {
             // chispas que salen del fondo
             double u = 1 - ((azar(s.id, i + 900) + t * (0.010 + 0.012 * azar(s.id, i + 1000))) % 1), w = azar(s.id, i + 1100) * 6.283 + u * 3 - t * 0.05, r = R * (1 - 0.80 * Math.pow(u, 0.75)) * (0.25 + 0.72 * azar(s.id, i + 1200));
             b.color(i % 3 == 0 ? 0xFFFFFF : s.v.claro, (float) Math.min(1, (1 - u) * 4) * cierra * 0.9F);
-            b.frente(x.scale(Math.cos(w) * r).add(y.scale(Math.sin(w) * r * 1.16)).add(n.scale(-1 - hondo * 0.9 * u)), 0.7 + 1.1 * azar(s.id, i + 1300), i, s.cam, 0, 0, 1, 1);
+            b.frente(x.scale(Math.cos(w) * r).add(y.scale(Math.sin(w) * r * 1.16)).add(n.scale(-1 - hondo * 0.9 * u)), 0.9 + 1.5 * azar(s.id, i + 1300), i, s.cam, 0, 0, 1, 1);
         }
         float ojos = suave(Guardian.T_ROMPE + 5, Guardian.T_ROMPE + 11, t) * (1 - suave(Guardian.T_SALE + 8, Guardian.T_SALE + 20, t));
         if (ojos > 0.01F) {

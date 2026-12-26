@@ -270,6 +270,14 @@ public final class Escenario {
         t.waitFor("lo llamó", 9000, () -> g() != null);
         t.waitFor("lo veo", 20000, () -> cliente() != null);
         entrada(t);
+        // otra vez, solo el portal y con más fotos del principio
+        t.add("otra entrada", 0, () -> sv(d -> d.forzar("entra")));
+        t.waitFor("cámara otra vez", 9000, () -> com.axeliscore.cine.client.CamaraCine.activa());
+        for (int i = 0; i < 16; i++) {
+            int n = i;
+            t.add("portal " + i, 60, () -> t.shot("0_portal_" + (char) ('a' + n)));
+        }
+        t.waitFor("acaba otra vez", 20000, () -> g().momento() != Guardian.ENTRA && !com.axeliscore.cine.client.CamaraCine.activa());
         t.add("se rompió la campana", 0, () -> t.check(Pelea.campana(fin()) == null, "la campana se hizo pedazos con el rugido"));
         t.add("vuela", 0, () -> sv(d -> d.forzar("vuela")));
         foto(t, "1_vuela", 1500, 26, 18, 6, 4);
