@@ -24,6 +24,7 @@ public final class ModClient {
     public static void onRenderers(EntityRenderersEvent.RegisterRenderers e) {
         e.registerEntityRenderer(EndUpdate.GUARDIAN.get(), GuardianRenderer::new);
         e.registerEntityRenderer(EndUpdate.EFECTO.get(), EfectoRenderer::new);
+        e.registerEntityRenderer(com.endupdate.faro.Faros.LUZ.get(), LuzRenderer::new);
         e.registerEntityRenderer(EndUpdate.CAMPANA.get(), c -> new ArdeRenderer<>(c, "campana", 0F, 1F, x -> x.luz()));
         // la cadena la dibuja el dragón (sale de su collar)
         //#if MC >= 26.1

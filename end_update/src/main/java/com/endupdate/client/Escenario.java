@@ -48,6 +48,7 @@ public final class Escenario {
         ClientTest.scenario("end_update_nuevo_ultra", t -> nuevo(t, true));
         ClientTest.scenario("end_update_reglas", Escenario::reglas);
         ClientTest.scenario("end_update_espectador", Escenario::espectador);
+        ClientTest.scenario("end_update_faro", Escenario::faro);
         ClientTest.scenario("end_update_detalles", Escenario::detalles);
         ClientTest.scenario("end_update_objetos", t -> objetos(t, new String[] {"", "_brasa", "_escarcha", "_tormenta"}));
         ClientTest.scenario("end_update_hielo", t -> objetos(t, new String[] {"_escarcha"}));
@@ -1574,6 +1575,93 @@ public final class Escenario {
         });
         t.add("sigue normal", 100, () -> t.check(!yo().isSpectator() && yo().level() != fin(), "desactivado: reaparece como siempre"));
         t.add("limpia", 100, () -> MC.getSingleplayerServer().execute(() -> fin().players().removeAll(FALSOS)));
+    }
+
+    /** El Faro y su Reflejo, generado por el mundo: que haya, que esté completo, y cómo se ve de lejos y de cerca. */
+    private static void faro(ClientTest.Script t) {
+        t.add("al End", 4000, () -> {
+            t.hud(false);
+            MC.options.gamma().set(0.5);
+            MC.options.renderDistance().set(12);
+            t.cmd("gamemode creative @a");
+            t.cmd("gamerule doMobSpawning false");
+            t.cmd("gamerule spawn_mobs false");
+            t.cmd("execute in minecraft:the_end run tp @a 1100 150 0");
+        });
+        com.endupdate.faro.FaroPieza[] f = {null};
+        t.add("buscar varios", 500, () -> MC.getSingleplayerServer().execute(() -> {
+            java.util.Set<BlockPos> hay = new java.util.LinkedHashSet<>();
+            long a = System.currentTimeMillis();
+            for (int[] q : new int[][] {{1500, 0}, {0, 1500}, {-1500, 0}, {0, -1500}, {3000, 3000}, {-3000, 3000}}) {
+                BlockPos b = com.endupdate.faro.Faros.cercano(fin(), new BlockPos(q[0], 128, q[1]));
+                if (b != null) {
+                    hay.add(b);
+                    t.log("desde " + q[0] + "," + q[1] + " el más cercano está a " + Math.round(Math.hypot(b.getX() - q[0], b.getZ() - q[1])));
+                }
+            }
+            t.log("faros distintos: " + hay.size() + " " + hay + " en " + (System.currentTimeMillis() - a) + " ms");
+            t.check(hay.size() >= 2, "hay faros en el End");
+            long b = System.currentTimeMillis();
+            BlockPos c = com.endupdate.faro.Faros.llevar(yo(), fin());
+            t.log("centro " + c + " en " + (System.currentTimeMillis() - b) + " ms");
+            f[0] = com.endupdate.faro.Faros.en(fin(), c);
+            yo().getAbilities().flying = true;
+            yo().onUpdateAbilities();
+            Ver.llevar(yo(), fin(), c.getX() + 0.5, 129.2, c.getZ() + 40, 0, 0);
+        }));
+        t.waitFor("llegué", 60000, () -> f[0] != null && MC.player.level().dimension() == Level.END && MC.player.position().distanceTo(Vec3.atCenterOf(f[0].centro())) < 80);
+        // completo: se compara con el plano, bloque por bloque
+        t.waitFor("se generó todo", 240000, () -> {
+            BlockPos c = f[0].centro();
+            for (int x = -96; x <= 96; x += 16) {
+                for (int z = -96; z <= 96; z += 16) {
+                    if (!MC.level.getChunkSource().hasChunk(c.getX() + x >> 4, c.getZ() + z >> 4)) {
+                        return false;
+                    }
+                }
+            }
+            return true;
+        });
+        t.add("revisar", 1500, () -> MC.getSingleplayerServer().execute(() -> {
+            var p = com.endupdate.faro.Plano.leer();
+            BlockPos c = f[0].centro(), malo = null;
+            int bien = 0, mal = 0;
+            for (int x = -100; x <= 100; x += 3) {
+                for (int z = -100; z <= 100; z += 3) {
+                    for (int y = 1; y < 256; y++) {
+                        int q = p.que(x, y, z, f[0].giro());
+                        if (q > 1) {
+                            if (fin().getBlockState(new BlockPos(c.getX() + x, y, c.getZ() + z)).getBlock() == p.bloque(q, f[0].giro()).getBlock()) {
+                                bien++;
+                            } else {
+                                mal++;
+                                malo = malo == null ? new BlockPos(c.getX() + x, y, c.getZ() + z) : malo;
+                            }
+                        }
+                    }
+                }
+            }
+            t.log("bloques revisados: " + bien + " bien, " + mal + " mal " + (malo == null ? "" : malo + " " + fin().getBlockState(malo)));
+            t.check(bien > 15000 && mal < bien / 200, "el faro está completo");
+            int luces = 0;
+            for (var e : fin().getAllEntities()) {
+                luces += e instanceof com.endupdate.faro.Luz ? 1 : 0;
+            }
+            t.check(luces == 1, "tiene su luz: " + luces);
+        }));
+        double[][] tomas = {{40, 62, 175, 0, 6, 0}, {28, 6, 76, 0, 30, 10}, {-70, 2, 78, 0, 22, 0}, {30, -34, 118, 0, -30, 0}, {66, 96, 92, 0, 78, 0}, {0, 3, 60, 0, 16, 20}, {-40, 4, -52, 0, 26, 0}, {20, 9, 88, 0, 4, 40}, {0, -100, 90, 0, -40, 0}};
+        for (int i = 0; i < tomas.length; i++) {
+            double[] q = tomas[i];
+            int n = i;
+            t.add("toma " + i, 2600, () -> {
+                BlockPos c = f[0].centro();
+                int[] a = com.endupdate.faro.Plano.girar((int) q[0], (int) q[2], f[0].giro()), b = com.endupdate.faro.Plano.girar((int) q[3], (int) q[5], f[0].giro());
+                ver(new Vec3(c.getX() + a[0] + 0.5, 128 + q[1], c.getZ() + a[1] + 0.5), new Vec3(c.getX() + b[0] + 0.5, 128 + q[4], c.getZ() + b[1] + 0.5));
+            });
+            t.add("toma foto " + i, 200, () -> t.shot("faro_" + n));
+        }
+        t.add("fps", 100, () -> t.log("FPS con el faro enfrente: " + MC.getFps()));
+        t.add("ojos", 500, Escenario::ojos);
     }
 
     /** Pelea de verdad (el dragón lo persigue), pero sin morirse. */

@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "end_update:faro",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 70526122,
+    "spacing": 36,
+    "separation": 20
+  }
+}

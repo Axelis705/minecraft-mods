@@ -168,5 +168,9 @@
  "end_update.mira.no": "You are not watching a fight",
  "end_update.mira.activo": "On: whoever falls to the dragon watches the rest as a spectator",
  "end_update.mira.inactivo": "Off: whoever falls to the dragon respawns as usual",
- "end_update.regla.mira": "Whoever falls will watch the rest of the fight as a spectator."
+ "end_update.regla.mira": "Whoever falls will watch the rest of the fight as a spectator.",
+ "end_update.faro.no": "No Lighthouse found nearby",
+ "end_update.faro.aqui": "The Lighthouse and its Reflection: %s, %s",
+ "entity.end_update.luz_del_faro": "Lighthouse Light",
+ "structure.end_update.faro": "The Lighthouse and its Reflection"
 }

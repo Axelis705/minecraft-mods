@@ -13,7 +13,7 @@ import net.minecraftforge.event.RegisterCommandsEvent;
 
 /**
  * {@code /end_update salir} (cualquiera que esté mirando la pelea) regresa a la vida. Los demás son de operadores: {@code espectador
- * [activar|desactivar]} decide si quien cae mira el resto; {@code dragon} lo hace aparecer; {@code estado flota} lo pone en un momento de la pelea.
+ * [activar|desactivar]} decide si quien cae mira el resto; {@code faro} lleva al Faro más cercano; {@code dragon} lo hace aparecer; {@code estado flota} lo pone en un momento de la pelea.
  */
 public final class Comandos {
     private Comandos() {
@@ -25,6 +25,7 @@ public final class Comandos {
                 .then(Commands.literal("espectador").requires(Plat::isOp).executes(c -> espectador(c.getSource(), null))
                         .then(Commands.literal("activar").executes(c -> espectador(c.getSource(), true)))
                         .then(Commands.literal("desactivar").executes(c -> espectador(c.getSource(), false))))
+                .then(Commands.literal("faro").requires(Plat::isOp).executes(c -> faro(c.getSource())))
                 .then(Commands.literal("dragon").requires(Plat::isOp).executes(c -> dragon(c.getSource())))
                 .then(Commands.literal("estado").requires(Plat::isOp).then(Commands.argument("cual", StringArgumentType.word())
                         .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(Guardian.NOMBRES, b))
@@ -47,6 +48,20 @@ public final class Comandos {
         boolean ya = com.endupdate.dragon.Espectador.activo();
         s.sendSuccess(() -> Component.translatable(ya ? "end_update.mira.activo" : "end_update.mira.inactivo"), true);
         return ya ? 1 : 0;
+    }
+
+    private static int faro(CommandSourceStack s) {
+        ServerLevel l = s.getServer().getLevel(Level.END);
+        if (!(s.getEntity() instanceof net.minecraft.server.level.ServerPlayer p) || l == null) {
+            return 0;
+        }
+        var c = com.endupdate.faro.Faros.llevar(p, l);
+        if (c == null) {
+            s.sendFailure(Component.translatable("end_update.faro.no"));
+            return 0;
+        }
+        s.sendSuccess(() -> Component.translatable("end_update.faro.aqui", c.getX(), c.getZ()), false);
+        return 1;
     }
 
     private static int dragon(CommandSourceStack s) {

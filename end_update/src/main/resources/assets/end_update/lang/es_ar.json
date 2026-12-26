@@ -168,5 +168,9 @@
  "end_update.mira.no": "No estás mirando ninguna pelea",
  "end_update.mira.activo": "Activado: quien caiga contra el dragón mira el resto como espectador",
  "end_update.mira.inactivo": "Desactivado: quien caiga contra el dragón reaparece como siempre",
- "end_update.regla.mira": "Quien caiga mirará el resto de la pelea como espectador."
+ "end_update.regla.mira": "Quien caiga mirará el resto de la pelea como espectador.",
+ "end_update.faro.no": "No encontré ningún Faro cerca",
+ "end_update.faro.aqui": "El Faro y su Reflejo: %s, %s",
+ "entity.end_update.luz_del_faro": "Luz del Faro",
+ "structure.end_update.faro": "El Faro y su Reflejo"
 }
