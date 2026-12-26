@@ -1,0 +1,341 @@
+[00:26:33] [main/INFO]: ModLauncher running: args [--launchTarget, forge_client, --username, Dev, --version, forge-1.21.1-52.1.20, --gameDir, /home/runner/juego, --assetsDir, /home/runner/pmc/assets, --assetIndex, 17, --uuid, 380df991f603344ca090369bad2a924a, --accessToken, **********, --clientId, , --xuid, , --userType, , --versionType, release, --width, 1280, --height, 720, --quickPlaySingleplayer, prueba]
+[00:26:33] [main/INFO]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 21.0.13.1+2-LTS
+[00:26:33] [main/INFO]: ModLauncher 10.2.4 starting: java version 21.0.13.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1024-azure
+[00:26:33] [main/WARN]: Configuration file /home/runner/juego/config/fml.toml is not correct. Correcting
+[00:26:33] [main/INFO]: Incorrect key [earlyWindowHeight] was corrected from null to 480
+[00:26:33] [main/INFO]: Incorrect key [versionCheck] was corrected from null to true
+[00:26:33] [main/INFO]: Incorrect key [earlyWindowFBScale] was corrected from null to 1
+[00:26:33] [main/INFO]: Incorrect key [earlyWindowProvider] was corrected from null to fmlearlywindow
+[00:26:33] [main/INFO]: Incorrect key [earlyWindowWidth] was corrected from null to 854
+[00:26:33] [main/INFO]: Incorrect key [earlyWindowMaximized] was corrected from null to false
+[00:26:33] [main/INFO]: Incorrect key [defaultConfigPath] was corrected from null to defaultconfigs
+[00:26:33] [main/INFO]: Incorrect key [disableOptimizedDFU] was corrected from null to true
+[00:26:33] [main/INFO]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[00:26:33] [main/INFO]: Incorrect key [earlyWindowLogHelpMessage] was corrected from null to true
+[00:26:33] [main/INFO]: Incorrect key [maxThreads] was corrected from null to -1
+[00:26:33] [main/INFO]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[00:26:33] [main/INFO]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[00:26:33] [main/INFO]: ImmediateWindowProvider not loading because splash screen is disabled
+[00:26:33] [main/INFO]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=jar:file:///home/runner/pmc/libraries/org/spongepowered/mixin/0.8.7/mixin-0.8.7.jar!/ Service=ModLauncher Env=CLIENT
+[00:26:33] [main/INFO]: Found mod file core_prueba-1.0.0+1.21.1.jar of type MOD with provider {mods folder locator at /home/runner/juego/mods}
+[00:26:33] [main/INFO]: Found mod file forge-1.21.1-52.1.20-client.jar of type MOD with provider net.minecraftforge.fml.loading.moddiscovery.MinecraftLocator@4b770e40
+[00:26:34] [main/INFO]: Found mod file fmlcore-1.21.1-52.1.20.jar of type LIBRARY with provider net.minecraftforge.fml.loading.moddiscovery.ClasspathLocator@2c42b421
+[00:26:34] [main/INFO]: Found mod file forge-1.21.1-52.1.20-universal.jar of type MOD with provider net.minecraftforge.fml.loading.moddiscovery.ClasspathLocator@2c42b421
+[00:26:34] [main/INFO]: Found mod file javafmllanguage-1.21.1-52.1.20.jar of type LANGPROVIDER with provider net.minecraftforge.fml.loading.moddiscovery.ClasspathLocator@2c42b421
+[00:26:34] [main/INFO]: Found mod file mclanguage-1.21.1-52.1.20.jar of type LANGPROVIDER with provider net.minecraftforge.fml.loading.moddiscovery.ClasspathLocator@2c42b421
+[00:26:34] [main/INFO]: Found mod file lowcodelanguage-1.21.1-52.1.20.jar of type LANGPROVIDER with provider net.minecraftforge.fml.loading.moddiscovery.ClasspathLocator@2c42b421
+[00:26:34] [main/INFO]: Found 1 dependencies adding them to mods collection
+[00:26:34] [main/INFO]: Found mod file axelis_core-2.1.0+1.21.1.jar of type MOD with provider net.minecraftforge.fml.loading.moddiscovery.JarInJarDependencyLocator@7a18e8d
+[00:26:34] [main/INFO]: Compatibility level set to JAVA_17
+[00:26:34] [main/INFO]: Launching target 'forge_client' with arguments [--version, forge-1.21.1-52.1.20, --gameDir, /home/runner/juego, --assetsDir, /home/runner/pmc/assets, --uuid, 380df991f603344ca090369bad2a924a, --username, Dev, --assetIndex, 17, --accessToken, **********, --clientId, , --xuid, , --userType, , --versionType, release, --width, 1280, --height, 720, --quickPlaySingleplayer, prueba]
+[00:26:36] [main/WARN]: Configuration conflict: there is more than one oshi.properties file on the classpath: [jar:file:///home/runner/pmc/libraries/com/github/oshi/oshi-core/6.4.10/oshi-core-6.4.10.jar!/oshi.properties, jar:file:/home/runner/pmc/libraries/com/github/oshi/oshi-core/6.4.10/oshi-core-6.4.10.jar!/oshi.properties, jar:file:///home/runner/pmc/libraries/com/github/oshi/oshi-core/6.4.10/oshi-core-6.4.10.jar!/oshi.properties, jar:file:/home/runner/pmc/libraries/com/github/oshi/oshi-core/6.4.10/oshi-core-6.4.10.jar!/oshi.properties]
+[00:26:36] [Datafixer Bootstrap/INFO]: 226 Datafixer optimizations took 361 milliseconds
+[00:26:36] [main/WARN]: Configuration conflict: there is more than one oshi.architecture.properties file on the classpath: [jar:file:///home/runner/pmc/libraries/com/github/oshi/oshi-core/6.4.10/oshi-core-6.4.10.jar!/oshi.architecture.properties, jar:file:/home/runner/pmc/libraries/com/github/oshi/oshi-core/6.4.10/oshi-core-6.4.10.jar!/oshi.architecture.properties, jar:file:///home/runner/pmc/libraries/com/github/oshi/oshi-core/6.4.10/oshi-core-6.4.10.jar!/oshi.architecture.properties, jar:file:/home/runner/pmc/libraries/com/github/oshi/oshi-core/6.4.10/oshi-core-6.4.10.jar!/oshi.architecture.properties]
+[00:26:40] [main/WARN]: Unrecognized user type: 
+[00:26:40] [Render thread/INFO]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[00:26:40] [Render thread/INFO]: Setting user: Dev
+[00:26:41] [Render thread/INFO]: Backend library: LWJGL version 3.3.3+5
+[00:26:42] [modloading-worker-0/INFO]: core_prueba usa Axelis Core 2.1.0 (API 26)
+[00:26:42] [modloading-worker-0/INFO]: Forge mod loading, version 52.1.20, for MC 1.21.1 with MCP 20240808.132146
+[00:26:42] [modloading-worker-0/INFO]: MinecraftForge v52.1.20 Initialized
+[00:26:43] [modloading-worker-0/INFO]: Opening jdk.naming.dns/com.sun.jndi.dns to java.naming
+[00:26:43] [modloading-worker-0/INFO]: Axelis Core 2.1.0 (API 26)
+[00:26:43] [Render thread/WARN]: Expected layer minecraft:crosshair was not found in stack minecraft:vanilla_root, no layer modifications have been made.
+[00:26:44] [Render thread/ERROR]: Error while loading the narrator
+com.mojang.text2speech.Narrator$InitializeException: Failed to load library flite
+	at SECURE-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.NarratorLinux$FliteLibrary.loadNative(NarratorLinux.java:69) ~[text2speech-1.17.9.jar:?]
+	at SECURE-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.NarratorLinux.<init>(NarratorLinux.java:18) ~[text2speech-1.17.9.jar:?]
+	at SECURE-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.Narrator.getNarrator(Narrator.java:41) ~[text2speech-1.17.9.jar:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.GameNarrator.<init>(GameNarrator.java:19) ~[forge-1.21.1-52.1.20-client.jar:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.Minecraft.<init>(Minecraft.java:595) ~[forge-1.21.1-52.1.20-client.jar:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.main.Main.main(Main.java:212) ~[forge-1.21.1-52.1.20-client.jar:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@1.21.1-52.1.20/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:85) ~[fmlloader-1.21.1-52.1.20.jar!/:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@1.21.1-52.1.20/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.lambda$makeService$0(CommonLaunchHandler.java:69) ~[fmlloader-1.21.1-52.1.20.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.4/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:77) [modlauncher-10.2.4.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.4/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:97) [modlauncher-10.2.4.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.4/cpw.mods.modlauncher.Launcher.run(Launcher.java:116) [modlauncher-10.2.4.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.4/cpw.mods.modlauncher.Launcher.main(Launcher.java:75) [modlauncher-10.2.4.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.4/cpw.mods.modlauncher.BootstrapEntry.main(BootstrapEntry.java:17) [modlauncher-10.2.4.jar!/:?]
+	at net.minecraftforge.bootstrap@2.1.7/net.minecraftforge.bootstrap.Bootstrap.moduleMain(Bootstrap.java:188) [bootstrap-2.1.8.jar!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?]
+	at net.minecraftforge.bootstrap.Bootstrap.bootstrapMain(Bootstrap.java:133) [bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.Bootstrap.start(Bootstrap.java:53) [bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.ForgeBootstrap.main(ForgeBootstrap.java:19) [bootstrap-2.1.8.jar:2.1.8]
+Caused by: java.lang.UnsatisfiedLinkError: Unable to load library 'flite':
+libflite.so: cannot open shared object file: No such file or directory
+libflite.so: cannot open shared object file: No such file or directory
+Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/pmc/libraries/net/minecraftforge/forge/1.21.1-52.1.20/forge-1.21.1-52.1.20-universal.jar:/home/runner/pmc/libraries/net/minecraftforge/forge/1.21.1-52.1.20/forge-1.21.1-52.1.20-client.jar:/home/runner/pmc/libraries/net/minecraftforge/JarJarFileSystems/0.3.26/JarJarFileSystems-0.3.26.jar:/home/runner/pmc/libraries/com/google/guava/guava/32.1.2-jre/guava-32.1.2-jre.jar:/home/runner/pmc/libraries/com/google/guava/failureaccess/1.0.1/failureaccess-1.0.1.jar:/home/runner/pmc/libraries/net/minecraftforge/securemodules/2.2.24/securemodules-2.2.24.jar:/home/runner/pmc/libraries/net/minecraftforge/unsafe/0.9.2/unsafe-0.9.2.jar:/home/runner/pmc/libraries/org/ow2/asm/asm/9.9.1/asm-9.9.1.jar:/home/runner/pmc/libraries/org/ow2/asm/asm-tree/9.9.1/asm-tree-9.9.1.jar:/home/runner/pmc/libraries/org/ow2/asm/asm-util/9.9.1/asm-util-9.9.1.jar:/home/runner/pmc/libraries/org/ow2/asm/asm-commons/9.9.1/asm-commons-9.9.1.jar:/home/runner/pmc/libraries/org/ow2/asm/asm-analysis/9.9.1/asm-analysis-9.9.1.jar:/home/runner/pmc/libraries/de/oceanlabs/mcp/mcp_config/1.21.1-20240808.132146/mcp_config-1.21.1-20240808.132146-srg2off.jar:/home/runner/pmc/libraries/net/minecraftforge/bootstrap/2.1.8/bootstrap-2.1.8.jar:/home/runner/pmc/libraries/net/minecraftforge/bootstrap-api/2.1.8/bootstrap-api-2.1.8.jar:/home/runner/pmc/libraries/net/minecraftforge/accesstransformers/8.2.2/accesstransformers-8.2.2.jar:/home/runner/pmc/libraries/net/minecraftforge/eventbus/6.2.33/eventbus-6.2.33.jar:/home/runner/pmc/libraries/net/jodah/typetools/0.6.3/typetools-0.6.3.jar:/home/runner/pmc/libraries/net/minecraftforge/forgespi/7.1.5/forgespi-7.1.5.jar:/home/runner/pmc/libraries/net/minecraftforge/coremods/5.2.6/coremods-5.2.6.jar:/home/runner/pmc/libraries/org/openjdk/nashorn/nashorn-core/15.4/nashorn-core-15.4.jar:/home/runner/pmc/libraries/net/minecraftforge/modlauncher/10.2.4/modlauncher-10.2.4.jar:/home/runner/pmc/libraries/net/minecraftforge/mergetool-api/1.0/mergetool-api-1.0.jar:/home/runner/pmc/libraries/com/electronwill/night-config/toml/3.7.4/toml-3.7.4.jar:/home/runner/pmc/libraries/com/electronwill/night-config/core/3.7.4/core-3.7.4.jar:/home/runner/pmc/libraries/org/apache/maven/maven-artifact/3.8.8/maven-artifact-3.8.8.jar:/home/runner/pmc/libraries/net/minecrell/terminalconsoleappender/1.2.0/terminalconsoleappender-1.2.0.jar:/home/runner/pmc/libraries/org/jline/jline-reader/3.25.1/jline-reader-3.25.1.jar:/home/runner/pmc/libraries/org/jline/jline-terminal/3.25.1/jline-terminal-3.25.1.jar:/home/runner/pmc/libraries/org/jline/jline-terminal-jna/3.25.1/jline-terminal-jna-3.25.1.jar:/home/runner/pmc/libraries/org/spongepowered/mixin/0.8.7/mixin-0.8.7.jar:/home/runner/pmc/libraries/net/minecraftforge/JarJarSelector/0.3.26/JarJarSelector-0.3.26.jar:/home/runner/pmc/libraries/net/minecraftforge/JarJarMetadata/0.3.26/JarJarMetadata-0.3.26.jar:/home/runner/pmc/libraries/net/minecraftforge/fmlcore/1.21.1-52.1.20/fmlcore-1.21.1-52.1.20.jar:/home/runner/pmc/libraries/net/minecraftforge/fmlloader/1.21.1-52.1.20/fmlloader-1.21.1-52.1.20.jar:/home/runner/pmc/libraries/net/minecraftforge/fmlearlydisplay/1.21.1-52.1.20/fmlearlydisplay-1.21.1-52.1.20.jar:/home/runner/pmc/libraries/net/minecraftforge/javafmllanguage/1.21.1-52.1.20/javafmllanguage-1.21.1-52.1.20.jar:/home/runner/pmc/libraries/net/minecraftforge/lowcodelanguage/1.21.1-52.1.20/lowcodelanguage-1.21.1-52.1.20.jar:/home/runner/pmc/libraries/net/minecraftforge/mclanguage/1.21.1-52.1.20/mclanguage-1.21.1-52.1.20.jar:/home/runner/pmc/libraries/com/github/oshi/oshi-core/6.4.10/oshi-core-6.4.10.jar:/home/runner/pmc/libraries/com/google/code/gson/gson/2.10.1/gson-2.10.1.jar:/home/runner/pmc/libraries/com/ibm/icu/icu4j/73.2/icu4j-73.2.jar:/home/runner/pmc/libraries/com/mojang/authlib/6.0.54/authlib-6.0.54.jar:/home/runner/pmc/libraries/com/mojang/blocklist/1.0.10/blocklist-1.0.10.jar:/home/runner/pmc/libraries/com/mojang/brigadier/1.3.10/brigadier-1.3.10.jar:/home/runner/pmc/libraries/com/mojang/datafixerupper/8.0.16/datafixerupper-8.0.16.jar:/home/runner/pmc/libraries/com/mojang/logging/1.2.7/logging-1.2.7.jar:/home/runner/pmc/libraries/com/mojang/patchy/2.2.10/patchy-2.2.10.jar:/home/runner/pmc/libraries/com/mojang/text2speech/1.17.9/text2speech-1.17.9.jar:/home/runner/pmc/libraries/commons-codec/commons-codec/1.16.0/commons-codec-1.16.0.jar:/home/runner/pmc/libraries/commons-io/commons-io/2.15.1/commons-io-2.15.1.jar:/home/runner/pmc/libraries/commons-logging/commons-logging/1.2/commons-logging-1.2.jar:/home/runner/pmc/libraries/io/netty/netty-buffer/4.1.97.Final/netty-buffer-4.1.97.Final.jar:/home/runner/pmc/libraries/io/netty/netty-codec/4.1.97.Final/netty-codec-4.1.97.Final.jar:/home/runner/pmc/libraries/io/netty/netty-common/4.1.97.Final/netty-common-4.1.97.Final.jar:/home/runner/pmc/libraries/io/netty/netty-handler/4.1.97.Final/netty-handler-4.1.97.Final.jar:/home/runner/pmc/libraries/io/netty/netty-resolver/4.1.97.Final/netty-resolver-4.1.97.Final.jar:/home/runner/pmc/libraries/io/netty/netty-transport-classes-epoll/4.1.97.Final/netty-transport-classes-epoll-4.1.97.Final.jar:/home/runner/pmc/libraries/io/netty/netty-transport-native-epoll/4.1.97.Final/netty-transport-native-epoll-4.1.97.Final-linux-aarch_64.jar:/home/runner/pmc/libraries/io/netty/netty-transport-native-epoll/4.1.97.Final/netty-transport-native-epoll-4.1.97.Final-linux-x86_64.jar:/home/runner/pmc/libraries/io/netty/netty-transport-native-unix-common/4.1.97.Final/netty-transport-native-unix-common-4.1.97.Final.jar:/home/runner/pmc/libraries/io/netty/netty-transport/4.1.97.Final/netty-transport-4.1.97.Final.jar:/home/runner/pmc/libraries/it/unimi/dsi/fastutil/8.5.12/fastutil-8.5.12.jar:/home/runner/pmc/libraries/net/java/dev/jna/jna-platform/5.14.0/jna-platform-5.14.0.jar:/home/runner/pmc/libraries/net/java/dev/jna/jna/5.14.0/jna-5.14.0.jar:/home/runner/pmc/libraries/net/sf/jopt-simple/jopt-simple/5.0.4/jopt-simple-5.0.4.jar:/home/runner/pmc/libraries/org/apache/commons/commons-compress/1.26.0/commons-compress-1.26.0.jar:/home/runner/pmc/libraries/org/apache/commons/commons-lang3/3.14.0/commons-lang3-3.14.0.jar:/home/runner/pmc/libraries/org/apache/httpcomponents/httpclient/4.5.13/httpclient-4.5.13.jar:/home/runner/pmc/libraries/org/apache/httpcomponents/httpcore/4.4.16/httpcore-4.4.16.jar:/home/runner/pmc/libraries/org/apache/logging/log4j/log4j-api/2.22.1/log4j-api-2.22.1.jar:/home/runner/pmc/libraries/org/apache/logging/log4j/log4j-core/2.22.1/log4j-core-2.22.1.jar:/home/runner/pmc/libraries/org/apache/logging/log4j/log4j-slf4j2-impl/2.22.1/log4j-slf4j2-impl-2.22.1.jar:/home/runner/pmc/libraries/org/jcraft/jorbis/0.0.17/jorbis-0.0.17.jar:/home/runner/pmc/libraries/org/joml/joml/1.10.5/joml-1.10.5.jar:/home/runner/pmc/libraries/org/lwjgl/lwjgl-freetype/3.3.3/lwjgl-freetype-3.3.3.jar:/home/runner/pmc/libraries/org/lwjgl/lwjgl-freetype/3.3.3/lwjgl-freetype-3.3.3-natives-linux.jar:/home/runner/pmc/libraries/org/lwjgl/lwjgl-glfw/3.3.3/lwjgl-glfw-3.3.3.jar:/home/runner/pmc/libraries/org/lwjgl/lwjgl-glfw/3.3.3/lwjgl-glfw-3.3.3-natives-linux.jar:/home/runner/pmc/libraries/org/lwjgl/lwjgl-jemalloc/3.3.3/lwjgl-jemalloc-3.3.3.jar:/home/runner/pmc/libraries/org/lwjgl/lwjgl-jemalloc/3.3.3/lwjgl-jemalloc-3.3.3-natives-linux.jar:/home/runner/pmc/libraries/org/lwjgl/lwjgl-openal/3.3.3/lwjgl-openal-3.3.3.jar:/home/runner/pmc/libraries/org/lwjgl/lwjgl-openal/3.3.3/lwjgl-openal-3.3.3-natives-linux.jar:/home/runner/pmc/libraries/org/lwjgl/lwjgl-opengl/3.3.3/lwjgl-opengl-3.3.3.jar:/home/runner/pmc/libraries/org/lwjgl/lwjgl-opengl/3.3.3/lwjgl-opengl-3.3.3-natives-linux.jar:/home/runner/pmc/libraries/org/lwjgl/lwjgl-stb/3.3.3/lwjgl-stb-3.3.3.jar:/home/runner/pmc/libraries/org/lwjgl/lwjgl-stb/3.3.3/lwjgl-stb-3.3.3-natives-linux.jar:/home/runner/pmc/libraries/org/lwjgl/lwjgl-tinyfd/3.3.3/lwjgl-tinyfd-3.3.3.jar:/home/runner/pmc/libraries/org/lwjgl/lwjgl-tinyfd/3.3.3/lwjgl-tinyfd-3.3.3-natives-linux.jar:/home/runner/pmc/libraries/org/lwjgl/lwjgl/3.3.3/lwjgl-3.3.3.jar:/home/runner/pmc/libraries/org/lwjgl/lwjgl/3.3.3/lwjgl-3.3.3-natives-linux.jar:/home/runner/pmc/libraries/org/lz4/lz4-java/1.8.0/lz4-java-1.8.0.jar:/home/runner/pmc/libraries/org/slf4j/slf4j-api/2.0.9/slf4j-api-2.0.9.jar:/home/runner/pmc/versions/forge-1.21.1-52.1.20/forge-1.21.1-52.1.20.jar)
+	at SECURE-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.NativeLibrary.loadLibrary(NativeLibrary.java:325) ~[jna-5.14.0.jar:5.14.0 (b0)]
+	at SECURE-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:481) ~[jna-5.14.0.jar:5.14.0 (b0)]
+	at SECURE-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:423) ~[jna-5.14.0.jar:5.14.0 (b0)]
+	at SECURE-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.NarratorLinux$FliteLibrary.loadNative(NarratorLinux.java:67) ~[text2speech-1.17.9.jar:?]
+	... 20 more
+	Suppressed: java.lang.UnsatisfiedLinkError: libflite.so: cannot open shared object file: No such file or directory
+		at SECURE-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.Native.open(Native Method) ~[jna-5.14.0.jar:5.14.0 (b0)]
+		at SECURE-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.NativeLibrary.loadLibrary(NativeLibrary.java:213) ~[jna-5.14.0.jar:5.14.0 (b0)]
+		at SECURE-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:481) ~[jna-5.14.0.jar:5.14.0 (b0)]
+		at SECURE-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:423) ~[jna-5.14.0.jar:5.14.0 (b0)]
+		at SECURE-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.NarratorLinux$FliteLibrary.loadNative(NarratorLinux.java:67) ~[text2speech-1.17.9.jar:?]
+		at SECURE-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.NarratorLinux.<init>(NarratorLinux.java:18) ~[text2speech-1.17.9.jar:?]
+		at SECURE-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.Narrator.getNarrator(Narrator.java:41) ~[text2speech-1.17.9.jar:?]
+		at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.GameNarrator.<init>(GameNarrator.java:19) ~[forge-1.21.1-52.1.20-client.jar:?]
+		at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.Minecraft.<init>(Minecraft.java:595) ~[forge-1.21.1-52.1.20-client.jar:?]
+		at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.main.Main.main(Main.java:212) ~[forge-1.21.1-52.1.20-client.jar:?]
+		at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?]
+		at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?]
+		at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@1.21.1-52.1.20/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:85) ~[fmlloader-1.21.1-52.1.20.jar!/:?]
+		at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@1.21.1-52.1.20/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.lambda$makeService$0(CommonLaunchHandler.java:69) ~[fmlloader-1.21.1-52.1.20.jar!/:?]
+		at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.4/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:77) [modlauncher-10.2.4.jar!/:?]
+		at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.4/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:97) [modlauncher-10.2.4.jar!/:?]
+		at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.4/cpw.mods.modlauncher.Launcher.run(Launcher.java:116) [modlauncher-10.2.4.jar!/:?]
+		at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.4/cpw.mods.modlauncher.Launcher.main(Launcher.java:75) [modlauncher-10.2.4.jar!/:?]
+		at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.4/cpw.mods.modlauncher.BootstrapEntry.main(BootstrapEntry.java:17) [modlauncher-10.2.4.jar!/:?]
+		at net.minecraftforge.bootstrap@2.1.7/net.minecraftforge.bootstrap.Bootstrap.moduleMain(Bootstrap.java:188) [bootstrap-2.1.8.jar!/:?]
+		at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?]
+		at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?]
+		at net.minecraftforge.bootstrap.Bootstrap.bootstrapMain(Bootstrap.java:133) [bootstrap-2.1.8.jar:2.1.8]
+		at net.minecraftforge.bootstrap.Bootstrap.start(Bootstrap.java:53) [bootstrap-2.1.8.jar:2.1.8]
+		at net.minecraftforge.bootstrap.ForgeBootstrap.main(ForgeBootstrap.java:19) [bootstrap-2.1.8.jar:2.1.8]
+	Suppressed: java.lang.UnsatisfiedLinkError: libflite.so: cannot open shared object file: No such file or directory
+		at SECURE-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.Native.open(Native Method) ~[jna-5.14.0.jar:5.14.0 (b0)]
+		at SECURE-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.NativeLibrary.loadLibrary(NativeLibrary.java:226) ~[jna-5.14.0.jar:5.14.0 (b0)]
+		at SECURE-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:481) ~[jna-5.14.0.jar:5.14.0 (b0)]
+		at SECURE-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:423) ~[jna-5.14.0.jar:5.14.0 (b0)]
+		at SECURE-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.NarratorLinux$FliteLibrary.loadNative(NarratorLinux.java:67) ~[text2speech-1.17.9.jar:?]
+		at SECURE-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.NarratorLinux.<init>(NarratorLinux.java:18) ~[text2speech-1.17.9.jar:?]
+		at SECURE-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.Narrator.getNarrator(Narrator.java:41) ~[text2speech-1.17.9.jar:?]
+		at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.GameNarrator.<init>(GameNarrator.java:19) ~[forge-1.21.1-52.1.20-client.jar:?]
+		at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.Minecraft.<init>(Minecraft.java:595) ~[forge-1.21.1-52.1.20-client.jar:?]
+		at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.main.Main.main(Main.java:212) ~[forge-1.21.1-52.1.20-client.jar:?]
+		at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?]
+		at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?]
+		at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@1.21.1-52.1.20/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:85) ~[fmlloader-1.21.1-52.1.20.jar!/:?]
+		at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@1.21.1-52.1.20/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.lambda$makeService$0(CommonLaunchHandler.java:69) ~[fmlloader-1.21.1-52.1.20.jar!/:?]
+		at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.4/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:77) [modlauncher-10.2.4.jar!/:?]
+		at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.4/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:97) [modlauncher-10.2.4.jar!/:?]
+		at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.4/cpw.mods.modlauncher.Launcher.run(Launcher.java:116) [modlauncher-10.2.4.jar!/:?]
+		at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.4/cpw.mods.modlauncher.Launcher.main(Launcher.java:75) [modlauncher-10.2.4.jar!/:?]
+		at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.4/cpw.mods.modlauncher.BootstrapEntry.main(BootstrapEntry.java:17) [modlauncher-10.2.4.jar!/:?]
+		at net.minecraftforge.bootstrap@2.1.7/net.minecraftforge.bootstrap.Bootstrap.moduleMain(Bootstrap.java:188) [bootstrap-2.1.8.jar!/:?]
+		at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?]
+		at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?]
+		at net.minecraftforge.bootstrap.Bootstrap.bootstrapMain(Bootstrap.java:133) [bootstrap-2.1.8.jar:2.1.8]
+		at net.minecraftforge.bootstrap.Bootstrap.start(Bootstrap.java:53) [bootstrap-2.1.8.jar:2.1.8]
+		at net.minecraftforge.bootstrap.ForgeBootstrap.main(ForgeBootstrap.java:19) [bootstrap-2.1.8.jar:2.1.8]
+	Suppressed: java.io.IOException: Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/pmc/libraries/net/minecraftforge/forge/1.21.1-52.1.20/forge-1.21.1-52.1.20-universal.jar:/home/runner/pmc/libraries/net/minecraftforge/forge/1.21.1-52.1.20/forge-1.21.1-52.1.20-client.jar:/home/runner/pmc/libraries/net/minecraftforge/JarJarFileSystems/0.3.26/JarJarFileSystems-0.3.26.jar:/home/runner/pmc/libraries/com/google/guava/guava/32.1.2-jre/guava-32.1.2-jre.jar:/home/runner/pmc/libraries/com/google/guava/failureaccess/1.0.1/failureaccess-1.0.1.jar:/home/runner/pmc/libraries/net/minecraftforge/securemodules/2.2.24/securemodules-2.2.24.jar:/home/runner/pmc/libraries/net/minecraftforge/unsafe/0.9.2/unsafe-0.9.2.jar:/home/runner/pmc/libraries/org/ow2/asm/asm/9.9.1/asm-9.9.1.jar:/home/runner/pmc/libraries/org/ow2/asm/asm-tree/9.9.1/asm-tree-9.9.1.jar:/home/runner/pmc/libraries/org/ow2/asm/asm-util/9.9.1/asm-util-9.9.1.jar:/home/runner/pmc/libraries/org/ow2/asm/asm-commons/9.9.1/asm-commons-9.9.1.jar:/home/runner/pmc/libraries/org/ow2/asm/asm-analysis/9.9.1/asm-analysis-9.9.1.jar:/home/runner/pmc/libraries/de/oceanlabs/mcp/mcp_config/1.21.1-20240808.132146/mcp_config-1.21.1-20240808.132146-srg2off.jar:/home/runner/pmc/libraries/net/minecraftforge/bootstrap/2.1.8/bootstrap-2.1.8.jar:/home/runner/pmc/libraries/net/minecraftforge/bootstrap-api/2.1.8/bootstrap-api-2.1.8.jar:/home/runner/pmc/libraries/net/minecraftforge/accesstransformers/8.2.2/accesstransformers-8.2.2.jar:/home/runner/pmc/libraries/net/minecraftforge/eventbus/6.2.33/eventbus-6.2.33.jar:/home/runner/pmc/libraries/net/jodah/typetools/0.6.3/typetools-0.6.3.jar:/home/runner/pmc/libraries/net/minecraftforge/forgespi/7.1.5/forgespi-7.1.5.jar:/home/runner/pmc/libraries/net/minecraftforge/coremods/5.2.6/coremods-5.2.6.jar:/home/runner/pmc/libraries/org/openjdk/nashorn/nashorn-core/15.4/nashorn-core-15.4.jar:/home/runner/pmc/libraries/net/minecraftforge/modlauncher/10.2.4/modlauncher-10.2.4.jar:/home/runner/pmc/libraries/net/minecraftforge/mergetool-api/1.0/mergetool-api-1.0.jar:/home/runner/pmc/libraries/com/electronwill/night-config/toml/3.7.4/toml-3.7.4.jar:/home/runner/pmc/libraries/com/electronwill/night-config/core/3.7.4/core-3.7.4.jar:/home/runner/pmc/libraries/org/apache/maven/maven-artifact/3.8.8/maven-artifact-3.8.8.jar:/home/runner/pmc/libraries/net/minecrell/terminalconsoleappender/1.2.0/terminalconsoleappender-1.2.0.jar:/home/runner/pmc/libraries/org/jline/jline-reader/3.25.1/jline-reader-3.25.1.jar:/home/runner/pmc/libraries/org/jline/jline-terminal/3.25.1/jline-terminal-3.25.1.jar:/home/runner/pmc/libraries/org/jline/jline-terminal-jna/3.25.1/jline-terminal-jna-3.25.1.jar:/home/runner/pmc/libraries/org/spongepowered/mixin/0.8.7/mixin-0.8.7.jar:/home/runner/pmc/libraries/net/minecraftforge/JarJarSelector/0.3.26/JarJarSelector-0.3.26.jar:/home/runner/pmc/libraries/net/minecraftforge/JarJarMetadata/0.3.26/JarJarMetadata-0.3.26.jar:/home/runner/pmc/libraries/net/minecraftforge/fmlcore/1.21.1-52.1.20/fmlcore-1.21.1-52.1.20.jar:/home/runner/pmc/libraries/net/minecraftforge/fmlloader/1.21.1-52.1.20/fmlloader-1.21.1-52.1.20.jar:/home/runner/pmc/libraries/net/minecraftforge/fmlearlydisplay/1.21.1-52.1.20/fmlearlydisplay-1.21.1-52.1.20.jar:/home/runner/pmc/libraries/net/minecraftforge/javafmllanguage/1.21.1-52.1.20/javafmllanguage-1.21.1-52.1.20.jar:/home/runner/pmc/libraries/net/minecraftforge/lowcodelanguage/1.21.1-52.1.20/lowcodelanguage-1.21.1-52.1.20.jar:/home/runner/pmc/libraries/net/minecraftforge/mclanguage/1.21.1-52.1.20/mclanguage-1.21.1-52.1.20.jar:/home/runner/pmc/libraries/com/github/oshi/oshi-core/6.4.10/oshi-core-6.4.10.jar:/home/runner/pmc/libraries/com/google/code/gson/gson/2.10.1/gson-2.10.1.jar:/home/runner/pmc/libraries/com/ibm/icu/icu4j/73.2/icu4j-73.2.jar:/home/runner/pmc/libraries/com/mojang/authlib/6.0.54/authlib-6.0.54.jar:/home/runner/pmc/libraries/com/mojang/blocklist/1.0.10/blocklist-1.0.10.jar:/home/runner/pmc/libraries/com/mojang/brigadier/1.3.10/brigadier-1.3.10.jar:/home/runner/pmc/libraries/com/mojang/datafixerupper/8.0.16/datafixerupper-8.0.16.jar:/home/runner/pmc/libraries/com/mojang/logging/1.2.7/logging-1.2.7.jar:/home/runner/pmc/libraries/com/mojang/patchy/2.2.10/patchy-2.2.10.jar:/home/runner/pmc/libraries/com/mojang/text2speech/1.17.9/text2speech-1.17.9.jar:/home/runner/pmc/libraries/commons-codec/commons-codec/1.16.0/commons-codec-1.16.0.jar:/home/runner/pmc/libraries/commons-io/commons-io/2.15.1/commons-io-2.15.1.jar:/home/runner/pmc/libraries/commons-logging/commons-logging/1.2/commons-logging-1.2.jar:/home/runner/pmc/libraries/io/netty/netty-buffer/4.1.97.Final/netty-buffer-4.1.97.Final.jar:/home/runner/pmc/libraries/io/netty/netty-codec/4.1.97.Final/netty-codec-4.1.97.Final.jar:/home/runner/pmc/libraries/io/netty/netty-common/4.1.97.Final/netty-common-4.1.97.Final.jar:/home/runner/pmc/libraries/io/netty/netty-handler/4.1.97.Final/netty-handler-4.1.97.Final.jar:/home/runner/pmc/libraries/io/netty/netty-resolver/4.1.97.Final/netty-resolver-4.1.97.Final.jar:/home/runner/pmc/libraries/io/netty/netty-transport-classes-epoll/4.1.97.Final/netty-transport-classes-epoll-4.1.97.Final.jar:/home/runner/pmc/libraries/io/netty/netty-transport-native-epoll/4.1.97.Final/netty-transport-native-epoll-4.1.97.Final-linux-aarch_64.jar:/home/runner/pmc/libraries/io/netty/netty-transport-native-epoll/4.1.97.Final/netty-transport-native-epoll-4.1.97.Final-linux-x86_64.jar:/home/runner/pmc/libraries/io/netty/netty-transport-native-unix-common/4.1.97.Final/netty-transport-native-unix-common-4.1.97.Final.jar:/home/runner/pmc/libraries/io/netty/netty-transport/4.1.97.Final/netty-transport-4.1.97.Final.jar:/home/runner/pmc/libraries/it/unimi/dsi/fastutil/8.5.12/fastutil-8.5.12.jar:/home/runner/pmc/libraries/net/java/dev/jna/jna-platform/5.14.0/jna-platform-5.14.0.jar:/home/runner/pmc/libraries/net/java/dev/jna/jna/5.14.0/jna-5.14.0.jar:/home/runner/pmc/libraries/net/sf/jopt-simple/jopt-simple/5.0.4/jopt-simple-5.0.4.jar:/home/runner/pmc/libraries/org/apache/commons/commons-compress/1.26.0/commons-compress-1.26.0.jar:/home/runner/pmc/libraries/org/apache/commons/commons-lang3/3.14.0/commons-lang3-3.14.0.jar:/home/runner/pmc/libraries/org/apache/httpcomponents/httpclient/4.5.13/httpclient-4.5.13.jar:/home/runner/pmc/libraries/org/apache/httpcomponents/httpcore/4.4.16/httpcore-4.4.16.jar:/home/runner/pmc/libraries/org/apache/logging/log4j/log4j-api/2.22.1/log4j-api-2.22.1.jar:/home/runner/pmc/libraries/org/apache/logging/log4j/log4j-core/2.22.1/log4j-core-2.22.1.jar:/home/runner/pmc/libraries/org/apache/logging/log4j/log4j-slf4j2-impl/2.22.1/log4j-slf4j2-impl-2.22.1.jar:/home/runner/pmc/libraries/org/jcraft/jorbis/0.0.17/jorbis-0.0.17.jar:/home/runner/pmc/libraries/org/joml/joml/1.10.5/joml-1.10.5.jar:/home/runner/pmc/libraries/org/lwjgl/lwjgl-freetype/3.3.3/lwjgl-freetype-3.3.3.jar:/home/runner/pmc/libraries/org/lwjgl/lwjgl-freetype/3.3.3/lwjgl-freetype-3.3.3-natives-linux.jar:/home/runner/pmc/libraries/org/lwjgl/lwjgl-glfw/3.3.3/lwjgl-glfw-3.3.3.jar:/home/runner/pmc/libraries/org/lwjgl/lwjgl-glfw/3.3.3/lwjgl-glfw-3.3.3-natives-linux.jar:/home/runner/pmc/libraries/org/lwjgl/lwjgl-jemalloc/3.3.3/lwjgl-jemalloc-3.3.3.jar:/home/runner/pmc/libraries/org/lwjgl/lwjgl-jemalloc/3.3.3/lwjgl-jemalloc-3.3.3-natives-linux.jar:/home/runner/pmc/libraries/org/lwjgl/lwjgl-openal/3.3.3/lwjgl-openal-3.3.3.jar:/home/runner/pmc/libraries/org/lwjgl/lwjgl-openal/3.3.3/lwjgl-openal-3.3.3-natives-linux.jar:/home/runner/pmc/libraries/org/lwjgl/lwjgl-opengl/3.3.3/lwjgl-opengl-3.3.3.jar:/home/runner/pmc/libraries/org/lwjgl/lwjgl-opengl/3.3.3/lwjgl-opengl-3.3.3-natives-linux.jar:/home/runner/pmc/libraries/org/lwjgl/lwjgl-stb/3.3.3/lwjgl-stb-3.3.3.jar:/home/runner/pmc/libraries/org/lwjgl/lwjgl-stb/3.3.3/lwjgl-stb-3.3.3-natives-linux.jar:/home/runner/pmc/libraries/org/lwjgl/lwjgl-tinyfd/3.3.3/lwjgl-tinyfd-3.3.3.jar:/home/runner/pmc/libraries/org/lwjgl/lwjgl-tinyfd/3.3.3/lwjgl-tinyfd-3.3.3-natives-linux.jar:/home/runner/pmc/libraries/org/lwjgl/lwjgl/3.3.3/lwjgl-3.3.3.jar:/home/runner/pmc/libraries/org/lwjgl/lwjgl/3.3.3/lwjgl-3.3.3-natives-linux.jar:/home/runner/pmc/libraries/org/lz4/lz4-java/1.8.0/lz4-java-1.8.0.jar:/home/runner/pmc/libraries/org/slf4j/slf4j-api/2.0.9/slf4j-api-2.0.9.jar:/home/runner/pmc/versions/forge-1.21.1-52.1.20/forge-1.21.1-52.1.20.jar)
+		at SECURE-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.Native.extractFromResourcePath(Native.java:1141) ~[jna-5.14.0.jar:5.14.0 (b0)]
+		at SECURE-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.NativeLibrary.loadLibrary(NativeLibrary.java:297) ~[jna-5.14.0.jar:5.14.0 (b0)]
+		at SECURE-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:481) ~[jna-5.14.0.jar:5.14.0 (b0)]
+		at SECURE-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:423) ~[jna-5.14.0.jar:5.14.0 (b0)]
+		at SECURE-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.NarratorLinux$FliteLibrary.loadNative(NarratorLinux.java:67) ~[text2speech-1.17.9.jar:?]
+		at SECURE-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.NarratorLinux.<init>(NarratorLinux.java:18) ~[text2speech-1.17.9.jar:?]
+		at SECURE-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.Narrator.getNarrator(Narrator.java:41) ~[text2speech-1.17.9.jar:?]
+		at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.GameNarrator.<init>(GameNarrator.java:19) ~[forge-1.21.1-52.1.20-client.jar:?]
+		at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.Minecraft.<init>(Minecraft.java:595) ~[forge-1.21.1-52.1.20-client.jar:?]
+		at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.main.Main.main(Main.java:212) ~[forge-1.21.1-52.1.20-client.jar:?]
+		at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?]
+		at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?]
+		at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@1.21.1-52.1.20/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:85) ~[fmlloader-1.21.1-52.1.20.jar!/:?]
+		at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@1.21.1-52.1.20/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.lambda$makeService$0(CommonLaunchHandler.java:69) ~[fmlloader-1.21.1-52.1.20.jar!/:?]
+		at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.4/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:77) [modlauncher-10.2.4.jar!/:?]
+		at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.4/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:97) [modlauncher-10.2.4.jar!/:?]
+		at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.4/cpw.mods.modlauncher.Launcher.run(Launcher.java:116) [modlauncher-10.2.4.jar!/:?]
+		at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.4/cpw.mods.modlauncher.Launcher.main(Launcher.java:75) [modlauncher-10.2.4.jar!/:?]
+		at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.4/cpw.mods.modlauncher.BootstrapEntry.main(BootstrapEntry.java:17) [modlauncher-10.2.4.jar!/:?]
+		at net.minecraftforge.bootstrap@2.1.7/net.minecraftforge.bootstrap.Bootstrap.moduleMain(Bootstrap.java:188) [bootstrap-2.1.8.jar!/:?]
+		at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?]
+		at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?]
+		at net.minecraftforge.bootstrap.Bootstrap.bootstrapMain(Bootstrap.java:133) [bootstrap-2.1.8.jar:2.1.8]
+		at net.minecraftforge.bootstrap.Bootstrap.start(Bootstrap.java:53) [bootstrap-2.1.8.jar:2.1.8]
+		at net.minecraftforge.bootstrap.ForgeBootstrap.main(ForgeBootstrap.java:19) [bootstrap-2.1.8.jar:2.1.8]
+[00:26:44] [Render thread/INFO]: Reloading ResourceManager: vanilla, mod_resources
+[00:26:44] [modloading-worker-0/WARN]: Configuration file /home/runner/juego/config/forge-client.toml is not correct. Correcting
+[00:26:44] [modloading-worker-0/WARN]: Incorrect key client was corrected from null to its default, SynchronizedConfig{DataHolder:{}}. 
+[00:26:44] [modloading-worker-0/WARN]: Incorrect key client.alwaysSetupTerrainOffThread was corrected from null to its default, false. 
+[00:26:44] [modloading-worker-0/WARN]: Incorrect key client.experimentalForgeLightPipelineEnabled was corrected from null to its default, false. 
+[00:26:44] [modloading-worker-0/WARN]: Incorrect key client.showLoadWarnings was corrected from null to its default, true. 
+[00:26:44] [modloading-worker-0/WARN]: Incorrect key client.useCombinedDepthStencilAttachment was corrected from null to its default, false. 
+[00:26:44] [modloading-worker-0/WARN]: Incorrect key client.calculateAllNormals was corrected from null to its default, false. 
+[00:26:44] [modloading-worker-0/WARN]: Incorrect key client.stabilizeDirectionGetNearest was corrected from null to its default, true. 
+[00:26:44] [modloading-worker-0/WARN]: Incorrect key client.allowMipmapLowering was corrected from null to its default, false. 
+[00:26:44] [modloading-worker-0/WARN]: Configuration file /home/runner/juego/config/forge-common.toml is not correct. Correcting
+[00:26:44] [modloading-worker-0/WARN]: Incorrect key general was corrected from null to its default, SynchronizedConfig{DataHolder:{}}. 
+[00:26:44] [modloading-worker-0/WARN]: Incorrect key general.logLegacyTagWarnings was corrected from null to its default, OFF. 
+[00:26:44] [modloading-worker-0/WARN]: Incorrect key general.fixGameTestBlockPosAsserts was corrected from null to its default, true. 
+[00:26:44] [modloading-worker-0/WARN]: Incorrect key general.channelListLimit was corrected from null to its default, 1024. 
+[00:26:44] [Worker-Main-2/INFO]: Found unifont_all_no_pua-15.1.05.hex, loading
+[00:26:44] [Worker-Main-2/INFO]: Found unifont_jp_patch-15.1.05.hex, loading
+[00:26:45] [Forge Version Check/INFO]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[00:26:45] [Forge Version Check/INFO]: [forge] Found status: OUTDATED Current: 52.1.20 Target: 52.1.22
+[00:26:47] [Worker-Main-2/INFO]: Rendimiento: 26474 estados de bloques comparten su lista de vecinos (0 se dejaron igual) en 40 ms
+[00:26:47] [Worker-Main-2/INFO]: AXCORE_MEMORIA estados: 25235 KB menos
+[00:26:48] [Render thread/WARN]: Missing sound for event: minecraft:item.goat_horn.play
+[00:26:48] [Render thread/WARN]: Missing sound for event: minecraft:entity.goat.screaming.horn_break
+[00:26:48] [Render thread/ERROR]: Error starting SoundSystem. Turning off sounds & music
+java.lang.IllegalStateException: Failed to open OpenAL device
+	at TRANSFORMER/minecraft@1.21.1/com.mojang.blaze3d.audio.Library.openDeviceOrFallback(Library.java:302) ~[forge-1.21.1-52.1.20-client.jar:?]
+	at TRANSFORMER/minecraft@1.21.1/com.mojang.blaze3d.audio.Library.init(Library.java:154) ~[forge-1.21.1-52.1.20-client.jar:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.sounds.SoundEngine.loadLibrary(SoundEngine.java:107) ~[forge-1.21.1-52.1.20-client.jar:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.sounds.SoundEngine.reload(SoundEngine.java:99) ~[forge-1.21.1-52.1.20-client.jar:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:128) ~[forge-1.21.1-52.1.20-client.jar:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:42) ~[forge-1.21.1-52.1.20-client.jar:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.packs.resources.SimplePreparableReloadListener.lambda$reload$1(SimplePreparableReloadListener.java:13) ~[forge-1.21.1-52.1.20-client.jar:?]
+	at java.base/java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:718) ~[?:?]
+	at java.base/java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:482) ~[?:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.packs.resources.SimpleReloadInstance.lambda$new$3(SimpleReloadInstance.java:69) ~[forge-1.21.1-52.1.20-client.jar:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:162) ~[forge-1.21.1-52.1.20-client.jar:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:23) ~[forge-1.21.1-52.1.20-client.jar:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:136) ~[forge-1.21.1-52.1.20-client.jar:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:121) ~[forge-1.21.1-52.1.20-client.jar:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.Minecraft.runTick(Minecraft.java:1141) ~[forge-1.21.1-52.1.20-client.jar:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.Minecraft.run(Minecraft.java:795) ~[forge-1.21.1-52.1.20-client.jar:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.main.Main.main(Main.java:228) ~[forge-1.21.1-52.1.20-client.jar:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@1.21.1-52.1.20/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:85) ~[fmlloader-1.21.1-52.1.20.jar!/:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@1.21.1-52.1.20/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.lambda$makeService$0(CommonLaunchHandler.java:69) ~[fmlloader-1.21.1-52.1.20.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.4/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:77) [modlauncher-10.2.4.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.4/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:97) [modlauncher-10.2.4.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.4/cpw.mods.modlauncher.Launcher.run(Launcher.java:116) [modlauncher-10.2.4.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.4/cpw.mods.modlauncher.Launcher.main(Launcher.java:75) [modlauncher-10.2.4.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.4/cpw.mods.modlauncher.BootstrapEntry.main(BootstrapEntry.java:17) [modlauncher-10.2.4.jar!/:?]
+	at net.minecraftforge.bootstrap@2.1.7/net.minecraftforge.bootstrap.Bootstrap.moduleMain(Bootstrap.java:188) [bootstrap-2.1.8.jar!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?]
+	at net.minecraftforge.bootstrap.Bootstrap.bootstrapMain(Bootstrap.java:133) [bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.Bootstrap.start(Bootstrap.java:53) [bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.ForgeBootstrap.main(ForgeBootstrap.java:19) [bootstrap-2.1.8.jar:2.1.8]
+[00:26:48] [Render thread/INFO]: Created: 1024x512x4 minecraft:textures/atlas/blocks.png-atlas
+[00:26:48] [Render thread/INFO]: Created: 256x256x4 minecraft:textures/atlas/signs.png-atlas
+[00:26:48] [Render thread/INFO]: Created: 512x512x4 minecraft:textures/atlas/banner_patterns.png-atlas
+[00:26:48] [Render thread/INFO]: Created: 512x512x4 minecraft:textures/atlas/shield_patterns.png-atlas
+[00:26:48] [Render thread/INFO]: Created: 1024x1024x4 minecraft:textures/atlas/armor_trims.png-atlas
+[00:26:48] [Render thread/INFO]: Created: 256x256x4 minecraft:textures/atlas/chest.png-atlas
+[00:26:48] [Render thread/INFO]: Created: 128x64x4 minecraft:textures/atlas/decorated_pot.png-atlas
+[00:26:48] [Render thread/INFO]: Created: 512x256x4 minecraft:textures/atlas/beds.png-atlas
+[00:26:48] [Render thread/INFO]: Created: 512x256x4 minecraft:textures/atlas/shulker_boxes.png-atlas
+[00:26:49] [Render thread/INFO]: Rendimiento: 39866 de 89830 caras de modelos comparten sus datos (5606 KB menos) en 36 ms
+[00:26:49] [Render thread/INFO]: AXCORE_MEMORIA modelos: 4731 KB menos
+[00:26:49] [Render thread/INFO]: Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[00:26:49] [Render thread/INFO]: Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[00:26:49] [Render thread/INFO]: Created: 256x128x0 minecraft:textures/atlas/mob_effects.png-atlas
+[00:26:49] [Render thread/INFO]: Created: 64x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[00:26:49] [Render thread/INFO]: Created: 1024x512x0 minecraft:textures/atlas/gui.png-atlas
+[00:26:49] [Render thread/WARN]: Shader rendertype_entity_translucent_emissive could not find sampler named Sampler2 in the specified shader program.
+[00:26:50] [Render thread/WARN]: Shader axelis_core:ax_cosa_solida could not find sampler named Escena in the specified shader program.
+[00:26:50] [Render thread/WARN]: Shader axelis_core:ax_cosa_solida could not find sampler named Fondo in the specified shader program.
+[00:26:50] [Render thread/WARN]: Shader axelis_core:ax_cosa_solida could not find uniform named PasadaMat in the specified shader program.
+[00:26:50] [Render thread/WARN]: Shader axelis_core:ax_cosa_solida could not find uniform named PasadaInv in the specified shader program.
+[00:26:50] [Render thread/WARN]: Shader axelis_core:ax_cosa_solida could not find uniform named Camara in the specified shader program.
+[00:26:50] [Render thread/WARN]: Shader axelis_core:ax_cosa_recorte could not find sampler named Escena in the specified shader program.
+[00:26:50] [Render thread/WARN]: Shader axelis_core:ax_cosa_recorte could not find sampler named Fondo in the specified shader program.
+[00:26:50] [Render thread/WARN]: Shader axelis_core:ax_cosa_recorte could not find uniform named PasadaMat in the specified shader program.
+[00:26:50] [Render thread/WARN]: Shader axelis_core:ax_cosa_recorte could not find uniform named PasadaInv in the specified shader program.
+[00:26:50] [Render thread/WARN]: Shader axelis_core:ax_cosa_recorte could not find uniform named Camara in the specified shader program.
+[00:26:50] [Render thread/WARN]: Shader axelis_core:ax_cosa_armadura could not find sampler named Escena in the specified shader program.
+[00:26:50] [Render thread/WARN]: Shader axelis_core:ax_cosa_armadura could not find sampler named Fondo in the specified shader program.
+[00:26:50] [Render thread/WARN]: Shader axelis_core:ax_cosa_armadura could not find uniform named PasadaMat in the specified shader program.
+[00:26:50] [Render thread/WARN]: Shader axelis_core:ax_cosa_armadura could not find uniform named PasadaInv in the specified shader program.
+[00:26:50] [Render thread/WARN]: Shader axelis_core:ax_cosa_armadura could not find uniform named Camara in the specified shader program.
+[00:26:50] [Render thread/WARN]: Shader axelis_core:ax_u_nubes could not find uniform named SolDir in the specified shader program.
+[00:26:50] [Render thread/WARN]: Shader axelis_core:ax_u_nubes could not find uniform named SolColor in the specified shader program.
+[00:26:50] [Render thread/WARN]: Shader axelis_core:ax_u_nubes could not find uniform named SolBrillo in the specified shader program.
+[00:26:50] [Render thread/WARN]: Shader axelis_core:ax_u_nubes could not find uniform named NeblinaColor in the specified shader program.
+[00:26:50] [Render thread/WARN]: Shader axelis_core:ax_u_nubes could not find uniform named SombraFuerza in the specified shader program.
+[00:26:50] [Render thread/WARN]: Shader axelis_core:ax_u_nubes could not find uniform named Dim in the specified shader program.
+[00:26:50] [Render thread/WARN]: Shader axelis_core:ax_u_nubes could not find uniform named AireFuerza in the specified shader program.
+[00:26:50] [Render thread/WARN]: Shader axelis_core:ax_u_nubes could not find uniform named Ojo in the specified shader program.
+[00:26:50] [Render thread/WARN]: Shader axelis_core:ax_u_nubes could not find uniform named EnAgua in the specified shader program.
+[00:26:50] [Render thread/WARN]: Shader axelis_core:ax_u_nubes could not find uniform named Fase in the specified shader program.
+[00:26:50] [Render thread/WARN]: Shader axelis_core:ax_u_cielo could not find uniform named SolColor in the specified shader program.
+[00:26:50] [Render thread/WARN]: Shader axelis_core:ax_u_cielo could not find uniform named SolBrillo in the specified shader program.
+[00:26:50] [Render thread/WARN]: Shader axelis_core:ax_u_cielo could not find uniform named SombraFuerza in the specified shader program.
+[00:26:50] [Render thread/WARN]: Shader axelis_core:ax_u_cielo could not find uniform named Nubes in the specified shader program.
+[00:26:50] [Render thread/WARN]: Shader axelis_core:ax_u_aire could not find uniform named Nubes in the specified shader program.
+[00:26:50] [Render thread/WARN]: Shader axelis_core:ax_u_aire could not find uniform named Fase in the specified shader program.
+[00:26:50] [Render thread/WARN]: Shader axelis_core:ax_u_escena could not find uniform named SolDir in the specified shader program.
+[00:26:50] [Render thread/WARN]: Shader axelis_core:ax_u_escena could not find uniform named SolColor in the specified shader program.
+[00:26:50] [Render thread/WARN]: Shader axelis_core:ax_u_escena could not find uniform named SombraFuerza in the specified shader program.
+[00:26:50] [Render thread/WARN]: Shader axelis_core:ax_u_escena could not find uniform named Nubes in the specified shader program.
+[00:26:50] [Render thread/WARN]: Shader axelis_core:ax_u_escena could not find uniform named Fase in the specified shader program.
+[00:26:50] [Render thread/INFO]: Shaders del Core: listos (13 propios, 13 de Minecraft que se pueden cambiar)
+[00:26:50] [Render thread/INFO]: Injecting existing registry data into this CLIENT instance
+[00:26:50] [Render thread/WARN]: Registry minecraft:item: Object did not get ID it asked for. Name: axelis_core:sombrero Expected: 1333 Got: 1337
+[00:26:50] [Render thread/WARN]: Registry minecraft:item: Object did not get ID it asked for. Name: axelis_core:ballesta_cristal Expected: 1334 Got: 1338
+[00:26:50] [Render thread/WARN]: Registry minecraft:entity_type: Object did not get ID it asked for. Name: axelis_core:persona Expected: 130 Got: 135
+[00:26:50] [Render thread/WARN]: Registry minecraft:entity_type: Object did not get ID it asked for. Name: axelis_core:bestia Expected: 131 Got: 136
+[00:26:50] [Render thread/WARN]: Registry minecraft:entity_type: Object did not get ID it asked for. Name: axelis_core:alado Expected: 132 Got: 137
+[00:26:50] [Render thread/WARN]: Registry minecraft:entity_type: Object did not get ID it asked for. Name: axelis_core:gelatina Expected: 133 Got: 138
+[00:26:50] [Render thread/WARN]: Registry minecraft:entity_type: Object did not get ID it asked for. Name: axelis_core:coloso Expected: 134 Got: 139
+[00:26:50] [Render thread/WARN]: Registry minecraft:entity_type: Object did not get ID it asked for. Name: axelis_core:acechador Expected: 135 Got: 140
+[00:26:50] [Render thread/WARN]: Registry minecraft:entity_type: Object did not get ID it asked for. Name: axelis_core:chispa Expected: 136 Got: 141
+[00:26:52] [Render thread/INFO]: Loaded 1295 recipes
+[00:26:52] [Render thread/INFO]: Loaded 1399 advancements
+[00:26:53] [Server thread/INFO]: Starting integrated minecraft server version 1.21.1
+[00:26:53] [Server thread/INFO]: Generating keypair
+[00:26:57] [Server thread/INFO]: Preparing start region for dimension minecraft:overworld
+[00:26:57] [Render thread/INFO]: Preparing spawn area: 0%
+[00:26:58] [Server thread/INFO]: Successfully initialized permission handler forge:default_handler
+[00:26:58] [Render thread/INFO]: Preparing spawn area: 0%
+[00:26:58] [Render thread/INFO]: Time elapsed: 659 ms
+[00:26:58] [Server thread/INFO]: Changing view distance to 6, from 10
+[00:26:58] [Server thread/INFO]: Changing simulation distance to 5, from 0
+[00:26:59] [Render thread/INFO]: Connected to a modded server.
+[00:26:59] [Server thread/INFO]: Dev[local:E:870822ae] logged in with entity id 1 at (-9.5, 74.0, -30.5)
+[00:26:59] [Server thread/INFO]: Dev joined the game
+[00:26:59] [Render thread/INFO]: AXCORE_AUTOTEST inicio pasos=40
+[00:26:59] [Render thread/INFO]: Loaded 2 advancements
+[00:26:59] [Server thread/INFO]: Set Dev's game mode to Creative Mode
+[00:26:59] [Render thread/INFO]: [System] [CHAT] Your game mode has been updated to Creative Mode
+[00:27:00] [Render thread/INFO]: AXCORE_ESTUDIO recargado modelos=0 animaciones=0 texturas=0 errores=0
+[00:27:09] [Server thread/WARN]: Configuration conflict: there is more than one oshi.architecture.properties file on the classpath: [jar:file:///home/runner/pmc/libraries/com/github/oshi/oshi-core/6.4.10/oshi-core-6.4.10.jar!/oshi.architecture.properties, jar:file:/home/runner/pmc/libraries/com/github/oshi/oshi-core/6.4.10/oshi-core-6.4.10.jar!/oshi.architecture.properties, jar:file:///home/runner/pmc/libraries/com/github/oshi/oshi-core/6.4.10/oshi-core-6.4.10.jar!/oshi.architecture.properties, jar:file:/home/runner/pmc/libraries/com/github/oshi/oshi-core/6.4.10/oshi-core-6.4.10.jar!/oshi.architecture.properties]
+[00:27:09] [Server thread/ERROR]: Encountered an unexpected exception
+net.minecraft.ReportedException: Exception ticking world
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1025) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:911) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.server.IntegratedServer.tickServer(IntegratedServer.java:109) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:701) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:267) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?]
+Caused by: java.lang.IllegalStateException: Can not retrieve LootModifierManager until resources have loaded once.
+	at TRANSFORMER/net.minecraftforge.forge@52.1.20/net.minecraftforge.common.ForgeInternalHandler.getLootModifierManager(ForgeInternalHandler.java:110) ~[forge-1.21.1-52.1.20-universal.jar!/:?]
+	at TRANSFORMER/net.minecraftforge.forge@52.1.20/net.minecraftforge.common.ForgeHooks.modifyLoot(ForgeHooks.java:792) ~[forge-1.21.1-52.1.20-universal.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.storage.loot.LootTable.getRandomItems(LootTable.java:127) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.storage.loot.LootTable.getRandomItems(LootTable.java:121) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.block.state.BlockBehaviour.getDrops(BlockBehaviour.java:274) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase.getDrops(BlockBehaviour.java:748) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.block.Block.getDrops(Block.java:270) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.block.Block.dropResources(Block.java:293) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.material.WaterFluid.beforeDestroyingBlock(WaterFluid.java:70) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.material.FlowingFluid.spreadTo(FlowingFluid.java:254) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.material.FlowingFluid.spreadToSides(FlowingFluid.java:149) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.material.FlowingFluid.spread(FlowingFluid.java:129) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.material.FlowingFluid.tick(FlowingFluid.java:458) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.material.FluidState.tick(FluidState.java:76) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.chunk.LevelChunk.postProcessGeneration(LevelChunk.java:539) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ChunkMap.lambda$prepareTickingChunk$27(ChunkMap.java:663) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ChunkResult$Success.ifSuccess(ChunkResult.java:60) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ChunkMap.lambda$prepareTickingChunk$28(ChunkMap.java:662) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at java.base/java.util.concurrent.CompletableFuture$UniApply.tryFire(CompletableFuture.java:646) ~[?:?]
+	at java.base/java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:482) ~[?:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:162) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.doRunTask(ServerChunkCache.java:546) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:136) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.pollTask(ServerChunkCache.java:555) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerChunkCache.pollTask(ServerChunkCache.java:260) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.pollTaskInternal(MinecraftServer.java:854) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.pollTask(MinecraftServer.java:843) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.managedBlock(BlockableEventLoop.java:145) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.managedBlock(MinecraftServer.java:815) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.waitUntilNextTick(MinecraftServer.java:820) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:706) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	... 2 more
+[00:27:09] [Server thread/FATAL]: Preparing crash report with UUID a68dbb8d-28d7-41da-8a40-550bd4bde8aa
+[00:27:09] [Server thread/ERROR]: This crash report has been saved to: /home/runner/juego/crash-reports/crash-2026-12-26_00.27.09-server.txt
+[00:27:09] [Server thread/INFO]: Stopping server
+[00:27:09] [Server thread/INFO]: Saving players
+[00:27:09] [Server thread/INFO]: Saving worlds
+[00:27:09] [Render thread/FATAL]: Preparing crash report with UUID f580b6fe-2c1d-4a61-a3e7-92321e0d6783

@@ -1,0 +1,261 @@
+---- Minecraft Crash Report ----
+// Shall we play a game?
+
+Time: 2026-12-26 00:27:09
+Description: Exception ticking world
+
+java.lang.IllegalStateException: Can not retrieve LootModifierManager until resources have loaded once.
+	at TRANSFORMER/net.minecraftforge.forge@52.1.20/net.minecraftforge.common.ForgeInternalHandler.getLootModifierManager(ForgeInternalHandler.java:110) ~[forge-1.21.1-52.1.20-universal.jar!/:?]
+	at TRANSFORMER/net.minecraftforge.forge@52.1.20/net.minecraftforge.common.ForgeHooks.modifyLoot(ForgeHooks.java:792) ~[forge-1.21.1-52.1.20-universal.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.storage.loot.LootTable.getRandomItems(LootTable.java:127) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.storage.loot.LootTable.getRandomItems(LootTable.java:121) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.block.state.BlockBehaviour.getDrops(BlockBehaviour.java:274) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase.getDrops(BlockBehaviour.java:748) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.block.Block.getDrops(Block.java:270) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.block.Block.dropResources(Block.java:293) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.material.WaterFluid.beforeDestroyingBlock(WaterFluid.java:70) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.material.FlowingFluid.spreadTo(FlowingFluid.java:254) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.material.FlowingFluid.spreadToSides(FlowingFluid.java:149) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.material.FlowingFluid.spread(FlowingFluid.java:129) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.material.FlowingFluid.tick(FlowingFluid.java:458) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.material.FluidState.tick(FluidState.java:76) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.chunk.LevelChunk.postProcessGeneration(LevelChunk.java:539) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ChunkMap.lambda$prepareTickingChunk$27(ChunkMap.java:663) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ChunkResult$Success.ifSuccess(ChunkResult.java:60) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ChunkMap.lambda$prepareTickingChunk$28(ChunkMap.java:662) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at java.base/java.util.concurrent.CompletableFuture$UniApply.tryFire(CompletableFuture.java:646) ~[?:?]
+	at java.base/java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:482) ~[?:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:162) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.doRunTask(ServerChunkCache.java:546) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:136) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.pollTask(ServerChunkCache.java:555) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerChunkCache.pollTask(ServerChunkCache.java:260) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.pollTaskInternal(MinecraftServer.java:854) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.pollTask(MinecraftServer.java:843) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.managedBlock(BlockableEventLoop.java:145) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.managedBlock(MinecraftServer.java:815) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.waitUntilNextTick(MinecraftServer.java:820) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:706) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:267) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?]
+Transformer Audit:
+  net.minecraft.server.MinecraftServer
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+  net.minecraft.server.level.ChunkMap
+    REASON: classloading
+  net.minecraft.server.level.ChunkResult$Success
+    REASON: classloading
+  net.minecraft.server.level.ServerChunkCache
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+  net.minecraft.server.level.ServerChunkCache$MainThreadExecutor
+    REASON: classloading
+  net.minecraft.util.thread.BlockableEventLoop
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+  net.minecraft.world.level.block.Block
+    REASON: mixin
+    PLUGIN: accesstransformer:BEFORE
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+    PLUGIN: mixin:APP:axelis_core.mixins.json:HojasMixin
+    PLUGIN: mixin:AFTER
+  net.minecraft.world.level.block.state.BlockBehaviour
+    REASON: mixin
+    REASON: classloading
+  net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase
+    REASON: classloading
+  net.minecraft.world.level.chunk.LevelChunk
+    REASON: classloading
+  net.minecraft.world.level.material.FlowingFluid
+    REASON: classloading
+  net.minecraft.world.level.material.FluidState
+    REASON: classloading
+  net.minecraft.world.level.material.WaterFluid
+    REASON: classloading
+  net.minecraft.world.level.storage.loot.LootTable
+    REASON: classloading
+  net.minecraftforge.common.ForgeHooks
+    REASON: classloading
+  net.minecraftforge.common.ForgeInternalHandler
+    REASON: classloading
+
+
+A detailed walkthrough of the error, its code path and all known details is as follows:
+---------------------------------------------------------------------------------------
+
+-- Head --
+Thread: Server thread
+Suspected Mods: NONE
+Stacktrace:
+	at TRANSFORMER/net.minecraftforge.forge@52.1.20/net.minecraftforge.common.ForgeInternalHandler.getLootModifierManager(ForgeInternalHandler.java:110) ~[forge-1.21.1-52.1.20-universal.jar!/:?]
+	at TRANSFORMER/net.minecraftforge.forge@52.1.20/net.minecraftforge.common.ForgeHooks.modifyLoot(ForgeHooks.java:792) ~[forge-1.21.1-52.1.20-universal.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.storage.loot.LootTable.getRandomItems(LootTable.java:127) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.storage.loot.LootTable.getRandomItems(LootTable.java:121) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.block.state.BlockBehaviour.getDrops(BlockBehaviour.java:274) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase.getDrops(BlockBehaviour.java:748) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.block.Block.getDrops(Block.java:270) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.block.Block.dropResources(Block.java:293) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.material.WaterFluid.beforeDestroyingBlock(WaterFluid.java:70) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.material.FlowingFluid.spreadTo(FlowingFluid.java:254) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.material.FlowingFluid.spreadToSides(FlowingFluid.java:149) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.material.FlowingFluid.spread(FlowingFluid.java:129) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.material.FlowingFluid.tick(FlowingFluid.java:458) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.material.FluidState.tick(FluidState.java:76) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.chunk.LevelChunk.postProcessGeneration(LevelChunk.java:539) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ChunkMap.lambda$prepareTickingChunk$27(ChunkMap.java:663) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ChunkResult$Success.ifSuccess(ChunkResult.java:60) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ChunkMap.lambda$prepareTickingChunk$28(ChunkMap.java:662) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at java.base/java.util.concurrent.CompletableFuture$UniApply.tryFire(CompletableFuture.java:646) ~[?:?]
+	at java.base/java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:482) ~[?:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:162) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.doRunTask(ServerChunkCache.java:546) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:136) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.pollTask(ServerChunkCache.java:555) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerChunkCache.pollTask(ServerChunkCache.java:260) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.pollTaskInternal(MinecraftServer.java:854) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+Transformer Audit:
+  net.minecraft.server.MinecraftServer
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+  net.minecraft.server.level.ChunkMap
+    REASON: classloading
+  net.minecraft.server.level.ChunkResult$Success
+    REASON: classloading
+  net.minecraft.server.level.ServerChunkCache
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+  net.minecraft.server.level.ServerChunkCache$MainThreadExecutor
+    REASON: classloading
+  net.minecraft.util.thread.BlockableEventLoop
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+  net.minecraft.world.level.block.Block
+    REASON: mixin
+    PLUGIN: accesstransformer:BEFORE
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+    PLUGIN: mixin:APP:axelis_core.mixins.json:HojasMixin
+    PLUGIN: mixin:AFTER
+  net.minecraft.world.level.block.state.BlockBehaviour
+    REASON: mixin
+    REASON: classloading
+  net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase
+    REASON: classloading
+  net.minecraft.world.level.chunk.LevelChunk
+    REASON: classloading
+  net.minecraft.world.level.material.FlowingFluid
+    REASON: classloading
+  net.minecraft.world.level.material.FluidState
+    REASON: classloading
+  net.minecraft.world.level.material.WaterFluid
+    REASON: classloading
+  net.minecraft.world.level.storage.loot.LootTable
+    REASON: classloading
+  net.minecraftforge.common.ForgeHooks
+    REASON: classloading
+  net.minecraftforge.common.ForgeInternalHandler
+    REASON: classloading
+-- Affected level --
+Details:
+	All players: 1 total; [ServerPlayer['Dev'/1, l='ServerLevel[world]', x=-9.50, y=74.00, z=-30.50]]
+	Chunk stats: 1078
+	Level dimension: minecraft:overworld
+	Level spawn location: World: (0,72,-32), Section: (at 0,8,0 in 0,4,-2; chunk contains blocks 0,-64,-32 to 15,319,-17), Region: (0,-1; contains chunks 0,-32 to 31,-1, blocks 0,-64,-512 to 511,319,-1)
+	Level time: 332 game time, 332 day time
+	Level name: world
+	Level game mode: Game mode: survival (ID 0). Hardcore: false. Commands: false
+	Level weather: Rain time: 116071 (now: false), thunder time: 75418 (now: false)
+	Known server brands: forge
+	Removed feature flags: 
+	Level was modded: true
+	Level storage version: 0x04ABD - Anvil
+	Loaded entity count: 97
+Stacktrace:
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.fillReportDetails(ServerLevel.java:1697) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1024) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:911) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.server.IntegratedServer.tickServer(IntegratedServer.java:109) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:701) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:267) ~[forge-1.21.1-52.1.20-client.jar!/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?]
+Transformer Audit:
+  net.minecraft.client.server.IntegratedServer
+    REASON: classloading
+  net.minecraft.server.MinecraftServer
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+  net.minecraft.server.level.ServerLevel
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+
+
+-- System Details --
+Details:
+	Minecraft Version: 1.21.1
+	Minecraft Version ID: 1.21.1
+	Operating System: Linux (amd64) version 7.0.0-1024-azure
+	Java Version: 21.0.13.1, Eclipse Adoptium
+	Java VM Version: OpenJDK 64-Bit Server VM (mixed mode, sharing), Eclipse Adoptium
+	Memory: 273096464 bytes (260 MiB) / 1321205760 bytes (1260 MiB) up to 3221225472 bytes (3072 MiB)
+	CPUs: 4
+	Processor Vendor: GenuineIntel
+	Processor Name: INTEL(R) XEON(R) PLATINUM 8573C
+	Identifier: Intel64 Family 6 Model 207 Stepping 2
+	Microarchitecture: unknown
+	Frequency (GHz): -0.00
+	Number of physical packages: 1
+	Number of physical CPUs: 2
+	Number of logical CPUs: 4
+	Graphics card #0 name: hyperv_drmdrmfb
+	Graphics card #0 vendor: unknown
+	Graphics card #0 VRAM (MiB): 0.00
+	Graphics card #0 deviceId: unknown
+	Graphics card #0 versionInfo: unknown
+	Virtual memory max (MiB): 11063.00
+	Virtual memory used (MiB): 3524.76
+	Swap memory total (MiB): 3072.00
+	Swap memory used (MiB): 0.00
+	Space in storage for jna.tmpdir (MiB): available: 81107.73, total: 147813.48
+	Space in storage for org.lwjgl.system.SharedLibraryExtractPath (MiB): available: 81107.73, total: 147813.48
+	Space in storage for io.netty.native.workdir (MiB): available: 81107.73, total: 147813.48
+	Space in storage for java.io.tmpdir (MiB): available: 81107.73, total: 147813.48
+	Space in storage for workdir (MiB): available: 81107.73, total: 147813.48
+	JVM Flags: 1 total; -Xmx3G
+	Server Running: true
+	Player Count: 1 / 8; [ServerPlayer['Dev'/1, l='ServerLevel[world]', x=-9.50, y=74.00, z=-30.50]]
+	Active Data Packs: vanilla, mod:forge, mod:axelis_core (incompatible), mod:core_prueba (incompatible)
+	Available Data Packs: bundle, mod:axelis_core (incompatible), mod:core_prueba (incompatible), mod:forge, trade_rebalance, vanilla
+	Enabled Feature Flags: minecraft:vanilla
+	World Generation: Stable
+	World Seed: 20261224
+	Type: Integrated Server (map_client.txt)
+	Is Modded: Definitely; Client brand changed to 'forge'; Server brand changed to 'forge'
+	Launched Version: forge-1.21.1-52.1.20
+	ModLauncher: 10.2.4
+	ModLauncher launch target: forge_client
+	ModLauncher naming: mcp
+	ModLauncher services: 
+		/ slf4jfixer PLUGINSERVICE 
+		/ runtimedistcleaner PLUGINSERVICE 
+		/ runtime_enum_extender PLUGINSERVICE 
+		/ object_holder_definalize PLUGINSERVICE 
+		/ capability_token_subclass PLUGINSERVICE 
+		/ accesstransformer PLUGINSERVICE 
+		/ eventbus PLUGINSERVICE 
+		/ mixin PLUGINSERVICE 
+		/ fml TRANSFORMATIONSERVICE 
+		/ mixin TRANSFORMATIONSERVICE 
+	FML Language Providers: 
+		minecraft@1.0
+		lowcodefml@52
+		javafml@52.1.20
+	Mod List: 
+		forge-1.21.1-52.1.20-client.jar                   |Minecraft                     |minecraft                     |1.21.1              |DONE      |Manifest: NOSIGNATURE
+		forge-1.21.1-52.1.20-universal.jar                |Forge                         |forge                         |52.1.20             |DONE      |Manifest: 84:CE:76:E8:45:35:E4:0E:63:86:DF:47:59:80:0F:67:6C:C1:5F:6E:5F:4D:B3:54:47:1A:9F:7F:ED:5E:F2:90
+		axelis_core-2.1.0+1.21.1.jar                      |Axelis Core                   |axelis_core                   |2.1.0+1.21.1        |DONE      |Manifest: NOSIGNATURE
+		core_prueba-1.0.0+1.21.1.jar                      |Prueba de Axelis Core         |core_prueba                   |1.0.0+1.21.1        |DONE      |Manifest: NOSIGNATURE
+	Crash Report UUID: a68dbb8d-28d7-41da-8a40-550bd4bde8aa
+	FML: 0.0
+	Forge: net.minecraftforge:52.1.20
