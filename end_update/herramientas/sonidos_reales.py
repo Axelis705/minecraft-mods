@@ -435,7 +435,13 @@ SONIDOS = {
 }
 
 
+# Qué tan fuerte queda todo junto a los sonidos de Minecraft (Axelis: «los ataques suenan muy fuerte»). Va en la grabación y no en sounds.json: el
+# juego recorta a 1 lo que pasa de ahí, y casi todos se piden a más de 1 para que se oigan de lejos.
+FUERZA, SENALES = 0.45, {"dragon/rugido": 0.6, "dragon/muere": 0.6, "nova/estalla": 0.62, "nova/carga": 0.55, "campana/toque": 0.6, "campana/rompe": 0.55, "aviso": 0.6}
+
+
 def guarda(ruta, x, pico):
+    tope = next((v for k, v in SENALES.items() if ruta.startswith(k)), FUERZA)
     x = filtro(x, "highpass", 26)
     fin = np.flatnonzero(np.abs(x) > 0.0015 * np.abs(x).max())[-1] + 1
     x = orillas(x[:fin], 0.002, 0.08)
@@ -445,6 +451,7 @@ def guarda(ruta, x, pico):
     fuerza = np.sqrt(np.convolve(m, np.ones(v) / v, "same").max())
     k = np.clip((0.30 if pico > 0.93 else 0.22 if pico > 0.84 else 0.15) / fuerza, 0.5, 2.6)
     x = np.tanh(x * k * 1.05) / max(1e-9, np.tanh(k * 1.05)) * pico if k > 1 else x * pico * k ** 0.5
+    x = x * tope
     f = os.path.join(RES, "sounds", *ruta.split("/")) + ".ogg"
     os.makedirs(os.path.dirname(f), exist_ok=True)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-c:a", "libvorbis", "-q:a", "4", f], input=x.astype(np.float32).tobytes(), check=True)

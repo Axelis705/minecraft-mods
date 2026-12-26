@@ -84,7 +84,7 @@ public class Guardian extends Jefe {
     static final int[] T_FLOTA = {170, 150, 130, 130}, T_DERRIBADO = {190, 180, 170, 170}, T_SUELO = {300, 320, 340, 420};
     static final int T_TIRON = 34, T_CAE = 20, T_LEVANTA = 38, T_DESPEGA = 24, T_MUERTE = 150, T_AGOTADO = 130, T_TRAS_NOVA = 270;
     /** La entrada: cuándo sale de la grieta del cielo, cuándo empieza la caída, cuándo llega al centro, y todo. */
-    public static final int T_SALE = 34, T_CAIDA = 122, T_CENTRO = 152, T_ENTRA = 226;
+    public static final int T_SALE = 40, T_CAIDA = 116, T_CENTRO = 144, T_ENTRA = 218;
     /** Cuánto se carga la Supernova. */
     public static final int[] T_NOVA = {240, 240, 240, 210};
     /** Las vueltas que hay que darle a la torre, qué tan rápido se desenreda él (radianes por tick) y cada cuánto da un tirón. */
@@ -93,7 +93,7 @@ public class Guardian extends Jefe {
     static final int[] T_FORCEJEO = {800, 960, 1160, 1160};
     static final int[] CADA_TIRON = {120, 95, 78, 78};
     public static final int AVISO_TIRON = 24;
-    static final double LARGO_VUELA = 8, RADIO_VUELO = 58, LARGO_CADENA = 46;
+    static final double LARGO_VUELA = 8, RADIO_VUELO = 62, LARGO_CADENA = 46;
     /** Lo que se le quita de vida al estrellarse, y lo más que se le puede quitar en cada caída (partes de su vida). */
     static final float GOLPE_TORRE = 0.03F, TOPE_CAIDA = 0.13F, TOPE_AGOTADO = 0.07F, TOPE_TRAS_NOVA = 0.10F;
     /** Qué tan rápido camina en cada fase. */
@@ -981,7 +981,7 @@ public class Guardian extends Jefe {
      * y por encima de las torres, y se deja caer de frente al jugador por en medio de dos. Nunca cruza el piso ni una torre. (Siempre a menos
      * de 100 bloques del centro: más lejos el juego no lo mueve, y ahí se quedaría.)
      */
-    private static final double[][] RUTA = {{32, 66, 92}, {-34, 70, 84}, {-72, 36, 73}, {-66, 5, 66}, {-37, 0, 54}, {-15, 0, 27}, {0, 0, 9}};
+    private static final double[][] RUTA = {{12, 46, 66}, {-32, 56, 68}, {-63, 30, 66}, {-62, 4, 63}, {-37, 0, 54}, {-15, 0, 27}, {0, 0, 9}};
     private static final Vec3[] CAMINO = new Vec3[241];
 
     static {

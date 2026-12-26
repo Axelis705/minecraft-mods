@@ -73,11 +73,11 @@
  "end_update.colmillo.manten": "Hold",
  "end_update.colmillo.espinas": "Row of crystals",
  "end_update.colmillo.espinas.brasa": "Trail of lasting fire",
- "end_update.colmillo.espinas.escarcha": "Fan of ice",
+ "end_update.colmillo.espinas.escarcha": "Ice wave: traps and slides",
  "end_update.colmillo.espinas.tormenta": "Bolt that jumps between foes",
  "end_update.colmillo.estrella": "Void Ray",
  "end_update.colmillo.estrella.brasa": "Blazing burst",
- "end_update.colmillo.estrella.escarcha": "Ice prison for those nearby",
+ "end_update.colmillo.estrella.escarcha": "Absolute zero: freeze and shatter",
  "end_update.colmillo.estrella.tormenta": "Storm over those nearby",
  "end_update.corazon.tipo": "Still beating",
  "end_update.corazon.brasa": "It burns to the touch. Gives fire to a Guardian's Fang or Wings.",
@@ -157,5 +157,6 @@
  "end_update.regla.empieza.abajo": "Whoever falls can't come back until it ends",
  "end_update.regla.quienes": "In the fight: %s",
  "end_update.regla.lista": "On the third toll the portal closes, and you can't build or break blocks anymore.",
- "end_update.regla.cayo": "%s has fallen. Still standing: %s"
+ "end_update.regla.cayo": "%s has fallen. Still standing: %s",
+ "estado.end_update.helado": "Frozen"
 }

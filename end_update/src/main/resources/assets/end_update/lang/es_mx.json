@@ -73,11 +73,11 @@
  "end_update.colmillo.manten": "Mantener",
  "end_update.colmillo.espinas": "Hilera de cristales",
  "end_update.colmillo.espinas.brasa": "Hilera de fuego que se queda",
- "end_update.colmillo.espinas.escarcha": "Abanico de hielo",
+ "end_update.colmillo.espinas.escarcha": "Ola de hielo: atrapa y resbala",
  "end_update.colmillo.espinas.tormenta": "Rayo que salta de uno a otro",
  "end_update.colmillo.estrella": "Rayo del Vacío",
  "end_update.colmillo.estrella.brasa": "Estallido en llamas",
- "end_update.colmillo.estrella.escarcha": "Prisión de hielo para los de cerca",
+ "end_update.colmillo.estrella.escarcha": "Cero absoluto: congela y revienta",
  "end_update.colmillo.estrella.tormenta": "Tormenta sobre los de cerca",
  "end_update.corazon.tipo": "Todavía late",
  "end_update.corazon.brasa": "Quema al tocarlo. Le da fuego a un Colmillo o a unas Alas del Guardián.",
@@ -157,5 +157,6 @@
  "end_update.regla.empieza.abajo": "Quien caiga no podrá regresar hasta que termine",
  "end_update.regla.quienes": "En la pelea: %s",
  "end_update.regla.lista": "Al tercer toque se cierra el portal, y ya no se podrá construir ni romper bloques.",
- "end_update.regla.cayo": "%s cayó. Quedan en pie: %s"
+ "end_update.regla.cayo": "%s cayó. Quedan en pie: %s",
+ "estado.end_update.helado": "Helado"
 }

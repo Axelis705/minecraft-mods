@@ -54,6 +54,14 @@ final class Pincel {
         }
     }
 
+    /** Cuatro esquinas de un piso: la textura queda pegada al suelo (un bloque de textura por bloque), sin estirarse. */
+    void losa(Vec3 a0, Vec3 b0, Vec3 c0, Vec3 d0) {
+        Vec3 n = new Vec3(0, 1, 0);
+        for (Vec3 q : new Vec3[] {a0, b0, c0, d0}) {
+            punto(q, (float) q.x, (float) q.z, n);
+        }
+    }
+
     /** Una tira entre dos puntos que siempre da la cara a la cámara. {@code cam}: la cámara, contada desde el mismo origen. */
     void tira(Vec3 a0, Vec3 b0, double ancho0, double ancho1, Vec3 cam, float v0, float v1) {
         Vec3 d = b0.subtract(a0), m = a0.add(b0).scale(0.5).subtract(cam), s = d.cross(m);

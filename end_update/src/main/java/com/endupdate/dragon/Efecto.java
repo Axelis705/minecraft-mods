@@ -25,7 +25,7 @@ import java.util.UUID;
  * dibujo está en {@code client/EfectoRenderer}. No se guarda con el mundo.
  */
 public class Efecto extends Entity {
-    public static final int AGUJA = 0, ESPINA = 1, RAYO = 2, NOVA = 3, ONDA = 4, FUEGO = 5, LLAMA = 6, ESTALLIDO = 7, COLUMNA = 8, PINCHO = 10, GRIETA = 11, CURA = 12, TAJO = 13, LATIGO = 14, CHOQUE = 16, MUERTE = 17, CIELO = 18;
+    public static final int AGUJA = 0, ESPINA = 1, RAYO = 2, NOVA = 3, ONDA = 4, FUEGO = 5, LLAMA = 6, ESTALLIDO = 7, COLUMNA = 8, PINCHO = 10, GRIETA = 11, CURA = 12, TAJO = 13, LATIGO = 14, CHOQUE = 16, MUERTE = 17, CIELO = 18, SUELO = 19, HIELO = 20, ESQUIRLAS = 21, COPO = 22;
     /** Cuánto tarda en llegar un cristal desde que lo lanza (antes, crece en su ala). */
     public static final int VUELO = 15;
     private static final EntityDataAccessor<Integer> TIPO = SynchedEntityData.defineId(Efecto.class, EntityDataSerializers.INT);
@@ -66,7 +66,7 @@ public class Efecto extends Entity {
         e.setPos(q.x, q.y, q.z);
         e.entityData.set(TIPO, tipo);
         e.entityData.set(VARIANTE, v.ordinal());
-        e.entityData.set(DURA, tipo == FUEGO ? a : tipo == ESTALLIDO ? 22 : a + (tipo == ESPINA || v == Variante.ESCARCHA ? 26 : 18));
+        e.entityData.set(DURA, tipo == FUEGO ? a : tipo == ESTALLIDO ? 22 : tipo == SUELO ? a + 90 : tipo == COPO ? a + 70 : tipo == ESQUIRLAS ? 18 : a + (tipo == ESPINA || v == Variante.ESCARCHA ? 26 : 18));
         e.entityData.set(A, tipo == FUEGO || tipo == ESTALLIDO ? medida : (float) Math.max(1, a));
         e.entityData.set(B, tipo == ESTALLIDO ? 1F : medida);
         e.mano = p;
@@ -78,6 +78,116 @@ public class Efecto extends Entity {
         p.level().addFreshEntity(e);
         return e;
     }
+
+    /** (Servidor) A quién tiene atrapado este bloque de hielo, con cuánta vida lo agarró y hacia dónde miraba. */
+    private net.minecraft.world.entity.LivingEntity preso;
+    private float vidaPreso, giroPreso;
+    /** Cuánto se queda atrapado quien toque este hielo, y lo que le hace al reventar. */
+    private int encierra;
+    private float revienta;
+
+    /** Está adentro de un bloque de hielo: ni camina ni ataca. */
+    public static final com.axeliscore.combat.Estado HELADO = com.axeliscore.combat.Estados.registrar(
+            new com.axeliscore.combat.Estado(EndUpdate.MODID, "helado", 0x8FE3FF).icono(2).aturde().particula("snowflake"));
+
+    /** Piso que se congela a los {@code a} ticks: atrapa a quien esté encima, y su dueño resbala rápido sobre él. */
+    public static void suelo(net.minecraft.server.level.ServerPlayer p, Vec3 q, int a, float radio, float dano, int encierra, float revienta, Set<UUID> ya) {
+        Efecto e = deJugador(p, Variante.ESCARCHA, SUELO, q, a, radio, radio + 0.4F, dano, ya);
+        e.encierra = encierra;
+        e.revienta = revienta;
+        e.hasta(new Vec3(p.getYRot(), 0, 0));
+    }
+
+    /** Encierra a una criatura en un bloque de hielo; al primer golpe (o al acabarse el tiempo) se hace pedazos. Lo muy grande no cabe: solo se enfría. */
+    public static void encerrar(net.minecraft.server.level.ServerPlayer p, net.minecraft.world.entity.LivingEntity x, int ticks, float revienta) {
+        Variante.ESCARCHA.dejar(x);
+        if (!x.isAlive() || x instanceof com.axeliscore.combat.Jefe || x.getBbWidth() > 3.2F || x.getMaxHealth() > 250 && !(x instanceof Player) || com.axeliscore.combat.Estados.tiene(x, HELADO)) {
+            return;
+        }
+        if (x instanceof Player) {
+            ticks = Math.min(ticks, 26);
+        }
+        if (!com.axeliscore.combat.Estados.aplicar(x, HELADO, ticks + 2, 1, p)) {
+            return;
+        }
+        Efecto e = deJugador(p, Variante.ESCARCHA, HIELO, x.position(), 0, x.getBbHeight(), 0, revienta, null);
+        e.entityData.set(A, x.getBbWidth());
+        e.entityData.set(DURA, ticks);
+        e.preso = x;
+        e.vidaPreso = x.getHealth();
+        e.giroPreso = x.getYRot();
+        Combate.sonido((ServerLevel) x.level(), x.position(), "minecraft:entity.player.hurt_freeze", 0.7F, 0.7F + x.getRandom().nextFloat() * 0.2F);
+    }
+
+    private void apresar(ServerLevel l) {
+        if (preso == null || !preso.isAlive() || preso.isRemoved() || preso.level() != l) {
+            quebrar(l, 0);
+            return;
+        }
+        setPos(preso.getX(), preso.getY(), preso.getZ());
+        if (!(preso instanceof Player)) {
+            preso.setYRot(giroPreso);
+            preso.yBodyRot = giroPreso;
+            preso.yHeadRot = giroPreso;
+        }
+        if (preso instanceof net.minecraft.world.entity.Mob m) {
+            m.setTarget(null);
+        }
+        if (tickCount > 4 && preso.getHealth() < vidaPreso - 0.01F) {
+            quebrar(l, dano * 1.5F);        // le pegaron estando congelado: duele más
+        } else if (tickCount >= dura() - 1) {
+            quebrar(l, dano);
+        } else {
+            vidaPreso = preso.getHealth();
+        }
+    }
+
+    private void quebrar(ServerLevel l, float n) {
+        Vec3 c = position();
+        float ancho = a(), alto = b();
+        net.minecraft.world.entity.LivingEntity x = preso;
+        preso = null;
+        discard();
+        deJugador(mano, Variante.ESCARCHA, ESQUIRLAS, c, 0, alto, 0, 0, null).entityData.set(A, ancho);
+        Combate.sonido(l, c, "minecraft:block.glass.break", 0.8F, 0.75F + random.nextFloat() * 0.2F);
+        l.sendParticles(new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK, net.minecraft.world.level.block.Blocks.ICE.defaultBlockState()),
+                c.x, c.y + alto * 0.5, c.z, 34, ancho * 0.45, alto * 0.35, ancho * 0.45, 0.1);
+        l.sendParticles(net.minecraft.core.particles.ParticleTypes.SNOWFLAKE, c.x, c.y + alto * 0.5, c.z, 16, ancho * 0.4, alto * 0.3, ancho * 0.4, 0.12);
+        if (x == null || n <= 0) {
+            return;
+        }
+        com.axeliscore.combat.Estados.quitar(x, HELADO);
+        Plat.sinInvulnerable(x);
+        Combate.danar(x, l.damageSources().playerAttack(mano), n);
+        // los pedazos también les pegan a los de junto
+        for (net.minecraft.world.entity.LivingEntity o : l.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, new net.minecraft.world.phys.AABB(c, c).inflate(2.8, 2, 2.8))) {
+            if (o != x && o != mano && o.isAlive() && !(o instanceof net.minecraft.world.entity.decoration.ArmorStand) && !o.isAlliedTo(mano) && !(o instanceof Player q && !mano.canHarmPlayer(q))
+                    && !(o instanceof net.minecraft.world.entity.TamableAnimal t && t.isOwnedBy(mano)) && !com.axeliscore.combat.Estados.tiene(o, HELADO)) {
+                Combate.danar(o, l.damageSources().playerAttack(mano), n * 0.4F);
+            }
+        }
+    }
+
+    /** Quien lo hizo corre más sobre su hielo; a los demás les cuesta. */
+    private void resbalar(ServerLevel l) {
+        for (net.minecraft.world.entity.LivingEntity x : l.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, new net.minecraft.world.phys.AABB(position(), position()).inflate(alcance, 1, alcance))) {
+            if (x == mano || x.isAlliedTo(mano)) {
+                x.addEffect(new net.minecraft.world.effect.MobEffectInstance(rapido(), 14, 2, false, false, false));
+            } else if (!(x instanceof Player p && !mano.canHarmPlayer(p)) && !(x instanceof net.minecraft.world.entity.TamableAnimal t && t.isOwnedBy(mano))) {
+                Variante.ESCARCHA.dejar(x);
+            }
+        }
+    }
+
+    //#if MC >= 26.1
+    //$$ private static net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect> rapido() {
+    //$$     return net.minecraft.world.effect.MobEffects.SPEED;
+    //$$ }
+    //#else
+    private static net.minecraft.world.effect.MobEffect rapido() {
+        return net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED;
+    }
+    //#endif
 
     /** El rayo del Colmillo: sale de la mano y sigue la mirada mientras dura. */
     public static void rayoDe(net.minecraft.server.level.ServerPlayer p, Variante v, int ticks, float dano) {
@@ -126,6 +236,10 @@ public class Efecto extends Entity {
             Plat.sinInvulnerable(x);
             float n = tipo() == ESTALLIDO ? dano * (float) (1 - 0.55 * Math.max(0, d) / r) : dano;
             if (Combate.danar(x, l.damageSources().playerAttack(mano), n)) {
+                if (tipo() == SUELO) {
+                    encerrar((net.minecraft.server.level.ServerPlayer) mano, x, encierra, revienta);
+                    continue;
+                }
                 variante().dejar(x);
                 Combate.empujarDesde(x, tipo() == ESTALLIDO ? position() : mano.position(), tipo() == ESTALLIDO ? 1.3 : 0.35, tipo() == FUEGO ? 0 : 0.5);
             }
@@ -350,7 +464,14 @@ public class Efecto extends Entity {
                 atravesar(l);
             }
         } else if (mano != null) {
-            if ((t == ESPINA || t == COLUMNA) && tickCount == (int) a() || t == ESTALLIDO && tickCount == 2) {
+            if (t == HIELO) {
+                apresar(l);
+                return;
+            }
+            if (t == SUELO && tickCount > a() && tickCount % 5 == 0 && tickCount < dura() - 12) {
+                resbalar(l);
+            }
+            if ((t == ESPINA || t == COLUMNA || t == SUELO) && tickCount == (int) a() || t == ESTALLIDO && tickCount == 2) {
                 herir(l, alcance, t == ESTALLIDO ? 5 : 3);
             } else if (t == FUEGO && tickCount > 4 && tickCount % 10 == 0) {
                 herir(l, alcance, 1.2);
@@ -388,14 +509,14 @@ public class Efecto extends Entity {
             }
         }
         if ((t == AGUJA || t == ESPINA || t == PINCHO) && tickCount == (int) a()) {
-            Combate.sonido(l, position(), t == AGUJA ? "end_update:cristal.clava" : "end_update:cristal.brota", 1.6F, 0.85F + random.nextFloat() * 0.3F);
-            Fx.shakeNear(this, 9, 0.35F, 8);
+            Combate.sonido(l, position(), t == AGUJA ? "end_update:cristal.clava" : "end_update:cristal.brota", mano != null ? 0.45F : 1.4F, 0.85F + random.nextFloat() * 0.3F);
+            Fx.shakeNear(this, 9, mano != null ? 0.15F : 0.35F, 8);
         } else if ((t == AGUJA || t == ESPINA || t == PINCHO) && tickCount == dura() - 1) {
             Combate.sonido(l, position(), "end_update:cristal.rompe", 0.9F, 0.9F + random.nextFloat() * 0.3F);
         } else if (t == COLUMNA && tickCount == (int) a()) {
             Variante v = variante();
             Combate.sonido(l, position(), v == Variante.ESCARCHA ? "end_update:cristal.brota" : v == Variante.BRASA ? "end_update:dragon.llama" : "end_update:rayo.golpe",
-                    v == Variante.TORMENTA ? 3F : 1.8F, 0.9F + random.nextFloat() * 0.3F);
+                    mano != null ? 0.5F : v == Variante.TORMENTA ? 3F : 1.8F, 0.9F + random.nextFloat() * 0.3F);
             Fx.shakeNear(this, 14, v == Variante.TORMENTA ? 0.7F : 0.4F, 8);
         } else if (t == COLUMNA && variante() == Variante.ESCARCHA && tickCount == dura() - 1) {
             Combate.sonido(l, position(), "end_update:cristal.rompe", 1.2F, 0.8F + random.nextFloat() * 0.2F);

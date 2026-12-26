@@ -156,9 +156,9 @@ public class ColmilloItem extends CoreItem {
         int t = 72000 - queda;
         if (l instanceof ServerLevel s) {
             if (t == 7) {
-                Combate.sonido(s, e.position(), "end_update:rayo.carga", 0.9F, 1.35F);
+                Combate.sonido(s, e.position(), "end_update:rayo.carga", 0.6F, 1.35F);
             } else if (t == CARGA) {
-                Combate.sonido(s, e.position(), "end_update:cristal.brota", 1F, 1.6F);
+                Combate.sonido(s, e.position(), "end_update:cristal.brota", 0.6F, 1.6F);
                 chispas(s, e, new Vec3(e.getX(), e.getY() + 2.3, e.getZ()), 18, new Vec3(0.2, 0.2, 0.2), 0.12);
             }
             if (t > 7 && t % 2 == 0) {
@@ -205,20 +205,14 @@ public class ColmilloItem extends CoreItem {
 
     // Cada variante tiene sus dos poderes: ninguno se repite.
     //   normal: hilera de cristales / el rayo del dragón       brasa: hilera de fuego que se queda / estallido en llamas
-    //   escarcha: abanico de hielo / prisión de hielo          tormenta: un rayo que salta de uno a otro / tormenta sobre los de cerca
+    //   escarcha: ola que congela el piso / cero absoluto        tormenta: un rayo que salta de uno a otro / tormenta sobre los de cerca
 
     private void espinas(ServerLevel l, ServerPlayer p) {
         switch (variante) {
-            case ESCARCHA -> {
-                Combate.sonido(l, p.position(), "end_update:cristal.brota", 1.6F, 0.8F);
-                Set<UUID> ya = new HashSet<>();
-                for (int b = -2; b <= 2; b++) {
-                    hilera(l, p, p.getYRot() + b * 17, 6, 1.7, ya, i -> 1.5F + i * 0.24F);
-                }
-            }
+            case ESCARCHA -> ola(l, p);
             case TORMENTA -> salta(l, p);
             default -> {
-                Combate.sonido(l, p.position(), "end_update:dragon.pisoton", 1.2F, 1.5F);
+                Combate.sonido(l, p.position(), "end_update:dragon.pisoton", 0.7F, 1.5F);
                 hilera(l, p, p.getYRot(), 9, 1.75, new HashSet<>(), i -> variante == Variante.BRASA ? 4.5F : 2.4F + i * 0.12F);
             }
         }
@@ -279,23 +273,12 @@ public class ColmilloItem extends CoreItem {
         switch (variante) {
             case NORMAL -> {
                 Efecto.rayoDe(p, variante, RAYO_DURA, DANO_RAYO);
-                Combate.sonido(l, c, "end_update:rayo.dispara", 1.6F, 1.5F);
+                Combate.sonido(l, c, "end_update:rayo.dispara", 0.8F, 1.5F);
                 Fx.shake(p, 0.5F, 12);
             }
-            case ESCARCHA -> {
-                // a cada quien le crece su jaula de hielo; sin nadie cerca, un anillo que protege
-                Combate.sonido(l, c, "end_update:cristal.brota", 2F, 0.6F);
-                java.util.List<LivingEntity> v = cerca(l, p, c, 14);
-                for (LivingEntity x : v.subList(0, Math.min(8, v.size()))) {
-                    corona(l, p, x.position(), Math.max(1.5, x.getBbWidth() * 0.5 + 0.9), 6, DANO_ESTRELLA);
-                }
-                if (v.isEmpty()) {
-                    corona(l, p, c, 4.5, 12, DANO_ESPINAS);
-                }
-                Fx.shakeNear(p, 20, 0.7F, 16);
-            }
+            case ESCARCHA -> cero(l, p);
             case TORMENTA -> {
-                Combate.sonido(l, c, "end_update:rayo.golpe", 2F, 0.8F);
+                Combate.sonido(l, c, "end_update:rayo.golpe", 0.8F, 0.8F);
                 java.util.List<LivingEntity> v = cerca(l, p, c, 16);
                 for (int i = 0; i < 12; i++) {
                     double a = i * 2.4, r = 4 + (i % 4) * 2.6;
@@ -305,7 +288,7 @@ public class ColmilloItem extends CoreItem {
             }
             default -> {
                 Efecto.deJugador(p, variante, Efecto.ESTALLIDO, c.add(0, 1.1, 0), 0, RADIO, RADIO, DANO_ESTRELLA, new HashSet<>());
-                Combate.sonido(l, c, "end_update:nova.estalla", 1.6F, 1.35F);
+                Combate.sonido(l, c, "end_update:nova.estalla", 0.8F, 1.35F);
                 Fx.shakeNear(p, 20, 0.9F, 22);
                 for (int i = 0; i < 10; i++) {
                     double a = i * Math.PI / 5, r = i % 2 == 0 ? 4.2 : 7.6;
@@ -319,12 +302,52 @@ public class ColmilloItem extends CoreItem {
         }
     }
 
-    private void corona(ServerLevel l, ServerPlayer p, Vec3 c, double r, int n, float dano) {
+    /** Escarcha: el piso se congela hacia adelante y atrapa en bloques de hielo a quien alcanza. El hielo se queda un rato: su dueño corre más sobre él. */
+    private void ola(ServerLevel l, ServerPlayer p) {
+        Combate.sonido(l, p.position(), "minecraft:block.powder_snow.break", 1F, 0.6F);
+        Combate.sonido(l, p.position(), "minecraft:block.glass.break", 0.35F, 0.5F);
+        Vec3 d = Combate.adelante(p.getYRot());
         Set<UUID> ya = new HashSet<>();
-        for (int i = 0; i < n; i++) {
-            double a = i * Math.PI * 2 / n;
-            Efecto.deJugador(p, variante, Efecto.COLUMNA, Combate.alSuelo(l, c.add(Math.cos(a) * r, 2.2, Math.sin(a) * r)), 3 + i % 3 * 2, 3.4F, 1.9F, dano, ya);
+        double y = p.getY();
+        for (int i = 0; i < 9; i++) {
+            double lejos = 1.2 + i * 1.6;
+            Vec3 q = Combate.alSuelo(l, new Vec3(p.getX() + d.x * lejos, y + 2.2, p.getZ() + d.z * lejos));
+            if (Math.abs(q.y - y) > 3.2) {
+                break;
+            }
+            y = q.y;
+            Efecto.suelo(p, q, 2 + i * 2, 1.7F + i * 0.05F, DANO_ESPINAS * 0.7F, 70, DANO_ESPINAS * 0.7F, ya);
+            l.sendParticles(net.minecraft.core.particles.ParticleTypes.SNOWFLAKE, q.x, q.y + 0.5, q.z, 7, 0.7, 0.3, 0.7, 0.04);
         }
+    }
+
+    /** Escarcha, con todo: un copo enorme se dibuja en el piso, todos los de cerca quedan congelados, y al rato revientan juntos. Empieza a nevar. */
+    private void cero(ServerLevel l, ServerPlayer p) {
+        Vec3 c = p.position();
+        Combate.sonido(l, c, "minecraft:entity.player.hurt_freeze", 1F, 0.5F);
+        Combate.sonido(l, c, "minecraft:block.powder_snow.break", 1F, 0.5F);
+        Efecto.deJugador(p, variante, Efecto.COPO, c, 10, 11.5F, 0, 0, null);
+        Set<UUID> ya = new HashSet<>();
+        for (int i = 0; i < 6; i++) {
+            // en la punta de cada brazo del copo
+            double a = Math.toRadians(p.getYRot() + 90) + i * Math.PI / 3;
+            Vec3 q = Combate.alSuelo(l, c.add(Math.cos(a) * 8.6, 2.2, Math.sin(a) * 8.6));
+            if (Math.abs(q.y - c.y) < 3.2) {
+                Efecto.suelo(p, q, 9, 2.1F, DANO_ESPINAS * 0.6F, 60, DANO_ESTRELLA * 0.7F, ya);
+            }
+        }
+        Efecto.suelo(p, c, 1, 2.2F, DANO_ESPINAS * 0.6F, 68, DANO_ESTRELLA * 0.7F, ya);
+        for (LivingEntity x : cerca(l, p, c, 12.5)) {
+            // el frío va llegando de adentro hacia afuera, y todos revientan al mismo tiempo
+            int tarda = (int) (Math.sqrt(x.distanceToSqr(c)) * 0.8);
+            if (ya.add(x.getUUID())) {
+                com.axeliscore.plat.Plat.sinInvulnerable(x);
+                Combate.danar(x, l.damageSources().playerAttack(p), DANO_ESPINAS * 0.6F);
+                Efecto.encerrar(p, x, 72 - tarda, DANO_ESTRELLA * 0.7F);
+            }
+        }
+        l.sendParticles(net.minecraft.core.particles.ParticleTypes.SNOWFLAKE, c.x, c.y + 4, c.z, 160, 6, 2, 6, 0.02);
+        Fx.shakeNear(p, 20, 0.5F, 14);
     }
 
     // ------------------------------------------------------------------ su cuadro

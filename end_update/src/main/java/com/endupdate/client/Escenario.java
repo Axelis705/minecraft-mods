@@ -48,7 +48,8 @@ public final class Escenario {
         ClientTest.scenario("end_update_nuevo_ultra", t -> nuevo(t, true));
         ClientTest.scenario("end_update_reglas", Escenario::reglas);
         ClientTest.scenario("end_update_detalles", Escenario::detalles);
-        ClientTest.scenario("end_update_objetos", Escenario::objetos);
+        ClientTest.scenario("end_update_objetos", t -> objetos(t, new String[] {"", "_brasa", "_escarcha", "_tormenta"}));
+        ClientTest.scenario("end_update_hielo", t -> objetos(t, new String[] {"_escarcha"}));
         ClientTest.scenario("end_update_alas", Escenario::alas);
         ClientTest.scenario("end_update_mano", Escenario::mano);
         ClientTest.scenario("end_update_completa", t -> completa(t, 1));
@@ -584,7 +585,7 @@ public final class Escenario {
     // ------------------------------------------------------------------ lo que deja
 
     /** El Colmillo y los corazones: en la mano, en el inventario, su cuadro y sus poderes contra unos zombis. */
-    private static void objetos(ClientTest.Script t) {
+    private static void objetos(ClientTest.Script t, String[] cuales) {
         //#if MC >= 1.21 && MC < 26.1
         //$$ t.add("recargar", 6000, () -> t.cmd("reload"));
         //#endif
@@ -601,7 +602,7 @@ public final class Escenario {
             t.cmd("tp @a 0.5 ~ 0.5 0 0");
         });
         String[] v = {"", "_brasa", "_escarcha", "_tormenta"};
-        for (String q : v) {
+        for (String q : cuales) {
             String n = q.isEmpty() ? "normal" : q.substring(1);
             t.add("dar " + n, 600, () -> {
                 t.cmd("clear @a");
@@ -637,6 +638,16 @@ public final class Escenario {
                 usar(4);
             }));
             t.add("espinas foto", 420, () -> t.shot("o_" + n + "_espinas"));
+            if (n.equals("escarcha")) {
+                t.add("espinas foto 2", 900, () -> t.shot("o_" + n + "_espinas2"));
+                t.add("espinas foto 3", 1500, () -> {
+                    Vec3 p = MC.player.position();
+                    ver(p.add(4.2, 2.3, 3), p.add(0, 1.0, 5.5));
+                });
+                t.add("espinas foto 4", 100, () -> t.shot("o_" + n + "_cerca"));
+                t.waitFor("revientan", 9000, () -> vidaZombis() < antes[0] - 50);
+                t.add("espinas foto 5", 60, () -> t.shot("o_" + n + "_revienta"));
+            }
             t.add("pegó", 900, () -> {
                 float d = vidaZombis();
                 t.log(n + ": hilera, vida de los zombis " + antes[0] + " -> " + d);
@@ -658,7 +669,12 @@ public final class Escenario {
                 usar(30);
             }));
             t.add("estallido foto", 260, () -> t.shot("o_" + n + "_estrella"));
-            t.add("estallido foto 2", 2800, () -> t.shot("o_" + n + "_estrella2"));
+            t.add("estallido foto 2", n.equals("escarcha") ? 900 : 2800, () -> t.shot("o_" + n + "_estrella2"));
+            t.add("estallido foto 3", n.equals("escarcha") ? 2300 : 0, () -> {
+                if (n.equals("escarcha")) {
+                    t.shot("o_" + n + "_estrella3");
+                }
+            });
             t.add("pegó 2", 2600, () -> {
                 float d = vidaZombis();
                 t.log(n + ": estallido, vida de los zombis " + antes[0] + " -> " + d);

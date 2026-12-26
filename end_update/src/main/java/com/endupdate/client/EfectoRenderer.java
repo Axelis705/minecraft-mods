@@ -101,6 +101,10 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
             case Efecto.NOVA -> nova(s, ps, d);
             case Efecto.COLUMNA -> columna(s, ps, d);
             case Efecto.CIELO -> cielo(s, ps, d);
+            case Efecto.SUELO -> suelo(s, ps, d);
+            case Efecto.HIELO -> hielo(s, ps, d);
+            case Efecto.ESQUIRLAS -> esquirlas(s, ps, d);
+            case Efecto.COPO -> copo(s, ps, d);
             default -> estallido(s, ps, d);
         }
     }
@@ -616,6 +620,168 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
         if (t < 9) {
             golpe(s, ps, d, t, 2.4F, s.v.fuerte);
         }
+    }
+
+    // ------------------------------------------------------------------ el hielo (con las texturas de hielo del propio Minecraft)
+
+    private static final ResourceLocation HIELO = Ids.rl("minecraft", "textures/block/ice.png"), FIRME = Ids.rl("minecraft", "textures/block/packed_ice.png");
+
+    /** Un pico de hielo de cuatro caras, afilado y chueco. */
+    private static void pico(Pincel p, Vec3 pie, Vec3 eje, double alto, double r, float giro, float luz) {
+        Vec3 u = eje.normalize(), x = Math.abs(u.y) > 0.95 ? new Vec3(1, 0, 0) : new Vec3(0, 1, 0).cross(u).normalize(), z = u.cross(x).normalize(), punta = pie.add(u.scale(alto));
+        for (int i = 0; i < 4; i++) {
+            double g0 = giro + i * Math.PI / 2, g1 = g0 + Math.PI / 2;
+            Vec3 a = pie.add(x.scale(Math.cos(g0) * r)).add(z.scale(Math.sin(g0) * r)), b = pie.add(x.scale(Math.cos(g1) * r)).add(z.scale(Math.sin(g1) * r));
+            p.color(0xFFFFFF, luz * (i == 0 ? 1 : i == 2 ? 0.66F : 0.82F));
+            p.cuadro(punta, punta, b, a, 0, 0, (float) Math.min(1, r * 2), (float) Math.min(1, alto));
+        }
+    }
+
+    /** El piso congelado: una placa de hielo que se extiende desde el centro, y picos inclinados hacia donde corre la ola. */
+    private static void suelo(Snap s, PoseStack ps, Draw d) {
+        float t = s.edad - s.a;
+        if (t < 0) {
+            return;
+        }
+        float abre = suave(0, 5, t), queda = suave(0, 14, s.dura - s.edad), brillo = 1 - suave(0, 12, t);
+        double r = s.b * (0.35 + 0.65 * abre), y = 0.03 + azar(s.id, 1) * 0.025;
+        Pincel p = new Pincel(d.translucent(HIELO), ps.last(), false).color(0xEAF7FF, 1).alfa(0.92F * queda);
+        int n = 10;
+        Vec3 c = new Vec3(0, y, 0);
+        Vec3[] q = new Vec3[n + 1];
+        for (int i = 0; i <= n; i++) {
+            double g = (i % n) * Math.PI * 2 / n, w = r * (0.82 + 0.34 * azar(s.id, 10 + i % n));
+            q[i] = new Vec3(Math.cos(g) * w, y, Math.sin(g) * w);
+        }
+        for (int i = 0; i < n; i++) {
+            p.losa(c, q[i + 1], q[i], q[i]);
+        }
+        // la escarcha de la orilla
+        Pincel e = new Pincel(d.luz(RAYO), ps.last(), true).color(s.v.claro, (0.35F + 0.65F * brillo) * queda);
+        for (int i = 0; i < n; i++) {
+            e.tira(q[i].add(0, 0.02, 0), q[i + 1].add(0, 0.02, 0), 0.16 + 0.3 * brillo, 0.16 + 0.3 * brillo, s.cam, 0, 1);
+        }
+        double hacia = Math.toRadians(s.hasta.add(s.yo).x + 90);
+        float sale = 1 - (float) Math.pow(1 - Math.min(1, t / 4F), 3);
+        Pincel k = new Pincel(d.cutout(FIRME), ps.last(), false);
+        for (int i = 0; i < 7; i++) {
+            // más en los costados que en medio: por ahí se camina
+            double lado = i % 2 == 0 ? 1 : -1, g = hacia + lado * (0.9 + 1.1 * azar(s.id, 30 + i)), w = s.b * (0.72 + 0.3 * azar(s.id, 40 + i)), alto = (0.45 + 0.95 * azar(s.id, 50 + i)) * sale * queda;
+            Vec3 pie = new Vec3(Math.cos(g) * w, -0.12, Math.sin(g) * w), eje = new Vec3(Math.cos(hacia) * 0.75 + Math.cos(g) * 0.35, 1, Math.sin(hacia) * 0.75 + Math.sin(g) * 0.35);
+            pico(k, pie, eje, alto + 0.12, 0.16 + alto * 0.17, i, 0.95F);
+        }
+        if (t < 8) {
+            new Pincel(d.luz(BRILLO), ps.last(), true).color(s.v.claro, 0.8F * (1 - t / 8)).frente(new Vec3(0, 0.5, 0), 3.2 + t * 0.2, 0, s.cam, 0, 0, 1, 1);
+        }
+    }
+
+    /** Una caja de hielo girada, contada desde los pies de lo que encierra. */
+    private static void bloque(Pincel p, Vec3 c, double ax, double alto, double az, double giro, float luz) {
+        double co = Math.cos(giro), se = Math.sin(giro);
+        Vec3[] v = new Vec3[8];
+        for (int i = 0; i < 8; i++) {
+            double x = (i & 1) == 0 ? -ax : ax, z = (i & 2) == 0 ? -az : az;
+            v[i] = c.add(x * co - z * se, (i & 4) == 0 ? 0 : alto, x * se + z * co);
+        }
+        float u = (float) Math.max(1, Math.round(ax * 2)), h = (float) Math.max(1, Math.round(alto));
+        int[][] caras = {{4, 5, 1, 0}, {5, 7, 3, 1}, {7, 6, 2, 3}, {6, 4, 0, 2}};
+        for (int i = 0; i < 4; i++) {
+            p.color(0xFFFFFF, luz * (i % 2 == 0 ? 0.92F : 0.76F)).cuadro(v[caras[i][0]], v[caras[i][1]], v[caras[i][2]], v[caras[i][3]], 0, 0, u, h);
+        }
+        p.color(0xFFFFFF, luz).cuadro(v[4], v[6], v[7], v[5], 0, 0, u, u);
+    }
+
+    /** Atrapado: un bloque de hielo que crece de abajo hacia arriba, con picos en el pie; antes de reventar tiembla y se le ven las grietas. */
+    private static void hielo(Snap s, PoseStack ps, Draw d) {
+        float falta = s.dura - s.edad, sube = suave(0, 5, s.edad), brillo = 1 - suave(0, 10, s.edad), rompe = 1 - suave(0, 16, falta);
+        double r = s.a * 0.5 + 0.20, alto = (s.b + 0.28) * sube, tiembla = rompe * 0.05 * Math.sin(s.edad * 5);
+        double giro = (azar(s.id, 3) - 0.5) * 0.5;
+        Vec3 c = new Vec3(tiembla, 0, -tiembla);
+        Pincel k = new Pincel(d.cutout(FIRME), ps.last(), false);
+        for (int i = 0; i < 8; i++) {
+            double g = i * Math.PI / 4 + azar(s.id, 5 + i) * 0.5, h = (0.35 + 0.75 * azar(s.id, 15 + i)) * Math.min(1.5, s.b * 0.55) * sube;
+            pico(k, c.add(Math.cos(g) * r * 1.02, -0.1, Math.sin(g) * r * 1.02), new Vec3(Math.cos(g) * 0.55, 1, Math.sin(g) * 0.55), h + 0.1, 0.13 + r * 0.22, i, 0.95F);
+        }
+        Pincel p = new Pincel(d.translucent(HIELO), ps.last(), false).alfa(1);
+        bloque(p, c, r, alto, r, giro, 1);
+        // dos pedazos chuecos: no es una caja perfecta
+        bloque(p, c.add(r * 0.35, 0, r * 0.3), r * 0.86, alto * 0.62, r * 0.86, giro + 0.6, 0.95F);
+        bloque(p, c.add(-r * 0.25, alto * 0.45, -r * 0.2), r * 0.8, alto * 0.66 * sube, r * 0.8, giro - 0.5, 1);
+        Pincel g = new Pincel(d.luz(RAYO), ps.last(), true);
+        if (rompe > 0) {
+            for (int i = 0; i < 7; i++) {
+                double a = i * 0.9 + azar(s.id, 60 + i), y0 = alto * azar(s.id, 70 + i);
+                Vec3 antes = c.add(Math.cos(a) * r * 1.25, y0, Math.sin(a) * r * 1.25);
+                for (int j = 1; j <= 3; j++) {
+                    a += (azar(s.id, 80 + i * 3 + j) - 0.5) * 0.7;
+                    y0 += (azar(s.id, 120 + i * 3 + j) - 0.4) * 0.6;
+                    Vec3 q = c.add(Math.cos(a) * r * 1.25, Math.max(0.1, Math.min(alto, y0)), Math.sin(a) * r * 1.25);
+                    g.color(0xFFFFFF, rompe).tira(antes, q, 0.07, 0.04, s.cam, 0, 1);
+                    antes = q;
+                }
+            }
+        }
+        if (brillo > 0.02F) {
+            new Pincel(d.luz(BRILLO), ps.last(), true).color(s.v.claro, brillo).frente(c.add(0, s.b * 0.5, 0), 2.4 + s.b, 0, s.cam, 0, 0, 1, 1);
+        }
+    }
+
+    /** El bloque de hielo hecho pedazos, que salen volando y caen. */
+    private static void esquirlas(Snap s, PoseStack ps, Draw d) {
+        float t = s.edad, queda = 1 - suave(s.dura - 7, s.dura, t);
+        Pincel k = new Pincel(d.cutout(FIRME), ps.last(), false);
+        for (int i = 0; i < 18; i++) {
+            double g = azar(s.id, i) * 6.28, v = 0.16 + 0.24 * azar(s.id, 20 + i), y0 = s.b * azar(s.id, 40 + i), y = y0 + (0.10 + 0.22 * azar(s.id, 60 + i)) * t - 0.024 * t * t, r = s.a * 0.4 + v * t;
+            Vec3 q = new Vec3(Math.cos(g) * r, Math.max(0, y), Math.sin(g) * r), eje = new Vec3(Math.cos(g + t * 0.3), Math.sin(t * 0.45 + i) * 1.3, Math.sin(g + t * 0.3));
+            pico(k, q, eje, (0.32 + 0.42 * azar(s.id, 80 + i)) * queda, 0.15 * queda, i, 1);
+        }
+        if (t < 6) {
+            new Pincel(d.luz(BRILLO), ps.last(), true).color(s.v.claro, 1 - t / 6).frente(new Vec3(0, s.b * 0.5, 0), 2.5 + s.b + t * 0.4, 0, s.cam, 0, 0, 1, 1);
+        }
+    }
+
+    /** Un copo de nieve enorme que se dibuja en el piso: seis brazos con sus ramas, de adentro hacia afuera. */
+    private static void copo(Snap s, PoseStack ps, Draw d) {
+        float crece = suave(0, s.a, s.edad), queda = suave(0, 24, s.dura - s.edad), late = 0.85F + 0.15F * (float) Math.sin(s.edad * 0.35);
+        Pincel p = new Pincel(d.luz(RAYO), ps.last(), true);
+        double largo = s.b, y = 0.10;
+        for (int capa = 0; capa < 2; capa++) {
+            double w = capa == 0 ? 0.95 : 0.34;
+            p.color(capa == 0 ? s.v.fuerte : 0xF4FCFF, (capa == 0 ? 0.75F : 1F) * queda * late);
+            for (int i = 0; i < 6; i++) {
+                double g = i * Math.PI / 3 + azar(s.id, 0);
+                Vec3 u = new Vec3(Math.cos(g), 0, Math.sin(g)), l = new Vec3(-u.z, 0, u.x);
+                raya(p, u, y, 0, largo * crece, l, 0, 0, w);
+                for (int j = 1; j <= 4; j++) {
+                    double en = largo * (0.18 + 0.19 * j), sale = suave((float) (en / largo), (float) (en / largo) + 0.22F, crece), rama = largo * (0.30 - 0.05 * Math.abs(j - 2)) * sale;
+                    for (int lado = -1; lado <= 1; lado += 2) {
+                        raya(p, u, y, en, en + rama * 0.62, l, 0, lado * rama * 0.72, w * 0.72);
+                    }
+                }
+            }
+            for (int i = 0; i < 6; i++) {
+                double g = i * Math.PI / 3 + azar(s.id, 0), h = g + Math.PI / 3, r = largo * 0.22 * crece;
+                Vec3 a = new Vec3(Math.cos(g) * r, y, Math.sin(g) * r), b = new Vec3(Math.cos(h) * r, y, Math.sin(h) * r), m = b.subtract(a).normalize(), n = new Vec3(-m.z, 0, m.x).scale(w * 0.35);
+                p.cuadro(a.subtract(n), a.add(n), b.add(n), b.subtract(n), 0, 0, 1, 1);
+            }
+        }
+        // la neblina helada que corre por el piso
+        Pincel b = new Pincel(d.luz(BRILLO), ps.last(), true);
+        float va = suave(0, 16, s.edad) * (1 - suave(20, 60, s.edad));
+        for (int i = 0; i < 16; i++) {
+            double g = i * Math.PI / 8 + s.edad * 0.01, r = largo * (0.25 + 0.8 * suave(0, 26, s.edad)) * (0.8 + 0.2 * azar(s.id, i));
+            b.color(s.v.hielo, 0.34F * va).frente(new Vec3(Math.cos(g) * r, 0.7, Math.sin(g) * r), 4.2, i, s.cam, 0, 0, 1, 1);
+        }
+    }
+
+    /** Una raya acostada en el piso, a lo largo de {@code u} y desviándose hacia {@code l}. */
+    private static void raya(Pincel p, Vec3 u, double y, double de, double a, Vec3 l, double l0, double l1, double ancho) {
+        Vec3 q = u.scale(de).add(l.scale(l0)).add(0, y, 0), z = u.scale(a).add(l.scale(l1)).add(0, y, 0), m = z.subtract(q);
+        if (m.lengthSqr() < 1.0E-4) {
+            return;
+        }
+        Vec3 n = new Vec3(-m.z, 0, m.x).normalize().scale(ancho / 2);
+        p.cuadro(q.subtract(n), q.add(n), z.add(n.scale(0.5)), z.subtract(n.scale(0.5)), 0, 0, 1, 1);
     }
 
     private static void fuego(Snap s, PoseStack ps, Draw d) {
