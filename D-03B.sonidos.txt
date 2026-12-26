@@ -1,0 +1,8 @@
+13	end_update:sounds/cristal/canta_2.ogg	3.000	1.013	10.13	73.50	4.13	false	LINEAR	7.43	63.50	16.06	-139.8	270.0	hostile
+22	end_update:sounds/dragon/aleteo_3.ogg	5.000	0.800	19.00	84.13	6.13	false	LINEAR	7.55	63.50	15.99	-140.0	200.0	hostile
+45	end_update:sounds/dragon/aleteo_3.ogg	5.000	0.800	19.00	82.25	6.13	false	LINEAR	8.38	63.50	15.57	-141.7	200.0	hostile
+63	end_update:sounds/cristal/canta_2.ogg	3.000	0.953	10.13	73.50	4.13	false	LINEAR	9.40	63.50	15.05	-144.2	270.0	hostile
+68	end_update:sounds/dragon/aleteo_3.ogg	5.000	0.800	19.00	83.00	6.13	false	LINEAR	9.70	63.50	14.90	-145.0	200.0	hostile
+91	end_update:sounds/dragon/aleteo_1.ogg	5.000	0.800	19.00	83.38	6.13	false	LINEAR	10.78	63.50	14.35	-148.3	200.0	hostile
+113	end_update:sounds/cristal/canta_1.ogg	3.000	1.021	10.13	73.50	4.13	false	LINEAR	11.17	63.50	14.15	-149.7	270.0	hostile
+114	end_update:sounds/dragon/aleteo_2.ogg	5.000	0.800	19.00	82.00	6.13	false	LINEAR	11.17	63.50	14.15	-149.7	200.0	hostile
