@@ -326,6 +326,11 @@ public class Guardian extends Jefe {
         return fase() + 1 < FASES.size() ? getMaxHealth() * FASES.get(fase() + 1).desde : 0;
     }
 
+    /** Lo más que se le puede quitar mientras está tirado (parte de su vida); al llegar ahí se levanta. */
+    private float topeCaido() {
+        return momento() == DERRIBADO ? TOPE_CAIDA : trasNova ? TOPE_TRAS_NOVA : TOPE_AGOTADO;
+    }
+
     /** ¿Ya llegó a la marca y está por cambiar de fase? Mientras, no le duele nada. */
     public boolean enLaMarca() {
         return fase() + 1 < FASES.size() && getHealth() <= minimo() + 0.01F;
@@ -720,7 +725,7 @@ public class Guardian extends Jefe {
                 if (va % 9 == 0) {
                     l.sendParticles(net.minecraft.core.particles.ParticleTypes.CRIT, getX(), getY() + 3, getZ(), 6, 3, 1, 3, 0.1);
                 }
-                boolean harto = perdido >= getMaxHealth() * (momento() == DERRIBADO ? TOPE_CAIDA : trasNova ? TOPE_TRAS_NOVA : TOPE_AGOTADO) || enLaMarca();
+                boolean harto = perdido >= getMaxHealth() * topeCaido() - 0.5F || enLaMarca();
                 if (harto && va > 24 || va > (momento() == DERRIBADO ? f(T_DERRIBADO) : trasNova ? T_TRAS_NOVA : T_AGOTADO)) {
                     empezar(LEVANTA);
                 }
@@ -2431,7 +2436,7 @@ public class Guardian extends Jefe {
         float k = m == ENTRA || m == NOVA || m == LEVANTA || entrando() || enLaMarca() ? 0 : caido ? 1F : enElAire() ? 0.12F : fase() >= 3 || caidas.size() >= 10 ? 0.55F : 0.33F;
         n *= k / (1 + POR_JUGADOR * (jugadores - 1));
         if (caido) {
-            n = Math.min(n, Math.max(0, getMaxHealth() * (m == DERRIBADO ? TOPE_CAIDA : TOPE_AGOTADO) - perdido));
+            n = Math.min(n, Math.max(0, getMaxHealth() * topeCaido() - perdido));
             perdido += n;
         }
         float queda = getHealth() - minimo();

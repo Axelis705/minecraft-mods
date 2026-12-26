@@ -1366,12 +1366,36 @@ public final class Escenario {
             mirar(cliente().position().add(0, 2, 0));
         });
         t.add("llegó foto", 200, () -> t.shot("r_llego"));
-        long[] queda = {System.currentTimeMillis()};
         t.waitFor("se levanta", 20000, () -> g().momento() != Guardian.AGOTADO);
         t.add("le quedó", 0, () -> {
             double seg = (System.currentTimeMillis() - corre[1]) / 1000.0;
             t.log("tuvo " + seg + " s para pegarle");
             t.check(seg > 4.5, "da tiempo de pegarle");
+        });
+        // y mientras esté tirado le duele hasta el tope; al llegar ahí se levanta (nunca se queda tirado sin que le duela)
+        t.add("otra supernova", 300, () -> MC.getSingleplayerServer().execute(() -> {
+            aguanta(yo());
+            g().probarFase(0.49F);
+            g().forzar("nova");
+        }));
+        t.waitFor("carga otra", 25000, () -> g().momento() == Guardian.NOVA && g().etapa() == 1);
+        t.waitFor("cae otra", 30000, () -> g().momento() == Guardian.AGOTADO);
+        float[] vida = {0};
+        t.add("le pega", 200, () -> vida[0] = g().getHealth());
+        t.waitFor("se levanta de tanto golpe", 12000, () -> {
+            if (g().momento() == Guardian.AGOTADO) {
+                MC.getSingleplayerServer().execute(() -> {
+                    Plat.sinInvulnerable(g());
+                    Plat.hurt(g(), fin().damageSources().playerAttack(yo()), 40);
+                });
+                return false;
+            }
+            return true;
+        });
+        t.add("cuánto le quitó", 0, () -> {
+            float q = (vida[0] - g().getHealth()) / g().getMaxHealth();
+            t.log("después de la supernova se le puede quitar " + q);
+            t.check(q > 0.08F && q < 0.12F, "le duele hasta que se levanta");
         });
         // el portal
         BlockPos portal = new BlockPos(8, 100, 8);
