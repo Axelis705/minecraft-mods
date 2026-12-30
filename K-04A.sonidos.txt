@@ -1,0 +1,11 @@
+32	end_update:sounds/dragon/aleteo_3.ogg	5.000	1.000	22.75	73.88	7.38	false	LINEAR	6.43	65.00	5.14	-102.6	200.0	hostile
+77	end_update:sounds/dragon/aleteo_3.ogg	5.000	1.000	22.75	74.00	7.38	false	LINEAR	6.44	65.00	5.13	-102.6	200.0	hostile
+110	end_update:sounds/cadena/tensa_2.ogg	2.500	1.000	10.38	65.00	3.38	false	LINEAR	6.48	65.00	5.11	-102.5	100.0	hostile
+122	end_update:sounds/dragon/aleteo_3.ogg	5.000	1.000	22.75	74.00	7.38	false	LINEAR	6.49	65.00	5.10	-102.4	200.0	hostile
+167	end_update:sounds/dragon/aleteo_3.ogg	5.000	1.000	22.75	73.88	7.38	false	LINEAR	6.57	65.00	5.06	-102.2	200.0	hostile
+182	end_update:sounds/cadena/tiron_2.ogg	3.000	1.000	10.38	65.00	3.38	false	LINEAR	6.60	65.00	5.05	-102.1	120.0	hostile
+212	end_update:sounds/dragon/aleteo_3.ogg	5.000	1.000	22.75	73.88	7.38	false	LINEAR	6.67	65.00	5.02	-101.9	200.0	hostile
+257	end_update:sounds/dragon/aleteo_1.ogg	5.000	1.000	22.75	73.88	7.38	false	LINEAR	6.77	65.00	4.96	-101.6	200.0	hostile
+302	end_update:sounds/dragon/aleteo_1.ogg	5.000	1.000	22.75	73.88	7.38	false	LINEAR	6.85	65.00	4.92	-101.3	200.0	hostile
+347	end_update:sounds/dragon/aleteo_3.ogg	5.000	1.000	22.75	73.88	7.38	false	LINEAR	6.90	65.00	4.89	-101.1	200.0	hostile
+392	end_update:sounds/dragon/aleteo_2.ogg	5.000	1.000	22.75	73.88	7.38	false	LINEAR	6.93	65.00	4.88	-101.1	200.0	hostile
