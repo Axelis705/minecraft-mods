@@ -195,11 +195,16 @@ public final class PantallaInicio extends Screen {
 
     @Override
     public void renderBackground(GuiGraphics g, int mx, int my, float pt) {
-        renderPanorama(g, pt);
         // empieza casi de noche y amanece cuando todo se acomoda
         float dia = suave(paso(tiempo(), ESTUDIO, 1.4f));
-        int arriba = (int) Mth.lerp(dia, 235, 60);
-        int abajo = (int) Mth.lerp(dia, 215, 140);
+        boolean propio = Fondo.propio();
+        if (propio) {
+            Fondo.dibujar(g, width, height, suave(paso(tiempo(), ESTUDIO - 0.4f, 2.6f)));
+        } else {
+            renderPanorama(g, pt);
+        }
+        int arriba = (int) Mth.lerp(dia, propio ? 200 : 235, propio ? 0 : 60);
+        int abajo = (int) Mth.lerp(dia, propio ? 190 : 215, propio ? 0 : 140);
         g.fillGradient(0, 0, width, height, (arriba << 24) | 0x07030F, (abajo << 24) | 0x160A2A);
     }
 
@@ -221,7 +226,9 @@ public final class PantallaInicio extends Screen {
         float yLogo = cy - 34;
         float yTitulo = cy - 4;
 
-        estrellas(g, t);
+        if (!Fondo.propio()) {
+            estrellas(g, t);
+        }
         float portal = suave(paso(t, 0.1f, 0.8f)) * (1 - suave(paso(t, 2.0f, 0.8f)));
         if (portal > 0.01f) {
             portal(g, width * 0.5f, Math.max(34, cy - 88), 34 * portal, t);

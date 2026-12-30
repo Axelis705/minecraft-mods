@@ -51,6 +51,8 @@ public final class Config {
     public boolean logoEnVentanas = true;
     /** Pantalla de inicio de Axelis Studio en lugar de la de Minecraft. */
     public boolean menuPropio = true;
+    /** Fondo de los menús: "isla", "imagen" (la tuya, en config/axelismon/fondo.png) o "minecraft". */
+    public String fondoMenu = "isla";
     /** Servidor al que entra el botón Jugar (vacío = abre Multijugador). Ejemplo: "play.miserver.net" o "123.45.67.89:25565". */
     public String servidorDireccion = "";
     public String servidorNombre = "Servidor de Axelis";

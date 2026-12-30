@@ -4,7 +4,8 @@
   "package": "com.axelismon.client.mixin",
   "compatibilityLevel": "JAVA_21",
   "client": [
-    "PantallaContenedorMixin"
+    "PantallaContenedorMixin",
+    "PanoramaMixin"
   ],
   "injectors": {
     "defaultRequire": 0

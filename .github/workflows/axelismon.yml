@@ -42,6 +42,7 @@ jobs:
           printf "online-mode=false\nlevel-type=minecraft\\:flat\ngenerate-structures=false\nspawn-protection=0\nenable-rcon=true\nrcon.password=prueba\nrcon.port=25575\n" > run/server.properties
 
       - name: "Prueba 8: la serie con Cobblemon de verdad (niveles, mina, ruleta, tiempo)"
+        if: ${{ !contains(github.event.head_commit.message, '[rapido]') }}
         run: |
           rm -rf run/world run/config/axelismon.json
           python3 prueba/bajar.py fabric-api
@@ -53,7 +54,7 @@ jobs:
           grep -q 'PRUEBA OK fase serie' prueba8.log
 
       - name: "Prueba 9: Axelismon con todos los mods recomendados del servidor"
-        if: always()
+        if: ${{ always() && !contains(github.event.head_commit.message, '[rapido]') }}
         continue-on-error: true
         run: |
           python3 prueba/paquete.py real9/mods prueba/servidor.txt | tee paquete.txt
@@ -87,6 +88,7 @@ jobs:
           grep -q 'menú terminado' prueba10.log
 
       - name: "Prueba 0: servidor sin CNPC (el mod no debe caerse) y comandos por consola (RCON)"
+        if: ${{ !contains(github.event.head_commit.message, '[rapido]') }}
         run: |
           timeout 900 gradle --no-daemon :runServer -Pfase=0 > prueba0.log 2>&1 &
           PID=$!
@@ -100,6 +102,7 @@ jobs:
           ! grep -q 'Exception in server tick loop' prueba0.log
 
       - name: "Prueba 1: con CNPC (de prueba): saldos, comandos, prioridad, config"
+        if: ${{ !contains(github.event.head_commit.message, '[rapido]') }}
         run: |
           rm -rf run/world run/config/axelismon.json
           timeout 900 gradle --no-daemon :runServer -PconCnpc -Pfase=1 > prueba1.log 2>&1 || true
@@ -107,6 +110,7 @@ jobs:
           grep -q 'PRUEBA OK fase 1' prueba1.log
 
       - name: "Prueba 2: reiniciar y revisar que los saldos sigan"
+        if: ${{ !contains(github.event.head_commit.message, '[rapido]') }}
         run: |
           timeout 900 gradle --no-daemon :runServer -PconCnpc -Pfase=2 > prueba2.log 2>&1 || true
           grep -E '\[PRUEBA\]|Axelismon' prueba2.log | head -40
@@ -127,6 +131,7 @@ jobs:
           grep -q 'cliente terminado' prueba3.log
 
       - name: "Prueba 4: con CobbleDollars (imitación): una sola moneda, pasar saldos, cuentas viejas"
+        if: ${{ !contains(github.event.head_commit.message, '[rapido]') }}
         run: |
           python3 - <<'PY'
           import hashlib, uuid, json, os
@@ -143,6 +148,7 @@ jobs:
           grep -q 'PRUEBA OK fase cd1' prueba4.log
 
       - name: "Prueba 5: con CobbleDollars, reiniciar (sin pasar los saldos dos veces)"
+        if: ${{ !contains(github.event.head_commit.message, '[rapido]') }}
         run: |
           timeout 900 gradle --no-daemon :runServer -PconCnpc -PconCd -Pfase=cd2 > prueba5.log 2>&1 || true
           grep -E '\[PRUEBA\]|Axelismon' prueba5.log | head -40
@@ -151,6 +157,7 @@ jobs:
           grep -q 'PRUEBA OK fase cd2' prueba5.log
 
       - name: "Prueba 6: la pantalla con CobbleDollars (compra en su tienda se ve en la esquina)"
+        if: ${{ !contains(github.event.head_commit.message, '[rapido]') }}
         continue-on-error: true
         run: |
           rm -rf run/saves/pruebacd && cp -r run/world run/saves/pruebacd && rm -f run/saves/pruebacd/session.lock

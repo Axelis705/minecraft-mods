@@ -25,7 +25,7 @@ public final class PruebaCliente implements ClientModInitializer {
         if ("menu".equals(fase)) {
             // la pantalla de inicio: fotos de la entrada, contando desde que se quita la pantalla de carga
             ClientTickEvents.END_CLIENT_TICK.register(mc -> {
-                if (mc.screen == null || mc.getOverlay() != null || !mc.screen.getClass().getSimpleName().equals("PantallaInicio")) {
+                if (mc.screen == null || mc.getOverlay() != null || ticks < 140 && !mc.screen.getClass().getSimpleName().equals("PantallaInicio")) {
                     return;
                 }
                 ticks++;
@@ -33,6 +33,32 @@ public final class PruebaCliente implements ClientModInitializer {
                     case 14, 26, 34, 44, 54, 68, 82, 92, 130 -> foto(mc, "menu_" + (100 + ticks) + ".png");
                     case 140 -> {
                         System.out.println("[PRUEBA] la tienda sale de: " + mc.getResourceManager().getResource(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("cobbledollars", "textures/gui/shop/shop_base.png")).map(r -> r.sourcePackId()).orElse("nada"));
+                        mc.setScreen(new net.minecraft.client.gui.screens.options.OptionsScreen(mc.screen, mc.options));
+                    }
+                    case 160 -> {
+                        foto(mc, "menu_300_opciones.png");
+                        mc.setScreen(new net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen(mc.screen));
+                    }
+                    case 180 -> {
+                        foto(mc, "menu_310_servidores.png");
+                        // la imagen propia: se pone un dibujo de prueba en config/axelismon/fondo.png
+                        try {
+                            var img = new java.awt.image.BufferedImage(800, 600, java.awt.image.BufferedImage.TYPE_INT_RGB);
+                            for (int i = 0; i < 800 * 600; i++) {
+                                img.setRGB(i % 800, i / 800, (i % 800 / 50 + i / 800 / 50) % 2 == 0 ? 0x2E8B57 : 0x87CEEB);
+                            }
+                            var dir = mc.gameDirectory.toPath().resolve("config/axelismon");
+                            java.nio.file.Files.createDirectories(dir);
+                            javax.imageio.ImageIO.write(img, "png", dir.resolve("fondo.png").toFile());
+                            Class<?> cfg = Class.forName("com.axelismon.Config");
+                            cfg.getField("fondoMenu").set(cfg.getField("actual").get(null), "imagen");
+                            mc.setScreen((net.minecraft.client.gui.screens.Screen) Class.forName("com.axelismon.client.PantallaInicio").getConstructor().newInstance());
+                        } catch (Exception e) {
+                            System.out.println("[PRUEBA] FALLA imagen propia: " + e);
+                        }
+                    }
+                    case 250 -> foto(mc, "menu_320_imagen.png");
+                    case 260 -> {
                         System.out.println("[PRUEBA] menú terminado");
                         mc.stop();
                     }
