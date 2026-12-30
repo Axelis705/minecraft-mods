@@ -11,6 +11,9 @@ import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
+import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
+import net.fabricmc.fabric.api.resource.ResourcePackActivationType;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.ChatFormatting;
 import net.minecraft.Util;
 import net.minecraft.client.DeltaTracker;
@@ -30,6 +33,11 @@ public final class AxelismonClient implements ClientModInitializer {
     private static final long DURA_CAMBIO = 2500;
 
     private static SaldoPayload ultimo;
+
+    /** El último saldo que mandó el servidor (null si el servidor no tiene Axelismon). */
+    public static SaldoPayload saldo() {
+        return ultimo;
+    }
     private static long cambio;
     private static long cambioDesde;
 
@@ -50,6 +58,11 @@ public final class AxelismonClient implements ClientModInitializer {
             cambio = 0;
         });
         HudRenderCallback.EVENT.register(AxelismonClient::dibujar);
+        // el aspecto de inventario, cofres y hornos: un paquete de recursos que viene dentro del mod, prendido de fábrica
+        // (se puede apagar en Opciones > Paquetes de recursos)
+        FabricLoader.getInstance().getModContainer(Axelismon.ID).ifPresent(mod -> ResourceManagerHelper.registerBuiltinResourcePack(
+                ResourceLocation.fromNamespaceAndPath(Axelismon.ID, "estilo_axelis"), mod,
+                Component.literal("Axelis Studio: estilo"), ResourcePackActivationType.DEFAULT_ENABLED));
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> dispatcher.register(
                 ClientCommandManager.literal("hudsaldo")
                         .executes(c -> estado(c.getSource()))

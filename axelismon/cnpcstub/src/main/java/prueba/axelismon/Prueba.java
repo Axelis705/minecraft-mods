@@ -28,6 +28,7 @@ import java.util.List;
 public final class Prueba implements ModInitializer {
     private int esperando;
     private int tienda;
+    private int bloques;
     private final List<String> fallos = new ArrayList<>();
     private int bien;
 
@@ -50,10 +51,30 @@ public final class Prueba implements ModInitializer {
             ServerPlayConnectionEvents.JOIN.register((h, sender, server) -> {
                 esperando = 80;
                 tienda = 160;
+                bloques = 20;
             });
             ServerTickEvents.END_SERVER_TICK.register(server -> {
                 if (fase.equals("clientecd") && tienda > 0 && --tienda == 0) {
                     PruebaCd.compraEnTienda(server);
+                }
+                if (fase.equals("cliente") && bloques > 0 && --bloques == 0) {
+                    // cofre grande, horno encendido y mesa al lado del jugador, y cosas en su inventario, para las fotos de las ventanas
+                    for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+                        String n = p.getGameProfile().getName();
+                        var src = server.createCommandSourceStack();
+                        String[] cmds = {
+                                "execute at " + n + " run setblock ~2 ~ ~ chest[facing=west,type=right]{Items:[{Slot:0b,id:\"minecraft:diamond\",count:12},{Slot:4b,id:\"minecraft:golden_apple\",count:3},{Slot:10b,id:\"minecraft:oak_log\",count:64}]}",
+                                "execute at " + n + " run setblock ~2 ~ ~1 chest[facing=west,type=left]{Items:[{Slot:20b,id:\"minecraft:emerald\",count:7}]}",
+                                "execute at " + n + " run setblock ~-2 ~ ~ furnace[facing=east]{Items:[{Slot:0b,id:\"minecraft:raw_iron\",count:16},{Slot:1b,id:\"minecraft:coal\",count:8}]}",
+                                "execute at " + n + " run setblock ~ ~ ~2 crafting_table",
+                                "give " + n + " minecraft:diamond_sword", "give " + n + " minecraft:bread 32", "give " + n + " minecraft:torch 48",
+                                "give " + n + " minecraft:iron_pickaxe", "item replace entity " + n + " armor.chest with minecraft:iron_chestplate",
+                                "time set day", "gamerule doDaylightCycle false"};
+                        for (String c : cmds) {
+                            server.getCommands().performPrefixedCommand(src, c);
+                        }
+                        System.out.println("[PRUEBA] bloques puestos junto a " + n + " en " + p.blockPosition());
+                    }
                 }
                 if (esperando > 0 && --esperando == 0) {
                     for (ServerPlayer p : server.getPlayerList().getPlayers()) {

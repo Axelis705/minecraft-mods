@@ -45,6 +45,12 @@ public final class Config {
     /** Color del texto en hexadecimal (RRGGBB). */
     public String colorTexto = "FFD54A";
     public boolean fondo = true;
+    /** Ventanas (inventario, cofres, hornos): entrada suave y brillo en la casilla bajo el mouse. */
+    public boolean animaciones = true;
+    /** El logo y las letras de Axelis Studio debajo de las ventanas. */
+    public boolean logoEnVentanas = true;
+    /** La pestaña con tu dinero arriba a la derecha del inventario. */
+    public boolean pestanaDinero = true;
 
     public static Config actual = new Config();
 
