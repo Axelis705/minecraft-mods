@@ -1,0 +1,4 @@
+K-01A 160 cuadros a 20 fps 29M
+K-01B 160 cuadros a 20 fps 31M
+K-02A 120 cuadros a 20 fps 21M
+K-02B 120 cuadros a 20 fps 26M

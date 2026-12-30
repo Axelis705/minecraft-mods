@@ -1,0 +1,9 @@
+27	minecraft:sounds/step/stone4.ogg	0.150	1.000	11.42	62.00	4.41	false	LINEAR	3.24	64.00	10.89	-113.0	16.0	player
+35	minecraft:sounds/block/copper/step4.ogg	0.150	1.000	12.72	62.00	5.47	false	LINEAR	3.31	64.00	10.85	-113.0	16.0	player
+43	minecraft:sounds/step/stone5.ogg	0.150	1.000	14.22	62.00	6.22	false	LINEAR	3.40	64.00	10.81	-113.0	16.0	player
+49	end_update:sounds/cadena/toma_1.ogg	4.000	1.000	19.00	71.00	6.13	false	LINEAR	3.48	64.00	10.77	-112.9	160.0	hostile
+50	end_update:sounds/dragon/aleteo_1.ogg	5.000	1.000	19.13	71.00	6.13	false	LINEAR	3.49	64.00	10.76	-112.9	200.0	hostile
+65	end_update:sounds/dragon/aleteo_1.ogg	5.000	1.000	23.63	71.50	6.00	false	LINEAR	3.72	64.00	10.64	-112.9	200.0	hostile
+80	end_update:sounds/dragon/aleteo_2.ogg	5.000	1.000	29.63	72.00	6.00	false	LINEAR	3.95	64.00	10.53	-112.8	200.0	hostile
+95	end_update:sounds/dragon/aleteo_3.ogg	5.000	1.000	28.75	72.00	6.00	false	LINEAR	4.11	64.00	10.45	-112.7	200.0	hostile
+110	end_update:sounds/dragon/aleteo_2.ogg	5.000	1.000	28.13	71.88	6.00	false	LINEAR	4.18	64.00	10.41	-112.7	200.0	hostile
