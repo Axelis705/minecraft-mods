@@ -1,0 +1,2 @@
+K-08B 160 cuadros a 20 fps 25M
+K-09B 140 cuadros a 20 fps 16M
