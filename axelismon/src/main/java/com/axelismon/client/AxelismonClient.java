@@ -1,0 +1,133 @@
+package com.axelismon.client;
+
+import com.axelismon.Axelismon;
+import com.axelismon.Config;
+import com.axelismon.SaldoPayload;
+import com.mojang.brigadier.arguments.StringArgumentType;
+import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
+import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
+import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
+import net.minecraft.ChatFormatting;
+import net.minecraft.Util;
+import net.minecraft.client.DeltaTracker;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+
+import java.util.List;
+
+/** La esquina de la pantalla con el saldo, y el comando /hudsaldo para moverla u ocultarla. */
+public final class AxelismonClient implements ClientModInitializer {
+    private static final ResourceLocation MONEDA = ResourceLocation.fromNamespaceAndPath(Axelismon.ID, "textures/gui/moneda.png");
+    private static final List<String> POSICIONES = List.of("arriba_izquierda", "arriba_derecha", "abajo_izquierda", "abajo_derecha");
+    private static final long DURA_CAMBIO = 2500;
+
+    private static SaldoPayload ultimo;
+    private static long cambio;
+    private static long cambioDesde;
+
+    @Override
+    public void onInitializeClient() {
+        ClientPlayNetworking.registerGlobalReceiver(SaldoPayload.TYPE, (payload, context) -> {
+            SaldoPayload antes = ultimo;
+            if (antes != null && antes.saldo() != payload.saldo()) {
+                long ahora = Util.getMillis();
+                // si llegan varios cambios seguidos, se van sumando en el mismo aviso
+                cambio = (ahora - cambioDesde < DURA_CAMBIO ? cambio : 0) + (payload.saldo() - antes.saldo());
+                cambioDesde = ahora;
+            }
+            ultimo = payload;
+        });
+        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
+            ultimo = null;
+            cambio = 0;
+        });
+        HudRenderCallback.EVENT.register(AxelismonClient::dibujar);
+        ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> dispatcher.register(
+                ClientCommandManager.literal("hudsaldo")
+                        .executes(c -> estado(c.getSource()))
+                        .then(ClientCommandManager.literal("mostrar").executes(c -> mostrar(c.getSource(), true)))
+                        .then(ClientCommandManager.literal("ocultar").executes(c -> mostrar(c.getSource(), false)))
+                        .then(ClientCommandManager.literal("posicion")
+                                .then(ClientCommandManager.argument("donde", StringArgumentType.word())
+                                        .suggests((c, b) -> SharedSuggestionProvider.suggest(POSICIONES, b))
+                                        .executes(c -> posicion(c.getSource(), StringArgumentType.getString(c, "donde")))))
+                        .then(ClientCommandManager.literal("recargar").executes(c -> {
+                            Config.cargar();
+                            c.getSource().sendFeedback(Component.literal("Se volvió a leer config/axelismon.json").withStyle(ChatFormatting.GRAY));
+                            return 1;
+                        }))));
+    }
+
+    private static int estado(FabricClientCommandSource s) {
+        Config c = Config.actual;
+        s.sendFeedback(Component.literal("Saldo en pantalla: " + (c.mostrarEnPantalla ? "visible" : "oculto") + ", en " + c.posicion.replace('_', ' '))
+                .withStyle(ChatFormatting.GRAY));
+        s.sendFeedback(Component.literal("/hudsaldo mostrar | ocultar | posicion <arriba_izquierda|arriba_derecha|abajo_izquierda|abajo_derecha>")
+                .withStyle(ChatFormatting.DARK_GRAY));
+        return 1;
+    }
+
+    private static int mostrar(FabricClientCommandSource s, boolean si) {
+        Config.actual.mostrarEnPantalla = si;
+        Config.guardar();
+        s.sendFeedback(Component.literal(si ? "Ahora se ve tu saldo en la pantalla." : "Tu saldo ya no se ve en la pantalla.").withStyle(ChatFormatting.GRAY));
+        return 1;
+    }
+
+    private static int posicion(FabricClientCommandSource s, String donde) {
+        if (!POSICIONES.contains(donde)) {
+            s.sendError(Component.literal("Usa: arriba_izquierda, arriba_derecha, abajo_izquierda o abajo_derecha"));
+            return 0;
+        }
+        Config.actual.posicion = donde;
+        Config.actual.mostrarEnPantalla = true;
+        Config.guardar();
+        s.sendFeedback(Component.literal("El saldo ahora va " + donde.replace('_', ' ') + ".").withStyle(ChatFormatting.GRAY));
+        return 1;
+    }
+
+    private static void dibujar(GuiGraphics g, DeltaTracker delta) {
+        SaldoPayload p = ultimo;
+        Config c = Config.actual;
+        Minecraft mc = Minecraft.getInstance();
+        if (p == null || !c.mostrarEnPantalla || mc.options.hideGui || mc.getDebugOverlay().showDebugScreen()) {
+            return;
+        }
+        Font font = mc.font;
+        String texto = Config.formatear(p.saldo(), p.nombre(), p.simbolo(), p.formato(), p.miles());
+        int ancho = 10 + 3 + font.width(texto);
+        int alto = 10;
+        boolean derecha = c.posicion.endsWith("derecha");
+        boolean abajo = c.posicion.startsWith("abajo");
+        int x = derecha ? g.guiWidth() - c.margenX - ancho : c.margenX;
+        int y = abajo ? g.guiHeight() - c.margenY - alto : c.margenY;
+        if (abajo && !derecha) {
+            // abajo a la izquierda está el chat: se sube un poco para no taparlo cuando está cerrado
+            y -= 40;
+        }
+        if (c.fondo) {
+            g.fill(x - 3, y - 3, x + ancho + 3, y + alto + 2, 0x90000000);
+        }
+        g.blit(MONEDA, x, y, 0, 0, 10, 10, 10, 10);
+        g.drawString(font, texto, x + 13, y + 1, c.color(), true);
+
+        long hace = Util.getMillis() - cambioDesde;
+        if (cambio != 0 && hace < DURA_CAMBIO) {
+            String d = (cambio > 0 ? "+" : "-") + Config.formatear(Math.abs(cambio), p.nombre(), p.simbolo(), p.formato(), p.miles());
+            int alfa = (int) (255 * Math.min(1.0, (DURA_CAMBIO - hace) / 600.0));
+            int color = (Math.max(8, alfa) << 24) | (cambio > 0 ? 0x6BE06B : 0xFF6B6B);
+            int sube = (int) (hace / 160);
+            int dx = derecha ? x + ancho - font.width(d) : x + 13;
+            int dy = abajo ? y - 12 - sube : y + alto + 5 + sube;
+            g.drawString(font, d, dx, dy, color, true);
+        }
+    }
+}

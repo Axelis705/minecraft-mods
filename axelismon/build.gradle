@@ -1,0 +1,48 @@
+plugins {
+    id 'fabric-loom' version "${loom_version}"
+}
+
+version = "${mod_version}+mc${minecraft_version}"
+group = 'com.axelismon'
+base { archivesName = 'Axelismon' }
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
+    // La interfaz de CNPC Cobblemon Trainers: solo para compilar (el mod real la trae)
+    compileOnly project(path: ':cnpcstub', configuration: 'namedElements')
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') { expand 'version': project.version }
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = 21
+    it.options.encoding = 'UTF-8'
+}
+
+// ---- solo para la prueba automática en GitHub Actions (nada de esto entra al jar)
+if (project.hasProperty('conCnpc')) {
+    dependencies {
+        runtimeOnly project(path: ':cnpcstub', configuration: 'namedElements')
+    }
+}
+loom {
+    runs {
+        server {
+            vmArg "-Dprueba.fase=${project.findProperty('fase') ?: '0'}"
+        }
+    }
+}
+tasks.matching { it.name == 'runServer' }.configureEach {
+    standardInput = System.in
+}

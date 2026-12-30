@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "axelismon",
+  "version": "${version}",
+  "name": "Axelismon",
+  "description": "La moneda propia del servidor: saldo por jugador, /saldo, /pagar, /topmonedas, comandos de admin, saldo en pantalla y conexión con las tiendas de CNPC Cobblemon Trainers.",
+  "authors": ["Axelis"],
+  "license": "All-Rights-Reserved",
+  "icon": "assets/axelismon/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.axelismon.Axelismon"],
+    "client": ["com.axelismon.client.AxelismonClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "cnpc_cobblemon": "*",
+    "cobblemon": "*"
+  }
+}
