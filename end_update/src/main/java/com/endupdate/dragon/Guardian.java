@@ -349,11 +349,12 @@ public class Guardian extends Jefe {
         for (int i = 0; i <= 14; i++) {
             Vec3 q = c.lerp(f, i / 14.0).add(0, -Math.sin(i / 14.0 * Math.PI) * 1.2, 0);
             l.sendParticles(new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK,
-                    net.minecraft.world.level.block.Blocks.RAW_COPPER_BLOCK.defaultBlockState()), q.x, q.y, q.z, 34, 0.35, 0.35, 0.35, 0.25);
+                    net.minecraft.world.level.block.Blocks.RAW_COPPER_BLOCK.defaultBlockState()), q.x, q.y, q.z, 60, 0.45, 0.45, 0.45, 0.3);
+            for (int j = 0; j < 2; j++) {
             double g = random.nextDouble() * Math.PI * 2, v = 0.12 + random.nextDouble() * 0.28;
-            net.minecraft.core.Direction o = net.minecraft.core.Direction.getRandom(random);
-            Ver.pedazo(l, BlockPos.containing(q.x, Math.max(q.y, piso(q.x, q.z).y + 1), q.z), net.minecraft.world.level.block.Blocks.LIGHTNING_ROD.defaultBlockState().setValue(net.minecraft.world.level.block.RodBlock.FACING, o),
+            Ver.pedazo(l, BlockPos.containing(q.x, Math.max(q.y, piso(q.x, q.z).y + 1), q.z), net.minecraft.world.level.block.Blocks.CUT_COPPER_SLAB.defaultBlockState(),
                     new Vec3(Math.cos(g) * v, 0.30 + random.nextDouble() * 0.35, Math.sin(g) * v));
+            }
         }
         LOG_VIDEO.info("TOMA_REVIENTA");
         soltarCadena();

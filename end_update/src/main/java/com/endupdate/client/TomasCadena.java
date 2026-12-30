@@ -359,7 +359,7 @@ final class TomasCadena {
 
     private static void vueltas(String n, boolean a) {
         t.add("sin acabar", 0, () -> Guardian.videoNunca = true);
-        hastaAvance(0.12F, a ? -9 : 4, a ? 4 : -9);
+        hastaAvance(0.12F, a ? 4 : -1.1, a ? 7 : 8);
         float[] ultimo = {-1};
         Grabadora.Toma q = hacer(n, 9F, 0, x -> {
             Cadena c = Escenario.cliente().cadena();
@@ -367,8 +367,8 @@ final class TomasCadena {
                 ultimo[0] = c.avance();
                 marca(String.format(Locale.ROOT, "enredada %.0f%%", c.avance() * 100));
             }
-            return a ? q(-28, 0, 15.5) : q(-4, -27, 13.5);
-        }, x -> a ? q(0, 0.8, 7.6) : q(0.5, 0, 7.2)).conJugador().fov(62);
+            return a ? q(-21, 0, 10.5) : q(-16.5, -12.5, 14);
+        }, x -> a ? q(0, 0.9, 4.8) : q(0, 0.7, 5.2)).conJugador().fov(64);
         Grabadora.grabar(t, q);
         t.add("para", 100, TomasCadena::para);
     }
@@ -559,8 +559,8 @@ final class TomasCadena {
         });
         Grabadora.Toma q = hacer(n, 8F, 0, x -> {
             double k = suave(0, 8, x);
-            return a ? e(3.5 + 1.2 * k, 5.5, 2.2) : e(6.5 + 0.8 * k, 13.5 - 1.4 * k, 2.6);
-        }, x -> a ? e(24, 1.9, 8.2) : e(22.8, 5.2, 7.8)).fov(a ? 62 : 64);
+            return a ? e(3.5 + 1.2 * k, 5.5, 2.2) : e(5.5 + 0.8 * k, -6.0 + 1.0 * k, 2.6);
+        }, x -> a ? e(24, 3.0, 8.0) : e(23.0, 4.2, 7.8)).fov(a ? 62 : 64);
         q.en(0F, () -> sv(d -> d.videoMira(e(0, 4, 0))));
         q.en(1.6F, () -> {
             marca("rompe la cadena y ruge");
