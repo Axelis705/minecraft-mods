@@ -116,7 +116,8 @@ public final class AxelismonClient implements ClientModInitializer {
         if (c.fondo) {
             g.fill(x - 3, y - 3, x + ancho + 3, y + alto + 2, 0x90000000);
         }
-        g.blit(MONEDA, x, y, 0, 0, 10, 10, 10, 10);
+        // la moneda con el logo de Axelis: dibujo de 20x20 mostrado en 10x10
+        g.blit(MONEDA, x, y, 10, 10, 0, 0, 20, 20, 20, 20);
         g.drawString(font, texto, x + 13, y + 1, c.color(), true);
 
         long hace = Util.getMillis() - cambioDesde;
