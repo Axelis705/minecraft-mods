@@ -30,3 +30,10 @@ for n in L.replace('\n', '|').split('|'):
     print('OK %s | %s | %s | %s | cliente=%s servidor=%s | %s | %s' % (e['title'], e['slug'], v['version_number'], v['date_published'][:10], e['client_side'], e['server_side'], e['downloads'], ','.join(deps)))
     c = (v.get('changelog') or '').replace('\n', ' ')
     if 'obble' in e['title'] + e['description']: print('      ' + v['name'][:80] + ' :: ' + c[:200])
+print('=== paquetes')
+for tipo, nombres in (('resourcepack', ['Fresh Animations', 'Fresh Animations: Player Extension', 'Fresh Moves', 'Cobblemon Interface', 'Low On Fire']), ('shader', ['Complementary Shaders - Reimagined', 'BSL Shaders', 'MakeUp - Ultra Fast'])):
+    for n in nombres:
+        f = urllib.parse.quote(json.dumps([["versions:1.21.1"], ["project_type:" + tipo]]))
+        for x in pide('/search?limit=3&facets=%s&query=%s' % (f, urllib.parse.quote(n))).get('hits', []):
+            v = pide('/project/%s/version?game_versions=%s' % (x['slug'], urllib.parse.quote('["1.21.1"]')))
+            print('PK %s => %s | %s | %s | %s | %s' % (n, x['title'], x['slug'], v[0]['version_number'] if v else '-', v[0]['date_published'][:10] if v else '-', x['downloads']))
