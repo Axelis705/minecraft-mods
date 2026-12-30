@@ -2,6 +2,7 @@ package com.axelismon.client;
 
 import com.axelismon.Axelismon;
 import com.axelismon.Config;
+import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.Util;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -87,8 +88,8 @@ public final class PantallaInicio extends Screen {
 
     /** Todo el bloque (logo, letras y botones) va centrado de arriba a abajo. */
     private float arribaTitulo() {
-        float alto = 46 + TH * escala(1) + 12 + 59;
-        return Math.max(4, (height - alto) / 2f - 4) + 46;
+        float alto = 54 + TH * escala(1) + 12 + 59;
+        return Math.max(4, (height - alto) / 2f - 4) + 54;
     }
 
     private void poner(Button b, int turno) {
@@ -268,7 +269,7 @@ public final class PantallaInicio extends Screen {
         float cx = Mth.lerp(lado, width * 0.5f, lado());
         float esc = escala(lado);
         float yTitulo = Mth.lerp(lado, height * 0.5f - 8, arribaTitulo());
-        float yLogo = yTitulo - Mth.lerp(lado, 34, 26);
+        float yLogo = yTitulo - Mth.lerp(lado, 36, 30);
         float yPortal = Math.max(34, height * 0.5f - 92);
 
         if (!Fondo.propio()) {
@@ -329,6 +330,12 @@ public final class PantallaInicio extends Screen {
 
         g.pose().popPose();
 
+        int as = (int) (255 * paso(t, BOTONES + 0.4f, 0.6f));
+        if (as > 8) {
+            RenderSystem.enableBlend();
+            g.blit(LOGO, 4, height - 15, 11, 11, 0, 0, 96, 96, 96, 96);
+            g.drawString(font, "Axelis Studio", 18, height - 13, (as << 24) | 0xFFFFFF, true);
+        }
         if (t > 0.6f && t < BOTONES && !yaVista) {
             g.drawCenteredString(font, "Clic para saltar", width / 2, height - 14, 0x55FFFFFF);
         }

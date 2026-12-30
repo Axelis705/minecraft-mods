@@ -38,14 +38,13 @@ public final class Fondo {
     }
 
     private static final Lugar[] LUGARES = {
-            new Lugar("wooloo", 1005, 668, 140, 34, 1f),
-            new Lugar("mareep", 1150, 700, 150, -24, 1f),
-            new Lugar("snorlax", 1745, 800, 176, -30, 2.9f),
-            new Lugar("charizard", 1440, 838, 215, -12, 2.4f),
-            new Lugar("bulbasaur", 900, 900, 285, 34, 0.8f),
-            new Lugar("eevee", 1690, 985, 330, -30, 0.7f),
-            new Lugar("squirtle", 1385, 1000, 330, -10, 0.8f),
-            new Lugar("pikachu", 1120, 1005, 350, 16, 0.85f),
+            new Lugar("wooloo", 950, 672, 118, 34, 1f),
+            new Lugar("snorlax", 1705, 772, 142, -26, 2.9f),
+            new Lugar("charizard", 1335, 812, 172, 8, 2.4f),
+            new Lugar("bulbasaur", 958, 905, 240, 34, 0.8f),
+            new Lugar("eevee", 1665, 985, 330, -30, 0.7f),
+            new Lugar("squirtle", 1420, 1002, 320, -12, 0.8f),
+            new Lugar("pikachu", 1175, 1008, 345, 16, 0.85f),
     };
     /** Cuándo empezó el salto de cada uno (al hacerle clic). */
     private static final long[] SALTO = new long[LUGARES.length];
