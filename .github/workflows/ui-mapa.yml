@@ -1,0 +1,27 @@
+name: UI - medir pantallas vanilla 1.21.1
+
+on:
+  workflow_dispatch:
+
+jobs:
+  mapa:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: axelismon
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.14.3'
+      - name: Bajar Minecraft (Loom)
+        run: gradle --no-daemon compileJava -q
+      - name: Medir
+        run: |
+          J=$(find ~/.gradle/caches/fabric-loom -name 'minecraft-client.jar' | head -1)
+          echo "jar: $J"
+          python3 prueba/medir_ui.py "$J"
