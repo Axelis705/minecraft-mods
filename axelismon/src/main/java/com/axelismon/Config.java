@@ -61,7 +61,7 @@ public final class Config {
 
     // ---- la serie (servidor); nada actúa hasta usar /serie iniciar
     /** Nivel máximo de los salvajes en el día 1, 2, 3...; el mínimo siempre es 1. Después del último se queda ese. */
-    public int[] nivelesSalvajes = {5, 15, 30, 40, 50, 60, 70, 80, 90, 100};
+    public int[] nivelesSalvajes = {5, 15, 30, 30, 30, 40, 40, 40, 50, 50, 50, 60, 60, 60, 70, 70, 70, 80, 80, 80, 90, 90, 90, 100};
     /** Los legendarios no salen mientras el máximo del día sea menor a esto. */
     public int legendariosDesde = 60;
     /** Hora (0 a 23) en que empieza cada día. */
@@ -70,14 +70,18 @@ public final class Config {
     public boolean limitarTiempo = true;
     public double horasDiarias = 5;
     public boolean adminsSinLimite = true;
+    public int parcelasPorJugador = 2;
+    /** A qué nivel pueden llegar los Pokémon con cada medalla (CobbleLvlCap lee la etiqueta cap_NIVEL). */
+    public int[] medallasTope = {15, 30, 40, 50, 60, 70, 80, 100};
+    public String[] medallasNombres = {"Brock", "Misty", "Lt. Surge", "Erika", "Koga", "Sabrina", "Blaine", "Giovanni"};
     public int minaSegundos = 300;
     /** Qué minerales vuelven y qué tan seguido (número más alto = más seguido). */
     public java.util.Map<String, Integer> minaMinerales = new java.util.LinkedHashMap<>(java.util.Map.of("iron_ore", 50, "gold_ore", 25, "emerald_ore", 15, "diamond_ore", 10));
-    public java.util.Map<String, Integer> minaPrecios = new java.util.LinkedHashMap<>(java.util.Map.of("raw_iron", 5, "iron_ingot", 6, "raw_gold", 10, "gold_ingot", 12, "emerald", 25, "diamond", 50));
+    public java.util.Map<String, Integer> minaPrecios = new java.util.LinkedHashMap<>(java.util.Map.of("raw_iron", 50, "iron_ingot", 60, "raw_gold", 100, "gold_ingot", 120, "emerald", 250, "diamond", 500));
     public java.util.List<com.axelismon.serie.Ruleta.Premio> ruletaPremios = new java.util.ArrayList<>(java.util.List.of(
-            new com.axelismon.serie.Ruleta.Premio("Dinero", "minecraft:gold_nugget", 1, 100, 30),
-            new com.axelismon.serie.Ruleta.Premio("Dinero", "minecraft:gold_ingot", 1, 300, 15),
-            new com.axelismon.serie.Ruleta.Premio("Premio gordo", "minecraft:gold_block", 1, 2000, 1),
+            new com.axelismon.serie.Ruleta.Premio("Dinero", "minecraft:gold_nugget", 1, 1000, 30),
+            new com.axelismon.serie.Ruleta.Premio("Dinero", "minecraft:gold_ingot", 1, 3000, 15),
+            new com.axelismon.serie.Ruleta.Premio("Premio gordo", "minecraft:gold_block", 1, 25000, 1),
             new com.axelismon.serie.Ruleta.Premio("10 Poké Balls", "cobblemon:poke_ball", 10, 0, 22),
             new com.axelismon.serie.Ruleta.Premio("5 Great Balls", "cobblemon:great_ball", 5, 0, 12),
             new com.axelismon.serie.Ruleta.Premio("Master Ball", "cobblemon:master_ball", 1, 0, 1),
@@ -143,6 +147,8 @@ public final class Config {
         minaMinerales = minaMinerales == null ? base.minaMinerales : minaMinerales;
         minaPrecios = minaPrecios == null ? base.minaPrecios : minaPrecios;
         ruletaPremios = ruletaPremios == null ? base.ruletaPremios : ruletaPremios;
+        medallasTope = medallasTope == null ? base.medallasTope : medallasTope;
+        medallasNombres = medallasNombres == null ? base.medallasNombres : medallasNombres;
         horaCambio = Math.floorMod(horaCambio, 24);
         tamanoTop = Math.max(1, Math.min(100, tamanoTop));
         if (posicion == null) {

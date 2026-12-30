@@ -6,7 +6,6 @@ import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
-import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -21,9 +20,6 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -59,12 +55,6 @@ public final class Mina {
                     System.currentTimeMillis() + Math.max(1, Config.actual.minaSegundos) * 1000L);
             Datos.cambio();
         });
-        UseBlockCallback.EVENT.register((p, w, mano, hit) -> {
-            if (w.isClientSide || p.isCreative() || !(p.getItemInHand(mano).getItem() instanceof BlockItem)) {
-                return InteractionResult.PASS;
-            }
-            return en(w, hit.getBlockPos().relative(hit.getDirection())) != null ? InteractionResult.FAIL : InteractionResult.PASS;
-        });
     }
 
     private static boolean esMineral(BlockState st) {
@@ -72,14 +62,12 @@ public final class Mina {
         return n.endsWith("_ore");
     }
 
-    private static Datos.Zona en(Level w, BlockPos p) {
-        if (w.isClientSide || Datos.get().minas.isEmpty()) {
+    static Datos.Zona en(Level w, BlockPos p) {
+        if (w.isClientSide) {
             return null;
         }
-        String m = w.dimension().location().toString();
         for (Datos.Zona z : Datos.get().minas.values()) {
-            if (z.mundo.equals(m) && p.getX() >= z.min[0] && p.getX() <= z.max[0] && p.getY() >= z.min[1] && p.getY() <= z.max[1]
-                    && p.getZ() >= z.min[2] && p.getZ() <= z.max[2]) {
+            if (z.contiene(w, p)) {
                 return z;
             }
         }
@@ -165,12 +153,8 @@ public final class Mina {
                 .then(Commands.literal("crear").then(Commands.argument("nombre", StringArgumentType.word())
                         .then(Commands.argument("desde", BlockPosArgument.blockPos()).then(Commands.argument("hasta", BlockPosArgument.blockPos())
                                 .executes(c -> {
-                                    BlockPos a = BlockPosArgument.getBlockPos(c, "desde");
-                                    BlockPos b = BlockPosArgument.getBlockPos(c, "hasta");
                                     Datos.Zona z = new Datos.Zona();
-                                    z.mundo = c.getSource().getLevel().dimension().location().toString();
-                                    z.min = new int[]{Math.min(a.getX(), b.getX()), Math.min(a.getY(), b.getY()), Math.min(a.getZ(), b.getZ())};
-                                    z.max = new int[]{Math.max(a.getX(), b.getX()), Math.max(a.getY(), b.getY()), Math.max(a.getZ(), b.getZ())};
+                                    z.poner(c.getSource().getLevel(), BlockPosArgument.getBlockPos(c, "desde"), BlockPosArgument.getBlockPos(c, "hasta"));
                                     String n = StringArgumentType.getString(c, "nombre");
                                     Datos.get().minas.put(n, z);
                                     return di(c.getSource(), "Mina \"" + n + "\" lista. Para ponerle minerales: /mina llenar " + n + " 15", 1);

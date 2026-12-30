@@ -112,7 +112,7 @@ final class PruebaSerie {
         p.getInventory().add(new ItemStack(Items.DIAMOND, 2));
         p.getInventory().add(new ItemStack(Items.RAW_IRON, 10));
         Method vender = Class.forName("com.axelismon.serie.Mina").getMethod("vender", ServerPlayer.class);
-        igual.accept("vender 2 diamantes y 10 hierros", new Object[]{150L, vender.invoke(null, p)});
+        igual.accept("vender 2 diamantes y 10 hierros", new Object[]{1500L, vender.invoke(null, p)});
 
         // ruleta
         Method girar = Class.forName("com.axelismon.serie.Ruleta").getMethod("girar", ServerPlayer.class);
@@ -127,5 +127,41 @@ final class PruebaSerie {
         igual.accept("el premio llegó", new Object[]{true, despues > antes || cosas2 > cosas});
         tick.invoke(null, p);
         igual.accept("no se entrega dos veces", new Object[]{cosas2, p.getInventory().items.stream().mapToInt(ItemStack::getCount).sum()});
+
+        // parcelas y protección
+        w.setBlockAndUpdate(new BlockPos(20, 100, 20), Blocks.STONE.defaultBlockState());
+        w.setBlockAndUpdate(new BlockPos(40, 100, 40), Blocks.STONE.defaultBlockState());
+        igual.accept("proteger la isla", new Object[]{1, cmd(con, "isla proteger true")});
+        igual.accept("crear parcela", new Object[]{1, cmd(con, "parcela crear casa1 18 90 18 24 120 24 500")});
+        igual.accept("no se enciman", new Object[]{0, cmd(con, "parcela crear casa2 20 90 20 30 120 30 500")});
+        p.gameMode.destroyBlock(new BlockPos(40, 100, 40));
+        igual.accept("fuera de parcela no se rompe", new Object[]{true, w.getBlockState(new BlockPos(40, 100, 40)).is(Blocks.STONE)});
+        igual.accept("fuera de parcela no se pone", new Object[]{true, poner(p, w, new BlockPos(40, 100, 40)).isAir()});
+        cmd(con, "monedas fijar PruebaUno 600");
+        p.setPos(21, 101, 21);
+        CommandSourceStack cp = p.createCommandSourceStack();
+        igual.accept("en parcela sin comprar no se pone", new Object[]{true, poner(p, w, new BlockPos(20, 100, 20)).isAir()});
+        igual.accept("comprar", new Object[]{1, cmd(cp, "parcela comprar")});
+        igual.accept("cobró 500", new Object[]{100, cmd(con, "monedas ver PruebaUno")});
+        igual.accept("en mi parcela sí se pone", new Object[]{true, poner(p, w, new BlockPos(20, 100, 20)).is(Blocks.OAK_PLANKS)});
+        p.gameMode.destroyBlock(new BlockPos(20, 100, 20));
+        igual.accept("en mi parcela sí se rompe", new Object[]{true, w.getBlockState(new BlockPos(20, 100, 20)).isAir()});
+        igual.accept("dejarla regresa la mitad", new Object[]{1, cmd(cp, "parcela dejar")});
+        igual.accept("quedó con 350", new Object[]{350, cmd(con, "monedas ver PruebaUno")});
+
+        // medallas
+        Method med = Class.forName("com.axelismon.serie.Medallas").getDeclaredMethod("cambiar", ServerPlayer.class, int.class, boolean.class);
+        med.setAccessible(true);
+        med.invoke(null, p, 1, true);
+        igual.accept("etiqueta para CobbleLvlCap", new Object[]{true, p.getTags().contains("cap_15") && p.getTags().contains("medalla_1")});
+    }
+
+    /** Intenta poner tablas encima de ese bloque; devuelve lo que quedó arriba. */
+    private static net.minecraft.world.level.block.state.BlockState poner(ServerPlayer p, ServerLevel w, BlockPos abajo) {
+        ItemStack t = new ItemStack(Items.OAK_PLANKS, 4);
+        p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, t);
+        p.gameMode.useItemOn(p, w, t, net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.phys.BlockHitResult(
+                net.minecraft.world.phys.Vec3.atCenterOf(abajo), net.minecraft.core.Direction.UP, abajo, false));
+        return w.getBlockState(abajo.above());
     }
 }

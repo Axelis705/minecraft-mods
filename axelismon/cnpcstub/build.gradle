@@ -4,6 +4,8 @@ plugins {
 // Mod de prueba (no se entrega): copia de la interfaz de economía de CNPC Cobblemon Trainers + una prueba automática del servidor
 version = '1.0.3-stub'
 base { archivesName = 'cnpc-cobblemon-stub' }
+repositories { mavenCentral() }
+
 dependencies {
     minecraft "com.mojang:minecraft:${minecraft_version}"
     mappings loom.officialMojangMappings()
@@ -11,6 +13,7 @@ dependencies {
     modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
     compileOnly project(path: ':cdstub', configuration: 'namedElements')
     modCompileOnly files('../libs/cobblemon.jar')
+    compileOnly 'org.jetbrains.kotlin:kotlin-stdlib:2.0.21'
 }
 java {
     sourceCompatibility = JavaVersion.VERSION_21

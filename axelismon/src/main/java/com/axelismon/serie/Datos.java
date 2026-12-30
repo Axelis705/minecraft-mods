@@ -27,6 +27,8 @@ public final class Datos {
     public int pausadaEn;
     public Map<String, Jugador> jugadores = new HashMap<>();
     public Map<String, Zona> minas = new HashMap<>();
+    public Map<String, Parcela> parcelas = new java.util.LinkedHashMap<>();
+    public boolean islaProtegida;
 
     public static final class Jugador {
         public String nombre = "";
@@ -41,12 +43,32 @@ public final class Datos {
         public Ruleta.Premio pendiente;
     }
 
-    public static final class Zona {
+    public static class Zona {
         public String mundo = "";
         public int[] min = new int[3];
         public int[] max = new int[3];
         /** Minerales rotos: "x y z" → cuándo vuelven (milisegundos). */
         public Map<String, Long> pendientes = new HashMap<>();
+
+        public boolean contiene(net.minecraft.world.level.Level w, net.minecraft.core.BlockPos p) {
+            return p.getX() >= min[0] && p.getX() <= max[0] && p.getY() >= min[1] && p.getY() <= max[1] && p.getZ() >= min[2] && p.getZ() <= max[2]
+                    && w.dimension().location().toString().equals(mundo);
+        }
+
+        public void poner(net.minecraft.world.level.Level w, net.minecraft.core.BlockPos a, net.minecraft.core.BlockPos b) {
+            mundo = w.dimension().location().toString();
+            min = new int[]{Math.min(a.getX(), b.getX()), Math.min(a.getY(), b.getY()), Math.min(a.getZ(), b.getZ())};
+            max = new int[]{Math.max(a.getX(), b.getX()), Math.max(a.getY(), b.getY()), Math.max(a.getZ(), b.getZ())};
+        }
+
+        public boolean choca(Zona o) {
+            for (int i = 0; i < 3; i++) {
+                if (max[i] < o.min[i] || min[i] > o.max[i]) {
+                    return false;
+                }
+            }
+            return mundo.equals(o.mundo);
+        }
 
         public List<String> listos(long ahora) {
             List<String> l = new ArrayList<>();
@@ -56,6 +78,27 @@ public final class Datos {
                 }
             });
             return l;
+        }
+    }
+
+    public static final class Parcela extends Zona {
+        public long precio;
+        /** Cada cuántos días se cobra la renta (0 = se compra para siempre). */
+        public int dias;
+        public String dueno;
+        public String nombreDueno;
+        public long vence;
+        public Map<String, String> amigos = new HashMap<>();
+
+        public boolean esDe(java.util.UUID id) {
+            return id.toString().equals(dueno) || dueno != null && amigos.containsKey(id.toString());
+        }
+
+        public void soltar() {
+            dueno = null;
+            nombreDueno = null;
+            vence = 0;
+            amigos.clear();
         }
     }
 

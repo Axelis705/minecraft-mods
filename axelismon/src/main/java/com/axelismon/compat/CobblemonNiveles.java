@@ -32,6 +32,15 @@ public final class CobblemonNiveles {
         Axelismon.LOG.info("[Axelismon] Conectado con Cobblemon: los niveles salvajes siguen el día de la serie");
     }
 
+    /** Cura al equipo; false si está en batalla. */
+    public static boolean curar(net.minecraft.server.level.ServerPlayer p) {
+        if (com.cobblemon.mod.common.battles.BattleRegistry.getBattleByParticipatingPlayer(p) != null) {
+            return false;
+        }
+        com.cobblemon.mod.common.Cobblemon.INSTANCE.getStorage().getParty(p).heal();
+        return true;
+    }
+
     /** Devuelve false si ese Pokémon no debe salir hoy (un evolucionado o legendario que no cabe en el nivel del día). */
     public static boolean ajustar(PokemonEntity entidad, int max) {
         Pokemon p = entidad.getPokemon();

@@ -39,6 +39,7 @@ public final class Serie {
             if (++reloj % 20 == 0) {
                 Mina.segundo(s);
                 Tiempo.segundo(s);
+                Parcelas.segundo(s);
                 revisarDia(s);
             }
             if (reloj % 600 == 0) {
@@ -46,6 +47,7 @@ public final class Serie {
             }
         });
         Mina.registrar();
+        Parcelas.registrar();
         Tiempo.registrar();
         if (FabricLoader.getInstance().isModLoaded("cobblemon")) {
             try {
@@ -152,6 +154,8 @@ public final class Serie {
         Tiempo.comandos(d);
         Mina.comandos(d);
         Ruleta.comandos(d);
+        Parcelas.comandos(d);
+        Medallas.comandos(d);
     }
 
     private static int listo(CommandSourceStack s) {
