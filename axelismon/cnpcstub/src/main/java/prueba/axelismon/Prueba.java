@@ -92,6 +92,7 @@ public final class Prueba implements ModInitializer {
                     case "2" -> fase2(server);
                     case "cd1" -> PruebaCd.fase1(server, (q, v) -> igual(q, v[0], v[1]));
                     case "cd2" -> PruebaCd.fase2(server, (q, v) -> igual(q, v[0], v[1]));
+                    case "serie" -> PruebaSerie.fase(server, (q, v) -> igual(q, v[0], v[1]));
                     default -> fallos.add("fase desconocida " + fase);
                 }
             } catch (Throwable t) {

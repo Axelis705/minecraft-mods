@@ -25,6 +25,9 @@ jobs:
         with:
           gradle-version: '8.14.3'
 
+      - name: Bajar Cobblemon para compilar y probar
+        run: python3 prueba/bajar.py
+
       - name: Compilar
         run: gradle --no-daemon --stacktrace clean build
 
@@ -113,6 +116,14 @@ jobs:
           timeout -k 20 300 xvfb-run -a -s "-screen 0 1280x720x24" gradle --no-daemon runClient -PconCnpc -Pfase=menu > prueba7.log 2>&1 || true
           grep -E '\[PRUEBA\]|Axelismon|Exception' prueba7.log | head -30
           grep -q 'menú terminado' prueba7.log
+
+      - name: "Prueba 8: la serie con Cobblemon de verdad (niveles, mina, ruleta, tiempo)"
+        if: always()
+        run: |
+          rm -rf run/world run/config/axelismon.json
+          timeout 900 gradle --no-daemon runServer -PconCnpc -PconCobblemon -Pfase=serie > prueba8.log 2>&1 || true
+          grep -E '\[PRUEBA\]|Axelismon' prueba8.log | head -80
+          grep -q 'PRUEBA OK fase serie' prueba8.log
 
       - name: Publicar resultado en la rama salida-axelismon
         if: always()

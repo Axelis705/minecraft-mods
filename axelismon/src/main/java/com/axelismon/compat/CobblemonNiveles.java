@@ -1,0 +1,77 @@
+package com.axelismon.compat;
+
+import com.axelismon.Axelismon;
+import com.axelismon.Config;
+import com.axelismon.serie.Serie;
+import com.cobblemon.mod.common.api.Priority;
+import com.cobblemon.mod.common.api.events.CobblemonEvents;
+import com.cobblemon.mod.common.api.pokemon.evolution.Evolution;
+import com.cobblemon.mod.common.api.pokemon.evolution.PreEvolution;
+import com.cobblemon.mod.common.api.pokemon.requirement.Requirement;
+import com.cobblemon.mod.common.entity.pokemon.PokemonEntity;
+import com.cobblemon.mod.common.pokemon.Pokemon;
+import com.cobblemon.mod.common.pokemon.Species;
+import com.cobblemon.mod.common.pokemon.requirements.LevelRequirement;
+
+import java.util.Locale;
+import java.util.concurrent.ThreadLocalRandom;
+
+/** Pone el nivel de los Pokémon salvajes al aparecer: del 1 al máximo del día. Solo se carga si Cobblemon está instalado. */
+public final class CobblemonNiveles {
+    private CobblemonNiveles() {
+    }
+
+    public static void registrar() {
+        // al final (LOWEST), para que ningún otro mod de niveles lo vuelva a cambiar
+        CobblemonEvents.POKEMON_ENTITY_SPAWN.subscribe(Priority.LOWEST, e -> {
+            int max = Serie.maximoSalvaje();
+            if (max > 0 && !ajustar(e.getEntity(), max)) {
+                e.cancel();
+            }
+        });
+        Axelismon.LOG.info("[Axelismon] Conectado con Cobblemon: los niveles salvajes siguen el día de la serie");
+    }
+
+    /** Devuelve false si ese Pokémon no debe salir hoy (un evolucionado o legendario que no cabe en el nivel del día). */
+    public static boolean ajustar(PokemonEntity entidad, int max) {
+        Pokemon p = entidad.getPokemon();
+        if (p.isLegendary() && max < Config.actual.legendariosDesde) {
+            return false;
+        }
+        int min = nivelDeEvolucion(p.getSpecies(), 0);
+        if (min > max) {
+            return false;
+        }
+        int nivel = min >= max ? max : ThreadLocalRandom.current().nextInt(min, max + 1);
+        if (nivel != p.getLevel()) {
+            p.setLevel(nivel);
+            p.initializeMoveset(true);
+        }
+        p.heal();
+        entidad.setHealth(entidad.getMaxHealth());
+        return true;
+    }
+
+    /** El nivel más bajo en que puede existir una especie: 1 si es la primera de su familia; si no, el nivel al que evoluciona. */
+    public static int nivelDeEvolucion(Species s, int vuelta) {
+        PreEvolution pre = s.getPreEvolution();
+        if (pre == null || vuelta > 3) {
+            return 1;
+        }
+        int antes = nivelDeEvolucion(pre.getSpecies(), vuelta + 1);
+        String nombre = s.getName().toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]", "");
+        for (Evolution ev : pre.getSpecies().getEvolutions()) {
+            String r = ev.getResult().getSpecies();
+            if (r == null || !r.toLowerCase(Locale.ROOT).replaceAll("^.*:", "").replaceAll("[^a-z0-9]", "").equals(nombre)) {
+                continue;
+            }
+            for (Requirement q : ev.getRequirements()) {
+                if (q instanceof LevelRequirement l && l.getMinLevel() > 1) {
+                    return Math.max(antes, l.getMinLevel());
+                }
+            }
+        }
+        // evoluciona con piedra, amistad o intercambio: un nivel razonable
+        return Math.max(20, antes + 10);
+    }
+}

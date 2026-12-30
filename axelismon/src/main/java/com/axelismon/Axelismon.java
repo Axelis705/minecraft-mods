@@ -34,7 +34,11 @@ public final class Axelismon implements ModInitializer {
         Config.cargar();
         PayloadTypeRegistry.playS2C().register(SaldoPayload.TYPE, SaldoPayload.CODEC);
 
-        CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> Comandos.registrar(dispatcher));
+        CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
+            Comandos.registrar(dispatcher);
+            com.axelismon.serie.Serie.comandos(dispatcher);
+        });
+        com.axelismon.serie.Serie.registrar();
 
         ServerLifecycleEvents.SERVER_STARTING.register(server -> {
             servidor = server;
