@@ -94,8 +94,7 @@ public final class PokemonVivo {
         actor.antes = ahora;
 
         float s = px * base;
-        // los modelos tienen su origen 1.5 bloques arriba de los pies
-        ps.translate(x, y - 1.5f * s, 0);
+        ps.translate(x, y, 0);
         ps.scale(s, s, -s);
         Quaternionf rot = new Quaternionf().rotationYXZ((float) Math.toRadians(giro), 0, 0);
         ps.mulPose(rot);

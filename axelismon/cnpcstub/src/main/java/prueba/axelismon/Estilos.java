@@ -40,7 +40,7 @@ final class Estilos {
                 return;
             }
             if (mc.level == null) {
-                if (paso >= 0 || mc.screen == null || ticks < 400 && !mc.screen.getClass().getSimpleName().equals("PantallaInicio")) {
+                if (paso >= 0 || mc.screen == null || ticks < 390 && !mc.screen.getClass().getSimpleName().equals("PantallaInicio")) {
                     return;
                 }
                 ticks++;
