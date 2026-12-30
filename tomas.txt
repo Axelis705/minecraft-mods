@@ -1,0 +1,2 @@
+K-01A 160 cuadros a 20 fps 31M
+K-03A 180 cuadros a 20 fps 14M
