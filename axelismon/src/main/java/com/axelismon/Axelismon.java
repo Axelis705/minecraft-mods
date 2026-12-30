@@ -4,6 +4,7 @@ import com.axelismon.compat.CnpcCompat;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
@@ -13,6 +14,8 @@ import net.minecraft.server.level.ServerPlayer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.util.HashMap;
+import java.util.Map;
 import java.util.UUID;
 
 /** Axelismon: la moneda propia del servidor (saldo virtual por jugador). */
@@ -21,6 +24,9 @@ public final class Axelismon implements ModInitializer {
     public static final Logger LOG = LoggerFactory.getLogger("Axelismon");
 
     private static MinecraftServer servidor;
+    /** Lo último que se le mandó a cada jugador (para avisarle solo cuando cambia). */
+    private static final Map<UUID, Long> ENVIADO = new HashMap<>();
+    private static int reloj;
 
     @Override
     public void onInitialize() {
@@ -37,7 +43,21 @@ public final class Axelismon implements ModInitializer {
         ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
             Banco.cerrar();
             servidor = null;
+            ENVIADO.clear();
         });
+        // cada segundo se revisa el saldo de los conectados: con CobbleDollars el dinero también cambia en sus tiendas y batallas
+        ServerTickEvents.END_SERVER_TICK.register(server -> {
+            if (++reloj % 20 != 0) {
+                return;
+            }
+            for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+                Long antes = ENVIADO.get(p.getUUID());
+                if (antes == null || antes != Banco.saldo(p.getUUID())) {
+                    enviarSaldo(p);
+                }
+            }
+        });
+        ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> ENVIADO.remove(handler.getPlayer().getUUID()));
 
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
             ServerPlayer p = handler.getPlayer();
@@ -86,11 +106,14 @@ public final class Axelismon implements ModInitializer {
             return;
         }
         Config c = Config.actual;
-        ServerPlayNetworking.send(p, new SaldoPayload(Banco.saldo(p.getUUID()), c.nombre, c.simbolo, c.formato, c.separadorMiles));
+        long s = Banco.saldo(p.getUUID());
+        ENVIADO.put(p.getUUID(), s);
+        ServerPlayNetworking.send(p, new SaldoPayload(s, c.nombre, c.simbolo, c.formato, c.separadorMiles));
     }
 
     public static void enviarATodos() {
         MinecraftServer s = servidor;
+        ENVIADO.clear();
         if (s != null) {
             for (ServerPlayer p : s.getPlayerList().getPlayers()) {
                 enviarSaldo(p);

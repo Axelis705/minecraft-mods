@@ -27,6 +27,7 @@ import java.util.List;
  */
 public final class Prueba implements ModInitializer {
     private int esperando;
+    private int tienda;
     private final List<String> fallos = new ArrayList<>();
     private int bien;
 
@@ -44,10 +45,16 @@ public final class Prueba implements ModInitializer {
         if (fase.equals("0")) {
             return;
         }
-        if (fase.equals("cliente")) {
+        if (fase.equals("cliente") || fase.equals("clientecd")) {
             // prueba de la pantalla: a los 4 segundos de entrar, una tienda de CNPC le "paga" 250 al jugador
-            ServerPlayConnectionEvents.JOIN.register((h, sender, server) -> esperando = 80);
+            ServerPlayConnectionEvents.JOIN.register((h, sender, server) -> {
+                esperando = 80;
+                tienda = 160;
+            });
             ServerTickEvents.END_SERVER_TICK.register(server -> {
+                if (fase.equals("clientecd") && tienda > 0 && --tienda == 0) {
+                    PruebaCd.compraEnTienda(server);
+                }
                 if (esperando > 0 && --esperando == 0) {
                     for (ServerPlayer p : server.getPlayerList().getPlayers()) {
                         boolean ok = Economy.get().orElseThrow().deposit(p, 250);
@@ -59,10 +66,12 @@ public final class Prueba implements ModInitializer {
         }
         ServerLifecycleEvents.SERVER_STARTED.register(server -> {
             try {
-                if (fase.equals("1")) {
-                    fase1(server);
-                } else {
-                    fase2(server);
+                switch (fase) {
+                    case "1" -> fase1(server);
+                    case "2" -> fase2(server);
+                    case "cd1" -> PruebaCd.fase1(server, (q, v) -> igual(q, v[0], v[1]));
+                    case "cd2" -> PruebaCd.fase2(server, (q, v) -> igual(q, v[0], v[1]));
+                    default -> fallos.add("fase desconocida " + fase);
                 }
             } catch (Throwable t) {
                 fallos.add("excepción: " + t);

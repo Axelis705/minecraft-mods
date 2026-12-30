@@ -11,7 +11,28 @@ public final class PruebaCliente implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        if (!"cliente".equals(System.getProperty("prueba.fase"))) {
+        String fase = System.getProperty("prueba.fase");
+        if ("clientecd".equals(fase)) {
+            ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+                if (mc.level == null || mc.player == null) {
+                    return;
+                }
+                ticks++;
+                switch (ticks) {
+                    case 60 -> foto(mc, "cd_1_al_entrar.png");
+                    case 100 -> foto(mc, "cd_2_npc_paga_250.png");
+                    case 182 -> foto(mc, "cd_3_compra_en_tienda_cobbledollars.png");
+                    case 200 -> {
+                        System.out.println("[PRUEBA] cliente terminado");
+                        mc.stop();
+                    }
+                    default -> {
+                    }
+                }
+            });
+            return;
+        }
+        if (!"cliente".equals(fase)) {
             return;
         }
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {

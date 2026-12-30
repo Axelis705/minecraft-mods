@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "cobbledollars",
+  "version": "2.0.0-stub",
+  "name": "CobbleDollars (imitación de prueba de sus funciones públicas)",
+  "environment": "*",
+  "entrypoints": { "main": ["fr.harmex.cobbledollars.common.utils.extensions.PlayerExtensionKt"] },
+  "depends": { "fabricloader": "*", "fabric-api": "*" }
+}

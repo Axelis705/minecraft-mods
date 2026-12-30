@@ -1,10 +1,12 @@
 package com.axelismon;
 
+import com.axelismon.compat.CobbleDollarsPuente;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.storage.LevelResource;
 
@@ -26,9 +28,17 @@ import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
 
 /**
- * Los saldos de todos los jugadores, por UUID, guardados en el mundo ({@code <mundo>/axelismon/saldos.json}). Solo se tocan desde el
- * hilo del servidor; se escriben a disco un segundo después de cada cambio (en otro hilo, con una copia) y al apagar. Nunca hay saldo
- * negativo ni se pasa del máximo de un long.
+ * Las cuentas de todos los jugadores, por UUID ({@code <mundo>/axelismon/saldos.json}). Nunca hay saldo negativo ni se pasa del
+ * máximo de un long.
+ *
+ * <p>Dos modos:
+ * <ul>
+ * <li><b>propio</b>: el saldo se guarda aquí.</li>
+ * <li><b>cobbledollars</b> (si CobbleDollars está instalado y {@code usarCobbleDollars} es true): el dinero vive dentro de
+ * CobbleDollars, así sus tiendas, los NPCs de CNPC, los comandos y la pantalla usan el mismo saldo. Aquí solo se guardan los nombres y
+ * una copia del último saldo visto (por si un día se quita CobbleDollars).</li>
+ * </ul>
+ * Solo se toca desde el hilo del servidor; el archivo se escribe un segundo después de cada cambio (en otro hilo) y al apagar.
  */
 public final class Banco {
     private Banco() {
@@ -37,10 +47,22 @@ public final class Banco {
     public record Cuenta(UUID id, String nombre, long saldo) {
     }
 
+    /** Dónde vive el dinero cuando no es aquí. */
+    public interface Puente {
+        long saldo(UUID id);
+
+        void fijar(UUID id, long cantidad);
+
+        /** Las cuentas que ese mod ya tenía (uuid → nombre). */
+        Map<UUID, String> cuentasExistentes();
+    }
+
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
+    /** Cuentas conocidas; el número es el saldo (modo propio) o la última copia vista (modo cobbledollars). */
     private static final Map<UUID, long[]> SALDOS = new HashMap<>();
     private static final Map<UUID, String> NOMBRES = new HashMap<>();
     private static Path archivo;
+    private static Puente puente;
     private static ScheduledExecutorService escritor;
     private static ScheduledFuture<?> pendiente;
     /** Se avisa cuando cambia el saldo de alguien (para la pantalla del jugador). */
@@ -52,16 +74,71 @@ public final class Banco {
     public static synchronized void abrir(MinecraftServer server) {
         SALDOS.clear();
         NOMBRES.clear();
+        puente = null;
         archivo = server.getWorldPath(LevelResource.ROOT).resolve("axelismon").resolve("saldos.json");
         escritor = Executors.newSingleThreadScheduledExecutor(r -> {
             Thread t = new Thread(r, "Axelismon-guardar");
             t.setDaemon(true);
             return t;
         });
+        String modoAnterior = leerArchivo();
+
+        if (Config.actual.usarCobbleDollars && FabricLoader.getInstance().isModLoaded("cobbledollars")) {
+            try {
+                puente = CobbleDollarsPuente.crear(server);
+                Axelismon.LOG.info("[Axelismon] CobbleDollars está instalado: {} usa el mismo saldo que sus tiendas", Config.actual.nombre);
+            } catch (Throwable t) {
+                puente = null;
+                Axelismon.LOG.error("[Axelismon] No se pudo conectar con CobbleDollars ({}). Se usa el saldo propio de Axelismon", t.toString());
+            }
+        }
+
+        if (puente != null) {
+            if (!"cobbledollars".equals(modoAnterior)) {
+                // venía de guardar el saldo aquí: se pasa una sola vez a CobbleDollars (se suma a lo que ya tuviera)
+                int pasados = 0;
+                for (Map.Entry<UUID, long[]> e : SALDOS.entrySet()) {
+                    long mio = e.getValue()[0];
+                    if (mio > 0) {
+                        long allá = puente.saldo(e.getKey());
+                        puente.fijar(e.getKey(), sumaSegura(allá, mio));
+                        pasados++;
+                    }
+                }
+                if (pasados > 0) {
+                    Axelismon.LOG.info("[Axelismon] Se pasaron {} saldos de Axelismon a CobbleDollars", pasados);
+                }
+            }
+            // las cuentas que CobbleDollars ya tenía se conocen desde ya (sin saldo inicial: no son jugadores nuevos)
+            int importadas = 0;
+            for (Map.Entry<UUID, String> e : puente.cuentasExistentes().entrySet()) {
+                if (!SALDOS.containsKey(e.getKey())) {
+                    SALDOS.put(e.getKey(), new long[1]);
+                    importadas++;
+                }
+                if (e.getValue() != null && !e.getValue().isBlank()) {
+                    NOMBRES.putIfAbsent(e.getKey(), e.getValue());
+                }
+            }
+            for (UUID id : SALDOS.keySet()) {
+                SALDOS.get(id)[0] = puente.saldo(id);
+            }
+            if (importadas > 0) {
+                Axelismon.LOG.info("[Axelismon] {} cuentas que ya existían en CobbleDollars", importadas);
+            }
+            cambio(null);
+        } else if ("cobbledollars".equals(modoAnterior)) {
+            Axelismon.LOG.warn("[Axelismon] Antes se usaba el saldo de CobbleDollars y ahora no: se sigue con la última copia de cada saldo");
+            cambio(null);
+        }
+    }
+
+    /** Lee saldos.json; devuelve el modo con que se guardó ("propio", "cobbledollars" o null si no había archivo). */
+    private static String leerArchivo() {
         Path leer = Files.exists(archivo) ? archivo : archivo.resolveSibling("saldos.json.bak");
         if (!Files.exists(leer)) {
             Axelismon.LOG.info("[Axelismon] Banco nuevo en {}", archivo);
-            return;
+            return null;
         }
         try {
             JsonObject raiz = JsonParser.parseString(Files.readString(leer, StandardCharsets.UTF_8)).getAsJsonObject();
@@ -79,6 +156,7 @@ public final class Banco {
                 }
             }
             Axelismon.LOG.info("[Axelismon] {} cuentas cargadas de {}", SALDOS.size(), leer);
+            return raiz.has("modo") ? raiz.get("modo").getAsString() : "propio";
         } catch (Exception e) {
             // no se sobreescribe un archivo que no se pudo leer: se aparta para que no se pierda
             Axelismon.LOG.error("[Axelismon] No se pudo leer {} ({}). Se aparta como saldos.json.danado", leer, e.toString());
@@ -86,6 +164,7 @@ public final class Banco {
                 Files.copy(leer, leer.resolveSibling("saldos.json.danado"), StandardCopyOption.REPLACE_EXISTING);
             } catch (IOException ignored) {
             }
+            return null;
         }
     }
 
@@ -106,6 +185,11 @@ public final class Banco {
             }
         }
         archivo = null;
+        puente = null;
+    }
+
+    public static synchronized boolean compartidoConCobbleDollars() {
+        return puente != null;
     }
 
     private static JsonObject copia() {
@@ -117,7 +201,8 @@ public final class Banco {
             cuentas.add(e.getKey().toString(), c);
         }
         JsonObject raiz = new JsonObject();
-        raiz.addProperty("version", 1);
+        raiz.addProperty("version", 2);
+        raiz.addProperty("modo", puente != null ? "cobbledollars" : "propio");
         raiz.add("cuentas", cuentas);
         return raiz;
     }
@@ -151,7 +236,36 @@ public final class Banco {
                 escribir(datos);
             }, 1, TimeUnit.SECONDS);
         }
-        alCambiar.accept(id);
+        if (id != null) {
+            alCambiar.accept(id);
+        }
+    }
+
+    // ------------------------------------------------------------------ dónde está el dinero
+
+    private static long leer(UUID id) {
+        long[] s = SALDOS.get(id);
+        if (puente != null) {
+            long v = Math.max(0, puente.saldo(id));
+            if (s != null) {
+                s[0] = v;
+            }
+            return v;
+        }
+        return s == null ? 0 : s[0];
+    }
+
+    private static void poner(UUID id, long v) {
+        v = Math.max(0, v);
+        if (puente != null) {
+            puente.fijar(id, v);
+        }
+        SALDOS.computeIfAbsent(id, k -> new long[1])[0] = v;
+        cambio(id);
+    }
+
+    private static long sumaSegura(long a, long b) {
+        return a > Long.MAX_VALUE - b ? Long.MAX_VALUE : a + b;
     }
 
     // ------------------------------------------------------------------ cuentas
@@ -164,7 +278,17 @@ public final class Banco {
     public static synchronized boolean abrirCuenta(UUID id, String nombre) {
         boolean nueva = !SALDOS.containsKey(id);
         if (nueva) {
-            SALDOS.put(id, new long[]{Math.max(0, Config.actual.saldoInicial)});
+            long inicial = Math.max(0, Config.actual.saldoInicial);
+            if (puente != null) {
+                // en CobbleDollars puede que ya tenga algo: el saldo inicial se suma
+                long allá = puente.saldo(id);
+                SALDOS.put(id, new long[]{allá});
+                if (inicial > 0) {
+                    poner(id, sumaSegura(allá, inicial));
+                }
+            } else {
+                SALDOS.put(id, new long[]{inicial});
+            }
         }
         if (nombre != null && !nombre.equals(NOMBRES.get(id))) {
             NOMBRES.put(id, nombre);
@@ -176,8 +300,7 @@ public final class Banco {
     }
 
     public static synchronized long saldo(UUID id) {
-        long[] s = SALDOS.get(id);
-        return s == null ? 0 : s[0];
+        return leer(id);
     }
 
     public static synchronized String nombre(UUID id) {
@@ -186,8 +309,7 @@ public final class Banco {
 
     /** Pone el saldo exacto (nunca menos de 0). */
     public static synchronized void fijar(UUID id, long cantidad) {
-        SALDOS.computeIfAbsent(id, k -> new long[1])[0] = Math.max(0, cantidad);
-        cambio(id);
+        poner(id, cantidad);
     }
 
     /** Suma; falla si la cantidad no es positiva o si se pasaría del máximo. */
@@ -195,26 +317,24 @@ public final class Banco {
         if (cantidad <= 0) {
             return false;
         }
-        long[] s = SALDOS.computeIfAbsent(id, k -> new long[1]);
-        if (s[0] > Long.MAX_VALUE - cantidad) {
+        long s = leer(id);
+        if (s > Long.MAX_VALUE - cantidad) {
             return false;
         }
-        s[0] += cantidad;
-        cambio(id);
+        poner(id, s + cantidad);
         return true;
     }
 
     /** Resta; falla si la cantidad no es positiva o si no alcanza (el saldo nunca queda negativo). */
     public static synchronized boolean retirar(UUID id, long cantidad) {
-        if (cantidad <= 0) {
+        if (cantidad <= 0 || !SALDOS.containsKey(id)) {
             return false;
         }
-        long[] s = SALDOS.get(id);
-        if (s == null || s[0] < cantidad) {
+        long s = leer(id);
+        if (s < cantidad) {
             return false;
         }
-        s[0] -= cantidad;
-        cambio(id);
+        poner(id, s - cantidad);
         return true;
     }
 
@@ -223,35 +343,32 @@ public final class Banco {
         if (cantidad <= 0) {
             return 0;
         }
-        long[] s = SALDOS.computeIfAbsent(id, k -> new long[1]);
-        long quita = Math.min(s[0], cantidad);
-        s[0] -= quita;
-        cambio(id);
+        long s = leer(id);
+        long quita = Math.min(s, cantidad);
+        poner(id, s - quita);
         return quita;
     }
 
     /** Pasa dinero de una cuenta a otra, todo o nada. */
     public static synchronized boolean transferir(UUID de, UUID a, long cantidad) {
-        if (cantidad <= 0 || de.equals(a)) {
+        if (cantidad <= 0 || de.equals(a) || !SALDOS.containsKey(de)) {
             return false;
         }
-        long[] origen = SALDOS.get(de);
-        long[] destino = SALDOS.computeIfAbsent(a, k -> new long[1]);
-        if (origen == null || origen[0] < cantidad || destino[0] > Long.MAX_VALUE - cantidad) {
+        long origen = leer(de);
+        long destino = leer(a);
+        if (origen < cantidad || destino > Long.MAX_VALUE - cantidad) {
             return false;
         }
-        origen[0] -= cantidad;
-        destino[0] += cantidad;
-        cambio(de);
-        cambio(a);
+        poner(de, origen - cantidad);
+        poner(a, destino + cantidad);
         return true;
     }
 
     /** Los más ricos, de mayor a menor. */
     public static synchronized List<Cuenta> top(int cuantos) {
         List<Cuenta> l = new ArrayList<>();
-        for (Map.Entry<UUID, long[]> e : SALDOS.entrySet()) {
-            l.add(new Cuenta(e.getKey(), nombre(e.getKey()), e.getValue()[0]));
+        for (UUID id : new ArrayList<>(SALDOS.keySet())) {
+            l.add(new Cuenta(id, nombre(id), leer(id)));
         }
         l.sort(Comparator.comparingLong(Cuenta::saldo).reversed().thenComparing(Cuenta::nombre));
         return l.size() > cuantos ? new ArrayList<>(l.subList(0, cuantos)) : l;
@@ -259,10 +376,10 @@ public final class Banco {
 
     /** En qué lugar va (1 = el más rico). */
     public static synchronized int lugar(UUID id) {
-        long mio = saldo(id);
+        long mio = leer(id);
         int lugar = 1;
-        for (long[] s : SALDOS.values()) {
-            if (s[0] > mio) {
+        for (UUID otro : new ArrayList<>(SALDOS.keySet())) {
+            if (!otro.equals(id) && leer(otro) > mio) {
                 lugar++;
             }
         }

@@ -68,11 +68,44 @@ jobs:
           mkdir -p run/saves && rm -rf run/saves/prueba && cp -r run/world run/saves/prueba && rm -f run/saves/prueba/session.lock
           rm -rf run/saves/prueba/playerdata run/config/axelismon.json
           printf "onboardAccessibility:false\npauseOnLostFocus:false\ntutorialStep:none\nnarrator:0\nsoundCategory_master:0.0\nguiScale:2\nlang:es_mx\njoinedFirstServer:true\n" > run/options.txt
-          timeout -k 20 480 xvfb-run -a -s "-screen 0 1280x720x24" gradle --no-daemon runClient -PconCnpc -Pfase=cliente > prueba3.log 2>&1 || true
+          timeout -k 20 480 xvfb-run -a -s "-screen 0 1280x720x24" gradle --no-daemon runClient -PconCnpc -Pfase=cliente -Pmundo=prueba > prueba3.log 2>&1 || true
           grep -E '\[PRUEBA\]|Axelismon|OpenGL|GL_RENDERER|Exception|ERROR|WARN' prueba3.log | head -60
           tail -40 prueba3.log
           ls -la run/screenshots || true
           grep -q 'cliente terminado' prueba3.log
+
+      - name: "Prueba 4: con CobbleDollars (imitación): una sola moneda, pasar saldos, cuentas viejas"
+        run: |
+          python3 - <<'PY'
+          import hashlib, uuid, json, os
+          def offline(n):
+              h = bytearray(hashlib.md5(("OfflinePlayer:" + n).encode()).digest())
+              h[6] = (h[6] & 0x0f) | 0x30; h[8] = (h[8] & 0x3f) | 0x80
+              return str(uuid.UUID(bytes=bytes(h)))
+          os.makedirs("run/world/cobbledollarsplayerdata", exist_ok=True)
+          json.dump({"name": "Veterano", "cobbledollars": 5000}, open("run/world/cobbledollarsplayerdata/" + offline("Veterano") + ".json", "w"))
+          PY
+          timeout 900 gradle --no-daemon runServer -PconCnpc -PconCd -Pfase=cd1 > prueba4.log 2>&1 || true
+          grep -E '\[PRUEBA\]|Axelismon' prueba4.log | head -80
+          grep -q 'usa el mismo saldo que sus tiendas' prueba4.log
+          grep -q 'PRUEBA OK fase cd1' prueba4.log
+
+      - name: "Prueba 5: con CobbleDollars, reiniciar (sin pasar los saldos dos veces)"
+        run: |
+          timeout 900 gradle --no-daemon runServer -PconCnpc -PconCd -Pfase=cd2 > prueba5.log 2>&1 || true
+          grep -E '\[PRUEBA\]|Axelismon' prueba5.log | head -40
+          cat run/world/axelismon/saldos.json | head -30
+          ! grep -q 'Se pasaron' prueba5.log
+          grep -q 'PRUEBA OK fase cd2' prueba5.log
+
+      - name: "Prueba 6: la pantalla con CobbleDollars (compra en su tienda se ve en la esquina)"
+        continue-on-error: true
+        run: |
+          rm -rf run/saves/pruebacd && cp -r run/world run/saves/pruebacd && rm -f run/saves/pruebacd/session.lock
+          rm -rf run/saves/pruebacd/playerdata
+          timeout -k 20 480 xvfb-run -a -s "-screen 0 1280x720x24" gradle --no-daemon runClient -PconCnpc -PconCd -Pfase=clientecd -Pmundo=pruebacd > prueba6.log 2>&1 || true
+          grep -E '\[PRUEBA\]|Axelismon|Exception' prueba6.log | head -40
+          grep -q 'cliente terminado' prueba6.log
 
       - name: Publicar resultado en la rama salida-axelismon
         if: always()

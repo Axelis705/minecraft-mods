@@ -186,6 +186,9 @@ public final class Comandos {
             src.sendSuccess(() -> t("/monedas fijar <jugadores> <cantidad>"), false);
             src.sendSuccess(() -> t("/monedas ver <jugadores>"), false);
             src.sendSuccess(() -> t("/monedas recargar  → vuelve a leer config/axelismon.json"), false);
+            src.sendSuccess(() -> t(Banco.compartidoConCobbleDollars()
+                    ? "El saldo es el mismo de CobbleDollars (sus tiendas, NPCs y estos comandos usan una sola moneda)."
+                    : "El saldo se guarda en Axelismon."), false);
         }
         return 1;
     }

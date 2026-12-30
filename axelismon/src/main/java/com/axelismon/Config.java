@@ -30,6 +30,8 @@ public final class Config {
     public long saldoInicial = 100;
     /** Cuántos salen en el top. */
     public int tamanoTop = 10;
+    /** Si CobbleDollars está instalado, usar su mismo saldo (una sola moneda para sus tiendas, los NPCs y los comandos). */
+    public boolean usarCobbleDollars = true;
     /** Prioridad en CNPC Cobblemon Trainers (su moneda por objetos usa 0: gana la más alta). */
     public int prioridadCnpc = 100;
 

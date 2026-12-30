@@ -13,6 +13,8 @@ dependencies {
     modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
     // La interfaz de CNPC Cobblemon Trainers: solo para compilar (el mod real la trae)
     compileOnly project(path: ':cnpcstub', configuration: 'namedElements')
+    // Las funciones públicas de CobbleDollars (imitación con sus mismas firmas): solo para compilar
+    compileOnly project(path: ':cdstub', configuration: 'namedElements')
 }
 
 processResources {
@@ -36,6 +38,11 @@ if (project.hasProperty('conCnpc')) {
         runtimeOnly project(path: ':cnpcstub', configuration: 'namedElements')
     }
 }
+if (project.hasProperty('conCd')) {
+    dependencies {
+        runtimeOnly project(path: ':cdstub', configuration: 'namedElements')
+    }
+}
 loom {
     runs {
         server {
@@ -43,8 +50,8 @@ loom {
         }
         client {
             vmArg "-Dprueba.fase=${project.findProperty('fase') ?: '0'}"
-            if (project.findProperty('fase') == 'cliente') {
-                programArgs '--quickPlaySingleplayer', 'prueba'
+            if (project.findProperty('mundo')) {
+                programArgs '--quickPlaySingleplayer', project.findProperty('mundo')
             }
         }
     }

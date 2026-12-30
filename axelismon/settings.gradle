@@ -8,3 +8,4 @@ pluginManagement {
 rootProject.name = 'axelismon'
 // Solo para compilar y para la prueba: copia de la interfaz de economía de CNPC Cobblemon Trainers (no va dentro del jar)
 include 'cnpcstub'
+include 'cdstub'
