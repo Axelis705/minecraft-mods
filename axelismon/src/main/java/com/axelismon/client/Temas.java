@@ -1,0 +1,189 @@
+package com.axelismon.client;
+
+import com.axelismon.Axelismon;
+import com.axelismon.Config;
+import com.mojang.blaze3d.platform.NativeImage;
+import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.texture.DynamicTexture;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.resources.Resource;
+
+import java.io.InputStream;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+/**
+ * Los estilos de las ventanas: normal (el claro), morado y pokemon. Se cambian al instante: cuando el juego pide la textura de una ventana, aquí
+ * se le da la del estilo elegido. Las ventanas que no tienen dibujo propio (yunque, pociones, encantamientos...) se pintan con sus colores.
+ */
+public final class Temas {
+    private Temas() {
+    }
+
+    public static final List<String> NOMBRES = List.of("normal", "morado", "pokemon");
+    /** Las que tienen dibujo propio en cada estilo. */
+    private static final Set<String> PROPIAS = Set.of("inventory", "generic_54", "shulker_box", "furnace", "blast_furnace", "smoker",
+            "crafting_table", "dispenser", "hopper");
+    private static final Map<String, String> ELEMENTO = Map.of("inventory", "bulbasaur", "generic_54", "squirtle", "shulker_box", "espurr",
+            "furnace", "charmander", "blast_furnace", "charmander", "smoker", "charmander", "crafting_table", "pikachu", "dispenser", "geodude",
+            "hopper", "geodude");
+    private static final String CARPETA = "textures/gui/container/";
+
+    private static final Map<ResourceLocation, ResourceLocation> CAMBIOS = new HashMap<>();
+    private static String temaDeCambios = "";
+    /** La ventana con casillas que se está dibujando: cuál es y si sus letras deben ir claras. */
+    private static String ventana;
+    private static boolean letrasClaras;
+    private static boolean dentro;
+
+    public static String actual() {
+        String t = Config.actual.estiloVentanas;
+        return t != null && NOMBRES.contains(t) ? t : "normal";
+    }
+
+    public static boolean normal() {
+        return "normal".equals(actual());
+    }
+
+    public static void poner(String tema) {
+        Config.actual.estiloVentanas = tema;
+        Config.guardar();
+    }
+
+    public static void siguiente() {
+        poner(NOMBRES.get((NOMBRES.indexOf(actual()) + 1) % NOMBRES.size()));
+    }
+
+    public static String bonito(String tema) {
+        return switch (tema) {
+            case "morado" -> "Morado";
+            case "pokemon" -> "Pokémon";
+            default -> "Normal";
+        };
+    }
+
+    // ---- mientras se dibuja una ventana
+
+    public static void empieza() {
+        ventana = null;
+        letrasClaras = false;
+        dentro = true;
+    }
+
+    public static void termina() {
+        dentro = false;
+        letrasClaras = false;
+    }
+
+    /** El nombre de la ventana si es una de las que llevan nuestro dibujo (inventory, furnace...), o null. */
+    public static String ventana() {
+        return ventana != null && PROPIAS.contains(ventana) ? ventana : null;
+    }
+
+    public static String pokemonDe(String ventana) {
+        return ELEMENTO.get(ventana);
+    }
+
+    /** Las letras grises oscuras de siempre no se leen sobre un panel oscuro. */
+    public static int letra(int color) {
+        return dentro && letrasClaras && (color & 0xFFFFFF) == 0x404040 ? (normal() ? color : 0xFFF6EEFF) : color;
+    }
+
+    /** La textura que de verdad se va a usar. */
+    public static ResourceLocation cambiar(ResourceLocation r) {
+        if (r == null) {
+            return null;
+        }
+        String ruta = r.getPath();
+        boolean contenedor = dentro && ruta.startsWith(CARPETA) && ruta.indexOf('/', CARPETA.length()) < 0 && ruta.endsWith(".png");
+        if (contenedor && ventana == null) {
+            ventana = r.getNamespace().equals("minecraft") ? ruta.substring(CARPETA.length(), ruta.length() - 4) : "";
+        }
+        if (normal() || !contenedor && !(r.getNamespace().equals("cobbledollars") && ruta.startsWith("textures/gui/"))) {
+            return r;
+        }
+        String tema = actual();
+        if (!tema.equals(temaDeCambios)) {
+            CAMBIOS.clear();
+            temaDeCambios = tema;
+        }
+        ResourceLocation n = CAMBIOS.get(r);
+        if (n == null) {
+            n = buscar(r, tema, contenedor);
+            CAMBIOS.put(r, n);
+        }
+        if (contenedor && n != r) {
+            letrasClaras = true;
+        }
+        return n;
+    }
+
+    private static ResourceLocation buscar(ResourceLocation r, String tema, boolean contenedor) {
+        String archivo = r.getPath().substring(r.getPath().lastIndexOf('/') + 1);
+        String nuestra = contenedor ? archivo : "cobbledollars/" + r.getPath().substring("textures/gui/".length());
+        ResourceLocation n = ResourceLocation.fromNamespaceAndPath(Axelismon.ID, "textures/gui/temas/" + tema + "/" + nuestra);
+        Minecraft mc = Minecraft.getInstance();
+        if ((!contenedor || r.getNamespace().equals("minecraft")) && mc.getResourceManager().getResource(n).isPresent()) {
+            return n;
+        }
+        return contenedor ? pintada(mc, r, tema) : r;
+    }
+
+    /** Una ventana sin dibujo propio: se lee su textura y se cambian sus grises por los colores del estilo. */
+    private static ResourceLocation pintada(Minecraft mc, ResourceLocation r, String tema) {
+        try {
+            Resource res = mc.getResourceManager().getResource(r).orElse(null);
+            if (res == null) {
+                return r;
+            }
+            try (InputStream in = res.open()) {
+                NativeImage im = NativeImage.read(in);
+                boolean m = tema.equals("morado");
+                int[] panelA = m ? new int[]{104, 68, 158} : new int[]{78, 150, 214};
+                int[] panelB = m ? new int[]{58, 34, 102} : new int[]{38, 84, 160};
+                int[] casilla = m ? new int[]{46, 28, 79} : new int[]{28, 65, 128};
+                int[] luz = m ? new int[]{150, 112, 210} : new int[]{160, 196, 232};
+                int[] borde = m ? new int[]{22, 10, 42} : new int[]{12, 26, 58};
+                int alto = Math.max(1, im.getHeight() * 166 / 256);
+                for (int y = 0; y < im.getHeight(); y++) {
+                    for (int x = 0; x < im.getWidth(); x++) {
+                        int c = im.getPixelRGBA(x, y);
+                        int a = c >>> 24;
+                        int rr = c & 255;
+                        int gg = c >> 8 & 255;
+                        int bb = c >> 16 & 255;
+                        if (a == 0 || Math.max(rr, Math.max(gg, bb)) - Math.min(rr, Math.min(gg, bb)) > 8) {
+                            continue;
+                        }
+                        int[] n;
+                        if (rr >= 240) {
+                            n = luz;
+                        } else if (rr >= 170) {
+                            float t = Math.min(1f, y / (float) alto);
+                            n = new int[]{(int) (panelA[0] + (panelB[0] - panelA[0]) * t), (int) (panelA[1] + (panelB[1] - panelA[1]) * t),
+                                    (int) (panelA[2] + (panelB[2] - panelA[2]) * t)};
+                        } else if (rr >= 100) {
+                            n = casilla;
+                        } else {
+                            n = borde;
+                        }
+                        im.setPixelRGBA(x, y, a << 24 | n[2] << 16 | n[1] << 8 | n[0]);
+                    }
+                }
+                ResourceLocation id = ResourceLocation.fromNamespaceAndPath(Axelismon.ID, "pintada/" + tema + "/" + r.getNamespace() + "/" + r.getPath());
+                mc.getTextureManager().register(id, new DynamicTexture(im));
+                return id;
+            }
+        } catch (Exception e) {
+            Axelismon.LOG.warn("[Axelismon] No se pudo pintar {}", r, e);
+            return r;
+        }
+    }
+
+    public static boolean hayCobblemon() {
+        return FabricLoader.getInstance().isModLoaded("cobblemon");
+    }
+}

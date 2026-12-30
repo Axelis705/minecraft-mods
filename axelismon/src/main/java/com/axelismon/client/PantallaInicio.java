@@ -199,12 +199,12 @@ public final class PantallaInicio extends Screen {
         float dia = suave(paso(tiempo(), ESTUDIO, 1.4f));
         boolean propio = Fondo.propio();
         if (propio) {
-            Fondo.dibujar(g, width, height, suave(paso(tiempo(), ESTUDIO - 0.4f, 2.6f)));
+            Fondo.dibujar(g, width, height, true);
         } else {
             renderPanorama(g, pt);
         }
-        int arriba = (int) Mth.lerp(dia, propio ? 200 : 235, propio ? 0 : 60);
-        int abajo = (int) Mth.lerp(dia, propio ? 190 : 215, propio ? 0 : 140);
+        int arriba = (int) Mth.lerp(dia, propio ? 200 : 235, propio ? 45 : 60);
+        int abajo = (int) Mth.lerp(dia, propio ? 190 : 215, propio ? 25 : 140);
         g.fillGradient(0, 0, width, height, (arriba << 24) | 0x07030F, (abajo << 24) | 0x160A2A);
     }
 

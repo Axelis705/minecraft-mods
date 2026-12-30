@@ -5,7 +5,9 @@
   "compatibilityLevel": "JAVA_21",
   "client": [
     "PantallaContenedorMixin",
-    "PanoramaMixin"
+    "PanoramaMixin",
+    "TexturaMixin",
+    "LetrasMixin"
   ],
   "injectors": {
     "defaultRequire": 0

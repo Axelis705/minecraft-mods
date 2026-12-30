@@ -70,7 +70,7 @@ if (project.findProperty('carpeta')) {
     tasks.register('clienteReal', net.fabricmc.loom.task.prod.ClientProductionRunTask) {
         mods.from fileTree("${project.findProperty('carpeta')}/mods-prueba") { include '*.jar' }
         runDir = file("${project.findProperty('carpeta')}")
-        jvmArgs.add '-Dprueba.fase=menu'
+        jvmArgs.add "-Dprueba.fase=${project.findProperty('fase') ?: 'menu'}"
         jvmArgs.add '-Xmx6G'
     }
 }

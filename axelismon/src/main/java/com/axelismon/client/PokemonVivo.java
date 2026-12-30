@@ -1,0 +1,135 @@
+package com.axelismon.client;
+
+import com.axelismon.Axelismon;
+import com.cobblemon.mod.common.client.render.models.blockbench.FloatingState;
+import com.cobblemon.mod.common.client.render.models.blockbench.PosableModel;
+import com.cobblemon.mod.common.client.render.models.blockbench.repository.RenderContext;
+import com.cobblemon.mod.common.client.render.models.blockbench.repository.VaryingModelRepository;
+import com.cobblemon.mod.common.entity.PoseType;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import com.mojang.blaze3d.platform.Lighting;
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import kotlin.Unit;
+import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.Util;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.resources.ResourceLocation;
+import org.joml.Quaternionf;
+import org.joml.Vector3f;
+
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.HashMap;
+import java.util.Map;
+
+/**
+ * Dibuja en una pantalla los Pokémon de Cobblemon con sus propios modelos y animaciones (los pone Cobblemon, no este mod). Hace lo mismo que
+ * su drawProfilePokemon, pero sin pedir la lista de especies, que en el menú principal todavía no existe. Solo se carga si está Cobblemon.
+ */
+public final class PokemonVivo {
+    private PokemonVivo() {
+    }
+
+    private static final class Actor {
+        final FloatingState estado = new FloatingState();
+        long antes = Util.getMillis();
+    }
+
+    private static final Map<String, Actor> ACTORES = new HashMap<>();
+    private static final Map<String, Float> TAMANOS = new HashMap<>();
+    private static final Map<String, Boolean> FALLAN = new HashMap<>();
+
+    /**
+     * Los pies quedan en (x, y). pixeles = cuánto mide un bloque. giro = grados (0 mira de frente). pose: "STAND", "WALK", "FLY"...
+     * Devuelve false si no se pudo (y ya no se vuelve a intentar con esa especie).
+     */
+    public static boolean dibujar(GuiGraphics g, String clave, String especie, float x, float y, float pixeles, float giro, String pose) {
+        if (FALLAN.containsKey(especie)) {
+            return false;
+        }
+        PoseStack ps = g.pose();
+        g.flush();
+        ps.pushPose();
+        try {
+            pintar(ps, ACTORES.computeIfAbsent(clave + ":" + especie, k -> new Actor()), ResourceLocation.fromNamespaceAndPath("cobblemon", especie),
+                    tamano(especie), x, y, pixeles, giro, PoseType.valueOf(pose));
+            return true;
+        } catch (Throwable e) {
+            FALLAN.put(especie, true);
+            Axelismon.LOG.warn("[Axelismon] No se pudo dibujar a {} en la pantalla", especie, e);
+            return false;
+        } finally {
+            ps.popPose();
+            Lighting.setupFor3DItems();
+            // que lo que se dibuje después (botones, casillas) quede encima
+            RenderSystem.clear(256, Minecraft.ON_OSX);
+        }
+    }
+
+    private static void pintar(PoseStack ps, Actor actor, ResourceLocation especie, float base, float x, float y, float px, float giro, PoseType pose) {
+        FloatingState estado = actor.estado;
+        PosableModel modelo = VaryingModelRepository.INSTANCE.getPoser(especie, estado);
+        ResourceLocation textura = VaryingModelRepository.INSTANCE.getTexture(especie, estado);
+        RenderContext con = new RenderContext();
+        modelo.setContext(con);
+        con.put(RenderContext.Companion.getTEXTURE(), textura);
+        con.put(RenderContext.Companion.getSCALE(), base);
+        con.put(RenderContext.Companion.getSPECIES(), especie);
+        con.put(RenderContext.Companion.getASPECTS(), estado.getCurrentAspects());
+        con.put(RenderContext.Companion.getRENDER_STATE(), RenderContext.RenderState.PROFILE);
+        con.put(RenderContext.Companion.getPOSABLE_STATE(), estado);
+        con.put(RenderContext.Companion.getDO_QUIRKS(), true);
+        estado.setCurrentModel(modelo);
+        estado.setPoseToFirstSuitable(pose);
+        long ahora = Util.getMillis();
+        estado.updatePartialTicks(Math.min(5f, (ahora - actor.antes) / 50f));
+        actor.antes = ahora;
+
+        float s = px * base;
+        // los modelos tienen su origen 1.5 bloques arriba de los pies
+        ps.translate(x, y - 1.5f * s, 0);
+        ps.scale(s, s, -s);
+        Quaternionf rot = new Quaternionf().rotationYXZ((float) Math.toRadians(giro), 0, 0);
+        ps.mulPose(rot);
+        modelo.applyAnimations(null, estado, 0, 0, 0, 0, 0);
+        Lighting.setupForEntityInInventory();
+        RenderSystem.setShaderLights(new Vector3f(-0.6f, 1f, 1f).normalize(), new Vector3f(0.8f, 0.4f, 1f).normalize());
+        MultiBufferSource.BufferSource buf = Minecraft.getInstance().renderBuffers().bufferSource();
+        VertexConsumer v = buf.getBuffer(RenderType.entityCutout(textura));
+        modelo.withLayerContext(buf, estado, VaryingModelRepository.INSTANCE.getLayers(especie, estado), () -> {
+            modelo.render(con, ps, v, LightTexture.pack(15, 15), OverlayTexture.NO_OVERLAY, 0xFFFFFFFF);
+            buf.endBatch();
+            return Unit.INSTANCE;
+        });
+        modelo.setDefault();
+    }
+
+    /** El tamaño que Cobblemon le da a la especie (baseScale en sus datos). */
+    private static float tamano(String especie) {
+        return TAMANOS.computeIfAbsent(especie, n -> {
+            try {
+                Path raiz = FabricLoader.getInstance().getModContainer("cobblemon").flatMap(m -> m.findPath("data/cobblemon/species")).orElse(null);
+                for (int gen = 1; raiz != null && gen <= 9; gen++) {
+                    for (String sufijo : new String[]{"", "a", "b"}) {
+                        Path p = raiz.resolve("generation" + gen + sufijo).resolve(n + ".json");
+                        if (Files.exists(p)) {
+                            JsonObject j = JsonParser.parseString(Files.readString(p)).getAsJsonObject();
+                            return j.has("baseScale") ? j.get("baseScale").getAsFloat() : 1f;
+                        }
+                    }
+                }
+            } catch (Exception e) {
+                Axelismon.LOG.debug("sin tamaño para {}", n, e);
+            }
+            return 1f;
+        });
+    }
+}

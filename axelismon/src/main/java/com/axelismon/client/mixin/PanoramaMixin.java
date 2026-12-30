@@ -20,7 +20,7 @@ public abstract class PanoramaMixin {
     @Inject(method = "renderPanorama", at = @At("HEAD"), cancellable = true)
     private void axelismon$fondo(GuiGraphics g, float pt, CallbackInfo ci) {
         if (Fondo.propio()) {
-            Fondo.dibujar(g, width, height, 1);
+            Fondo.dibujar(g, width, height, false);
             ci.cancel();
         }
     }

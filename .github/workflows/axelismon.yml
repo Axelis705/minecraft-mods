@@ -75,8 +75,25 @@ jobs:
           grep -q 'menú terminado' prueba7.log
           rm -rf run/world run/config/axelismon.json
 
-      - name: "Prueba 10: el juego con todos los mods recomendados (fotos del menú)"
+      - name: "Prueba 11: Cobblemon de verdad: Pokémon vivos en el menú y los tres estilos de ventanas"
         if: always()
+        continue-on-error: true
+        run: |
+          python3 prueba/bajar.py fabric-api
+          J="$(ls build/libs/*.jar | grep -v sources) $(ls cnpcstub/build/libs/*.jar | grep -v sources)"
+          mkdir -p real11s/mods real11/mods-prueba real11/saves
+          cp libs/cobblemon.jar libs/kotlin.jar libs/fabric-api.jar $J real11s/mods/
+          cp libs/cobblemon.jar libs/kotlin.jar libs/fabric-api.jar $J real11/mods-prueba/
+          prueba/servidor_real.sh real11s arranque prueba11s.log 300
+          cp -r real11s/world real11/saves/prueba && rm -rf real11/saves/prueba/session.lock real11/saves/prueba/playerdata
+          grep -v guiScale run/options.txt > real11/options.txt; printf "guiScale:3\noverrideWidth:1280\noverrideHeight:720\n" >> real11/options.txt
+          timeout -k 20 700 xvfb-run -a -s "-screen 0 1280x720x24" gradle --no-daemon clienteReal -Pcarpeta=real11 -Pfase=estilos > prueba11.log 2>&1 || true
+          mkdir -p run/screenshots && cp real11/screenshots/*.png run/screenshots/ || true
+          grep -E 'PRUEBA|Axelismon' prueba11.log | head -60
+          grep -q 'estilos terminado' prueba11.log
+
+      - name: "Prueba 10: el juego con todos los mods recomendados (fotos del menú)"
+        if: ${{ always() && !contains(github.event.head_commit.message, '[rapido]') }}
         continue-on-error: true
         run: |
           python3 prueba/paquete.py real10/mods-prueba prueba/servidor.txt prueba/cliente.txt cliente | tee paquete10.txt
@@ -118,6 +135,7 @@ jobs:
           grep -q 'PRUEBA OK fase 2' prueba2.log
 
       - name: "Prueba 3: la pantalla (cliente real en una pantalla virtual, con fotos)"
+        if: ${{ !contains(github.event.head_commit.message, '[rapido]') }}
         continue-on-error: true
         run: |
           sudo apt-get install -y -qq xvfb libgl1-mesa-dri mesa-utils > /dev/null

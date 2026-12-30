@@ -8,6 +8,7 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
@@ -77,6 +78,32 @@ public final class AxelismonClient implements ClientModInitializer {
         FabricLoader.getInstance().getModContainer(Axelismon.ID).ifPresent(mod -> ResourceManagerHelper.registerBuiltinResourcePack(
                 ResourceLocation.fromNamespaceAndPath(Axelismon.ID, "estilo_axelis"), mod,
                 Component.literal("Axelis Studio: estilo"), ResourcePackActivationType.DEFAULT_ENABLED));
+        ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> {
+            dispatcher.register(ClientCommandManager.literal("ventanas")
+                    .then(ClientCommandManager.argument("estilo", StringArgumentType.word())
+                            .suggests((c, b) -> SharedSuggestionProvider.suggest(Temas.NOMBRES, b))
+                            .executes(c -> {
+                                String e = StringArgumentType.getString(c, "estilo");
+                                if (!Temas.NOMBRES.contains(e)) {
+                                    c.getSource().sendError(Component.literal("Usa: normal, morado o pokemon"));
+                                    return 0;
+                                }
+                                Temas.poner(e);
+                                c.getSource().sendFeedback(Component.literal("Estilo de las ventanas: " + Temas.bonito(e)).withStyle(ChatFormatting.GRAY));
+                                return 1;
+                            })));
+            dispatcher.register(ClientCommandManager.literal("fondomenu")
+                    .then(ClientCommandManager.literal("tomar").executes(c -> {
+                        Fondo.tomar();
+                        return 1;
+                    }))
+                    .then(ClientCommandManager.literal("pokemon").executes(c -> {
+                        Fondo.elegir("pokemon");
+                        c.getSource().sendFeedback(Component.literal("El menú vuelve a su fondo de siempre.").withStyle(ChatFormatting.GRAY));
+                        return 1;
+                    })));
+        });
+        ClientTickEvents.END_CLIENT_TICK.register(Fondo::tic);
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> dispatcher.register(
                 ClientCommandManager.literal("hudsaldo")
                         .executes(c -> estado(c.getSource()))

@@ -1,6 +1,7 @@
 package com.axelismon.client.mixin;
 
 import com.axelismon.client.Estilo;
+import com.axelismon.client.Temas;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -12,6 +13,7 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
  * Lo que se le agrega a las ventanas con casillas (inventario, cofres, hornos, mesas...): la entrada suave, el brillo de la casilla bajo
@@ -40,9 +42,23 @@ public abstract class PantallaContenedorMixin extends Screen {
         super(titulo);
     }
 
+    @Inject(method = "render", at = @At("HEAD"))
+    private void axelismon$antes(GuiGraphics g, int mx, int my, float pt, CallbackInfo ci) {
+        Temas.empieza();
+    }
+
+    /** Clic en el logo de la esquina: cambia el estilo de las ventanas. */
+    @Inject(method = "mouseClicked", at = @At("HEAD"), cancellable = true)
+    private void axelismon$clic(double x, double y, int boton, CallbackInfoReturnable<Boolean> cir) {
+        if (Estilo.clicEnEstilo((Screen) (Object) this, leftPos, topPos, imageWidth, x, y)) {
+            cir.setReturnValue(true);
+        }
+    }
+
     @Inject(method = "init", at = @At("TAIL"))
     private void axelismon$alAbrir(CallbackInfo ci) {
         if (axelismon$abierta < 0) {
+            Estilo.alAbrir();
             axelismon$abierta = Estilo.ahora();
         }
     }
@@ -54,11 +70,13 @@ public abstract class PantallaContenedorMixin extends Screen {
         if (!axelismon$movida && Estilo.empezarEntrada(g, (Screen) (Object) this, axelismon$abierta, leftPos, topPos, imageWidth, imageHeight)) {
             axelismon$movida = true;
         }
+        Estilo.detras(g, (Screen) (Object) this, leftPos, topPos, imageWidth);
     }
 
     @Inject(method = "render", at = @At("RETURN"))
     private void axelismon$despues(GuiGraphics g, int mx, int my, float pt, CallbackInfo ci) {
-        Estilo.extras(g, (Screen) (Object) this, leftPos, topPos, imageWidth, imageHeight, hoveredSlot);
+        Estilo.extras(g, (Screen) (Object) this, leftPos, topPos, imageWidth, imageHeight, hoveredSlot, mx, my);
+        Temas.termina();
         if (axelismon$movida) {
             g.pose().popPose();
             axelismon$movida = false;

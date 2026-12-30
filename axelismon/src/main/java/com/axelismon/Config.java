@@ -51,8 +51,12 @@ public final class Config {
     public boolean logoEnVentanas = true;
     /** Pantalla de inicio de Axelis Studio en lugar de la de Minecraft. */
     public boolean menuPropio = true;
-    /** Fondo de los menús: "isla", "imagen" (la tuya, en config/axelismon/fondo.png) o "minecraft". */
-    public String fondoMenu = "isla";
+    /** Fondo de los menús: "pokemon", "imagen" (la tuya, en config/axelismon/fondo.png; la pone /fondomenu tomar) o "minecraft". */
+    public String fondoMenu = "pokemon";
+    /** Estilo de las ventanas: "normal", "morado" o "pokemon". Se cambia con un clic en la esquina de la ventana o con /ventanas. */
+    public String estiloVentanas = "pokemon";
+    /** En el estilo pokemon, uno se para arriba de la ventana. */
+    public boolean pokemonEnVentanas = true;
     /** Servidor al que entra el botón Jugar (vacío = abre Multijugador). Ejemplo: "play.miserver.net" o "123.45.67.89:25565". */
     public String servidorDireccion = "";
     public String servidorNombre = "Servidor de Axelis";
