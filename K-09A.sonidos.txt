@@ -1,0 +1,1 @@
+37	end_update:sounds/dragon/rugido_3.ogg	8.000	1.000	24.88	62.00	12.25	false	LINEAR	2.29	64.60	4.95	-72.0	1280.0	hostile
