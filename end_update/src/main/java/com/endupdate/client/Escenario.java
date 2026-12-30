@@ -41,6 +41,7 @@ public final class Escenario {
     static void registrar() {
         ClientTest.scenario(EndUpdate.MODID, Escenario::pelea);
         ClientTest.scenario("end_update_tomas", Tomas::todas);
+        ClientTest.scenario("end_update_cadena", TomasCadena::todas);
         ClientTest.scenario("end_update_dos", Escenario::fases);
         ClientTest.scenario("end_update_ultra", Escenario::ultra);
         ClientTest.scenario("end_update_peligros", t -> peligros(t, false));

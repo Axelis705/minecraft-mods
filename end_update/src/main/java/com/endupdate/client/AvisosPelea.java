@@ -149,7 +149,7 @@ public final class AvisosPelea {
     /** Llevo la cadena y todavía no la atoro: un círculo de luz alrededor de cada torre en pie; el de la más cercana corre por donde hay que correr. */
     private static void camino(Minecraft mc, Guardian d) {
         Cadena c = d.cadena();
-        if (c == null || c.portador() != mc.player || c.torre() != null) {
+        if (Guardian.videoLimpio || c == null || c.portador() != mc.player || c.torre() != null) {
             return;
         }
         int t = mc.player.tickCount;

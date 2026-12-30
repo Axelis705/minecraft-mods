@@ -293,7 +293,7 @@ public class Guardian extends Jefe {
     /** Mientras sube del Vacío solo se oye el viento: la música entra con su rugido. */
     @Override
     public String musica() {
-        return listo() && deathTime <= 0 ? super.musica() : "";
+        return listo() && deathTime <= 0 && !videoLimpio ? super.musica() : "";
     }
 
     @Override
@@ -417,6 +417,15 @@ public class Guardian extends Jefe {
     public static java.util.function.Supplier<Vec3> videoSitio;
     public static Vec3[] videoCuras;
     public static boolean videoEspera;
+    /** Sin música, agujas, grietas ni tirones; de pie no ataca. {@code videoYa}: ya dio las vueltas; {@code videoNunca}: que no acabe de enredarse. */
+    public static boolean videoLimpio, videoYa, videoNunca, videoCadena;
+
+    public boolean videoToma(ServerPlayer p) {
+        return cadena != null && tomarCadena(p);
+    }
+
+    /** El siguiente tirón empieza a avisar ahora. */
+    public static boolean videoTiron;
 
     public void videoAterriza(Vec3 antes, Vec3 fin) {
         empezar(ATERRIZA);
@@ -667,7 +676,7 @@ public class Guardian extends Jefe {
             }
             if (alguien(l)) {
                 sinNadie = 0;
-            } else if (++sinNadie > 260) {
+            } else if (!videoLimpio && ++sinNadie > 260) {
                 // todos murieron o se fueron: la pelea vuelve a empezar desde la campana
                 Pelea.reiniciar(this, l);
                 return;
@@ -792,7 +801,7 @@ public class Guardian extends Jefe {
                     setTarget(presa());
                 }
                 turnarse(t);
-                boolean libre = ataqueActual() == null && !entrando() && !enLaMarca();
+                boolean libre = !videoLimpio && ataqueActual() == null && !entrando() && !enLaMarca();
                 suelo(libre ? t : null, 0.24 * PRISA[Math.min(2, fase())]);
                 if (libre && (va > f(T_SUELO) || t == null && va > 100 || novaPendiente && va > 60)) {
                     empezar(DESPEGA);
@@ -812,7 +821,7 @@ public class Guardian extends Jefe {
         }
         int m = momento();
         // (en la entrada, la cadena sale cuando ya está en el centro: en la caída se le venía a la cara)
-        boolean larga = m == VUELA || m == ENTRA && va > T_CENTRO + 3 || m == BAJA || m == FLOTA || m == FORCEJEO || m == TIRON || m == PICADO || m == RAYO || m == CURA || m == CAE && !agotado;
+        boolean larga = m == VUELA || m == ENTRA && va > T_CENTRO + 3 || m == BAJA || m == FLOTA || m == FORCEJEO || m == TIRON || m == PICADO || m == RAYO || m == CURA || m == CAE && !agotado || videoCadena && m == SUELO;
         if (larga && fase() < 3) {
             moverCadena(l);
         } else {
@@ -825,7 +834,9 @@ public class Guardian extends Jefe {
             curas.forEach(Efecto::apagar);
             curas.clear();
         }
-        peligros(l, m);
+        if (!videoLimpio) {
+            peligros(l, m);
+        }
         if (m != NOVA && cuenta() != 0) {
             entityData.set(CUENTA, 0);
         }
@@ -1853,7 +1864,7 @@ public class Guardian extends Jefe {
             playSonido("end_update:dragon.aleteo", 4F, 0.8F);
         }
         // mientras, los obliga a moverse
-        if (va > 40 && va % (fase() == 0 ? 60 : 44) == 0) {
+        if (!videoLimpio && va > 40 && va % (fase() == 0 ? 60 : 44) == 0) {
             Ataques.agujas(this, l, 2 + fase());
         }
         if (va > f(T_FLOTA)) {
@@ -2002,7 +2013,7 @@ public class Guardian extends Jefe {
         double hechas = vuelta == null ? 0 : Math.max(0, vuelta.abraza(a, b)) / (Math.PI * 2), pide = VUELTAS[Math.min(3, fase())];
         cadena.rodear(vuelta == null ? null : new BlockPos(t.get(torreVuelta).x(), t.get(torreVuelta).radio(), t.get(torreVuelta).z()), vuelta == null ? 0 : vuelta.giro,
                 (float) Math.min(1, hechas / pide));
-        if (hechas >= pide) {
+        if (videoYa && vuelta != null || !videoNunca && hechas >= pide) {
             enredar(torreVuelta);
             return;
         }
@@ -2036,6 +2047,15 @@ public class Guardian extends Jefe {
         // los tirones: la cadena se pone roja y hay que agacharse
         int cada = CADA_TIRON[Math.min(3, fase())];
         reloj++;
+        if (videoLimpio) {
+            va = Math.min(va, 300);
+            if (videoTiron) {
+                videoTiron = false;
+                reloj = cada;
+            } else if (reloj < cada) {
+                reloj = Math.min(reloj, cada - 5);
+            }
+        }
         if (reloj >= cada) {
             int falta = AVISO_TIRON - (reloj - cada);
             if (reloj == cada) {
@@ -2059,7 +2079,7 @@ public class Guardian extends Jefe {
             }
         }
         // y no lo deja correr tranquilo
-        if (va % (fase() == 0 ? 80 : 58) == 40) {
+        if (!videoLimpio && va % (fase() == 0 ? 80 : 58) == 40) {
             Vec3 v = new Vec3(p.getX() - p.xo, 0, p.getZ() - p.zo).scale(16);
             for (int i = -1; i <= 1; i++) {
                 Vec3 q = Combate.alSuelo(l, p.position().add(v).add(i * 3.6 * Math.signum(random.nextDouble() - 0.5), 2, i * 3.2));
@@ -2136,7 +2156,7 @@ public class Guardian extends Jefe {
         if (lejos > largo) {
             n = a.add(d.scale(largo / lejos));
         }
-        if (m == FLOTA) {
+        if (m == FLOTA || videoCadena) {
             // la punta descansa en el piso, arrastrándose
             double piso = piso(n.x, n.z).y + 0.15;
             if (n.y < piso) {
