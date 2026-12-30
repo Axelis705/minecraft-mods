@@ -1,6 +1,9 @@
 name: UI - medir pantallas vanilla 1.21.1
 
 on:
+  push:
+    branches: [wip-axelismon]
+    paths: ['axelismon/prueba/medir_ui.py', '.github/workflows/ui-mapa.yml']
   workflow_dispatch:
 
 jobs:
