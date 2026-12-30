@@ -11,6 +11,8 @@ import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
+import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
+import net.minecraft.client.gui.screens.TitleScreen;
 import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
 import net.fabricmc.fabric.api.resource.ResourcePackActivationType;
 import net.fabricmc.loader.api.FabricLoader;
@@ -33,6 +35,8 @@ public final class AxelismonClient implements ClientModInitializer {
     private static final long DURA_CAMBIO = 2500;
 
     private static SaldoPayload ultimo;
+    /** Si se pidió el menú clásico, se respeta hasta la próxima vez que se abra el juego. */
+    static boolean clasicoUnaVez;
 
     /** El último saldo que mandó el servidor (null si el servidor no tiene Axelismon). */
     public static SaldoPayload saldo() {
@@ -58,6 +62,16 @@ public final class AxelismonClient implements ClientModInitializer {
             cambio = 0;
         });
         HudRenderCallback.EVENT.register(AxelismonClient::dibujar);
+        // la pantalla de inicio de Axelis Studio en lugar de la de Minecraft (se puede apagar en la config: menuPropio)
+        ScreenEvents.AFTER_INIT.register((client, screen, w, h) -> {
+            if (screen instanceof TitleScreen && !(screen instanceof PantallaInicio) && Config.actual.menuPropio && !clasicoUnaVez) {
+                client.execute(() -> {
+                    if (client.screen == screen) {
+                        client.setScreen(new PantallaInicio());
+                    }
+                });
+            }
+        });
         // el aspecto de inventario, cofres y hornos: un paquete de recursos que viene dentro del mod, prendido de fábrica
         // (se puede apagar en Opciones > Paquetes de recursos)
         FabricLoader.getInstance().getModContainer(Axelismon.ID).ifPresent(mod -> ResourceManagerHelper.registerBuiltinResourcePack(

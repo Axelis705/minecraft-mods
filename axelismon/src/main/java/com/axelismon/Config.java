@@ -49,6 +49,13 @@ public final class Config {
     public boolean animaciones = true;
     /** El logo y las letras de Axelis Studio debajo de las ventanas. */
     public boolean logoEnVentanas = true;
+    /** Pantalla de inicio de Axelis Studio en lugar de la de Minecraft. */
+    public boolean menuPropio = true;
+    /** Servidor al que entra el botón Jugar (vacío = abre Multijugador). Ejemplo: "play.miserver.net" o "123.45.67.89:25565". */
+    public String servidorDireccion = "";
+    public String servidorNombre = "Servidor de Axelis";
+    /** Texto chiquito debajo de las letras grandes del menú. */
+    public String subtitulo = "Servidor de Cobblemon";
     /** La pestaña con tu dinero arriba a la derecha del inventario. */
     public boolean pestanaDinero = true;
 

@@ -107,6 +107,13 @@ jobs:
           grep -E '\[PRUEBA\]|Axelismon|Exception' prueba6.log | head -40
           grep -q 'cliente terminado' prueba6.log
 
+      - name: "Prueba 7: la pantalla de inicio (fotos de la entrada)"
+        continue-on-error: true
+        run: |
+          timeout -k 20 300 xvfb-run -a -s "-screen 0 1280x720x24" gradle --no-daemon runClient -PconCnpc -Pfase=menu > prueba7.log 2>&1 || true
+          grep -E '\[PRUEBA\]|Axelismon|Exception' prueba7.log | head -30
+          grep -q 'menú terminado' prueba7.log
+
       - name: Publicar resultado en la rama salida-axelismon
         if: always()
         run: |

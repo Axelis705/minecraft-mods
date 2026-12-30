@@ -22,6 +22,25 @@ public final class PruebaCliente implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         String fase = System.getProperty("prueba.fase");
+        if ("menu".equals(fase)) {
+            // la pantalla de inicio: fotos de la entrada, contando desde que se quita la pantalla de carga
+            ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+                if (mc.screen == null || mc.getOverlay() != null || !mc.screen.getClass().getSimpleName().equals("PantallaInicio")) {
+                    return;
+                }
+                ticks++;
+                switch (ticks) {
+                    case 14, 26, 34, 44, 54, 68, 82, 92, 130 -> foto(mc, "menu_" + (100 + ticks) + ".png");
+                    case 140 -> {
+                        System.out.println("[PRUEBA] menú terminado");
+                        mc.stop();
+                    }
+                    default -> {
+                    }
+                }
+            });
+            return;
+        }
         if ("clientecd".equals(fase)) {
             ClientTickEvents.END_CLIENT_TICK.register(mc -> {
                 if (mc.level == null || mc.player == null) {
