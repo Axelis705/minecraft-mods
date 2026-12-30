@@ -263,7 +263,7 @@ final class TomasCadena {
 
     private static void agarra(String n, boolean a) {
         t.add("en su lugar", 5000, () -> {
-            lleva(s(11, 0), e(24, 0, 6));
+            lleva(s(13.2, 0), e(24, 0, 6));
             flota(e(20, 0, 9.0), e(0, 0, 9.0));
         });
         Vec3[] m = {null};
@@ -275,7 +275,7 @@ final class TomasCadena {
             return a ? m[0].add(U.scale(-6.6 + 0.8 * k)).add(L.scale(9.4 - 0.8 * k)).add(0, 2.0, 0) : m[0].add(U.scale(-5.2)).add(L.scale(-4.6 + 0.8 * k)).add(0, 1.3, 0);
         }, x -> a ? m[0].add(U.scale(4.2)).add(0, 5.6, 0) : m[0].add(U.scale(3.6)).add(0, 4.4, 0)).conJugador().fov(a ? 64 : 66);
         quieto(q, 2.4F, e(0, 0, 9));
-        q.en(0.7F, () -> {
+        q.en(1.1F, () -> {
             Cadena c = Escenario.cliente().cadena();
             Vec3 p = c.position(), b = MC.player.position(), d = new Vec3(b.x - p.x, 0, b.z - p.z).normalize().scale(1.1);
             marca("camina a la cadena, que está en " + p);
