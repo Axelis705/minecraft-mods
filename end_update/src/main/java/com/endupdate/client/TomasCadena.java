@@ -359,7 +359,7 @@ final class TomasCadena {
 
     private static void vueltas(String n, boolean a) {
         t.add("sin acabar", 0, () -> Guardian.videoNunca = true);
-        hastaAvance(0.12F, a ? 4 : -1.1, a ? 7 : 8);
+        hastaAvance(0.40F, a ? 4 : -1.1, a ? 7 : 8);
         float[] ultimo = {-1};
         Grabadora.Toma q = hacer(n, 9F, 0, x -> {
             Cadena c = Escenario.cliente().cadena();
