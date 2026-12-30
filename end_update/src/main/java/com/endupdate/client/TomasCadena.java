@@ -555,6 +555,14 @@ final class TomasCadena {
                 d.videoMira(e(0, 4, 0));
                 d.forzar("suelo");
                 d.probarFase(0.45F);
+                for (int i = 14; i <= 32; i += 6) {
+                    for (int j = -8; j <= 16; j += 6) {
+                        net.minecraft.core.BlockPos q = net.minecraft.core.BlockPos.containing(s(i, j).add(0, 3, 0));
+                        if (fin().isEmptyBlock(q)) {
+                            fin().setBlock(q, net.minecraft.world.level.block.Blocks.LIGHT.defaultBlockState().setValue(net.minecraft.world.level.block.LightBlock.LEVEL, 11), 2);
+                        }
+                    }
+                }
             });
         });
         Grabadora.Toma q = hacer(n, 8F, 0, x -> {
