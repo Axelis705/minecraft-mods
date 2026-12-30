@@ -157,6 +157,7 @@ public class GuardianRenderer extends JefeRenderer<Guardian> {
         for (int i = 0; i < l.size(); i++) {
             l.set(i, l.get(i).subtract(c.yo));
         }
+        ultima = new ArrayList<>(l);
         // antes de un tirón se pone al rojo; mientras más enredada, más dorada
         float rojo = c.tensa > 0 ? 0.55F + 0.45F * (float) Math.sin(c.t * 1.7F) : 0;
         verde = (int) (255 - 175 * rojo);
@@ -217,7 +218,66 @@ public class GuardianRenderer extends JefeRenderer<Guardian> {
         light = alumbrar(light);
         base = new Matrix4f(ps.last().pose());
         super.render(e, yaw, pt, ps, buf, light);
-        colgar(colgante(e, pt), ps, new Draw(buf), light);
+        Colgante cg = colgante(e, pt);
+        colgar(cg, ps, new Draw(buf), light);
+        if (Guardian.videoLimpio && e.momento() == Guardian.SUELO) {
+            volar(e, cg, ps, new Draw(buf), light, e.tickCount + pt);
+        } else {
+            ultima = null;
+            sueltos.clear();
+        }
+    }
+
+    /** (Video) Un eslabón que salió volando: de dónde, hacia dónde, cómo estaba y sobre qué gira. */
+    private record Suelto(Vec3 de, Vec3 vel, Vec3 u, Vector3f eje, float rapido) {
+    }
+
+    private static List<Vec3> ultima;
+    private static final List<Suelto> sueltos = new ArrayList<>();
+    private static float desde;
+
+    private static void volar(Guardian e, Colgante c, PoseStack ps, Draw d, int light, float t) {
+        Vec3 yo = c != null ? c.yo : e.position();
+        if (c != null) {
+            sueltos.clear();
+            return;
+        }
+        if (ultima != null) {
+            java.util.Random a = new java.util.Random(7);
+            desde = t;
+            double falta = 0;
+            for (int k = 1; k < ultima.size(); k++) {
+                Vec3 p = ultima.get(k - 1), q = ultima.get(k), w = q.subtract(p);
+                double largo = w.length();
+                if (largo < 1.0E-4) {
+                    continue;
+                }
+                Vec3 u = w.scale(1 / largo);
+                for (; falta < largo; falta += PASO) {
+                    double g = a.nextDouble() * Math.PI * 2, v = 0.06 + a.nextDouble() * 0.22;
+                    sueltos.add(new Suelto(p.add(u.scale(falta)), new Vec3(Math.cos(g) * v, 0.28 + a.nextDouble() * 0.42, Math.sin(g) * v), u,
+                            new Vector3f(a.nextFloat() - 0.5F, a.nextFloat() - 0.5F, a.nextFloat() - 0.5F).normalize(), 0.12F + a.nextFloat() * 0.25F));
+                }
+                falta -= largo;
+            }
+            ultima = null;
+        }
+        if (sueltos.isEmpty()) {
+            return;
+        }
+        VB v = d.cutout(CADENA);
+        double s = Math.max(0, t - desde);
+        for (Suelto x : sueltos) {
+            // sube, cae y se queda en el piso
+            double alto = x.de.y - 0.15, cae = (x.vel.y + Math.sqrt(x.vel.y * x.vel.y + 4 * 0.035 * Math.max(0, alto))) / (2 * 0.035), k = Math.min(s, cae);
+            Vec3 p = x.de.add(x.vel.x * k, x.vel.y * k - 0.035 * k * k, x.vel.z * k);
+            ps.pushPose();
+            ps.translate(p.x, Math.max(0.15, p.y), p.z);
+            ps.mulPose(new Quaternionf().rotationAxis((float) k * x.rapido, x.eje));
+            eslabon(ps, v, Vec3.ZERO, x.u, false, Math.max(light, 0xB000B0));
+            ps.popPose();
+        }
+        d.flush();
     }
     //#endif
 
