@@ -134,6 +134,7 @@ final class TomasCadena {
             Protagonista.get().agacharse(false);
             Protagonista.soltar();
             Guardian.videoSitio = null;
+            Guardian.videoAncla = null;
             Guardian.videoCuras = null;
             sv(d -> d.discard());
             t.cmd("effect clear @a");
@@ -243,16 +244,15 @@ final class TomasCadena {
             if (c[0] == null) {
                 c[0] = e(20, 0, 16);
             }
-            double k = suave(1.6, 6.4, x);
-            return a ? c[0].lerp(e(3.6, 3.4, 2.2), k).add(U.scale(-5.5 * (1 - k))).add(L.scale(4.6 * (1 - k))).add(0, 0.8 * (1 - k), 0)
-                    : c[0].lerp(e(17.5, 9.5, 2.0), k).add(U.scale(-3.0 * (1 - k))).add(L.scale(7.0 * (1 - k))).add(0, -0.5 * (1 - k), 0);
+            double k = suave(1.4, 6.8, x);
+            return a ? c[0].add(U.scale(-5.5)).add(L.scale(4.6)).add(0, 0.8, 0).lerp(e(-5, 6, 2.4), k) : e(10.5, -7.5, 12.5).lerp(e(-1, -9, 2.2), k);
         }, x -> {
-            double k = suave(1.4, 6.2, x);
-            return a ? e(19.8, 0, 14.6).lerp(e(17, 0.6, 7.6), k) : e(19.8, 0, 14.0).lerp(e(11.5, 0.8, 3.6), k);
-        }).conJugador().fov(a ? 58 : 60);
+            double k = suave(1.2, 6.6, x);
+            return a ? e(19.8, 0, 14.6).lerp(e(17, 0.6, 8.6), k) : e(18.5, 0, 15.2).lerp(e(15.5, 0.5, 8.4), k);
+        }).conJugador().fov(a ? 64 : 64);
         quieto(q, 8, e(0, 0, 9.5));
         q.en(0F, () -> Protagonista.get().exacto().mirar(e(18.5, 0, 6)));
-        q.en(a ? 5.4F : 1.0F, () -> {
+        q.en(a ? 5.2F : 1.0F, () -> {
             marca("ruge");
             ruge("rugido");
         });
@@ -336,13 +336,14 @@ final class TomasCadena {
     }
 
     /** Toma la cadena junto a la torre y corre hasta llevar esa parte enredada. */
-    private static void hastaAvance(float cuanto) {
+    private static void hastaAvance(float cuanto, double au, double al) {
         t.add("junto a la torre", 3500, () -> {
             elegir();
-            Vec3 p = new Vec3(torre.x() + 0.5, 0, torre.z() + 0.5).subtract(TU.scale(torre.radio() + 4.6));
+            Vec3 p = new Vec3(torre.x() + 0.5, 0, torre.z() + 0.5).add(TL.scale(torre.radio() + 4.6));
             p = new Vec3(p.x, suelo(p.x, p.z), p.z);
             pie = p.y;
-            Vec3 d = p.subtract(TU.scale(6)).add(0, 9, 0);
+            Vec3 d = q(au, al, 12);
+            Guardian.videoAncla = d;
             lleva(p, d);
             flota(d, p);
         });
@@ -358,7 +359,7 @@ final class TomasCadena {
 
     private static void vueltas(String n, boolean a) {
         t.add("sin acabar", 0, () -> Guardian.videoNunca = true);
-        hastaAvance(0.12F);
+        hastaAvance(0.12F, a ? 13 : 5, a ? 6 : 14);
         float[] ultimo = {-1};
         Grabadora.Toma q = hacer(n, 9F, 0, x -> {
             Cadena c = Escenario.cliente().cadena();
@@ -366,8 +367,8 @@ final class TomasCadena {
                 ultimo[0] = c.avance();
                 marca(String.format(Locale.ROOT, "enredada %.0f%%", c.avance() * 100));
             }
-            return a ? q(-20, 5, 19) : q(-24, -13, 13);
-        }, x -> a ? q(0, 0, 4.6) : q(0, 0, 6.0)).conJugador().fov(a ? 56 : 54);
+            return a ? q(-25, -2, 20) : q(-9, -25, 16);
+        }, x -> a ? q(1, 0.8, 6.2) : q(0.5, 1, 6.2)).conJugador().fov(58);
         Grabadora.grabar(t, q);
         t.add("para", 100, TomasCadena::para);
     }
@@ -464,14 +465,14 @@ final class TomasCadena {
     // ------------------------------------------------------------------ K-06
 
     private static void cae(String n, boolean a) {
-        hastaAvance(0.62F);
+        hastaAvance(0.62F, -5, a ? 8 : 12);
         Grabadora.Toma q = hacer(n, 9F, 0.25, x -> {
             double k = suave(0, 9, x);
-            return a ? q(-36, 9 - 1.5 * k, 3.4) : q(-25 - 2 * k, 24 - 2 * k, 5.0);
+            return a ? q(-39, 6 - 1.5 * k, 7.5) : q(-31 - 1.5 * k, 21 - 1.5 * k, 6.5);
         }, x -> {
             double k = suave(2.2, 4.6, x);
-            return a ? q(-4, 0, 11.5).lerp(q(-20, 0, 6.5), k) : q(-2, 0, 10.5).lerp(q(-19, 0, 5.0), k);
-        }).conJugador().fov(a ? 64 : 62);
+            return a ? q(-3, 1, 10.5).lerp(q(-16, 0, 4.6), k) : q(-2, 1, 10.0).lerp(q(-17, 0, 4.0), k);
+        }).conJugador().fov(66);
         q.en(1.3F, () -> {
             marca("termina de enredarlo");
             Guardian.videoYa = true;
@@ -495,15 +496,17 @@ final class TomasCadena {
                 d.forzar("derribado");
             });
         });
-        Vec3[] k = {null, null};
+        Vec3[] k = {null, null, null};
         t.add("cada quien", 900, () -> {
             Guardian d = Escenario.cliente();
             for (int i = 0; i < Guardian.cristales(); i++) {
                 marca("cristal " + i + " en " + d.cristal(i));
             }
-            Vec3 c = d.cristal(7), eje = d.position(), f = U.scale(-1), la = new Vec3(c.x - eje.x, 0, c.z - eje.z);
-            la = la.subtract(f.scale(la.dot(f))).normalize();
-            Vec3 p1 = c.add(la.scale(1.6)).add(f.scale(1.5)), p2 = c.add(la.scale(2.3)).add(f.scale(-1.5));
+            Vec3 c = d.cristal(5);
+            double yw = Math.toRadians(d.yBodyRot);
+            Vec3 f = new Vec3(-Math.sin(yw), 0, Math.cos(yw)), la = new Vec3(Math.cos(yw), 0, Math.sin(yw));
+            Vec3 p1 = c.add(f.scale(2.3)).add(la.scale(0.5)), p2 = c.add(la.scale(2.5)).add(f.scale(0.3));
+            k[2] = f;
             p1 = new Vec3(p1.x, suelo(p1.x, p1.z), p1.z);
             p2 = new Vec3(p2.x, suelo(p2.x, p2.z), p2.z);
             k[0] = c;
@@ -514,8 +517,8 @@ final class TomasCadena {
         });
         Grabadora.Toma q = hacer(n, 8F, 0, x -> {
             double z = suave(0, 8, x);
-            return a ? k[0].add(U.scale(-6.4 + 0.7 * z)).add(k[1].scale(3.4 + 0.4 * z)).add(0, -0.7, 0) : k[0].add(U.scale(1.6 - 1.2 * z)).add(k[1].scale(6.6 - 0.5 * z)).add(0, 0.2, 0);
-        }, x -> a ? k[0].add(U.scale(0.6)).add(k[1].scale(0.6)).add(0, -0.1, 0) : k[0].add(k[1].scale(0.4)).add(0, -0.1, 0)).conJugador().fov(a ? 60 : 62);
+            return a ? k[0].add(k[2].scale(4.9 - 0.5 * z)).add(k[1].scale(4.9 - 0.5 * z)).add(0, 1.4, 0) : k[0].add(k[2].scale(6.4 - 0.5 * z)).add(k[1].scale(2.0 + 0.8 * z)).add(0, 0.9, 0);
+        }, x -> k[0].add(0, a ? 0.6 : 0.9, 0)).conJugador().fov(a ? 60 : 62);
         for (int i = 0; i < 9; i++) {
             int j = i;
             q.en(1.0F + i * 0.68F, () -> {
@@ -556,8 +559,8 @@ final class TomasCadena {
         });
         Grabadora.Toma q = hacer(n, 8F, 0, x -> {
             double k = suave(0, 8, x);
-            return a ? e(9.5 + 1.2 * k, 3.0, 1.7) : e(12.5 + 0.8 * k, 10.5 - 1.6 * k, 2.8);
-        }, x -> a ? e(24, 4, 7.4) : e(22.5, 4, 6.4)).fov(a ? 60 : 64);
+            return a ? e(3.5 + 1.2 * k, 5.5, 2.2) : e(6.5 + 0.8 * k, 13.5 - 1.4 * k, 2.6);
+        }, x -> a ? e(24, 4, 8.2) : e(22, 4, 7.8)).fov(a ? 62 : 64);
         q.en(0F, () -> sv(d -> d.videoMira(e(0, 4, 0))));
         q.en(1.6F, () -> {
             marca("rompe la cadena y ruge");
@@ -571,6 +574,7 @@ final class TomasCadena {
 
     private static void juntos(String n, boolean a) {
         t.add("en su lugar", 2500, () -> {
+            t.cmd("gamemode creative @a");
             t.cmd("item replace entity @a hotbar.0 with minecraft:netherite_sword");
             lleva(s(12.5, 4), e(27, 4, 8));
             sv(d -> {
@@ -599,6 +603,7 @@ final class TomasCadena {
             ruge("rugido");
         });
         Grabadora.grabar(t, q);
+        t.add("como antes", 200, () -> t.cmd("gamemode survival @a"));
     }
 }
 //#endif

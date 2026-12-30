@@ -426,6 +426,8 @@ public class Guardian extends Jefe {
 
     /** El siguiente tirón empieza a avisar ahora. */
     public static boolean videoTiron;
+    /** Dónde se queda aleteando mientras alguien lleva su cadena. */
+    public static Vec3 videoAncla;
 
     public void videoAterriza(Vec3 antes, Vec3 fin) {
         empezar(ATERRIZA);
@@ -785,7 +787,7 @@ public class Guardian extends Jefe {
                     l.sendParticles(net.minecraft.core.particles.ParticleTypes.CRIT, getX(), getY() + 3, getZ(), 6, 3, 1, 3, 0.1);
                 }
                 boolean harto = perdido >= getMaxHealth() * topeCaido() - 0.5F || enLaMarca();
-                if (harto && va > 24 || va > (momento() == DERRIBADO ? f(T_DERRIBADO) : trasNova ? T_TRAS_NOVA : T_AGOTADO)) {
+                if (!videoLimpio && harto && va > 24 || va > (videoLimpio ? 600 : momento() == DERRIBADO ? f(T_DERRIBADO) : trasNova ? T_TRAS_NOVA : T_AGOTADO)) {
                     empezar(LEVANTA);
                 }
             }
@@ -2038,6 +2040,9 @@ public class Guardian extends Jefe {
             jala = g;
             meta = new Vec3(vuelta.x + Math.cos(g) * r, piso(vuelta.x, vuelta.z).y, vuelta.z + Math.sin(g) * r);
             meta = new Vec3(meta.x, piso(meta.x, meta.z).y + 9.5, meta.z);
+        }
+        if (videoAncla != null) {
+            meta = videoAncla;
         }
         aire(meta, vuelta != null ? 0.62 : junto >= 0 ? 0.85 : 0.50, 0.10);
         girar(Combate.giro(p.position(), position()), 5F);
