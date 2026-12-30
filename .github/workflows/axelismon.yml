@@ -3,7 +3,7 @@ name: Axelismon (Fabric 1.21.1)
 on:
   push:
     branches: [wip-axelismon]
-    paths: ['axelismon/**', '!axelismon/prueba/medir_ui.py', '.github/workflows/axelismon.yml']
+    paths: ['axelismon/**', '!axelismon/prueba/medir_ui.py', '!axelismon/prueba/mods.py', '.github/workflows/axelismon.yml']
   workflow_dispatch:
 
 permissions:
@@ -45,6 +45,7 @@ jobs:
           grep -q 'PRUEBA OK fase serie' prueba8.log
 
       - name: "Prueba 7: la pantalla de inicio (fotos de la entrada)"
+        if: always()
         continue-on-error: true
         run: |
           sudo apt-get install -y -qq xvfb libgl1-mesa-dri mesa-utils > /dev/null
