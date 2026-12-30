@@ -174,6 +174,9 @@ final class PruebaSerie {
         igual.accept("solo una vez", new Object[]{false, revisar.invoke(null, p)});
         igual.accept("/lugares", new Object[]{1, cmd(cp, "lugares")});
 
+        s.getCommands().performPrefixedCommand(con, "function axelismon:meridian");
+        igual.accept("la función de la isla puso 14 lugares más", new Object[]{15, cmd(con, "lugar lista")});
+
         // misiones del día
         Class<?> mis = Class.forName("com.axelismon.serie.Misiones");
         @SuppressWarnings("unchecked")

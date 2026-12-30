@@ -19,7 +19,9 @@ public final class CobblemonMisiones {
     }
 
     public static void registrar() {
-        CobblemonEvents.POKEMON_CAPTURED.subscribe(Priority.NORMAL, e -> Misiones.avance(e.getPlayer(), "capturar", palabras(e.getPokemon()), 1));
+        CobblemonEvents.POKEMON_CAPTURED.subscribe(Priority.NORMAL, e -> {
+            Misiones.avance(e.getPlayer(), "capturar", palabras(e.getPokemon()), 1);
+        });
         CobblemonEvents.BATTLE_VICTORY.subscribe(Priority.NORMAL, e -> {
             if (e.getWasWildCapture() || Axelismon.servidor() == null) {
                 return;

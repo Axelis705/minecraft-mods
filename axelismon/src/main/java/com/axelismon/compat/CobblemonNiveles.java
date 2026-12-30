@@ -29,7 +29,9 @@ public final class CobblemonNiveles {
                 e.cancel();
             }
         });
-        CobblemonEvents.STARTER_CHOSEN.subscribe(Priority.LOWEST, e -> inicial(e.getPokemon()));
+        CobblemonEvents.STARTER_CHOSEN.subscribe(Priority.LOWEST, e -> {
+            inicial(e.getPokemon());
+        });
         Axelismon.LOG.info("[Axelismon] Conectado con Cobblemon: los niveles salvajes siguen el día de la serie");
     }
 
