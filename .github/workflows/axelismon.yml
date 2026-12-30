@@ -63,7 +63,7 @@ jobs:
         run: |
           sudo apt-get install -y -qq xvfb libgl1-mesa-dri mesa-utils > /dev/null
           mkdir -p run/saves && rm -rf run/saves/prueba && cp -r run/world run/saves/prueba && rm -f run/saves/prueba/session.lock
-          rm -rf run/saves/prueba/playerdata
+          rm -rf run/saves/prueba/playerdata run/config/axelismon.json
           printf "onboardAccessibility:false\npauseOnLostFocus:false\ntutorialStep:none\nnarrator:0\nsoundCategory_master:0.0\nguiScale:2\nlang:es_mx\njoinedFirstServer:true\n" > run/options.txt
           timeout 900 xvfb-run -a -s "-screen 0 1280x720x24" gradle --no-daemon runClient -PconCnpc -Pfase=cliente > prueba3.log 2>&1 || true
           grep -E '\[PRUEBA\]|Axelismon|OpenGL|GL_RENDERER|Exception' prueba3.log | head -40
