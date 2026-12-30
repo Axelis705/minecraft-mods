@@ -27,6 +27,7 @@ public final class Axelismon implements ModInitializer {
     /** Lo último que se le mandó a cada jugador (para avisarle solo cuando cambia). */
     private static final Map<UUID, Long> ENVIADO = new HashMap<>();
     private static int reloj;
+    private static final Map<UUID, Integer> RECIEN_LLEGADOS = new HashMap<>();
 
     @Override
     public void onInitialize() {
@@ -47,6 +48,21 @@ public final class Axelismon implements ModInitializer {
         });
         // cada segundo se revisa el saldo de los conectados: con CobbleDollars el dinero también cambia en sus tiendas y batallas
         ServerTickEvents.END_SERVER_TICK.register(server -> {
+            if (!RECIEN_LLEGADOS.isEmpty()) {
+                var it = RECIEN_LLEGADOS.entrySet().iterator();
+                while (it.hasNext()) {
+                    var e = it.next();
+                    if (e.getValue() > 1) {
+                        e.setValue(e.getValue() - 1);
+                        continue;
+                    }
+                    it.remove();
+                    ServerPlayer p = server.getPlayerList().getPlayer(e.getKey());
+                    if (p != null) {
+                        bienvenida(p);
+                    }
+                }
+            }
             if (++reloj % 20 != 0) {
                 return;
             }
@@ -57,16 +73,13 @@ public final class Axelismon implements ModInitializer {
                 }
             }
         });
-        ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> ENVIADO.remove(handler.getPlayer().getUUID()));
-
-        ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
-            ServerPlayer p = handler.getPlayer();
-            boolean nueva = Banco.abrirCuenta(p.getUUID(), p.getGameProfile().getName());
-            if (nueva) {
-                LOG.info("[Axelismon] Cuenta nueva para {} con {}", p.getGameProfile().getName(), Config.formatear(Banco.saldo(p.getUUID())));
-            }
-            enviarSaldo(p);
+        ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
+            ENVIADO.remove(handler.getPlayer().getUUID());
+            RECIEN_LLEGADOS.remove(handler.getPlayer().getUUID());
         });
+
+        // la cuenta se abre 2 ticks después de entrar: así CobbleDollars ya terminó de cargar su saldo y el saldo inicial no se pisa
+        ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> RECIEN_LLEGADOS.put(handler.getPlayer().getUUID(), 2));
 
         Banco.alCambiar = Axelismon::alCambiarSaldo;
 
@@ -80,6 +93,14 @@ public final class Axelismon implements ModInitializer {
         } else {
             LOG.info("[Axelismon] CNPC Cobblemon Trainers no está instalado: la moneda funciona sola");
         }
+    }
+
+    private static void bienvenida(ServerPlayer p) {
+        boolean nueva = Banco.abrirCuenta(p.getUUID(), p.getGameProfile().getName());
+        if (nueva) {
+            LOG.info("[Axelismon] Cuenta nueva para {} con {}", p.getGameProfile().getName(), Config.formatear(Banco.saldo(p.getUUID())));
+        }
+        enviarSaldo(p);
     }
 
     public static MinecraftServer servidor() {

@@ -29,10 +29,12 @@ public final class PlayerExtensionKt implements ModInitializer {
     public void onInitialize() {
         // como el real: al entrar se le suma lo ganado sin conexión; al salir se guarda su saldo en el archivo
         ServerPlayConnectionEvents.JOIN.register((h, s, server) -> {
+            // en el real el saldo ya viene cargado en el jugador (su NBT); aquí se toma del archivo si no estaba en memoria
             ServerPlayer p = h.getPlayer();
-            JsonObject j = cargar(getAccountFile(p.getUUID(), server));
-            BigInteger total = num(j, "cobbledollars").add(num(j, "offline_earnings"));
-            EN_LINEA.put(p.getUUID(), total);
+            File f = getAccountFile(p.getUUID(), server);
+            JsonObject j = cargar(f);
+            EN_LINEA.putIfAbsent(p.getUUID(), num(j, "cobbledollars"));
+            EN_LINEA.put(p.getUUID(), EN_LINEA.get(p.getUUID()).add(num(j, "offline_earnings")));
             guardarCuenta(p, server);
         });
         ServerPlayConnectionEvents.DISCONNECT.register((h, server) -> {
