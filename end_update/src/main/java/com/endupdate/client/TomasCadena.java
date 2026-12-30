@@ -273,7 +273,7 @@ final class TomasCadena {
             }
             double k = suave(0, 6, x);
             return a ? m[0].add(U.scale(-6.6 + 0.8 * k)).add(L.scale(9.4 - 0.8 * k)).add(0, 2.0, 0) : m[0].add(U.scale(-5.2)).add(L.scale(-4.6 + 0.8 * k)).add(0, 1.3, 0);
-        }, x -> a ? m[0].add(U.scale(4.2)).add(0, 5.6, 0) : m[0].add(U.scale(3.6)).add(0, 4.4, 0)).conJugador().fov(a ? 64 : 66);
+        }, x -> a ? m[0].add(U.scale(3.0)).add(0, 5.6, 0) : m[0].add(U.scale(3.6)).add(0, 4.4, 0)).conJugador().fov(a ? 64 : 66);
         quieto(q, 2.4F, e(0, 0, 9));
         q.en(1.1F, () -> {
             Cadena c = Escenario.cliente().cadena();
@@ -359,7 +359,7 @@ final class TomasCadena {
 
     private static void vueltas(String n, boolean a) {
         t.add("sin acabar", 0, () -> Guardian.videoNunca = true);
-        hastaAvance(0.12F, a ? 13 : 5, a ? 6 : 14);
+        hastaAvance(0.12F, a ? -9 : 4, a ? 4 : -9);
         float[] ultimo = {-1};
         Grabadora.Toma q = hacer(n, 9F, 0, x -> {
             Cadena c = Escenario.cliente().cadena();
@@ -367,8 +367,8 @@ final class TomasCadena {
                 ultimo[0] = c.avance();
                 marca(String.format(Locale.ROOT, "enredada %.0f%%", c.avance() * 100));
             }
-            return a ? q(-25, -2, 20) : q(-9, -25, 16);
-        }, x -> a ? q(1, 0.8, 6.2) : q(0.5, 1, 6.2)).conJugador().fov(58);
+            return a ? q(-28, 0, 15.5) : q(-4, -27, 13.5);
+        }, x -> a ? q(0, 0.8, 7.6) : q(0.5, 0, 7.2)).conJugador().fov(62);
         Grabadora.grabar(t, q);
         t.add("para", 100, TomasCadena::para);
     }
@@ -429,7 +429,7 @@ final class TomasCadena {
                 m[0] = jugador();
             }
             double k = suave(0, 7, x);
-            return a ? m[0].add(U.scale(-7.6 + 0.8 * k)).add(L.scale(0.7)).add(0, 1.7, 0) : m[0].add(U.scale(9.5 - 1.0 * k)).add(L.scale(-2.6)).add(0, 1.5, 0);
+            return a ? m[0].add(U.scale(-9.0 + 0.8 * k)).add(L.scale(0.7)).add(0, 1.7, 0) : m[0].add(U.scale(9.5 - 1.0 * k)).add(L.scale(-2.6)).add(0, 1.5, 0);
         }, x -> {
             Vec3 v = jugador().subtract(m[0]);
             return a ? m[0].add(U.scale(2.0)).add(0, 3.2, 0).add(v.scale(0.30)) : m[0].add(0, 1.9, 0).add(0, v.y * 0.4, 0);
@@ -471,7 +471,7 @@ final class TomasCadena {
             return a ? q(-39, 6 - 1.5 * k, 7.5) : q(-31 - 1.5 * k, 21 - 1.5 * k, 6.5);
         }, x -> {
             double k = suave(2.2, 4.6, x);
-            return a ? q(-3, 1, 10.5).lerp(q(-16, 0, 4.6), k) : q(-2, 1, 10.0).lerp(q(-17, 0, 4.0), k);
+            return a ? q(-3, 1, 10.5).lerp(q(-19, -2.5, 4.0), k) : q(-2, 1, 10.0).lerp(q(-19.5, -1.7, 4.0), k);
         }).conJugador().fov(66);
         q.en(1.3F, () -> {
             marca("termina de enredarlo");
@@ -518,7 +518,7 @@ final class TomasCadena {
         Grabadora.Toma q = hacer(n, 8F, 0, x -> {
             double z = suave(0, 8, x);
             return a ? k[0].add(k[2].scale(4.9 - 0.5 * z)).add(k[1].scale(4.9 - 0.5 * z)).add(0, 1.4, 0) : k[0].add(k[2].scale(6.4 - 0.5 * z)).add(k[1].scale(2.0 + 0.8 * z)).add(0, 0.9, 0);
-        }, x -> k[0].add(0, a ? 0.6 : 0.9, 0)).conJugador().fov(a ? 60 : 62);
+        }, x -> k[0].add(k[1].scale(a ? 0.5 : 1.0)).add(0, a ? 0.6 : 0.9, 0)).conJugador().fov(a ? 60 : 62);
         for (int i = 0; i < 9; i++) {
             int j = i;
             q.en(1.0F + i * 0.68F, () -> {
@@ -560,7 +560,7 @@ final class TomasCadena {
         Grabadora.Toma q = hacer(n, 8F, 0, x -> {
             double k = suave(0, 8, x);
             return a ? e(3.5 + 1.2 * k, 5.5, 2.2) : e(6.5 + 0.8 * k, 13.5 - 1.4 * k, 2.6);
-        }, x -> a ? e(24, 4, 8.2) : e(22, 4, 7.8)).fov(a ? 62 : 64);
+        }, x -> a ? e(24, 1.9, 8.2) : e(22.8, 5.2, 7.8)).fov(a ? 62 : 64);
         q.en(0F, () -> sv(d -> d.videoMira(e(0, 4, 0))));
         q.en(1.6F, () -> {
             marca("rompe la cadena y ruge");
@@ -595,8 +595,8 @@ final class TomasCadena {
         });
         Grabadora.Toma q = hacer(n, 7F, 0, x -> {
             double k = suave(0, 7, x);
-            return a ? e(3.6 + 1.0 * k, 4, 1.6) : e(5.2 + 0.6 * k, 6.6 - 0.8 * k, 0.7);
-        }, x -> a ? e(27, 4, 8.2) : e(26, 3.4, 8.8)).conJugador().fov(a ? 54 : 58);
+            return a ? e(3.6 + 1.0 * k, 4, 1.6) : e(3.8 + 0.6 * k, 6.0 - 0.6 * k, 0.8);
+        }, x -> a ? e(27, 4, 8.2) : e(26, 3.0, 8.8)).conJugador().fov(a ? 54 : 58);
         q.en(0F, () -> sv(d -> d.videoMira(e(0, 4, 0))));
         q.en(1.8F, () -> {
             marca("abre las alas y ruge");

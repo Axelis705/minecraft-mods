@@ -341,7 +341,32 @@ public class Guardian extends Jefe {
         return fase() + 1 < FASES.size() && getHealth() <= minimo() + 0.01F;
     }
 
+    private int videoRompe;
+
+    /** (Video) La cadena revienta eslabón por eslabón cuando levanta la cabeza. */
+    private void videoRevienta(ServerLevel l) {
+        Vec3 c = collar(1F), f = cadena == null ? c : cadena.position();
+        for (int i = 0; i <= 14; i++) {
+            Vec3 q = c.lerp(f, i / 14.0).add(0, -Math.sin(i / 14.0 * Math.PI) * 1.2, 0);
+            l.sendParticles(new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK,
+                    net.minecraft.world.level.block.Blocks.RAW_COPPER_BLOCK.defaultBlockState()), q.x, q.y, q.z, 34, 0.35, 0.35, 0.35, 0.25);
+            double g = random.nextDouble() * Math.PI * 2, v = 0.12 + random.nextDouble() * 0.28;
+            net.minecraft.core.Direction o = net.minecraft.core.Direction.getRandom(random);
+            Ver.pedazo(l, BlockPos.containing(q.x, Math.max(q.y, piso(q.x, q.z).y + 1), q.z), net.minecraft.world.level.block.Blocks.LIGHTNING_ROD.defaultBlockState().setValue(net.minecraft.world.level.block.RodBlock.FACING, o),
+                    new Vec3(Math.cos(g) * v, 0.30 + random.nextDouble() * 0.35, Math.sin(g) * v));
+        }
+        LOG_VIDEO.info("TOMA_REVIENTA");
+        soltarCadena();
+        playSonido("end_update:cadena.rompe", 6F, 0.8F);
+    }
+
+    private static final org.slf4j.Logger LOG_VIDEO = com.axeliscore.AxelisCore.LOGGER;
+
     private void romperCadena() {
+        if (videoCadena) {
+            videoRompe = 20;
+            return;
+        }
         soltarCadena();
         playSonido("end_update:cadena.rompe", 6F, 0.8F);
         novaPendiente = true;
@@ -824,7 +849,11 @@ public class Guardian extends Jefe {
         int m = momento();
         // (en la entrada, la cadena sale cuando ya está en el centro: en la caída se le venía a la cara)
         boolean larga = m == VUELA || m == ENTRA && va > T_CENTRO + 3 || m == BAJA || m == FLOTA || m == FORCEJEO || m == TIRON || m == PICADO || m == RAYO || m == CURA || m == CAE && !agotado || videoCadena && m == SUELO;
-        if (larga && fase() < 3) {
+        if (videoRompe > 0 && --videoRompe == 0) {
+            videoRevienta(l);
+            videoCadena = false;
+        }
+        if (larga && (fase() < 3 || videoRompe > 0)) {
             moverCadena(l);
         } else {
             soltarCadena();
