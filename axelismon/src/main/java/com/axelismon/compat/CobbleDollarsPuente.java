@@ -53,7 +53,9 @@ public final class CobbleDollarsPuente implements Banco.Puente {
     }
 
     private ServerPlayer conectado(UUID id) {
-        return server.getPlayerList().getPlayer(id);
+        // mientras el servidor arranca todavía no hay lista de jugadores: nadie está conectado
+        var lista = server.getPlayerList();
+        return lista == null ? null : lista.getPlayer(id);
     }
 
     private BigInteger desconectado(UUID id) {

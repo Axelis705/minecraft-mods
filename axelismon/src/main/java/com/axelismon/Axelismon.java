@@ -93,7 +93,7 @@ public final class Axelismon implements ModInitializer {
         }
         // los cambios pueden llegar de otro hilo (otro mod): la pantalla se avisa desde el hilo del servidor
         s.execute(() -> {
-            ServerPlayer p = s.getPlayerList().getPlayer(id);
+            ServerPlayer p = s.getPlayerList() == null ? null : s.getPlayerList().getPlayer(id);
             if (p != null) {
                 enviarSaldo(p);
             }
@@ -114,7 +114,7 @@ public final class Axelismon implements ModInitializer {
     public static void enviarATodos() {
         MinecraftServer s = servidor;
         ENVIADO.clear();
-        if (s != null) {
+        if (s != null && s.getPlayerList() != null) {
             for (ServerPlayer p : s.getPlayerList().getPlayers()) {
                 enviarSaldo(p);
             }
