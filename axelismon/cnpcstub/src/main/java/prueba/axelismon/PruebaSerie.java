@@ -69,6 +69,10 @@ final class PruebaSerie {
         igual.accept("pausar", new Object[]{3, cmd(con, "serie pausar")});
         igual.accept("seguir", new Object[]{3, cmd(con, "serie seguir")});
 
+        var ini = PokemonProperties.Companion.parse("charmander level=10").createEntity(w).getPokemon();
+        Class.forName("com.axelismon.compat.CobblemonNiveles").getMethod("inicial", com.cobblemon.mod.common.pokemon.Pokemon.class).invoke(null, ini);
+        igual.accept("el inicial empieza en 5", new Object[]{5, ini.getLevel()});
+
         // tiempo
         var g = UUIDUtil.createOfflineProfile("PruebaUno");
         s.getProfileCache().add(g);

@@ -29,7 +29,18 @@ public final class CobblemonNiveles {
                 e.cancel();
             }
         });
+        CobblemonEvents.STARTER_CHOSEN.subscribe(Priority.LOWEST, e -> inicial(e.getPokemon()));
         Axelismon.LOG.info("[Axelismon] Conectado con Cobblemon: los niveles salvajes siguen el día de la serie");
+    }
+
+    /** El inicial empieza en el nivel de la config. */
+    public static void inicial(Pokemon p) {
+        int n = Config.actual.nivelInicial;
+        if (n > 0 && n <= 100 && p.getLevel() != n) {
+            p.setLevel(n);
+            p.initializeMoveset(true);
+            p.heal();
+        }
     }
 
     /** Cura al equipo; false si está en batalla. */
