@@ -1,0 +1,11 @@
+name: Lista de mods (Modrinth)
+on:
+  push:
+    branches: [wip-axelismon]
+    paths: ['axelismon/prueba/mods.py', '.github/workflows/lista-mods.yml']
+jobs:
+  lista:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 axelismon/prueba/mods.py
