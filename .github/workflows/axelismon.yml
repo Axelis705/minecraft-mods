@@ -44,11 +44,24 @@ jobs:
       - name: "Prueba 8: la serie con Cobblemon de verdad (niveles, mina, ruleta, tiempo)"
         run: |
           rm -rf run/world run/config/axelismon.json
-          mkdir -p run/mods && cp libs/cobblemon.jar libs/kotlin.jar run/mods/
-          timeout 900 gradle --no-daemon :runServer -PconCnpc -Pfase=serie > prueba8.log 2>&1 || true
-          rm -rf run/mods
+          python3 prueba/bajar.py fabric-api
+          mkdir -p real8/mods && cp libs/cobblemon.jar libs/kotlin.jar libs/fabric-api.jar real8/mods/
+          ls build/libs cnpcstub/build/libs
+          cp $(ls build/libs/*.jar | grep -v sources) $(ls cnpcstub/build/libs/*.jar | grep -v sources) real8/mods/
+          prueba/servidor_real.sh real8 serie prueba8.log 600
           grep -E '\[PRUEBA\]|Axelismon' prueba8.log | head -80
           grep -q 'PRUEBA OK fase serie' prueba8.log
+
+      - name: "Prueba 9: Axelismon con todos los mods recomendados del servidor"
+        if: always()
+        continue-on-error: true
+        run: |
+          python3 prueba/paquete.py real9/mods prueba/servidor.txt | tee paquete.txt
+          cp $(ls build/libs/*.jar | grep -v sources) real9/mods/
+          prueba/servidor_real.sh real9 arranque prueba9.log 480
+          cat paquete.txt prueba9.log > p9 && mv p9 prueba9.log
+          tar czf configs9.tgz -C real9 config || true
+          grep -q 'Done (' prueba9.log
 
       - name: "Prueba 7: la pantalla de inicio (fotos de la entrada)"
         if: always()
@@ -140,7 +153,7 @@ jobs:
           rm -rf /tmp/salida && mkdir -p /tmp/salida/fotos
           cp build/libs/*.jar /tmp/salida/ 2>/dev/null || true
           rm -f /tmp/salida/*-sources.jar
-          cp *.log rcon0.txt /tmp/salida/ 2>/dev/null || true
+          cp *.log rcon0.txt configs9.tgz /tmp/salida/ 2>/dev/null || true
           cp run/screenshots/*.png /tmp/salida/fotos/ 2>/dev/null || true
           cp run/logs/latest.log /tmp/salida/ultimo-latest.log 2>/dev/null || true
           cd /tmp/salida

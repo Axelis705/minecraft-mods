@@ -1,0 +1,41 @@
+# ya instalados
+cobblemon
+fabric-language-kotlin
+fabric-api
+architectury-api
+cobbledollars
+cobblelvlcap
+cobbledlevels
+# rendimiento
+lithium
+ferrite-core
+modernfix
+krypton
+spark
+clumps
+chunky
+# cobblemon
+cobbreeding
+cobblefurnies
+cobblemon-pokenav
+cobblemonraiddens
+catch-rate-display
+cobblemon-capture-xp
+cobblemon-safepastures
+cobblemon-battle-extras
+cobblemon-fight-or-flight-reborn
+cobblemon-spawn-notification
+cobblemon-mega-showdown
+# utiles
+simple-voice-chat
+emotecraft
+jade
+jei
+appleskin
+luckperms
+ledger
+handcrafted
+macaws-furniture
+supplementaries
+exposure
+no-chat-reports

@@ -10,5 +10,9 @@ def baja(proyecto, quiero, destino):
     f = next((x for x in v['files'] if x['primary']), v['files'][0])
     open(destino, 'wb').write(pide(f['url']).read())
     print(proyecto, v['version_number'], f['filename'], os.path.getsize(destino))
-baja('cobblemon', '1.8.4', 'libs/cobblemon.jar')
-baja('fabric-language-kotlin', '', 'libs/kotlin.jar')
+import sys
+if 'fabric-api' in sys.argv:
+    baja('fabric-api', '0.116', 'libs/fabric-api.jar')
+else:
+    baja('cobblemon', '1.8.4', 'libs/cobblemon.jar')
+    baja('fabric-language-kotlin', '', 'libs/kotlin.jar')

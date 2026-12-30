@@ -50,6 +50,7 @@ public final class PantallaInicio extends Screen {
 
     private static boolean yaVista;
 
+    /** turno: el 0 es el de más arriba; caen primero los de abajo, para que ninguno atraviese a otro. */
     private record Boton(Button b, int y, int turno) {
     }
 
@@ -206,7 +207,7 @@ public final class PantallaInicio extends Screen {
     public void render(GuiGraphics g, int mx, int my, float pt) {
         float t = tiempo();
         for (Boton b : botones) {
-            float p = paso(t, BOTONES + b.turno() * 0.1f, 0.6f);
+            float p = paso(t, BOTONES + (5 - b.turno()) * 0.1f, 0.6f);
             b.b().visible = p > 0;
             b.b().setY(Math.round(Mth.lerp(rebote(p), -30f, b.y())));
         }
