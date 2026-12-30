@@ -22,6 +22,10 @@ public final class PruebaCliente implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         String fase = System.getProperty("prueba.fase");
+        if ("paisajes".equals(fase)) {
+            Paisajes.registrar();
+            return;
+        }
         if ("menu".equals(fase)) {
             // la pantalla de inicio: fotos de la entrada, contando desde que se quita la pantalla de carga
             ClientTickEvents.END_CLIENT_TICK.register(mc -> {

@@ -3,7 +3,7 @@ name: Axelismon (Fabric 1.21.1)
 on:
   push:
     branches: [wip-axelismon]
-    paths: ['axelismon/**', '!axelismon/prueba/medir_ui.py', '!axelismon/prueba/mods.py', '.github/workflows/axelismon.yml']
+    paths: ['axelismon/**', '!axelismon/prueba/medir_ui.py', '!axelismon/prueba/mods.py', '!axelismon/cnpcstub/src/main/java/prueba/axelismon/Paisajes.java', '.github/workflows/axelismon.yml']
   workflow_dispatch:
 
 permissions:

@@ -1,0 +1,46 @@
+name: Paisajes para el menú de Axelismon
+on:
+  push:
+    branches: [wip-axelismon]
+    paths: ['.github/workflows/paisajes.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fotos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        semilla: [705, 2412, 8812345, 1999]
+    defaults:
+      run:
+        working-directory: axelismon
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '21'}
+      - uses: gradle/actions/setup-gradle@v4
+        with: {gradle-version: '8.14.3'}
+      - run: python3 prueba/bajar.py
+      - name: Mundo nuevo
+        run: |
+          mkdir -p run
+          echo "eula=true" > run/eula.txt
+          printf "online-mode=false\nlevel-seed=${{ matrix.semilla }}\nspawn-protection=0\n" > run/server.properties
+          (sleep 420; echo stop) | timeout 440 gradle --no-daemon :runServer -PconCnpc -Pfase=nada > servidor.log 2>&1 &
+          for i in $(seq 1 420); do sleep 1; grep -q 'Done (' servidor.log && break; done; sleep 5; pkill -f KnotServer || pkill -f knot || true; sleep 8
+          mkdir -p run/saves && cp -r run/world run/saves/prueba && rm -rf run/saves/prueba/session.lock run/saves/prueba/playerdata
+      - name: Fotos
+        run: |
+          sudo apt-get install -y -qq xvfb libgl1-mesa-dri > /dev/null
+          printf "onboardAccessibility:false\npauseOnLostFocus:false\ntutorialStep:none\nnarrator:0\nsoundCategory_master:0.0\nguiScale:2\nlang:es_mx\njoinedFirstServer:true\nrenderDistance:16\nsimulationDistance:5\nfov:-0.25\ngraphicsMode:1\nbiomeBlendRadius:5\ngamma:0.6\nmipmapLevels:4\noverrideWidth:1920\noverrideHeight:1080\nenableVsync:false\nmaxFps:20\n" > run/options.txt
+          timeout -k 20 1700 xvfb-run -a -s "-screen 0 1920x1080x24" gradle --no-daemon :runClient -PconCnpc -Pfase=paisajes -Pmundo=prueba > cliente.log 2>&1 || true
+          grep PRUEBA cliente.log | head -60; ls -la run/screenshots
+      - name: Publicar
+        if: always()
+        run: |
+          mkdir -p /tmp/s && cp run/screenshots/*.png cliente.log servidor.log /tmp/s/ 2>/dev/null || true
+          cd /tmp/s; git init -q -b x; git config user.name a; git config user.email a@users.noreply.github.com
+          git add -A; git commit -qm paisajes; git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:salida-paisajes-${{ matrix.semilla }}
