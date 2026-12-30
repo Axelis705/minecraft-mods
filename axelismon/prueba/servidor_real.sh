@@ -3,7 +3,7 @@
 # uso: servidor_real.sh <carpeta> <fase> <registro> [segundos]
 set -e
 C=$1; mkdir -p $C/mods
-[ -f libs/servidor.jar ] || curl -fsSL -o libs/servidor.jar https://meta.fabricmc.net/v2/versions/loader/1.21.1/0.19.5/1.0.3/server/jar
+[ -f libs/servidor.jar ] || curl -fsSL -o libs/servidor.jar https://meta.fabricmc.net/v2/versions/loader/1.21.1/0.20.1/1.0.3/server/jar
 echo "eula=true" > $C/eula.txt
 printf "online-mode=false\nlevel-type=minecraft\\:flat\ngenerate-structures=false\nspawn-protection=0\nview-distance=4\n" > $C/server.properties
 A=$PWD; cd $C

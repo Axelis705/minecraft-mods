@@ -10,7 +10,7 @@ def baja(slug, por=''):
     except Exception as e: print('NO EXISTE', slug, por, e); return
     if p['id'] in hechos: return
     hechos[p['id']] = p['slug']
-    if p['server_side'] == 'unsupported': print('SOLO CLIENTE', p['slug']); return
+    if p['server_side'] == 'unsupported' and not por: print('SOLO CLIENTE', p['slug']); return
     q = urllib.parse.urlencode({'loaders': '["fabric"]', 'game_versions': '["1.21.1"]'})
     vs = json.load(pide(f'{API}/project/{p["id"]}/version?{q}'))
     if not vs: print('SIN VERSION', p['slug'], por); return

@@ -77,7 +77,8 @@ public final class Estilo {
             g.fill(sx, sy + 1, sx + 1, sy + 19, col);
             g.fill(sx + 19, sy + 1, sx + 20, sy + 19, col);
         }
-        if (c.logoEnVentanas) {
+        // en ventanas muy altas (cofre grande con interfaz grande) no cabe: mejor nada que letras cortadas
+        if (c.logoEnVentanas && y + h + 15 <= s.height) {
             String texto = "AXELIS STUDIO";
             int tw = font.width(texto);
             int ancho = 10 + 4 + tw;

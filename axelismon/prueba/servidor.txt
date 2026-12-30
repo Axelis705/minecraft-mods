@@ -4,8 +4,6 @@ fabric-language-kotlin
 fabric-api
 architectury-api
 cobbledollars
-cobblelvlcap
-cobbledlevels
 # rendimiento
 lithium
 ferrite-core
