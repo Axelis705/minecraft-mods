@@ -20,10 +20,6 @@ dependencies {
     // Cobblemon de verdad: lo baja el flujo de GitHub a libs/ (no está en el repositorio)
     modCompileOnly files('libs/cobblemon.jar')
     compileOnly 'org.jetbrains.kotlin:kotlin-stdlib:2.0.21'
-    if (project.hasProperty('conCobblemon')) {
-        modRuntimeOnly files('libs/cobblemon.jar')
-        modRuntimeOnly files('libs/kotlin.jar')
-    }
 }
 
 processResources {

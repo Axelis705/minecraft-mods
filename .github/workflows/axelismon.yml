@@ -44,7 +44,9 @@ jobs:
       - name: "Prueba 8: la serie con Cobblemon de verdad (niveles, mina, ruleta, tiempo)"
         run: |
           rm -rf run/world run/config/axelismon.json
-          timeout 900 gradle --no-daemon :runServer -PconCnpc -PconCobblemon -Pfase=serie > prueba8.log 2>&1 || true
+          mkdir -p run/mods && cp libs/cobblemon.jar libs/kotlin.jar run/mods/
+          timeout 900 gradle --no-daemon :runServer -PconCnpc -Pfase=serie > prueba8.log 2>&1 || true
+          rm -rf run/mods
           grep -E '\[PRUEBA\]|Axelismon' prueba8.log | head -80
           grep -q 'PRUEBA OK fase serie' prueba8.log
 
