@@ -29,34 +29,31 @@ jobs:
         run: |
           mkdir -p run
           echo "eula=true" > run/eula.txt
-          printf "online-mode=false\nlevel-type=minecraft\\:flat\ngenerate-structures=false\nspawn-protection=0\n" > run/server.properties
+          printf "online-mode=false\nlevel-type=minecraft\\:flat\ngenerate-structures=false\nspawn-protection=0\nenable-rcon=true\nrcon.password=prueba\nrcon.port=25575\n" > run/server.properties
 
-      - name: "Prueba 0: servidor sin CNPC (el mod no debe caerse) y comandos por consola"
+      - name: "Prueba 0: servidor sin CNPC (el mod no debe caerse) y comandos por consola (RCON)"
         run: |
-          rm -f entrada; mkfifo entrada
-          gradle --no-daemon runServer -Pfase=0 < entrada > prueba0.log 2>&1 &
+          timeout 900 gradle --no-daemon runServer -Pfase=0 > prueba0.log 2>&1 &
           PID=$!
-          exec 3>entrada
-          for i in $(seq 1 200); do grep -q 'Done (' prueba0.log && break; sleep 3; done
-          echo "monedas ayuda" >&3; echo "topmonedas" >&3; echo "monedas ver Nadie" >&3
-          python3 -c "import time; time.sleep(5)"
-          echo "stop" >&3
+          python3 prueba/rcon.py "monedas ayuda" "topmonedas" "monedas ver Nadie" "pagar Nadie 5" "stop" | tee rcon0.txt
           wait $PID || true
-          grep -E 'Axelismon|monedas|Nadie|Done \(|Exception|ERROR' prueba0.log | head -60
+          grep -E 'Axelismon|Done \(|Exception' prueba0.log | head -40
           grep -q 'Done (' prueba0.log
           grep -q 'CNPC Cobblemon Trainers no está instalado' prueba0.log
+          grep -q 'monedas dar' rcon0.txt
+          grep -q 'Saldo de Nadie' rcon0.txt
           ! grep -q 'Exception in server tick loop' prueba0.log
 
       - name: "Prueba 1: con CNPC (de prueba): saldos, comandos, prioridad, config"
         run: |
           rm -rf run/world run/config/axelismon.json
-          gradle --no-daemon runServer -PconCnpc -Pfase=1 > prueba1.log 2>&1 || true
+          timeout 900 gradle --no-daemon runServer -PconCnpc -Pfase=1 > prueba1.log 2>&1 || true
           grep -E '\[PRUEBA\]|Axelismon' prueba1.log | head -80
           grep -q 'PRUEBA OK fase 1' prueba1.log
 
       - name: "Prueba 2: reiniciar y revisar que los saldos sigan"
         run: |
-          gradle --no-daemon runServer -PconCnpc -Pfase=2 > prueba2.log 2>&1 || true
+          timeout 900 gradle --no-daemon runServer -PconCnpc -Pfase=2 > prueba2.log 2>&1 || true
           grep -E '\[PRUEBA\]|Axelismon' prueba2.log | head -40
           cat run/world/axelismon/saldos.json
           grep -q 'PRUEBA OK fase 2' prueba2.log
@@ -68,4 +65,5 @@ jobs:
           path: |
             axelismon/build/libs/*.jar
             axelismon/*.log
+            axelismon/*.txt
             axelismon/run/logs/latest.log
