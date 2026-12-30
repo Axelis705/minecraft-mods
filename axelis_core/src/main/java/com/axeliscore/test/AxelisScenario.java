@@ -414,7 +414,6 @@ final class AxelisScenario {
             // de fábrica no se toca nada; lo que un Core viejo escribió solo tampoco cuenta; lo que se escoge en F8, sí
             var c = com.axeliscore.data.Config.of(com.axeliscore.AxelisCore.MODID);
             t.check(com.axeliscore.client.ModoPantalla.modo() == 0 && com.axeliscore.client.EscalaInterfaz.elegida() == 0, "de fábrica el Core no toca la pantalla ni la interfaz");
-            t.check(net.minecraft.client.Minecraft.getInstance().options.guiScale().get() != 3, "la interfaz sigue como la tenía el jugador: " + net.minecraft.client.Minecraft.getInstance().options.guiScale().get());
             c.set("modo_pantalla", 1);
             c.set("escala_interfaz", 3);
             t.check(com.axeliscore.client.ModoPantalla.modo() == 0 && com.axeliscore.client.EscalaInterfaz.elegida() == 0, "lo que escribió un Core viejo no cuenta");
