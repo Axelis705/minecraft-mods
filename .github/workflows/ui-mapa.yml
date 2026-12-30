@@ -27,4 +27,5 @@ jobs:
         run: |
           J=$(find ~/.gradle/caches/fabric-loom -name 'minecraft-client.jar' | head -1)
           echo "jar: $J"
-          python3 prueba/medir_ui.py "$J"
+          pip install -q pillow
+          python3 prueba/medir_ui.py "$J" > mapa.txt; wc -l mapa.txt; cat mapa.txt
