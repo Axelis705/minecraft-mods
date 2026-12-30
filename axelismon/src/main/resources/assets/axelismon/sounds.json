@@ -1,0 +1,62 @@
+{
+ "portal": {
+  "sounds": [
+   "axelismon:portal"
+  ]
+ },
+ "logo": {
+  "sounds": [
+   "axelismon:logo"
+  ]
+ },
+ "letra": {
+  "sounds": [
+   "axelismon:letra"
+  ]
+ },
+ "final": {
+  "sounds": [
+   "axelismon:final"
+  ]
+ },
+ "encima": {
+  "sounds": [
+   "axelismon:encima"
+  ]
+ },
+ "clic": {
+  "sounds": [
+   "axelismon:clic"
+  ]
+ },
+ "jugar": {
+  "sounds": [
+   "axelismon:jugar"
+  ]
+ },
+ "abre": {
+  "sounds": [
+   "axelismon:abre"
+  ]
+ },
+ "cierra": {
+  "sounds": [
+   "axelismon:cierra"
+  ]
+ },
+ "estilo": {
+  "sounds": [
+   "axelismon:estilo"
+  ]
+ },
+ "monedas": {
+  "sounds": [
+   "axelismon:monedas"
+  ]
+ },
+ "salto": {
+  "sounds": [
+   "axelismon:salto"
+  ]
+ }
+}

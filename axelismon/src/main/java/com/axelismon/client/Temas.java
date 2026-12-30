@@ -83,6 +83,28 @@ public final class Temas {
         return ventana != null && PROPIAS.contains(ventana) ? ventana : null;
     }
 
+    /** Los colores de la ventana que se ve, para lo que se le pega: fondo (abajo), contorno, luz, sombra y letras. */
+    public static int[] colores() {
+        String v = ventana();
+        if (normal()) {
+            return new int[]{v == null ? 0xFFC6C6C6 : 0xFFBCB8B4, v == null ? 0xFF000000 : 0xFF1C1921, 0xFFFFFFFF, v == null ? 0xFF555555 : 0xFF5C5660, 0xFF3F3A46};
+        }
+        if (actual().equals("morado")) {
+            return v == null ? new int[]{0xFF3A2266, 0xFF160A2A, 0xFF9670D2, 0xFF160A2A, 0xFFFFFFFF} : new int[]{0xFF3A2266, 0xFF160A2A, 0xFFECBC5C, 0xFFA06A34, 0xFFFFFFFF};
+        }
+        if (v == null) {
+            return new int[]{0xFF2654A0, 0xFF0C1A3A, 0xFFA0C4E8, 0xFF0C1A3A, 0xFFFFFFFF};
+        }
+        return switch (v) {
+            case "inventory" -> new int[]{0xFF226852, 0xFF0C2622, 0xFFF6FAEC, 0xFFB2CAB0, 0xFFFFFFFF};
+            case "generic_54" -> new int[]{0xFF2654A0, 0xFF0C1A3A, 0xFFF2FAFF, 0xFFA6BEDE, 0xFFFFFFFF};
+            case "furnace", "blast_furnace", "smoker" -> new int[]{0xFFA83434, 0xFF360E16, 0xFFFFF8E8, 0xFFE8B8A0, 0xFFFFFFFF};
+            case "crafting_table" -> new int[]{0xFF9E621E, 0xFF341E0A, 0xFFFFFCE4, 0xFFE8D096, 0xFFFFFFFF};
+            case "shulker_box" -> new int[]{0xFF7C3680, 0xFF2E0E30, 0xFFFFF0FA, 0xFFE2B2D4, 0xFFFFFFFF};
+            default -> new int[]{0xFF62544E, 0xFF221C1E, 0xFFFAF6EE, 0xFFCABEB0, 0xFFFFFFFF};
+        };
+    }
+
     public static String pokemonDe(String ventana) {
         return ELEMENTO.get(ventana);
     }

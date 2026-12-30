@@ -51,7 +51,8 @@ public final class PokemonVivo {
      * Los pies quedan en (x, y). pixeles = cuánto mide un bloque. giro = grados (0 mira de frente). pose: "STAND", "WALK", "FLY"...
      * Devuelve false si no se pudo (y ya no se vuelve a intentar con esa especie).
      */
-    public static boolean dibujar(GuiGraphics g, String clave, String especie, float x, float y, float pixeles, float giro, String pose) {
+    public static boolean dibujar(GuiGraphics g, String clave, String especie, float x, float y, float pixeles, float giro, String pose,
+                                  float cabezaX, float cabezaY) {
         if (FALLAN.containsKey(especie)) {
             return false;
         }
@@ -60,7 +61,7 @@ public final class PokemonVivo {
         ps.pushPose();
         try {
             pintar(ps, ACTORES.computeIfAbsent(clave + ":" + especie, k -> new Actor()), ResourceLocation.fromNamespaceAndPath("cobblemon", especie),
-                    tamano(especie), x, y, pixeles, giro, PoseType.valueOf(pose));
+                    tamano(especie), x, y, pixeles, giro, PoseType.valueOf(pose), cabezaX, cabezaY);
             return true;
         } catch (Throwable e) {
             FALLAN.put(especie, true);
@@ -74,7 +75,8 @@ public final class PokemonVivo {
         }
     }
 
-    private static void pintar(PoseStack ps, Actor actor, ResourceLocation especie, float base, float x, float y, float px, float giro, PoseType pose) {
+    private static void pintar(PoseStack ps, Actor actor, ResourceLocation especie, float base, float x, float y, float px, float giro, PoseType pose,
+                               float cabezaX, float cabezaY) {
         FloatingState estado = actor.estado;
         PosableModel modelo = VaryingModelRepository.INSTANCE.getPoser(especie, estado);
         ResourceLocation textura = VaryingModelRepository.INSTANCE.getTexture(especie, estado);
@@ -98,7 +100,7 @@ public final class PokemonVivo {
         ps.scale(s, s, -s);
         Quaternionf rot = new Quaternionf().rotationYXZ((float) Math.toRadians(giro), 0, 0);
         ps.mulPose(rot);
-        modelo.applyAnimations(null, estado, 0, 0, 0, 0, 0);
+        modelo.applyAnimations(null, estado, 0, 0, 0, cabezaX, cabezaY);
         Lighting.setupForEntityInInventory();
         RenderSystem.setShaderLights(new Vector3f(-0.6f, 1f, 1f).normalize(), new Vector3f(0.8f, 0.4f, 1f).normalize());
         MultiBufferSource.BufferSource buf = Minecraft.getInstance().renderBuffers().bufferSource();

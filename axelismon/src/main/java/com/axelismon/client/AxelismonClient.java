@@ -55,6 +55,9 @@ public final class AxelismonClient implements ClientModInitializer {
                 // si llegan varios cambios seguidos, se van sumando en el mismo aviso
                 cambio = (ahora - cambioDesde < DURA_CAMBIO ? cambio : 0) + (payload.saldo() - antes.saldo());
                 cambioDesde = ahora;
+                if (payload.saldo() > antes.saldo()) {
+                    Sonidos.tocar("monedas", 1f, 0.5f);
+                }
             }
             ultimo = payload;
         });

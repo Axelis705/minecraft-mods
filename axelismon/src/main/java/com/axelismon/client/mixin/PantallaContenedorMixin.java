@@ -1,6 +1,7 @@
 package com.axelismon.client.mixin;
 
 import com.axelismon.client.Estilo;
+import com.axelismon.client.Sonidos;
 import com.axelismon.client.Temas;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
@@ -47,6 +48,11 @@ public abstract class PantallaContenedorMixin extends Screen {
         Temas.empieza();
     }
 
+    @Inject(method = "removed", at = @At("HEAD"))
+    private void axelismon$alCerrar(CallbackInfo ci) {
+        Sonidos.tocar("cierra", 1f, 0.3f);
+    }
+
     /** Clic en el logo de la esquina: cambia el estilo de las ventanas. */
     @Inject(method = "mouseClicked", at = @At("HEAD"), cancellable = true)
     private void axelismon$clic(double x, double y, int boton, CallbackInfoReturnable<Boolean> cir) {
@@ -59,6 +65,7 @@ public abstract class PantallaContenedorMixin extends Screen {
     private void axelismon$alAbrir(CallbackInfo ci) {
         if (axelismon$abierta < 0) {
             Estilo.alAbrir();
+            Sonidos.tocar("abre", 1f, 0.3f);
             axelismon$abierta = Estilo.ahora();
         }
     }

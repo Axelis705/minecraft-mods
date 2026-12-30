@@ -57,6 +57,8 @@ public final class Config {
     public String estiloVentanas = "pokemon";
     /** En el estilo pokemon, uno se para arriba de la ventana. */
     public boolean pokemonEnVentanas = true;
+    /** Sonidos de los menús y las ventanas. */
+    public boolean sonidos = true;
     /** Servidor al que entra el botón Jugar (vacío = abre Multijugador). Ejemplo: "play.miserver.net" o "123.45.67.89:25565". */
     public String servidorDireccion = "";
     public String servidorNombre = "Servidor de Axelis";

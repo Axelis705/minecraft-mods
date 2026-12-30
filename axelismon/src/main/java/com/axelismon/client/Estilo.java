@@ -11,11 +11,9 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
-import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
@@ -87,13 +85,7 @@ public final class Estilo {
         }
         // en ventanas muy altas (cofre grande con interfaz grande) no cabe: mejor nada que letras cortadas
         if (c.logoEnVentanas && y + h + 15 <= s.height) {
-            String texto = "AXELIS STUDIO";
-            int tw = font.width(texto);
-            int ancho = 10 + 4 + tw;
-            int lx = x + (w - ancho) / 2;
-            int ly = y + h + 4;
-            g.blit(MONEDA, lx, ly, 10, 10, 0, 0, 20, 20, 20, 20);
-            g.drawString(font, texto, lx + 14, ly + 1, 0xD8F0E8FF, true);
+            pestanaAbajo(g, font, x, y, w, h);
         }
         if (c.pestanaDinero && s instanceof InventoryScreen) {
             pestana(g, font, x, y, w);
@@ -116,7 +108,7 @@ public final class Estilo {
         String especie = Temas.pokemonDe(abierta);
         if (especie != null) {
             float px = Math.min(34, (y - 4) * 0.95f);
-            PokemonVivo.dibujar(g, "ventana", especie, x + 26, y + 2, px, 28, "STAND");
+            PokemonVivo.dibujar(g, "ventana", especie, x + 26, y + 2, px, 28, "STAND", 0, 0);
         }
     }
 
@@ -133,7 +125,7 @@ public final class Estilo {
             return false;
         }
         Temas.siguiente();
-        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.2f));
+        Sonidos.tocar("estilo", 1f, 0.6f);
         return true;
     }
 
@@ -167,6 +159,35 @@ public final class Estilo {
             g.renderComponentTooltip(font, List.of(Component.literal("Estilo: " + Temas.bonito(tema)),
                     Component.literal("Clic para cambiarlo").withStyle(ChatFormatting.GRAY)), mx, my);
         }
+    }
+
+    /** "AXELIS STUDIO" en una pestaña pegada abajo de la ventana, con los colores de cada estilo. */
+    private static void pestanaAbajo(GuiGraphics g, Font font, int x, int y, int w, int h) {
+        int[] c = Temas.colores();
+        String texto = "AXELIS STUDIO";
+        int ancho = 8 + 10 + 4 + font.width(texto) + 8;
+        int alto = 17;
+        int px = x + (w - ancho) / 2;
+        int py = y + h - 3;
+        int fondo = c[0];
+        int borde = c[1];
+        int luz = c[2];
+        int sombra = c[3];
+        // cuerpo: tapa el borde de abajo de la ventana, así se ve de una sola pieza
+        g.fill(px + 1, py, px + ancho - 1, py + alto - 2, fondo);
+        g.fill(px + 2, py + alto - 2, px + ancho - 2, py + alto - 1, fondo);
+        // contorno con las esquinas de abajo redondeadas
+        g.fill(px, py + 2, px + 1, py + alto - 2, borde);
+        g.fill(px + ancho - 1, py + 2, px + ancho, py + alto - 2, borde);
+        g.fill(px + 1, py + alto - 2, px + 2, py + alto - 1, borde);
+        g.fill(px + ancho - 2, py + alto - 2, px + ancho - 1, py + alto - 1, borde);
+        g.fill(px + 2, py + alto - 1, px + ancho - 2, py + alto, borde);
+        // relieve: luz a la izquierda, sombra a la derecha y abajo
+        g.fill(px + 1, py + 1, px + 3, py + alto - 2, luz);
+        g.fill(px + ancho - 3, py + 1, px + ancho - 1, py + alto - 2, sombra);
+        g.fill(px + 2, py + alto - 3, px + ancho - 2, py + alto - 1, sombra);
+        g.blit(MONEDA, px + 8, py + 2, 10, 10, 0, 0, 20, 20, 20, 20);
+        g.drawString(font, texto, px + 22, py + 3, c[4], c[4] == 0xFFFFFFFF);
     }
 
     /** La pestaña con el dinero, pegada arriba a la derecha de la ventana del inventario (como las pestañas de creativo). */

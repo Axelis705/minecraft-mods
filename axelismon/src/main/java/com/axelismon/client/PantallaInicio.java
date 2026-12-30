@@ -8,16 +8,12 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.ConnectScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.TitleScreen;
-import net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen;
 import net.minecraft.client.gui.screens.options.OptionsScreen;
 import net.minecraft.client.gui.screens.worldselection.SelectWorldScreen;
 import net.minecraft.client.multiplayer.ServerData;
 import net.minecraft.client.multiplayer.resolver.ServerAddress;
-import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 
 import java.util.ArrayList;
@@ -25,8 +21,8 @@ import java.util.List;
 
 /**
  * La pantalla de inicio de Axelis Studio. Entrada: se abre un portal, de él cae el logo, caen las letras una por una, todo se mueve a la
- * izquierda y caen los botones a la derecha. Un clic o una tecla la salta, y al volver al menú solo se ve el final. El botón Jugar entra
- * directo al servidor de la config; si no hay ninguno puesto, abre Multijugador.
+ * izquierda, caen los botones y aparecen los Pokémon. Un clic o una tecla la salta, y al volver al menú solo se ve el final. El botón Jugar entra
+ * directo al servidor de la config; si no hay ninguno puesto, abre tus mundos.
  */
 public final class PantallaInicio extends Screen {
     private static final ResourceLocation LOGO = ResourceLocation.fromNamespaceAndPath(Axelismon.ID, "textures/gui/logo_grande.png");
@@ -47,6 +43,8 @@ public final class PantallaInicio extends Screen {
     private static final float MUEVE = 3.9f;
     private static final float BOTONES = 4.3f;
     private static final float FIN = 5.6f;
+    /** Cuando los Pokémon empiezan a aparecer. */
+    static final float APARECEN = 3.5f;
 
     private static boolean yaVista;
 
@@ -67,22 +65,30 @@ public final class PantallaInicio extends Screen {
     @Override
     protected void init() {
         botones.clear();
-        Config c = Config.actual;
-        boolean hay = c.servidorDireccion != null && !c.servidorDireccion.isBlank();
-        int bw = Math.min(170, width / 2 - 24);
-        int medio = (bw - 4) / 2;
-        int x = (int) (width * 0.75f) - bw / 2;
-        int y = height / 2 - 44;
-        poner(Button.builder(Component.literal(hay ? "Jugar" : "Jugar (elige servidor)"), b -> jugar()).bounds(x, y, bw, 20).build(), 0);
-        poner(Button.builder(Component.literal("Un jugador"), b -> minecraft.setScreen(new SelectWorldScreen(this))).bounds(x, y + 26, bw, 20).build(), 1);
-        poner(Button.builder(Component.literal("Multijugador"), b -> minecraft.setScreen(new JoinMultiplayerScreen(this))).bounds(x, y + 50, bw, 20).build(), 2);
-        poner(Button.builder(Component.literal("Opciones"), b -> minecraft.setScreen(new OptionsScreen(this, minecraft.options)))
-                .bounds(x, y + 74, medio, 20).build(), 3);
-        poner(Button.builder(Component.literal("Salir"), b -> minecraft.stop()).bounds(x + medio + 4, y + 74, bw - medio - 4, 20).build(), 4);
-        poner(Button.builder(Component.literal("Menú clásico"), b -> {
-            AxelismonClient.clasicoUnaVez = true;
-            minecraft.setScreen(new TitleScreen());
-        }).bounds(width - 84, height - 24, 80, 20).build(), 5);
+        int bw = Math.round(Mth.clamp(width * 0.36f, 130, 210));
+        int medio = (bw - 6) / 2;
+        int x = Math.round(lado()) - bw / 2;
+        int y = Math.round(arribaTitulo() + TH * escala(1) + 12);
+        poner(new BotonAxelis(x, y, bw, 30, "Jugar", BotonAxelis.Tipo.JUGAR, b -> jugar()), 0);
+        poner(new BotonAxelis(x, y + 36, medio, 23, "Opciones", BotonAxelis.Tipo.OPCIONES, b -> minecraft.setScreen(new OptionsScreen(this, minecraft.options))), 1);
+        poner(new BotonAxelis(x + bw - medio, y + 36, medio, 23, "Salir", BotonAxelis.Tipo.SALIR, b -> minecraft.stop()), 2);
+    }
+
+    // ---- dónde queda todo cuando termina la entrada: una columna a la izquierda; a la derecha, los Pokémon
+
+    private float lado() {
+        return width * 0.235f;
+    }
+
+    /** Tamaño del título: 0 = grande y al centro (entrada), 1 = en su columna. */
+    private float escala(float quieto) {
+        return Math.min(Mth.lerp(quieto, 1.6f, 1.45f), Mth.lerp(quieto, width * 0.8f, width * 0.42f) / 175f);
+    }
+
+    /** Todo el bloque (logo, letras y botones) va centrado de arriba a abajo. */
+    private float arribaTitulo() {
+        float alto = 46 + TH * escala(1) + 12 + 59;
+        return Math.max(4, (height - alto) / 2f - 4) + 46;
     }
 
     private void poner(Button b, int turno) {
@@ -91,10 +97,16 @@ public final class PantallaInicio extends Screen {
         addRenderableWidget(b);
     }
 
+    /** Con servidor en la config entra directo. Sin servidor (mientras se arma el mapa) abre tus mundos; con Mayús, el menú clásico. */
     private void jugar() {
+        if (hasShiftDown()) {
+            AxelismonClient.clasicoUnaVez = true;
+            minecraft.setScreen(new TitleScreen());
+            return;
+        }
         Config c = Config.actual;
         if (c.servidorDireccion == null || c.servidorDireccion.isBlank()) {
-            minecraft.setScreen(new JoinMultiplayerScreen(this));
+            minecraft.setScreen(new SelectWorldScreen(this));
             return;
         }
         String nombre = c.servidorNombre == null || c.servidorNombre.isBlank() ? "Servidor de Axelis" : c.servidorNombre;
@@ -140,7 +152,7 @@ public final class PantallaInicio extends Screen {
             }
             return true;
         }
-        return super.mouseClicked(x, y, boton);
+        return super.mouseClicked(x, y, boton) || Fondo.propio() && Fondo.clic(x, y);
     }
 
     @Override
@@ -184,10 +196,10 @@ public final class PantallaInicio extends Screen {
         return 7.5625f * p * p + 0.984375f;
     }
 
-    private void sonar(int numero, float t, float cuando, SoundEvent s, float tono, float volumen) {
+    private void sonar(int numero, float t, float cuando, String s, float tono, float volumen) {
         if (sonados == numero && t >= cuando) {
             sonados++;
-            minecraft.getSoundManager().play(SimpleSoundInstance.forUI(s, tono, volumen));
+            Sonidos.tocar(s, tono, volumen);
         }
     }
 
@@ -195,49 +207,88 @@ public final class PantallaInicio extends Screen {
 
     @Override
     public void renderBackground(GuiGraphics g, int mx, int my, float pt) {
+        float t = tiempo();
         // empieza casi de noche y amanece cuando todo se acomoda
-        float dia = suave(paso(tiempo(), ESTUDIO, 1.4f));
+        float dia = suave(paso(t, ESTUDIO, 1.0f));
         boolean propio = Fondo.propio();
+        g.pose().pushPose();
+        temblor(g, t);
         if (propio) {
-            Fondo.dibujar(g, width, height, true);
+            Fondo.dibujar(g, width, height, t);
         } else {
             renderPanorama(g, pt);
         }
-        int arriba = (int) Mth.lerp(dia, propio ? 200 : 235, propio ? 45 : 60);
-        int abajo = (int) Mth.lerp(dia, propio ? 190 : 215, propio ? 25 : 140);
-        g.fillGradient(0, 0, width, height, (arriba << 24) | 0x07030F, (abajo << 24) | 0x160A2A);
+        g.pose().popPose();
+        int arriba = (int) Mth.lerp(dia, 215, propio ? 0 : 60);
+        int abajo = (int) Mth.lerp(dia, 200, propio ? 0 : 140);
+        if (arriba > 3 || abajo > 3) {
+            g.fillGradient(0, 0, width, height, (arriba << 24) | 0x07030F, (abajo << 24) | 0x160A2A);
+        }
+        // la columna de la izquierda se oscurece poco a poco para que el título y los botones resalten
+        float col = suave(paso(t, MUEVE, 0.7f));
+        int hasta = (int) (width * 0.56f);
+        for (int i = 0; i < 48; i++) {
+            float f = 1 - i / 48f;
+            int a = (int) (150 * col * f * f * (3 - 2 * f));
+            if (a > 3) {
+                g.fill(hasta * i / 48, 0, hasta * (i + 1) / 48, height, a << 24 | 0x1B0B36);
+            }
+        }
+    }
+
+    /** El golpe del logo y la caída de las letras sacuden la pantalla. */
+    private static void temblor(GuiGraphics g, float t) {
+        float f = golpe(t, TOCA_LOGO, 0.45f, 5f);
+        for (int i = 0; i < LETRAS.length; i++) {
+            f += golpe(t, LETRA_1 + i * ENTRE_LETRAS + CAIDA * 0.8f, 0.16f, 1.6f);
+        }
+        if (f > 0.02f && Config.actual.animaciones) {
+            g.pose().translate(Mth.sin(t * 97) * f, Mth.cos(t * 83) * f, 0);
+        }
+    }
+
+    private static float golpe(float t, float cuando, float dura, float fuerza) {
+        float p = (t - cuando) / dura;
+        return p < 0 || p > 1 ? 0 : fuerza * (1 - p) * (1 - p);
     }
 
     @Override
     public void render(GuiGraphics g, int mx, int my, float pt) {
         float t = tiempo();
         for (Boton b : botones) {
-            float p = paso(t, BOTONES + (5 - b.turno()) * 0.1f, 0.6f);
+            float p = paso(t, BOTONES + (2 - b.turno()) * 0.12f, 0.6f);
             b.b().visible = p > 0;
             b.b().setY(Math.round(Mth.lerp(rebote(p), -30f, b.y())));
         }
         super.render(g, mx, my, pt);
 
+        g.pose().pushPose();
+        temblor(g, t);
         float lado = suave(paso(t, MUEVE, 0.7f));
-        float cx = Mth.lerp(lado, width * 0.5f, width * 0.27f);
-        float cy = height * 0.5f;
-        float anchoMax = Mth.lerp(lado, width * 0.8f, width * 0.48f);
-        float esc = Math.min(1.5f, anchoMax / 175f);
-        float yLogo = cy - 34;
-        float yTitulo = cy - 4;
+        float cx = Mth.lerp(lado, width * 0.5f, lado());
+        float esc = escala(lado);
+        float yTitulo = Mth.lerp(lado, height * 0.5f - 8, arribaTitulo());
+        float yLogo = yTitulo - Mth.lerp(lado, 34, 26);
+        float yPortal = Math.max(34, height * 0.5f - 92);
 
         if (!Fondo.propio()) {
             estrellas(g, t);
         }
         float portal = suave(paso(t, 0.1f, 0.8f)) * (1 - suave(paso(t, 2.0f, 0.8f)));
         if (portal > 0.01f) {
-            portal(g, width * 0.5f, Math.max(34, cy - 88), 34 * portal, t);
+            portal(g, width * 0.5f, yPortal, 34 * portal, t);
         }
+        // rayos de luz girando detrás del logo
+        rayos(g, cx, yLogo, t, suave(paso(t, TOCA_LOGO, 0.4f)) * (1 - 0.55f * lado));
+        // onda del golpe
+        onda(g, cx, yLogo, (t - TOCA_LOGO) / 0.6f, width * 0.45f);
+        onda(g, cx, yLogo, (t - TOCA_LOGO - 0.1f) / 0.7f, width * 0.3f);
+        onda(g, cx, yTitulo + 30, (t - ESTUDIO - 0.45f) / 0.8f, width * 0.6f);
 
         // el logo cae del portal girando sobre sí mismo
         float pl = paso(t, CAE_LOGO, 0.95f);
         if (pl > 0) {
-            float y = Mth.lerp(rebote(pl), Math.max(34, cy - 88), yLogo) + (t > FIN ? Mth.sin(t * 1.6f) * 2 : 0);
+            float y = Mth.lerp(rebote(pl), yPortal, yLogo) + (t > FIN ? Mth.sin(t * 1.6f) * 2 : 0);
             float giro = pl < 1 ? Math.max(0.08f, Math.abs(Mth.cos((1 - pl) * 9.42f))) : 1;
             float s = Mth.clamp(pl * 4, 0.2f, 1f);
             g.pose().pushPose();
@@ -245,7 +296,7 @@ public final class PantallaInicio extends Screen {
             g.pose().scale(giro * s, s, 1);
             g.blit(LOGO, -24, -24, 48, 48, 0, 0, 96, 96, 96, 96);
             g.pose().popPose();
-            chispas(g, cx, yLogo + 22, t - TOCA_LOGO, 26, 11);
+            chispas(g, cx, yLogo + 22, t - TOCA_LOGO, 60, 11);
         }
 
         // AXELIS: cada letra cae por su cuenta
@@ -260,7 +311,7 @@ public final class PantallaInicio extends Screen {
             // ya en su lugar, una ola muy suave las recorre
             y += t > FIN ? Mth.sin(t * 2f - i * 0.6f) * 1.2f : 0;
             trozo(g, lx, y, esc, LETRAS[i][0], 0, LETRAS[i][1], CORTE);
-            chispas(g, lx + LETRAS[i][1] * esc / 2, yTitulo + CORTE * esc, t - sale - CAIDA * 0.8f, 9, 31 + i * 7);
+            chispas(g, lx + LETRAS[i][1] * esc / 2, yTitulo + CORTE * esc, t - sale - CAIDA * 0.8f, 16, 31 + i * 7);
         }
 
         // STUDIO sube desde abajo
@@ -276,24 +327,55 @@ public final class PantallaInicio extends Screen {
             g.fill(0, 0, width, height, (a << 24) | 0xF3E8FF);
         }
 
-        String sub = Config.actual.subtitulo;
-        int as = (int) (255 * paso(t, BOTONES, 0.6f));
-        if (sub != null && !sub.isBlank() && as > 8) {
-            g.drawCenteredString(font, sub, (int) cx, (int) (yTitulo + TH * esc + 6), (as << 24) | 0xE8DCFF);
-        }
-        if (as > 8) {
-            g.blit(LOGO, 4, height - 15, 12, 12, 0, 0, 96, 96, 96, 96);
-            g.drawString(font, "Axelis Studio", 19, height - 13, (as << 24) | 0xFFFFFF, true);
-        } else if (t > 0.6f && !yaVista) {
+        g.pose().popPose();
+
+        if (t > 0.6f && t < BOTONES && !yaVista) {
             g.drawCenteredString(font, "Clic para saltar", width / 2, height - 14, 0x55FFFFFF);
         }
 
-        sonar(0, t, 0.15f, SoundEvents.BEACON_ACTIVATE, 0.7f, 0.5f);
-        sonar(1, t, TOCA_LOGO, SoundEvents.ANVIL_LAND, 0.9f, 0.25f);
+        sonar(0, t, 0.1f, "portal", 0.9f, 0.7f);
+        sonar(1, t, TOCA_LOGO, "logo", 1f, 0.9f);
         for (int i = 0; i < LETRAS.length; i++) {
-            sonar(2 + i, t, LETRA_1 + i * ENTRE_LETRAS + CAIDA * 0.8f, SoundEvents.AMETHYST_BLOCK_CHIME, 0.8f + i * 0.12f, 0.9f);
+            sonar(2 + i, t, LETRA_1 + i * ENTRE_LETRAS + CAIDA * 0.8f, "letra", 0.85f + i * 0.1f, 0.6f);
         }
-        sonar(8, t, ESTUDIO + 0.45f, SoundEvents.PLAYER_LEVELUP, 1.1f, 0.35f);
+        sonar(8, t, ESTUDIO + 0.4f, "final", 1f, 0.75f);
+    }
+
+    /** Un aro de luz que se abre desde el centro. */
+    private static void onda(GuiGraphics g, float x, float y, float p, float radio) {
+        if (p <= 0 || p >= 1) {
+            return;
+        }
+        float r = radio * (1 - (1 - p) * (1 - p));
+        int a = (int) (200 * (1 - p));
+        for (int i = 0; i < 160; i++) {
+            float ang = i / 160f * Mth.TWO_PI;
+            for (int k = 0; k < 3; k++) {
+                int px = (int) (x + Mth.cos(ang) * (r - k * 3));
+                int py = (int) (y + Mth.sin(ang) * (r - k * 3) * 0.55f);
+                g.fill(px, py, px + 3, py + 2, (a / (k + 1)) << 24 | (k == 0 ? 0xFFFFFF : 0xC58BFF));
+            }
+        }
+    }
+
+    private static void rayos(GuiGraphics g, float x, float y, float t, float fuerza) {
+        if (fuerza <= 0.02f) {
+            return;
+        }
+        for (int i = 0; i < 12; i++) {
+            g.pose().pushPose();
+            g.pose().translate(x, y, 0);
+            g.pose().mulPose(com.mojang.math.Axis.ZP.rotationDegrees(i * 30 + t * 9));
+            int largo = i % 2 == 0 ? 62 : 46;
+            for (int k = 0; k < largo; k += 4) {
+                int a = (int) (70 * fuerza * (1 - k / (float) largo));
+                int m = 1 + k / 9;
+                if (a > 3) {
+                    g.fill(-m, k, m, k + 4, a << 24 | (i % 2 == 0 ? 0xFFE9A8 : 0xDDB8FF));
+                }
+            }
+            g.pose().popPose();
+        }
     }
 
     private static void trozo(GuiGraphics g, float x, float y, float esc, int u, int v, int w, int h) {

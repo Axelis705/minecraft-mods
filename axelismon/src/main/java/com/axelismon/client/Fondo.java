@@ -33,19 +33,24 @@ public final class Fondo {
     private static final int W = 1920;
     private static final int H = 1080;
 
-    /** Dónde se para cada uno: x, y de los pies, cuántos píxeles mide un bloque ahí y hacia dónde mira. Del más lejano al más cercano. */
-    private record Lugar(String especie, float x, float y, float px, float giro) {
+    /** Dónde se para cada uno: x, y de los pies, cuántos píxeles mide un bloque ahí, hacia dónde mira y su altura en bloques. Del más lejano al más cercano. */
+    private record Lugar(String especie, float x, float y, float px, float giro, float alto) {
     }
 
     private static final Lugar[] LUGARES = {
-            new Lugar("mareep", 1130, 700, 70, 40),
-            new Lugar("wooloo", 1235, 715, 72, -30),
-            new Lugar("snorlax", 1640, 850, 125, -28),
-            new Lugar("bulbasaur", 250, 900, 190, 32),
-            new Lugar("eevee", 880, 930, 200, 18),
-            new Lugar("squirtle", 1120, 985, 225, -14),
-            new Lugar("pikachu", 985, 1010, 250, 6),
+            new Lugar("wooloo", 1005, 668, 140, 34, 1f),
+            new Lugar("mareep", 1150, 700, 150, -24, 1f),
+            new Lugar("snorlax", 1745, 800, 176, -30, 2.9f),
+            new Lugar("charizard", 1440, 838, 215, -12, 2.4f),
+            new Lugar("bulbasaur", 900, 900, 285, 34, 0.8f),
+            new Lugar("eevee", 1690, 985, 330, -30, 0.7f),
+            new Lugar("squirtle", 1385, 1000, 330, -10, 0.8f),
+            new Lugar("pikachu", 1120, 1005, 350, 16, 0.85f),
     };
+    /** Cuándo empezó el salto de cada uno (al hacerle clic). */
+    private static final long[] SALTO = new long[LUGARES.length];
+    private static final float[] PANTALLA = new float[LUGARES.length * 4];
+    private static int aparecidos;
 
     private static boolean imagenBuscada;
     private static int imagenW;
@@ -136,8 +141,8 @@ public final class Fondo {
 
     // ------------------------------------------------------------------ dibujo
 
-    /** pokemon: si se dibujan los Pokémon (en opciones y listas el fondo va borroso y solo estorbarían). */
-    public static void dibujar(GuiGraphics g, int ancho, int alto, boolean pokemon) {
+    /** t: segundos desde que empezó la entrada (los Pokémon van apareciendo). Negativo = sin Pokémon, para los menús borrosos. */
+    public static void dibujar(GuiGraphics g, int ancho, int alto, float entrada) {
         mirarRaton();
         RenderSystem.disableBlend();
         if (conImagen()) {
@@ -160,24 +165,131 @@ public final class Fondo {
         Minecraft.getInstance().getTextureManager().getTexture(PAISAJE).setFilter(true, false);
         g.blit(PAISAJE, 0, 0, 0, 0, W, H, W, H);
         g.pose().popPose();
-        if (!pokemon || !Temas.hayCobblemon()) {
+        float desde = PantallaInicio.APARECEN;
+        if (entrada < desde || !Temas.hayCobblemon()) {
+            aparecidos = 0;
+            petalos(g, ancho, alto, t);
             return;
         }
         // uno cruza volando a lo lejos
-        float v = (t % 46f) / 26f;
+        float v = (t % 40f) / 24f;
         if (v < 1) {
             float x = -150 + v * (W + 300);
-            float y = 250 + Mth.sin(v * 11) * 26;
-            uno(g, "vuela", t % 92f < 46f ? "pidgeot" : "butterfree", ox, oy, s, x, y, 66, 78, "FLY");
+            float y = 200 + Mth.sin(v * 11) * 26;
+            PokemonVivo.dibujar(g, "vuela", t % 80f < 40f ? "pidgeot" : "butterfree", ox + x * s, oy + y * s, 78 * s, 78, "FLY", 0, 0);
         }
-        for (Lugar l : LUGARES) {
-            sombra(g, ox + l.x * s, oy + l.y * s, l.px * s * 0.42f);
-            uno(g, "menu", l.especie, ox, oy, s, l.x, l.y, l.px, l.giro, "STAND");
+        long ahora = Util.getMillis();
+        float mx = (ratonX + 1) / 2 * ancho;
+        float my = (ratonY + 1) / 2 * alto;
+        for (int i = 0; i < LUGARES.length; i++) {
+            Lugar l = LUGARES[i];
+            float a = (entrada - desde - i * 0.13f) / 0.45f;
+            if (a <= 0) {
+                continue;
+            }
+            if (aparecidos == i) {
+                aparecidos++;
+                if (a < 1) {
+                    Sonidos.tocar("salto", 0.8f + i * 0.09f, 0.45f);
+                }
+            }
+            a = Math.min(1, a);
+            // crece pasándose un poquito, y cae de un saltito
+            float crece = a < 1 ? (float) (1 + 2.2 * Math.pow(a - 1, 3) + 1.2 * Math.pow(a - 1, 2)) : 1;
+            float brinca = Mth.sin(a * Mth.PI) * 0.35f;
+            float sal = (ahora - SALTO[i]) / 1000f;
+            if (sal < 0.9f) {
+                float q = (sal % 0.45f) / 0.45f;
+                brinca = 4 * q * (1 - q) * (sal < 0.45f ? 0.5f : 0.22f);
+            }
+            float px = l.px * s;
+            float fx = ox + l.x * s;
+            float fy = oy + l.y * s;
+            sombra(g, fx, fy, px * 0.34f * Math.max(0.6f, l.alto * 0.62f) * crece * (1 - brinca * 0.4f));
+            float cabX = Mth.clamp((mx - fx) / (ancho * 0.35f), -1, 1) * 38 - l.giro * 0.5f;
+            float cabY = Mth.clamp((my - (fy - l.alto * px)) / (alto * 0.5f), -1, 1) * 22;
+            PokemonVivo.dibujar(g, "menu", l.especie, fx, fy - brinca * px, px * Math.max(0.05f, crece), l.giro, "STAND", Config.actual.animaciones ? -cabX : 0,
+                    Config.actual.animaciones ? cabY : 0);
+            PANTALLA[i * 4] = fx;
+            PANTALLA[i * 4 + 1] = fy;
+            PANTALLA[i * 4 + 2] = Math.max(l.alto * px * 0.42f, 10);
+            PANTALLA[i * 4 + 3] = l.alto * px;
+            if (a < 1) {
+                estallido(g, fx, fy - l.alto * px * 0.4f, a, px * l.alto * 0.7f, 0xFFFFFF, i);
+            }
+            if (sal < 0.9f) {
+                estallido(g, fx, fy - l.alto * px * 0.7f, sal / 0.9f, px * l.alto * 0.7f, 0xFF8AB5, i + 40);
+            }
+        }
+        petalos(g, ancho, alto, t);
+    }
+
+    /** Clic en un Pokémon del menú: grita y brinca. */
+    public static boolean clic(double x, double y) {
+        if (aparecidos == 0) {
+            return false;
+        }
+        for (int i = LUGARES.length - 1; i >= 0; i--) {
+            float fx = PANTALLA[i * 4];
+            float fy = PANTALLA[i * 4 + 1];
+            if (Math.abs(x - fx) <= PANTALLA[i * 4 + 2] && y <= fy + 2 && y >= fy - PANTALLA[i * 4 + 3]) {
+                SALTO[i] = Util.getMillis();
+                Sonidos.grito(LUGARES[i].especie);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static void estallido(GuiGraphics g, float x, float y, float p, float radio, int color, int semilla) {
+        for (int i = 0; i < 16; i++) {
+            float ang = (i + azar(semilla * 31 + i)) / 16f * Mth.TWO_PI;
+            float r = radio * (0.3f + p) * (0.6f + 0.6f * azar(semilla * 17 + i));
+            punto(g, x + Mth.cos(ang) * r, y + Mth.sin(ang) * r * 0.8f - p * 6, i % 3 == 0 ? 2 : 1, (int) (240 * (1 - p)) << 24 | (i % 2 == 0 ? color : 0xFFF1B0));
         }
     }
 
-    private static void uno(GuiGraphics g, String clave, String especie, float ox, float oy, float s, float x, float y, float px, float giro, String pose) {
-        PokemonVivo.dibujar(g, clave, especie, ox + x * s, oy + y * s, px * s, giro, pose);
+    /** Pétalos de cerezo que pasan por delante, con el viento. */
+    private static void petalos(GuiGraphics g, int ancho, int alto, float t) {
+        if (!Config.actual.animaciones) {
+            return;
+        }
+        for (int i = 0; i < 46; i++) {
+            float cerca = 0.5f + azar(i + 11) * 1.1f;
+            float p = (t * (0.045f + 0.05f * cerca) + azar(i)) % 1f;
+            float x = (1.15f - 1.35f * p) * ancho + (azar(i + 60) - 0.3f) * ancho * 0.8f + Mth.sin(t * 1.3f + i) * 9 * cerca;
+            float y = -10 + (alto + 20) * p * (0.7f + 0.5f * azar(i + 90)) + Mth.sin(t * 2.1f + i * 2) * 4;
+            int a = (int) (225 * Math.min(1, Math.min(p * 8, (1 - p) * 6)));
+            int col = a << 24 | (i % 3 == 0 ? 0xFFD6E6 : i % 3 == 1 ? 0xF9A3C4 : 0xF27FAE);
+            if (a < 6) {
+                continue;
+            }
+            g.pose().pushPose();
+            g.pose().translate(x, y, 0);
+            g.pose().mulPose(com.mojang.math.Axis.ZP.rotationDegrees(t * (40 + 60 * azar(i + 30)) + i * 50));
+            g.pose().scale(cerca, cerca * (0.45f + 0.55f * Math.abs(Mth.sin(t * 2.4f + i))), 1);
+            g.fill(-1, -1, 2, 1, col);
+            g.fill(0, -2, 1, 2, col);
+            g.pose().popPose();
+        }
+    }
+
+    private static void punto(GuiGraphics g, float x, float y, int l, int color) {
+        if ((color >>> 24) < 6) {
+            return;
+        }
+        g.pose().pushPose();
+        g.pose().translate(x, y, 0);
+        g.fill(0, 0, l, l, color);
+        g.pose().popPose();
+    }
+
+    private static float azar(int n) {
+        int h = n * 0x9E3779B1;
+        h ^= h >>> 15;
+        h *= 0x85EBCA77;
+        h ^= h >>> 13;
+        return (h & 0xFFFF) / 65535f;
     }
 
     /** Sombra redonda en el pasto, para que se vean parados y no pegados. */
