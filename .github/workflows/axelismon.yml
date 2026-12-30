@@ -74,6 +74,18 @@ jobs:
           grep -q 'menú terminado' prueba7.log
           rm -rf run/world run/config/axelismon.json
 
+      - name: "Prueba 10: el juego con todos los mods recomendados (fotos del menú)"
+        if: always()
+        continue-on-error: true
+        run: |
+          python3 prueba/paquete.py real10/mods-prueba prueba/servidor.txt prueba/cliente.txt cliente | tee paquete10.txt
+          cp $(ls build/libs/*.jar | grep -v sources) $(ls cnpcstub/build/libs/*.jar | grep -v sources) real10/mods-prueba/
+          cp run/options.txt real10/options.txt
+          timeout -k 20 900 xvfb-run -a -s "-screen 0 1280x720x24" gradle --no-daemon clienteReal -Pcarpeta=real10 > prueba10.log 2>&1 || true
+          cat paquete10.txt prueba10.log > p10 && mv p10 prueba10.log
+          mkdir -p run/screenshots && for f in real10/screenshots/*.png; do cp "$f" run/screenshots/pack_$(basename "$f"); done
+          grep -q 'menú terminado' prueba10.log
+
       - name: "Prueba 0: servidor sin CNPC (el mod no debe caerse) y comandos por consola (RCON)"
         run: |
           timeout 900 gradle --no-daemon :runServer -Pfase=0 > prueba0.log 2>&1 &

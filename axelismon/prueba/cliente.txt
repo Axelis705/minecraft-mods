@@ -1,0 +1,28 @@
+# rendimiento
+sodium
+entityculling
+immediatelyfast
+dynamic-fps
+# mundo más vivo
+iris
+entity-model-features
+entitytexturefeatures
+lambdynamiclights
+fallingleaves
+visuality
+particle-rain
+sound-physics-remastered
+ambientsounds
+presence-footsteps
+continuity
+wakes
+# jugador
+not-enough-animations
+3dskinlayers
+entity-player-compat
+# cobblemon y utiles
+catch-rate-display
+more-cobblemon-tweaks
+mouse-tweaks
+chat-heads
+modmenu

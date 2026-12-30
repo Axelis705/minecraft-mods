@@ -64,3 +64,13 @@ loom {
 tasks.matching { it.name == 'runServer' }.configureEach {
     standardInput = System.in
 }
+
+// el juego de verdad (no el de desarrollo) con los mods de una carpeta: gradle clienteReal -Pcarpeta=real10
+if (project.findProperty('carpeta')) {
+    tasks.register('clienteReal', net.fabricmc.loom.task.prod.ClientProductionRunTask) {
+        mods.from fileTree("${project.findProperty('carpeta')}/mods-prueba") { include '*.jar' }
+        runDir = file("${project.findProperty('carpeta')}")
+        jvmArgs.add '-Dprueba.fase=menu'
+        jvmArgs.add '-Xmx6G'
+    }
+}
