@@ -44,7 +44,7 @@ public final class PokemonVivo {
     }
 
     private static final Map<String, Actor> ACTORES = new HashMap<>();
-    private static final Map<String, Float> TAMANOS = new HashMap<>();
+    private static final Map<String, Datos> DATOS = new HashMap<>();
     private static final Map<String, Boolean> FALLAN = new HashMap<>();
 
     /**
@@ -61,7 +61,7 @@ public final class PokemonVivo {
         ps.pushPose();
         try {
             pintar(ps, ACTORES.computeIfAbsent(clave + ":" + especie, k -> new Actor()), ResourceLocation.fromNamespaceAndPath("cobblemon", especie),
-                    tamano(especie), x, y, pixeles, giro, PoseType.valueOf(pose), cabezaX, cabezaY);
+                    datos(especie).base(), x, y, pixeles, giro, PoseType.valueOf(pose), cabezaX, cabezaY);
             return true;
         } catch (Throwable e) {
             FALLAN.put(especie, true);
@@ -113,9 +113,24 @@ public final class PokemonVivo {
         modelo.setDefault();
     }
 
-    /** El tamaño que Cobblemon le da a la especie (baseScale en sus datos). */
-    private static float tamano(String especie) {
-        return TAMANOS.computeIfAbsent(especie, n -> {
+    /** Hace una de sus animaciones (la primera que tenga): "cry" ruge, "physical" y "special" atacan. */
+    public static void animar(String clave, String especie, String... nombres) {
+        Actor a = ACTORES.get(clave + ":" + especie);
+        if (a != null && a.estado.getCurrentModel() != null && !FALLAN.containsKey(especie)) {
+            try {
+                a.estado.addFirstAnimation(new java.util.LinkedHashSet<>(java.util.Arrays.asList(nombres)));
+            } catch (Throwable e) {
+                Axelismon.LOG.debug("[Axelismon] {} no tiene esa animación", especie, e);
+            }
+        }
+    }
+
+    /** Lo que se sabe de la especie: tamaño, alto en bloques, si vuela y su tipo. */
+    public record Datos(float base, float alto, boolean vuela, String tipo) {
+    }
+
+    public static Datos datos(String especie) {
+        return DATOS.computeIfAbsent(especie, n -> {
             try {
                 Path raiz = FabricLoader.getInstance().getModContainer("cobblemon").flatMap(m -> m.findPath("data/cobblemon/species")).orElse(null);
                 for (int gen = 1; raiz != null && gen <= 9; gen++) {
@@ -123,14 +138,24 @@ public final class PokemonVivo {
                         Path p = raiz.resolve("generation" + gen + sufijo).resolve(n + ".json");
                         if (Files.exists(p)) {
                             JsonObject j = JsonParser.parseString(Files.readString(p)).getAsJsonObject();
-                            return j.has("baseScale") ? j.get("baseScale").getAsFloat() : 1f;
+                            float base = j.has("baseScale") ? j.get("baseScale").getAsFloat() : 1f;
+                            float alto = j.has("hitbox") ? j.getAsJsonObject("hitbox").get("height").getAsFloat() * base : base;
+                            boolean vuela = false;
+                            JsonObject o = j;
+                            for (String k : new String[]{"behaviour", "moving", "fly"}) {
+                                o = o != null && o.has(k) ? o.getAsJsonObject(k) : null;
+                            }
+                            if (o != null && o.has("canFly")) {
+                                vuela = o.get("canFly").getAsBoolean();
+                            }
+                            return new Datos(base, Math.max(0.2f, alto), vuela, j.has("primaryType") ? j.get("primaryType").getAsString() : "normal");
                         }
                     }
                 }
             } catch (Exception e) {
-                Axelismon.LOG.debug("sin tamaño para {}", n, e);
+                Axelismon.LOG.debug("sin datos de {}", n, e);
             }
-            return 1f;
+            return new Datos(1f, 1.2f, false, "normal");
         });
     }
 }

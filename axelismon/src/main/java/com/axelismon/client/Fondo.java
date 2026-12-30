@@ -20,8 +20,8 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 /**
- * El fondo de los menús: un paisaje de Minecraft (una captura del juego) y, encima, los Pokémon de Cobblemon vivos: respiran, parpadean,
- * uno cruza caminando y otro volando. En la config, fondoMenu puede ser "pokemon", "imagen" (config/axelismon/fondo.png) o "minecraft".
+ * El fondo de los menús: un paisaje de Minecraft (una captura del juego) y, encima, un Pokémon de Cobblemon vivo: llega
+ * volando, aterriza, ruge, sigue al mouse con la cabeza y ataca al hacerle clic (pokemonDelMenu en la config). En la config, fondoMenu puede ser "pokemon", "imagen" (config/axelismon/fondo.png) o "minecraft".
  */
 public final class Fondo {
     private Fondo() {
@@ -33,23 +33,19 @@ public final class Fondo {
     private static final int W = 1920;
     private static final int H = 1080;
 
-    /** Dónde se para cada uno: x, y de los pies, cuántos píxeles mide un bloque ahí, hacia dónde mira y su altura en bloques. Del más lejano al más cercano. */
-    private record Lugar(String especie, float x, float y, float px, float giro, float alto) {
-    }
+    /** Dónde se para el protagonista (los pies) y hacia dónde mira. */
+    private static final float PX = 1345;
+    private static final float PY = 985;
+    private static final float GIRO = -16;
+    /** Lo que tarda en llegar volando y aterrizar. */
+    private static final float LLEGA = 1.1f;
 
-    private static final Lugar[] LUGARES = {
-            new Lugar("wooloo", 950, 672, 118, 34, 1f),
-            new Lugar("snorlax", 1705, 772, 142, -26, 2.9f),
-            new Lugar("charizard", 1335, 812, 172, 8, 2.4f),
-            new Lugar("bulbasaur", 958, 905, 240, 34, 0.8f),
-            new Lugar("eevee", 1665, 985, 330, -30, 0.7f),
-            new Lugar("squirtle", 1420, 1002, 320, -12, 0.8f),
-            new Lugar("pikachu", 1175, 1008, 345, 16, 0.85f),
-    };
-    /** Cuándo empezó el salto de cada uno (al hacerle clic). */
-    private static final long[] SALTO = new long[LUGARES.length];
-    private static final float[] PANTALLA = new float[LUGARES.length * 4];
-    private static int aparecidos;
+    private static boolean enVuelo;
+    private static long aterrizo = -100000;
+    private static long clic = -100000;
+    private static int clics;
+    /** Su recuadro en la pantalla, para el clic: centro, pies, medio ancho y alto. */
+    private static final float[] CAJA = new float[4];
 
     private static boolean imagenBuscada;
     private static int imagenW;
@@ -140,7 +136,7 @@ public final class Fondo {
 
     // ------------------------------------------------------------------ dibujo
 
-    /** t: segundos desde que empezó la entrada (los Pokémon van apareciendo). Negativo = sin Pokémon, para los menús borrosos. */
+    /** t: segundos desde que empezó la entrada (el Pokémon llega volando). Negativo = sin Pokémon, para los menús borrosos. */
     public static void dibujar(GuiGraphics g, int ancho, int alto, float entrada) {
         mirarRaton();
         RenderSystem.disableBlend();
@@ -164,80 +160,142 @@ public final class Fondo {
         Minecraft.getInstance().getTextureManager().getTexture(PAISAJE).setFilter(true, false);
         g.blit(PAISAJE, 0, 0, 0, 0, W, H, W, H);
         g.pose().popPose();
-        float desde = PantallaInicio.APARECEN;
-        if (entrada < desde || !Temas.hayCobblemon()) {
-            aparecidos = 0;
+        float a = (entrada - PantallaInicio.APARECE) / LLEGA;
+        String especie = Config.actual.pokemonDelMenu;
+        CAJA[3] = 0;
+        if (a <= 0 || especie == null || especie.isBlank() || !Temas.hayCobblemon()) {
+            enVuelo = a <= 0 && entrada >= 0;
             petalos(g, ancho, alto, t);
             return;
         }
-        // uno cruza volando a lo lejos
-        float v = (t % 40f) / 24f;
-        if (v < 1) {
-            float x = -150 + v * (W + 300);
-            float y = 200 + Mth.sin(v * 11) * 26;
-            PokemonVivo.dibujar(g, "vuela", t % 80f < 40f ? "pidgeot" : "butterfree", ox + x * s, oy + y * s, 78 * s, 78, "FLY", 0, 0);
-        }
+        PokemonVivo.Datos d = PokemonVivo.datos(especie);
         long ahora = Util.getMillis();
+        // los grandes llenan la pantalla; los chicos se ven grandes, pero no gigantes
+        float mide = Mth.clamp(330 + d.alto() * 150, 420, 700) * s;
+        float px = mide / d.alto();
+        float fx = ox + PX * s;
+        float fy = oy + PY * s;
+        float x = fx;
+        float y = fy;
+        String pose = "STAND";
+        float giro = GIRO;
+        float crece = 1;
+        if (a < 1) {
+            float q = 1 - a;
+            if (d.vuela()) {
+                // entra por arriba a la derecha, frena aleteando y se posa
+                x += q * q * ancho * 0.55f;
+                y -= (float) Math.pow(q, 1.5) * alto * 0.95f;
+                giro = GIRO - 50 * q;
+                crece = 0.55f + 0.45f * a;
+                pose = a < 0.6f ? "FLY" : "HOVER";
+            } else {
+                y -= q * q * alto * 1.1f;
+            }
+        } else if (enVuelo) {
+            enVuelo = false;
+            aterrizo = ahora;
+            Sonidos.tocar("aterriza", 1f, 0.9f);
+            Sonidos.grito(especie);
+            PokemonVivo.animar("menu", especie, "cry");
+        }
+        float at = (ahora - aterrizo) / 1000f;
+        float ck = (ahora - clic) / 1000f;
+        float bw = px * Math.max(0.55f, d.alto() * 0.42f);
+        sombra(g, fx, fy, bw * (a < 1 ? 0.35f + 0.65f * a : 1));
+        polvo(g, fx, fy, at, bw * 2.1f);
         float mx = (ratonX + 1) / 2 * ancho;
         float my = (ratonY + 1) / 2 * alto;
-        for (int i = 0; i < LUGARES.length; i++) {
-            Lugar l = LUGARES[i];
-            float a = (entrada - desde - i * 0.13f) / 0.45f;
-            if (a <= 0) {
-                continue;
-            }
-            if (aparecidos == i) {
-                aparecidos++;
-                if (a < 1) {
-                    Sonidos.tocar("salto", 0.8f + i * 0.09f, 0.45f);
-                }
-            }
-            a = Math.min(1, a);
-            // crece pasándose un poquito, y cae de un saltito
-            float crece = a < 1 ? (float) (1 + 2.2 * Math.pow(a - 1, 3) + 1.2 * Math.pow(a - 1, 2)) : 1;
-            float brinca = Mth.sin(a * Mth.PI) * 0.35f;
-            float sal = (ahora - SALTO[i]) / 1000f;
-            if (sal < 0.9f) {
-                float q = (sal % 0.45f) / 0.45f;
-                brinca = 4 * q * (1 - q) * (sal < 0.45f ? 0.5f : 0.22f);
-            }
-            float px = l.px * s;
-            float fx = ox + l.x * s;
-            float fy = oy + l.y * s;
-            sombra(g, fx, fy, px * 0.34f * Math.max(0.6f, l.alto * 0.62f) * crece * (1 - brinca * 0.4f));
-            float cabX = Mth.clamp((mx - fx) / (ancho * 0.35f), -1, 1) * 38 - l.giro * 0.5f;
-            float cabY = Mth.clamp((my - (fy - l.alto * px)) / (alto * 0.5f), -1, 1) * 22;
-            PokemonVivo.dibujar(g, "menu", l.especie, fx, fy - brinca * px, px * Math.max(0.05f, crece), l.giro, "STAND", Config.actual.animaciones ? -cabX : 0,
-                    Config.actual.animaciones ? cabY : 0);
-            PANTALLA[i * 4] = fx;
-            PANTALLA[i * 4 + 1] = fy;
-            PANTALLA[i * 4 + 2] = Math.max(l.alto * px * 0.42f, 10);
-            PANTALLA[i * 4 + 3] = l.alto * px;
-            if (a < 1) {
-                estallido(g, fx, fy - l.alto * px * 0.4f, a, px * l.alto * 0.7f, 0xFFFFFF, i);
-            }
-            if (sal < 0.9f) {
-                estallido(g, fx, fy - l.alto * px * 0.7f, sal / 0.9f, px * l.alto * 0.7f, 0xFF8AB5, i + 40);
-            }
+        float cabX = 0;
+        float cabY = 0;
+        if (Config.actual.animaciones && a >= 1) {
+            cabX = -(Mth.clamp((mx - fx) / (ancho * 0.4f), -1, 1) * 42 - GIRO * 0.5f);
+            cabY = Mth.clamp((my - (fy - mide * 0.8f)) / (alto * 0.5f), -1, 1) * 20;
+        }
+        PokemonVivo.dibujar(g, "menu", especie, x, y, px * crece, giro, pose, cabX, cabY);
+        if (a >= 1) {
+            CAJA[0] = fx;
+            CAJA[1] = fy;
+            CAJA[2] = bw * 1.25f;
+            CAJA[3] = mide * 1.05f;
+        }
+        int color = color(d.tipo());
+        brasas(g, x, y, bw * 1.5f, mide, t, color, a < 1 ? 0.4f : 1f);
+        if (ck < 0.8f) {
+            estallido(g, fx, fy - mide * 0.55f, ck / 0.8f, mide * 0.6f, color, clics);
         }
         petalos(g, ancho, alto, t);
     }
 
-    /** Clic en un Pokémon del menú: grita y brinca. */
+    /** Cuánto tiembla la pantalla por el aterrizaje o el rugido (0 = nada). */
+    static float golpe() {
+        long ahora = Util.getMillis();
+        float a = 1 - (ahora - aterrizo) / 450f;
+        float b = 1 - (ahora - clic) / 350f;
+        return a > 0 && a <= 1 ? 4f * a * a : b > 0 && b <= 1 ? 1.4f * b * b : 0;
+    }
+
+    /** Clic en el Pokémon del menú: ruge o hace un ataque. */
     public static boolean clic(double x, double y) {
-        if (aparecidos == 0) {
+        if (CAJA[3] <= 0 || Math.abs(x - CAJA[0]) > CAJA[2] || y > CAJA[1] + 2 || y < CAJA[1] - CAJA[3] || Util.getMillis() - clic < 900) {
             return false;
         }
-        for (int i = LUGARES.length - 1; i >= 0; i--) {
-            float fx = PANTALLA[i * 4];
-            float fy = PANTALLA[i * 4 + 1];
-            if (Math.abs(x - fx) <= PANTALLA[i * 4 + 2] && y <= fy + 2 && y >= fy - PANTALLA[i * 4 + 3]) {
-                SALTO[i] = Util.getMillis();
-                Sonidos.grito(LUGARES[i].especie);
-                return true;
-            }
+        clic = Util.getMillis();
+        String especie = Config.actual.pokemonDelMenu;
+        String[] orden = {"cry", "special", "physical", "status"};
+        PokemonVivo.animar("menu", especie, orden[clics++ % orden.length], "cry");
+        Sonidos.grito(especie);
+        return true;
+    }
+
+    /** El color de las chispas, según su tipo. */
+    private static int color(String tipo) {
+        return switch (tipo) {
+            case "fire" -> 0xFF9A3D;
+            case "water", "ice" -> 0x7CCBFF;
+            case "grass", "bug" -> 0x9BE36A;
+            case "electric" -> 0xFFE45A;
+            case "psychic", "fairy" -> 0xFF9AD8;
+            case "ghost", "poison", "dragon" -> 0xB58CFF;
+            case "dark" -> 0x8C7AA8;
+            case "ground", "rock", "fighting" -> 0xE0B070;
+            case "steel", "flying" -> 0xD8E4F4;
+            default -> 0xFFF1C8;
+        };
+    }
+
+    /** Chispas del color de su tipo que suben a su alrededor. */
+    private static void brasas(GuiGraphics g, float x, float y, float medio, float alto, float t, int color, float fuerza) {
+        if (!Config.actual.animaciones) {
+            return;
         }
-        return false;
+        for (int i = 0; i < 44; i++) {
+            float vida = (t * (0.16f + 0.22f * azar(i + 700)) + azar(i + 740)) % 1f;
+            float bx = x + (azar(i + 780) * 2 - 1) * medio + Mth.sin(t * 1.7f + i) * 6;
+            float by = y - vida * alto * (0.6f + 0.6f * azar(i + 820));
+            float f = fuerza * Math.min(1, Math.min(vida * 6, (1 - vida) * 2.2f)) * (0.6f + 0.4f * Mth.sin(t * 9 + i * 2));
+            int l = i % 4 == 0 ? 2 : 1;
+            punto(g, bx - 1, by - 1, l + 2, (int) (70 * f) << 24 | color);
+            punto(g, bx, by, l, (int) (255 * f) << 24 | (i % 3 == 0 ? 0xFFF6D8 : color));
+        }
+    }
+
+    /** El polvo y los pétalos que levanta al aterrizar. */
+    private static void polvo(GuiGraphics g, float x, float y, float t, float radio) {
+        if (t < 0 || t > 1.1f) {
+            return;
+        }
+        float p = t / 1.1f;
+        float abre = 1 - (1 - p) * (1 - p) * (1 - p);
+        for (int i = 0; i < 90; i++) {
+            float ang = i / 90f * Mth.TWO_PI;
+            float r = radio * abre * (0.55f + 0.6f * azar(i + 500));
+            float px = x + Mth.cos(ang) * r;
+            float py = y + Mth.sin(ang) * r * 0.26f - azar(i + 540) * 34 * Mth.sin(p * Mth.PI);
+            int l = 1 + (int) (azar(i + 580) * 4 * (1 - p * 0.5f));
+            int c = i % 3 == 0 ? 0xF9A3C4 : i % 3 == 1 ? 0xE8DCC0 : 0xBFD98A;
+            punto(g, px, py, l, (int) (210 * (1 - p)) << 24 | c);
+        }
     }
 
     private static void estallido(GuiGraphics g, float x, float y, float p, float radio, int color, int semilla) {

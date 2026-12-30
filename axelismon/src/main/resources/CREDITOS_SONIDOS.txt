@@ -3,6 +3,6 @@ Sonidos de Axelismon (assets/axelismon/sounds). Todos son CC0 1.0 (dominio públ
 Kenney (https://kenney.nl): Interface Sounds, UI Audio, Impact Sounds, Sci-fi Sounds, RPG Audio y Music Jingles.
   https://github.com/Calinou/kenney-interface-sounds
 Autores de OpenGameArt (https://opengameart.org), del repositorio https://github.com/ChrisWu132/game-sfx :
-  portal-2, magic-1, magic-2, magic-4, chime-1, chime-2.
+  portal-2, magic-1, magic-2, magic-4, chime-1, chime-2, whoosh-1.
 
 Los gritos de los Pokémon no están aquí: los pone Cobblemon.

@@ -100,6 +100,12 @@ public final class AxelismonClient implements ClientModInitializer {
                         Fondo.tomar();
                         return 1;
                     }))
+                    .then(ClientCommandManager.literal("cual").then(ClientCommandManager.argument("especie", StringArgumentType.word()).executes(c -> {
+                        Config.actual.pokemonDelMenu = StringArgumentType.getString(c, "especie").toLowerCase(java.util.Locale.ROOT);
+                        Config.guardar();
+                        c.getSource().sendFeedback(Component.literal("El Pokémon del menú ahora es: " + Config.actual.pokemonDelMenu).withStyle(ChatFormatting.GRAY));
+                        return 1;
+                    })))
                     .then(ClientCommandManager.literal("pokemon").executes(c -> {
                         Fondo.elegir("pokemon");
                         c.getSource().sendFeedback(Component.literal("El menú vuelve a su fondo de siempre.").withStyle(ChatFormatting.GRAY));

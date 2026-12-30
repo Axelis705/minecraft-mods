@@ -22,7 +22,7 @@ import java.util.List;
 
 /**
  * La pantalla de inicio de Axelis Studio. Entrada: se abre un portal, de él cae el logo, caen las letras una por una, todo se mueve a la
- * izquierda, caen los botones y aparecen los Pokémon. Un clic o una tecla la salta, y al volver al menú solo se ve el final. El botón Jugar entra
+ * izquierda, aterriza un Pokémon y caen los botones. Un clic o una tecla la salta, y al volver al menú solo se ve el final. El botón Jugar entra
  * directo al servidor de la config; si no hay ninguno puesto, abre tus mundos.
  */
 public final class PantallaInicio extends Screen {
@@ -44,8 +44,8 @@ public final class PantallaInicio extends Screen {
     private static final float MUEVE = 3.9f;
     private static final float BOTONES = 4.3f;
     private static final float FIN = 5.6f;
-    /** Cuando los Pokémon empiezan a aparecer. */
-    static final float APARECEN = 3.5f;
+    /** Cuando el Pokémon entra volando; aterriza justo al caer los botones. */
+    static final float APARECE = 3.2f;
 
     private static boolean yaVista;
 
@@ -239,7 +239,7 @@ public final class PantallaInicio extends Screen {
 
     /** El golpe del logo y la caída de las letras sacuden la pantalla. */
     private static void temblor(GuiGraphics g, float t) {
-        float f = golpe(t, TOCA_LOGO, 0.45f, 5f);
+        float f = golpe(t, TOCA_LOGO, 0.45f, 5f) + (Fondo.propio() ? Fondo.golpe() : 0);
         for (int i = 0; i < LETRAS.length; i++) {
             f += golpe(t, LETRA_1 + i * ENTRE_LETRAS + CAIDA * 0.8f, 0.16f, 1.6f);
         }

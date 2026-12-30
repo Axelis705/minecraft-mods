@@ -53,6 +53,8 @@ public final class Config {
     public boolean menuPropio = true;
     /** Fondo de los menús: "pokemon", "imagen" (la tuya, en config/axelismon/fondo.png; la pone /fondomenu tomar) o "minecraft". */
     public String fondoMenu = "pokemon";
+    /** El Pokémon del menú, en inglés y minúsculas ("charizard", "pikachu"...). Vacío = ninguno. */
+    public String pokemonDelMenu = "charizard";
     /** Estilo de las ventanas: "normal", "morado" o "pokemon". Se cambia con un clic en la esquina de la ventana o con /ventanas. */
     public String estiloVentanas = "pokemon";
     /** En el estilo pokemon, uno se para arriba de la ventana. */
