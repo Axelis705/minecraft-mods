@@ -1,0 +1,1 @@
+33	end_update:sounds/cadena/rompe.ogg	6.000	0.800	23.38	65.00	11.75	false	LINEAR	8.17	66.70	5.81	-68.0	480.0	hostile
