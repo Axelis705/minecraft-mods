@@ -46,6 +46,9 @@ public final class Prueba implements ModInitializer {
         if (fase.equals("0")) {
             return;
         }
+        if (fase.equals("estilos") || fase.equals("paisajes") || fase.equals("menu")) {
+            return;
+        }
         if (fase.equals("cliente") || fase.equals("clientecd")) {
             // prueba de la pantalla: a los 4 segundos de entrar, una tienda de CNPC le "paga" 250 al jugador
             ServerPlayConnectionEvents.JOIN.register((h, sender, server) -> {

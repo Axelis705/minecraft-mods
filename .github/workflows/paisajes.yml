@@ -9,7 +9,7 @@ permissions:
 jobs:
   fotos:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 35
     strategy:
       fail-fast: false
       matrix:
@@ -36,7 +36,7 @@ jobs:
         run: |
           sudo apt-get install -y -qq xvfb libgl1-mesa-dri > /dev/null
           printf "onboardAccessibility:false\npauseOnLostFocus:false\ntutorialStep:none\nnarrator:0\nsoundCategory_master:0.0\nguiScale:2\nlang:es_mx\njoinedFirstServer:true\nrenderDistance:16\nsimulationDistance:5\nfov:-0.25\ngraphicsMode:1\nbiomeBlendRadius:5\ngamma:0.6\nmipmapLevels:4\noverrideWidth:1920\noverrideHeight:1080\nenableVsync:false\nmaxFps:20\n" > run/options.txt
-          timeout -k 20 1700 xvfb-run -a -s "-screen 0 1920x1080x24" gradle --no-daemon :runClient -PconCnpc -Pfase=paisajes -Pmundo=prueba > cliente.log 2>&1 || true
+          timeout -k 20 1300 xvfb-run -a -s "-screen 0 1920x1080x24" gradle --no-daemon :runClient -PconCnpc -Pfase=paisajes -Pmundo=prueba > cliente.log 2>&1 || true
           grep PRUEBA cliente.log | head -60; ls -la run/screenshots
       - name: Publicar
         if: always()
