@@ -1,0 +1,17 @@
+8	end_update:sounds/dragon/aleteo_1.ogg	5.000	1.000	22.75	71.00	7.38	false	LINEAR	20.30	62.50	3.86	92.7	200.0	hostile
+23	end_update:sounds/dragon/aleteo_2.ogg	5.000	1.000	22.75	70.88	7.38	false	LINEAR	20.28	62.50	3.86	92.7	200.0	hostile
+33	end_update:sounds/cadena/tensa_2.ogg	2.500	1.000	10.38	62.00	3.38	false	LINEAR	20.24	62.50	3.84	92.6	100.0	hostile
+38	end_update:sounds/dragon/aleteo_3.ogg	5.000	1.000	22.75	70.88	7.38	false	LINEAR	20.20	62.50	3.83	92.5	200.0	hostile
+53	end_update:sounds/dragon/aleteo_3.ogg	5.000	1.000	22.75	70.88	7.38	false	LINEAR	20.07	62.50	3.79	92.3	200.0	hostile
+57	end_update:sounds/cadena/tiron_1.ogg	3.000	1.000	10.38	62.00	3.38	false	LINEAR	20.03	62.50	3.77	92.2	120.0	hostile
+57	minecraft:sounds/damage/hit3.ogg	1.000	0.971	10.46	61.00	3.40	false	LINEAR	20.03	62.50	3.77	92.2	16.0	player
+57	end_update:sounds/dragon/grunido_3.ogg	5.000	1.100	22.75	70.88	7.38	false	LINEAR	20.03	62.50	3.77	92.2	800.0	hostile
+60	end_update:sounds/dragon/aleteo_3.ogg	5.000	0.800	23.13	71.13	7.50	false	LINEAR	19.99	62.50	3.76	92.2	200.0	hostile
+87	end_update:sounds/dragon/aleteo_2.ogg	5.000	0.800	38.13	79.75	14.00	false	LINEAR	19.66	62.50	3.65	91.6	200.0	hostile
+88	minecraft:sounds/damage/fallbig.ogg	1.000	1.000	14.61	61.00	4.75	false	LINEAR	19.65	62.50	3.65	91.6	16.0	player
+88	minecraft:sounds/step/stone5.ogg	0.500	0.750	14.61	61.00	4.75	false	LINEAR	19.65	62.50	3.65	91.6	16.0	player
+88	minecraft:sounds/step/stone4.ogg	0.150	1.000	14.61	61.00	4.75	false	LINEAR	19.65	62.50	3.65	91.6	16.0	player
+89	minecraft:sounds/damage/hit2.ogg	1.000	1.081	14.61	61.00	4.75	false	LINEAR	19.64	62.50	3.65	91.5	16.0	player
+114	end_update:sounds/dragon/aleteo_1.ogg	5.000	0.800	50.25	89.88	36.25	false	LINEAR	19.41	62.50	3.58	91.1	200.0	hostile
+117	end_update:sounds/dragon/grunido_4.ogg	7.000	1.100	49.25	90.75	38.50	false	LINEAR	19.40	62.50	3.57	91.1	1120.0	hostile
+136	end_update:sounds/dragon/picada.ogg	9.000	1.000	35.13	85.25	50.88	false	LINEAR	19.35	62.50	3.55	91.0	1440.0	hostile

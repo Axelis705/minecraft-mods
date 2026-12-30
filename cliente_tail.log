@@ -1,0 +1,300 @@
+[11:58:35] [Render thread/DEBUG] [io.ne.ut.NetUtil/]: /proc/sys/net/core/somaxconn: 4096
+[11:58:35] [Render thread/DEBUG] [io.ne.ch.DefaultChannelId/]: -Dio.netty.machineId: 00:0d:3a:ff:fe:a7:1a:89 (auto-detected)
+[11:58:35] [Render thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.numHeapArenas: 8
+[11:58:35] [Render thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.numDirectArenas: 8
+[11:58:35] [Render thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.pageSize: 8192
+[11:58:35] [Render thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.maxOrder: 9
+[11:58:35] [Render thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.chunkSize: 4194304
+[11:58:35] [Render thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.smallCacheSize: 256
+[11:58:35] [Render thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.normalCacheSize: 64
+[11:58:35] [Render thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.maxCachedBufferCapacity: 32768
+[11:58:35] [Render thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.cacheTrimInterval: 8192
+[11:58:35] [Render thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.cacheTrimIntervalMillis: 0
+[11:58:35] [Render thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.useCacheForAllThreads: false
+[11:58:35] [Render thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.maxCachedByteBuffersPerChunk: 1023
+[11:58:35] [Render thread/DEBUG] [io.ne.bu.ByteBufUtil/]: -Dio.netty.allocator.type: pooled
+[11:58:35] [Render thread/DEBUG] [io.ne.bu.ByteBufUtil/]: -Dio.netty.threadLocalDirectBufferSize: 0
+[11:58:35] [Render thread/DEBUG] [io.ne.bu.ByteBufUtil/]: -Dio.netty.maxThreadLocalCharBufferSize: 16384
+[11:58:35] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Starting local connection.
+[11:58:35] [Netty Local Client IO #0/DEBUG] [io.ne.ut.Recycler/]: -Dio.netty.recycler.maxCapacityPerThread: 4096
+[11:58:35] [Netty Local Client IO #0/DEBUG] [io.ne.ut.Recycler/]: -Dio.netty.recycler.ratio: 8
+[11:58:35] [Netty Local Client IO #0/DEBUG] [io.ne.ut.Recycler/]: -Dio.netty.recycler.chunkSize: 32
+[11:58:35] [Netty Local Client IO #0/DEBUG] [io.ne.ut.Recycler/]: -Dio.netty.recycler.blocking: false
+[11:58:35] [Netty Server IO #1/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Starting local connection.
+[11:58:35] [Server thread/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Sending ticking packet info 'net.minecraftforge.network.HandshakeMessages$S2CModData' to 'fml:handshake' sequence 0
+[11:58:35] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.LoginWrapper/FMLHANDSHAKE]: Recieved login wrapper packet event for channel fml:handshake with index 0
+[11:58:35] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_ESCALA interfaz de 0 a 3
+[11:58:35] [Server thread/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Sending ticking packet info 'net.minecraftforge.network.HandshakeMessages$S2CModList' to 'fml:handshake' sequence 1
+[11:58:35] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.LoginWrapper/FMLHANDSHAKE]: Recieved login wrapper packet event for channel fml:handshake with index 1
+[11:58:35] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Logging into server with mod list [minecraft, forge, axelis_core, end_update]
+[11:58:35] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'fml:loginwrapper' : Version test of 'FML3' from server : ACCEPTED
+[11:58:35] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'forge:tier_sorting' : Version test of '1.0' from server : ACCEPTED
+[11:58:35] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'end_update:main' : Version test of '1' from server : ACCEPTED
+[11:58:35] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'fml:handshake' : Version test of 'FML3' from server : ACCEPTED
+[11:58:35] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'axelis_core:main' : Version test of '2' from server : ACCEPTED
+[11:58:35] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'minecraft:unregister' : Version test of 'FML3' from server : ACCEPTED
+[11:58:35] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'fml:play' : Version test of 'FML3' from server : ACCEPTED
+[11:58:35] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'minecraft:register' : Version test of 'FML3' from server : ACCEPTED
+[11:58:35] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'axelis_core:armas' : Version test of '1' from server : ACCEPTED
+[11:58:35] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'forge:split' : Version test of '1.1' from server : ACCEPTED
+[11:58:35] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Accepting channel list from server
+[11:58:35] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.LoginWrapper/FMLHANDSHAKE]: Dispatching wrapped packet reply for channel fml:handshake with index 1
+[11:58:35] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Accepted server connection
+[11:58:35] [Netty Server IO #1/DEBUG] [ne.mi.ne.LoginWrapper/FMLHANDSHAKE]: Recieved login wrapper packet event for channel fml:handshake with index 1
+[11:58:35] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.HandshakeHandler/REGISTRIES]: Expecting 19 registries: [minecraft:command_argument_type, minecraft:recipe_serializer, minecraft:sound_event, minecraft:particle_type, minecraft:villager_profession, minecraft:item, minecraft:potion, minecraft:painting_variant, forge:fluid_type, minecraft:block_entity_type, forge:display_contexts, minecraft:block, forge:entity_data_serializers, minecraft:mob_effect, minecraft:stat_type, minecraft:menu, minecraft:enchantment, minecraft:fluid, minecraft:entity_type]
+[11:58:35] [Netty Server IO #1/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Received client indexed reply 1 of type net.minecraftforge.network.HandshakeMessages$C2SModListReply
+[11:58:35] [Netty Server IO #1/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Received client connection with modlist [minecraft, forge, axelis_core, end_update]
+[11:58:35] [Netty Server IO #1/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'fml:loginwrapper' : Version test of 'FML3' from client : ACCEPTED
+[11:58:35] [Netty Server IO #1/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'forge:tier_sorting' : Version test of '1.0' from client : ACCEPTED
+[11:58:35] [Netty Server IO #1/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'end_update:main' : Version test of '1' from client : ACCEPTED
+[11:58:35] [Netty Server IO #1/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'fml:handshake' : Version test of 'FML3' from client : ACCEPTED
+[11:58:35] [Netty Server IO #1/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'axelis_core:main' : Version test of '2' from client : ACCEPTED
+[11:58:35] [Netty Server IO #1/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'minecraft:unregister' : Version test of 'FML3' from client : ACCEPTED
+[11:58:35] [Netty Server IO #1/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'fml:play' : Version test of 'FML3' from client : ACCEPTED
+[11:58:35] [Netty Server IO #1/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'minecraft:register' : Version test of 'FML3' from client : ACCEPTED
+[11:58:35] [Netty Server IO #1/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'axelis_core:armas' : Version test of '1' from client : ACCEPTED
+[11:58:35] [Netty Server IO #1/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'forge:split' : Version test of '1.1' from client : ACCEPTED
+[11:58:35] [Netty Server IO #1/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Accepting channel list from client
+[11:58:35] [Netty Server IO #1/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Accepted client connection mod list
+[11:58:35] [Server thread/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Sending ticking packet info 'Config forge-server.toml' to 'fml:handshake' sequence 2
+[11:58:35] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.LoginWrapper/FMLHANDSHAKE]: Recieved login wrapper packet event for channel fml:handshake with index 2
+[11:58:35] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Received config sync from server
+[11:58:35] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.LoginWrapper/FMLHANDSHAKE]: Dispatching wrapped packet reply for channel fml:handshake with index 2
+[11:58:35] [Netty Server IO #1/DEBUG] [ne.mi.ne.LoginWrapper/FMLHANDSHAKE]: Recieved login wrapper packet event for channel fml:handshake with index 2
+[11:58:35] [Netty Server IO #1/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Received client indexed reply 2 of type net.minecraftforge.network.HandshakeMessages$C2SAcknowledge
+[11:58:35] [Netty Server IO #1/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Received acknowledgement from client
+[11:58:35] [Server thread/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Handshake complete!
+[11:58:35] [Netty Local Client IO #0/INFO] [ne.mi.ne.NetworkHooks/]: Connected to a modded server.
+[11:58:35] [Server thread/INFO] [minecraft/PlayerList]: Dev[local:E:8fa06523] logged in with entity id 1 at (0.5, -60.0, 5.5)
+[11:58:35] [Server thread/INFO] [minecraft/MinecraftServer]: Dev se conectó
+[11:58:36] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST inicio pasos=47
+[11:58:36] [Server thread/INFO] [minecraft/MinecraftServer]: Modo de juego de Dev cambiado a Creativo
+[11:58:36] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 2 advancements
+[11:58:36] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Modo de juego cambiado a Creativo
+[11:58:36] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_ESTUDIO recargado modelos=0 animaciones=0 texturas=0 errores=0
+[11:58:36] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR skin Axelis705 (brazos normales)
+[11:58:36] [Server thread/DEBUG] [io.ne.ut.in.ThreadLocalRandom/]: -Dio.netty.initialSeedUniquifier: 0xff960747d89acefe
+[11:58:46] [Server thread/INFO] [minecraft/MinecraftServer]: La dificultad cambió a Normal
+[11:58:46] [Server thread/INFO] [minecraft/MinecraftServer]: La regla doMobSpawning cambió a "false"
+[11:58:46] [Server thread/INFO] [minecraft/MinecraftServer]: Argumento incorrecto
+[11:58:46] [Server thread/INFO] [minecraft/MinecraftServer]: gamerule spawn_mobs false<--[AQUÍ]
+[11:58:46] [Server thread/INFO] [minecraft/MinecraftServer]: La regla doImmediateRespawn cambió a "true"
+[11:58:48] [Server thread/INFO] [minecraft/MinecraftServer]: Carga forzosa activada para [-5, -5] chunks en minecraft:the_end (de [-5, -5] a [5, 5])
+[11:58:48] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2105ms or 42 ticks behind
+[11:58:48] [Server thread/INFO] [minecraft/MinecraftServer]: Dev ha conseguido el progreso [¿Se acabó?]
+[11:58:48] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, 90.000000, 20.500000
+[11:58:48] [Server thread/INFO] [minecraft/IntegratedServer]: Saving and pausing game...
+[11:58:48] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[11:58:48] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[11:58:48] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[11:58:48] [Server thread/DEBUG] [ne.mi.co.ForgeHooks/WP]: Gathering id map for writing to world save world
+[11:58:48] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev ha conseguido el progreso [¿Se acabó?]
+[11:58:48] [Server thread/DEBUG] [ne.mi.co.ForgeHooks/WP]: ID Map collection complete world
+[11:58:48] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 17 advancements
+[11:58:49] [Server thread/INFO] [minecraft/EndDragonFight]: Scanning for legacy world dragon fight...
+[11:58:49] [Server thread/INFO] [minecraft/EndDragonFight]: Found that the dragon has not yet been killed in this world.
+[11:58:50] [Server thread/INFO] [co.en.EndUpdate/]: END_UPDATE la campana espera en el centro, a la altura 65.0
+[11:58:50] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 22 advancements
+[11:58:52] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: aparece la campana
+[11:58:56] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: las torres cambian de aspecto
+[11:58:56] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el dragón todavía no existe
+[11:58:56] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el de Minecraft no está
+[11:58:56] [Server thread/INFO] [minecraft/MinecraftServer]: Modo de juego de Dev cambiado a Supervivencia
+[11:58:56] [Server thread/INFO] [minecraft/MinecraftServer]: Efecto Resistencia aplicado a Dev
+[11:58:56] [Server thread/INFO] [minecraft/MinecraftServer]: Efecto Saturación aplicado a Dev
+[11:58:56] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Modo de juego cambiado a Supervivencia
+[11:58:58] [Render thread/INFO] [co.ax.AxelisCore/]: Shaders del Core: Minecraft declara mezcla en sus shaders
+[11:58:58] [Render thread/INFO] [co.ax.AxelisCore/]: Shaders del Core: 283 dibujos de bloques reconocidos (62 dan luz) de un atlas de 1024x512 en 26 ms
+[11:59:01] [Render thread/WARN] [minecraft/EffectInstance]: Shader axelis_core:ax_oclusion could not find sampler named DiffuseSampler in the specified shader program.
+[11:59:01] [Render thread/WARN] [minecraft/EffectInstance]: Shader axelis_core:ax_oclusion could not find uniform named InSize in the specified shader program.
+[11:59:01] [Render thread/WARN] [minecraft/EffectInstance]: Shader axelis_core:ax_rayos could not find sampler named DiffuseSampler in the specified shader program.
+[11:59:01] [Render thread/WARN] [minecraft/EffectInstance]: Shader axelis_core:ax_rayos could not find uniform named InSize in the specified shader program.
+[11:59:03] [Render thread/WARN] [minecraft/EffectInstance]: Shader axelis_core:ax_oclusion could not find sampler named DiffuseSampler in the specified shader program.
+[11:59:03] [Render thread/WARN] [minecraft/EffectInstance]: Shader axelis_core:ax_oclusion could not find uniform named InSize in the specified shader program.
+[11:59:03] [Render thread/WARN] [minecraft/EffectInstance]: Shader axelis_core:ax_rayos could not find sampler named DiffuseSampler in the specified shader program.
+[11:59:03] [Render thread/WARN] [minecraft/EffectInstance]: Shader axelis_core:ax_rayos could not find uniform named InSize in the specified shader program.
+[11:59:04] [Server thread/INFO] [minecraft/MinecraftServer]: Todos los efectos de Dev se borraron
+[11:59:04] [Server thread/INFO] [minecraft/MinecraftServer]: Efecto Resistencia aplicado a Dev
+[11:59:04] [Server thread/INFO] [minecraft/MinecraftServer]: Efecto Saturación aplicado a Dev
+[11:59:04] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Aire]
+[11:59:04] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Aire]
+[11:59:04] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Aire]
+[11:59:04] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Aire]
+[11:59:04] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Aire]
+[11:59:04] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[11:59:04] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[11:59:07] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 4.520000, 61.050000, 11.980000
+[11:59:07] [Server thread/INFO] [co.en.EndUpdate/]: END_UPDATE dragón nuevo en el End, vida 1000.0
+[11:59:07] [Server thread/INFO] [minecraft/MinecraftServer]: END_DRAGON momento=vuela vida=1000/1000 fase=1 pos=38.4,170.0,74.7 cadena=false portador=0 torres=0 etapa=0 cuenta=0 marca=false
+[11:59:09] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: lo veo
+[11:59:20] [Server thread/INFO] [minecraft/MinecraftServer]: Dev ha conseguido el progreso [¿Quién llama?]
+[11:59:20] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev ha conseguido el progreso [¿Quién llama?]
+[11:59:20] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 23 advancements
+[11:59:21] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: termina la entrada
+[11:59:24] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 10.460000, 61.050000, 3.400000
+[11:59:28] [Server thread/INFO] [co.ax.AxelisCore/]: TOMA_MARCA  0.00 la toma: true
+[11:59:32] [Render thread/INFO] [co.ax.AxelisCore/]: TOMA_MARCA K-04A 0.00 forcejeo 0 en 22.9 71.0 7.5
+[11:59:32] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR empieza K-04A (140 cuadros)
+[12:00:17] [Render thread/INFO] [co.ax.AxelisCore/]: TOMA_MARCA K-04A 1.80 la cadena se pone roja (avisa el tirón)
+[12:00:24] [Render thread/INFO] [co.ax.AxelisCore/]: TOMA_MARCA K-04A 2.40 se agacha
+[12:00:32] [Render thread/INFO] [co.ax.AxelisCore/]: TOMA_MARCA K-04A 3.10 llega el tirón y aguanta
+[12:00:58] [Render thread/INFO] [co.ax.AxelisCore/]: TOMA_MARCA K-04A 5.40 se levanta
+[12:01:16] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR lista K-04A cuadros=140 sonidos=12
+[12:01:17] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: grabó K-04A
+[12:01:17] [Server thread/INFO] [minecraft/MinecraftServer]: Todos los efectos de Dev se borraron
+[12:01:17] [Server thread/INFO] [minecraft/MinecraftServer]: Efecto Resistencia aplicado a Dev
+[12:01:17] [Server thread/INFO] [minecraft/MinecraftServer]: Efecto Saturación aplicado a Dev
+[12:01:17] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Aire]
+[12:01:17] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Aire]
+[12:01:17] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Aire]
+[12:01:17] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Aire]
+[12:01:17] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Aire]
+[12:01:17] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[12:01:17] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[12:01:20] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 4.520000, 61.050000, 11.980000
+[12:01:20] [Server thread/INFO] [co.en.EndUpdate/]: END_UPDATE dragón nuevo en el End, vida 1000.0
+[12:01:20] [Server thread/INFO] [minecraft/MinecraftServer]: END_DRAGON momento=vuela vida=1000/1000 fase=1 pos=68.5,170.0,48.6 cadena=false portador=0 torres=0 etapa=0 cuenta=0 marca=false
+[12:01:22] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: lo veo
+[12:01:34] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: termina la entrada
+[12:01:37] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR skin Rafa (brazos normales)
+[12:01:37] [Render thread/INFO] [co.ax.AxelisCore/]: TOMA_MARCA K-04A 0.00 skin de Rafa: true
+[12:01:37] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 10.460000, 61.050000, 3.400000
+[12:01:42] [Server thread/INFO] [co.ax.AxelisCore/]: TOMA_MARCA K-04A 0.00 la toma: true
+[12:01:46] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR actor Axel en (9.113644176898164, 61.0, 4.958980723585255) (skin Axelis705)
+[12:01:46] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR skin Odette (brazos delgados)
+[12:01:46] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR actor Odette en (10.097697452263935, 61.0, 1.2831625627886825) (skin Odette)
+[12:01:47] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR empieza K-05A (140 cuadros)
+[12:02:30] [Render thread/INFO] [co.ax.AxelisCore/]: TOMA_MARCA K-05A 1.60 la cadena se pone roja (avisa el tirón)
+[12:02:34] [Render thread/INFO] [co.ax.AxelisCore/]: TOMA_MARCA K-05A 1.90 Axel y Odette se agachan; Rafa no
+[12:02:45] [Render thread/INFO] [co.ax.AxelisCore/]: TOMA_MARCA K-05A 2.85 el tirón se lleva a Rafa
+[12:02:45] [Render thread/INFO] [co.ax.AxelisCore/]: TOMA_MARCA K-05A 2.90 vuela 0 en 22.8 71.0 7.4
+[12:02:46] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_SHADERS_TIEMPOS calidad=2 aligerado=0 1920x1080 distancia=8 fps=20 pedazos_en_mapa=307 ms: mapa=87.5 cielo=52.6 mundo=150.7 efectos=251.6 
+[12:02:59] [Render thread/INFO] [co.ax.AxelisCore/]: TOMA_MARCA K-05A 4.20 se levantan a verlo
+[12:03:17] [Render thread/INFO] [co.ax.AxelisCore/]: TOMA_MARCA K-05A 5.90 picado 0 en 62.6 89.1 -0.7
+[12:03:27] [Render thread/INFO] [co.ax.AxelisCore/]: TOMA_MARCA K-05A 6.95 picado 1 en 64.3 84.7 5.3
+[12:03:28] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR lista K-05A cuadros=140 sonidos=17
+[12:03:29] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: grabó K-05A
+[12:03:29] [Server thread/INFO] [minecraft/MinecraftServer]: Todos los efectos de Dev se borraron
+[12:03:29] [Server thread/INFO] [minecraft/MinecraftServer]: Efecto Resistencia aplicado a Dev
+[12:03:29] [Server thread/INFO] [minecraft/MinecraftServer]: Efecto Saturación aplicado a Dev
+[12:03:29] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Aire]
+[12:03:29] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Aire]
+[12:03:29] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Aire]
+[12:03:29] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Aire]
+[12:03:29] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Aire]
+[12:03:29] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[12:03:29] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[12:03:32] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 4.520000, 61.050000, 11.980000
+[12:03:32] [Server thread/INFO] [co.en.EndUpdate/]: END_UPDATE dragón nuevo en el End, vida 1000.0
+[12:03:32] [Server thread/INFO] [minecraft/MinecraftServer]: END_DRAGON momento=vuela vida=1000/1000 fase=1 pos=-83.9,170.0,-3.5 cadena=false portador=0 torres=0 etapa=0 cuenta=0 marca=false
+[12:03:34] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: lo veo
+[12:03:46] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: termina la entrada
+[12:03:49] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 10.460000, 61.050000, 3.400000
+[12:03:53] [Server thread/INFO] [co.ax.AxelisCore/]: TOMA_MARCA K-05A 0.00 la toma: true
+[12:03:57] [Render thread/INFO] [co.ax.AxelisCore/]: TOMA_MARCA K-04B 0.00 forcejeo 0 en 22.9 71.0 7.4
+[12:03:57] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR empieza K-04B (140 cuadros)
+[12:04:42] [Render thread/INFO] [co.ax.AxelisCore/]: TOMA_MARCA K-04B 1.80 la cadena se pone roja (avisa el tirón)
+[12:04:49] [Render thread/INFO] [co.ax.AxelisCore/]: TOMA_MARCA K-04B 2.40 se agacha
+[12:04:58] [Render thread/INFO] [co.ax.AxelisCore/]: TOMA_MARCA K-04B 3.10 llega el tirón y aguanta
+[12:05:25] [Render thread/INFO] [co.ax.AxelisCore/]: TOMA_MARCA K-04B 5.40 se levanta
+[12:05:44] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR lista K-04B cuadros=140 sonidos=12
+[12:05:45] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: grabó K-04B
+[12:05:45] [Server thread/INFO] [minecraft/MinecraftServer]: Todos los efectos de Dev se borraron
+[12:05:45] [Server thread/INFO] [minecraft/MinecraftServer]: Efecto Resistencia aplicado a Dev
+[12:05:45] [Server thread/INFO] [minecraft/MinecraftServer]: Efecto Saturación aplicado a Dev
+[12:05:45] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Aire]
+[12:05:45] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Aire]
+[12:05:45] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Aire]
+[12:05:45] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Aire]
+[12:05:45] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Aire]
+[12:05:45] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[12:05:45] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[12:05:48] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 4.520000, 61.050000, 11.980000
+[12:05:48] [Server thread/INFO] [co.en.EndUpdate/]: END_UPDATE dragón nuevo en el End, vida 1000.0
+[12:05:48] [Server thread/INFO] [minecraft/MinecraftServer]: END_DRAGON momento=vuela vida=1000/1000 fase=1 pos=27.6,170.0,-79.3 cadena=false portador=0 torres=0 etapa=0 cuenta=0 marca=false
+[12:05:50] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: lo veo
+[12:06:03] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: termina la entrada
+[12:06:05] [Render thread/INFO] [co.ax.AxelisCore/]: TOMA_MARCA K-04B 0.00 skin de Rafa: true
+[12:06:06] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 10.460000, 61.050000, 3.400000
+[12:06:11] [Server thread/INFO] [co.ax.AxelisCore/]: TOMA_MARCA K-04B 0.00 la toma: true
+[12:06:15] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR actor Axel en (9.113644176898164, 61.0, 4.958980723585255) (skin Axelis705)
+[12:06:15] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR actor Odette en (10.097697452263935, 61.0, 1.2831625627886825) (skin Odette)
+[12:06:17] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR empieza K-05B (140 cuadros)
+[12:07:01] [Render thread/INFO] [co.ax.AxelisCore/]: TOMA_MARCA K-05B 1.60 la cadena se pone roja (avisa el tirón)
+[12:07:05] [Render thread/INFO] [co.ax.AxelisCore/]: TOMA_MARCA K-05B 1.90 Axel y Odette se agachan; Rafa no
+[12:07:16] [Render thread/INFO] [co.ax.AxelisCore/]: TOMA_MARCA K-05B 2.85 el tirón se lleva a Rafa
+[12:07:17] [Render thread/INFO] [co.ax.AxelisCore/]: TOMA_MARCA K-05B 2.90 vuela 0 en 22.8 71.0 7.4
+[12:07:31] [Render thread/INFO] [co.ax.AxelisCore/]: TOMA_MARCA K-05B 4.20 se levantan a verlo
+[12:07:49] [Render thread/INFO] [co.ax.AxelisCore/]: TOMA_MARCA K-05B 5.90 picado 0 en 49.9 90.2 37.1
+[12:08:00] [Render thread/INFO] [co.ax.AxelisCore/]: TOMA_MARCA K-05B 6.85 picado 1 en 36.9 86.5 49.8
+[12:08:01] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR lista K-05B cuadros=140 sonidos=17
+[12:08:02] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: grabó K-05B
+[12:08:03] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST AXCORE_AUTOTEST_FIN fotos=0 fallos=0
+[12:08:03] [Render thread/INFO] [minecraft/Minecraft]: Stopping!
+[12:08:04] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Dev lost connection: Desconectado/a
+[12:08:04] [Server thread/INFO] [minecraft/MinecraftServer]: Dev se desconectó
+[12:08:04] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Stopping singleplayer server as player logged out
+[12:08:04] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[12:08:04] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[12:08:04] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[12:08:05] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[12:08:05] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[12:08:05] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[12:08:05] [Server thread/DEBUG] [ne.mi.co.ForgeHooks/WP]: Gathering id map for writing to world save world
+[12:08:05] [Server thread/DEBUG] [ne.mi.co.ForgeHooks/WP]: ID Map collection complete world
+[12:08:05] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (prueba): All chunks are saved
+[12:08:05] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[12:08:05] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[12:08:05] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[12:08:05] [Server thread/DEBUG] [ne.mi.re.GameData/REGISTRIES]: Reverting to FROZEN data state.
+[12:08:05] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block Sync: ACTIVE -> FROZEN
+[12:08:05] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:fluid Sync: ACTIVE -> FROZEN
+[12:08:05] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item Sync: ACTIVE -> FROZEN
+[12:08:05] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:mob_effect Sync: ACTIVE -> FROZEN
+[12:08:05] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event Sync: ACTIVE -> FROZEN
+[12:08:05] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:potion Sync: ACTIVE -> FROZEN
+[12:08:05] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:enchantment Sync: ACTIVE -> FROZEN
+[12:08:05] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:entity_type Sync: ACTIVE -> FROZEN
+[12:08:05] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block_entity_type Sync: ACTIVE -> FROZEN
+[12:08:05] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:particle_type Sync: ACTIVE -> FROZEN
+[12:08:05] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:menu Sync: ACTIVE -> FROZEN
+[12:08:05] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:painting_variant Sync: ACTIVE -> FROZEN
+[12:08:05] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:recipe_type Sync: ACTIVE -> FROZEN
+[12:08:05] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:recipe_serializer Sync: ACTIVE -> FROZEN
+[12:08:05] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:attribute Sync: ACTIVE -> FROZEN
+[12:08:05] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:stat_type Sync: ACTIVE -> FROZEN
+[12:08:05] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:command_argument_type Sync: ACTIVE -> FROZEN
+[12:08:05] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:villager_profession Sync: ACTIVE -> FROZEN
+[12:08:05] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:point_of_interest_type Sync: ACTIVE -> FROZEN
+[12:08:05] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:memory_module_type Sync: ACTIVE -> FROZEN
+[12:08:05] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sensor_type Sync: ACTIVE -> FROZEN
+[12:08:05] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:schedule Sync: ACTIVE -> FROZEN
+[12:08:05] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:activity Sync: ACTIVE -> FROZEN
+[12:08:05] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/carver Sync: ACTIVE -> FROZEN
+[12:08:05] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/feature Sync: ACTIVE -> FROZEN
+[12:08:05] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:chunk_status Sync: ACTIVE -> FROZEN
+[12:08:05] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/block_state_provider_type Sync: ACTIVE -> FROZEN
+[12:08:05] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/foliage_placer_type Sync: ACTIVE -> FROZEN
+[12:08:05] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/tree_decorator_type Sync: ACTIVE -> FROZEN
+[12:08:05] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/biome Sync: ACTIVE -> FROZEN
+[12:08:05] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:entity_data_serializers Sync: ACTIVE -> FROZEN
+[12:08:05] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:global_loot_modifier_serializers Sync: ACTIVE -> FROZEN
+[12:08:05] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:biome_modifier_serializers Sync: ACTIVE -> FROZEN
+[12:08:05] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:fluid_type Sync: ACTIVE -> FROZEN
+[12:08:05] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:structure_modifier_serializers Sync: ACTIVE -> FROZEN
+[12:08:05] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:holder_set_type Sync: ACTIVE -> FROZEN
+[12:08:05] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:display_contexts Sync: ACTIVE -> FROZEN
+[12:08:05] [Server thread/DEBUG] [ne.mi.re.ObjectHolderRegistry/REGISTRIES]: Applying holder lookups
+[12:08:05] [Server thread/DEBUG] [ne.mi.re.ObjectHolderRegistry/REGISTRIES]: Holder lookups applied
+[12:08:05] [Server thread/DEBUG] [ne.mi.re.GameData/REGISTRIES]: FROZEN state restored.
+[12:08:05] [Server thread/DEBUG] [ne.mi.fm.co.ConfigTracker/CONFIG]: Unloading configs type SERVER
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_7-1798631890432.json
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.8/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 9m 57s
+10 actionable tasks: 3 executed, 7 up-to-date

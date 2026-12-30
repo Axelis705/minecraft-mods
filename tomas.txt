@@ -1,0 +1,4 @@
+K-04A 140 cuadros a 20 fps 26M
+K-04B 140 cuadros a 20 fps 22M
+K-05A 140 cuadros a 20 fps 22M
+K-05B 140 cuadros a 20 fps 20M
