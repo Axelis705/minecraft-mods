@@ -154,6 +154,46 @@ final class PruebaSerie {
         med.setAccessible(true);
         med.invoke(null, p, 1, true);
         igual.accept("etiqueta para CobbleLvlCap", new Object[]{true, p.getTags().contains("cap_15") && p.getTags().contains("medalla_1")});
+
+        // lugares por descubrir
+        igual.accept("crear lugar secreto", new Object[]{1, cmd(con, "lugar crear Cueva_Oculta 60 90 60 70 110 70 400 true")});
+        Method revisar = Class.forName("com.axelismon.serie.Zonas").getMethod("revisar", ServerPlayer.class);
+        p.setPos(50, 100, 50);
+        igual.accept("afuera no descubre", new Object[]{false, revisar.invoke(null, p)});
+        int saldo = cmd(con, "monedas ver PruebaUno");
+        p.setPos(65, 100, 65);
+        igual.accept("adentro sí", new Object[]{true, revisar.invoke(null, p)});
+        igual.accept("premio del lugar", new Object[]{saldo + 400, cmd(con, "monedas ver PruebaUno")});
+        p.setPos(50, 100, 50);
+        revisar.invoke(null, p);
+        p.setPos(65, 100, 65);
+        igual.accept("solo una vez", new Object[]{false, revisar.invoke(null, p)});
+        igual.accept("/lugares", new Object[]{1, cmd(cp, "lugares")});
+
+        // misiones del día
+        Class<?> mis = Class.forName("com.axelismon.serie.Misiones");
+        @SuppressWarnings("unchecked")
+        java.util.Map<String, Integer> hoy = (java.util.Map<String, Integer>) mis.getMethod("deHoy", ServerPlayer.class).invoke(null, p);
+        System.out.println("[PRUEBA] misiones sorteadas: " + hoy);
+        igual.accept("tocan 3 misiones", new Object[]{3, hoy.size()});
+        hoy.clear();
+        hoy.put("fuego", 0);
+        hoy.put("capturar5", 0);
+        Method avance = mis.getMethod("avance", ServerPlayer.class, String.class, String.class, int.class);
+        String pal = (String) Class.forName("com.axelismon.compat.CobblemonMisiones").getMethod("palabras", com.cobblemon.mod.common.pokemon.Pokemon.class)
+                .invoke(null, PokemonProperties.Companion.parse("charizard level=40").createEntity(w).getPokemon());
+        igual.accept("palabras de charizard", new Object[]{"charizard fire flying", pal});
+        saldo = cmd(con, "monedas ver PruebaUno");
+        avance.invoke(null, p, "capturar", "pidgey normal flying", 1);
+        avance.invoke(null, p, "vencer", pal, 1);
+        avance.invoke(null, p, "capturar", pal, 1);
+        igual.accept("van 1 de fuego y 2 en total", new Object[]{"{fuego=1, capturar5=2}", hoy.toString()});
+        avance.invoke(null, p, "capturar", pal, 1);
+        igual.accept("fuego cumplida", new Object[]{"{fuego=-1, capturar5=3}", hoy.toString()});
+        igual.accept("pagó 900 una vez", new Object[]{saldo + 900, cmd(con, "monedas ver PruebaUno")});
+        avance.invoke(null, p, "capturar", pal, 1);
+        igual.accept("no vuelve a pagar", new Object[]{saldo + 900, cmd(con, "monedas ver PruebaUno")});
+        igual.accept("/misiones", new Object[]{1, cmd(cp, "misiones")});
     }
 
     /** Intenta poner tablas encima de ese bloque; devuelve lo que quedó arriba. */

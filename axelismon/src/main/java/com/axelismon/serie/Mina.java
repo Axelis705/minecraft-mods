@@ -54,6 +54,9 @@ public final class Mina {
             z.pendientes.put(pos.getX() + " " + pos.getY() + " " + pos.getZ(),
                     System.currentTimeMillis() + Math.max(1, Config.actual.minaSegundos) * 1000L);
             Datos.cambio();
+            if (p instanceof ServerPlayer sp) {
+                Misiones.avance(sp, "minar", BuiltInRegistries.BLOCK.getKey(st.getBlock()).getPath().replace("deepslate_", ""), 1);
+            }
         });
     }
 

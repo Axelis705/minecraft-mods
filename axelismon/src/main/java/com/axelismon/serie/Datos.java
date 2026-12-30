@@ -28,6 +28,7 @@ public final class Datos {
     public Map<String, Jugador> jugadores = new HashMap<>();
     public Map<String, Zona> minas = new HashMap<>();
     public Map<String, Parcela> parcelas = new java.util.LinkedHashMap<>();
+    public Map<String, Lugar> lugares = new java.util.LinkedHashMap<>();
     public boolean islaProtegida;
 
     public static final class Jugador {
@@ -41,6 +42,9 @@ public final class Datos {
         public int girosExtra;
         /** Premio ya ganado que falta entregar (si se desconectó a medio giro). */
         public Ruleta.Premio pendiente;
+        public java.util.Set<String> descubiertos = new java.util.LinkedHashSet<>();
+        public String fechaMisiones = "";
+        public Map<String, Integer> misiones = new java.util.LinkedHashMap<>();
     }
 
     public static class Zona {
@@ -79,6 +83,12 @@ public final class Datos {
             });
             return l;
         }
+    }
+
+    /** Un lugar por descubrir. */
+    public static final class Lugar extends Zona {
+        public long premio;
+        public boolean secreto;
     }
 
     public static final class Parcela extends Zona {

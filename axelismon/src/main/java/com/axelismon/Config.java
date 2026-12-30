@@ -89,6 +89,27 @@ public final class Config {
             new com.axelismon.serie.Ruleta.Premio("4 diamantes", "minecraft:diamond", 4, 0, 6),
             new com.axelismon.serie.Ruleta.Premio("Rare Candy", "cobblemon:rare_candy", 1, 0, 6)));
 
+    public int misionesPorDia = 3;
+    public java.util.List<com.axelismon.serie.Misiones.Mision> misiones = new java.util.ArrayList<>(java.util.List.of(
+            new com.axelismon.serie.Misiones.Mision("capturar5", "Captura 5 Pokémon", "capturar", "", 5, 600, 0, 1),
+            new com.axelismon.serie.Misiones.Mision("capturar10", "Captura 10 Pokémon", "capturar", "", 10, 1500, 0, 2),
+            new com.axelismon.serie.Misiones.Mision("agua", "Captura 3 Pokémon de tipo Agua", "capturar", "water", 3, 700, 0, 1),
+            new com.axelismon.serie.Misiones.Mision("planta", "Captura 3 Pokémon de tipo Planta", "capturar", "grass", 3, 700, 0, 1),
+            new com.axelismon.serie.Misiones.Mision("bicho", "Captura 3 Pokémon de tipo Bicho", "capturar", "bug", 3, 500, 0, 1),
+            new com.axelismon.serie.Misiones.Mision("volador", "Captura 3 Pokémon de tipo Volador", "capturar", "flying", 3, 600, 0, 1),
+            new com.axelismon.serie.Misiones.Mision("fuego", "Captura 2 Pokémon de tipo Fuego", "capturar", "fire", 2, 900, 0, 2),
+            new com.axelismon.serie.Misiones.Mision("electrico", "Captura 2 Pokémon de tipo Eléctrico", "capturar", "electric", 2, 900, 0, 2),
+            new com.axelismon.serie.Misiones.Mision("fantasma", "Captura 1 Pokémon de tipo Fantasma", "capturar", "ghost", 1, 1200, 0, 4),
+            new com.axelismon.serie.Misiones.Mision("dragon", "Captura 1 Pokémon de tipo Dragón", "capturar", "dragon", 1, 2500, 1, 6),
+            new com.axelismon.serie.Misiones.Mision("vencer8", "Vence a 8 Pokémon salvajes", "vencer", "", 8, 600, 0, 1),
+            new com.axelismon.serie.Misiones.Mision("vencer20", "Vence a 20 Pokémon salvajes", "vencer", "", 20, 1800, 0, 2),
+            new com.axelismon.serie.Misiones.Mision("roca", "Vence a 5 Pokémon de tipo Roca", "vencer", "rock", 5, 800, 0, 2),
+            new com.axelismon.serie.Misiones.Mision("psiquico", "Vence a 4 Pokémon de tipo Psíquico", "vencer", "psychic", 4, 1000, 0, 3),
+            new com.axelismon.serie.Misiones.Mision("entrenadores", "Vence a 3 entrenadores", "entrenador", "", 3, 1500, 0, 1),
+            new com.axelismon.serie.Misiones.Mision("minar", "Pica 25 minerales en la mina", "minar", "", 25, 800, 0, 1),
+            new com.axelismon.serie.Misiones.Mision("diamantes", "Pica 4 minerales de diamante en la mina", "minar", "diamond_ore", 4, 1200, 0, 2),
+            new com.axelismon.serie.Misiones.Mision("explorar", "Descubre 2 lugares nuevos", "explorar", "", 2, 1000, 1, 1)));
+
     public static Config actual = new Config();
 
     public static Path archivo() {
@@ -149,6 +170,7 @@ public final class Config {
         ruletaPremios = ruletaPremios == null ? base.ruletaPremios : ruletaPremios;
         medallasTope = medallasTope == null ? base.medallasTope : medallasTope;
         medallasNombres = medallasNombres == null ? base.medallasNombres : medallasNombres;
+        misiones = misiones == null ? base.misiones : misiones;
         horaCambio = Math.floorMod(horaCambio, 24);
         tamanoTop = Math.max(1, Math.min(100, tamanoTop));
         if (posicion == null) {

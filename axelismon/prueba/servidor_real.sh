@@ -7,5 +7,6 @@ C=$1; mkdir -p $C/mods
 echo "eula=true" > $C/eula.txt
 printf "online-mode=false\nlevel-type=minecraft\\:flat\ngenerate-structures=false\nspawn-protection=0\nview-distance=4\n" > $C/server.properties
 A=$PWD; cd $C
-( if [ "$2" = "arranque" ]; then for i in $(seq 1 ${4:-300}); do sleep 1; grep -q 'Done (' $A/$3 2>/dev/null && break; done; sleep 15; echo "serie"; sleep 2; echo "cobblelvlcap info"; sleep 3; echo stop; sleep 60; else sleep ${4:-600}; fi ) | \
-  timeout ${4:-600} java -Xmx5G -Dprueba.fase=$2 -jar $A/libs/servidor.jar nogui > $A/$3 2>&1 || true
+ordenes() { if [ "$2" = "arranque" ]; then for i in $(seq 1 ${4:-300}); do sleep 1; grep -q 'Done (' $A/$3 2>/dev/null && break; done; sleep 15; echo "serie"; sleep 2; echo "cobblelvlcap info"; sleep 3; echo stop; sleep 30; else sleep ${4:-600}; fi; }
+# por un tubo aparte: así termina en cuanto el servidor se apaga
+timeout ${4:-600} java -Xmx5G -Dprueba.fase=$2 -jar $A/libs/servidor.jar nogui > $A/$3 2>&1 < <(ordenes "$@" 2>/dev/null) || true

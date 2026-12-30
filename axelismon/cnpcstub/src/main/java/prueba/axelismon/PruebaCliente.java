@@ -32,6 +32,7 @@ public final class PruebaCliente implements ClientModInitializer {
                 switch (ticks) {
                     case 14, 26, 34, 44, 54, 68, 82, 92, 130 -> foto(mc, "menu_" + (100 + ticks) + ".png");
                     case 140 -> {
+                        System.out.println("[PRUEBA] la tienda sale de: " + mc.getResourceManager().getResource(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("cobbledollars", "textures/gui/shop/shop_base.png")).map(r -> r.sourcePackId()).orElse("nada"));
                         System.out.println("[PRUEBA] menú terminado");
                         mc.stop();
                     }

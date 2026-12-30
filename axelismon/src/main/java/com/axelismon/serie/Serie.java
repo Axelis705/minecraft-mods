@@ -40,6 +40,7 @@ public final class Serie {
                 Mina.segundo(s);
                 Tiempo.segundo(s);
                 Parcelas.segundo(s);
+                Zonas.segundo(s);
                 revisarDia(s);
             }
             if (reloj % 600 == 0) {
@@ -52,6 +53,7 @@ public final class Serie {
         if (FabricLoader.getInstance().isModLoaded("cobblemon")) {
             try {
                 com.axelismon.compat.CobblemonNiveles.registrar();
+                com.axelismon.compat.CobblemonMisiones.registrar();
             } catch (Throwable t) {
                 Axelismon.LOG.error("[Axelismon] No se pudo conectar con Cobblemon: {}", t.toString());
             }
@@ -156,6 +158,8 @@ public final class Serie {
         Ruleta.comandos(d);
         Parcelas.comandos(d);
         Medallas.comandos(d);
+        Zonas.comandos(d);
+        Misiones.comandos(d);
     }
 
     private static int listo(CommandSourceStack s) {
