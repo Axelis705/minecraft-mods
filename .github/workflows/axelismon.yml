@@ -58,6 +58,18 @@ jobs:
           cat run/world/axelismon/saldos.json
           grep -q 'PRUEBA OK fase 2' prueba2.log
 
+      - name: "Prueba 3: la pantalla (cliente real en una pantalla virtual, con fotos)"
+        continue-on-error: true
+        run: |
+          sudo apt-get install -y -qq xvfb libgl1-mesa-dri mesa-utils > /dev/null
+          mkdir -p run/saves && rm -rf run/saves/prueba && cp -r run/world run/saves/prueba && rm -f run/saves/prueba/session.lock
+          rm -rf run/saves/prueba/playerdata
+          printf "onboardAccessibility:false\npauseOnLostFocus:false\ntutorialStep:none\nnarrator:0\nsoundCategory_master:0.0\nguiScale:2\nlang:es_mx\njoinedFirstServer:true\n" > run/options.txt
+          timeout 900 xvfb-run -a -s "-screen 0 1280x720x24" gradle --no-daemon runClient -PconCnpc -Pfase=cliente > prueba3.log 2>&1 || true
+          grep -E '\[PRUEBA\]|Axelismon|OpenGL|GL_RENDERER|Exception' prueba3.log | head -40
+          ls -la run/screenshots || true
+          grep -q 'cliente terminado' prueba3.log
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -66,4 +78,5 @@ jobs:
             axelismon/build/libs/*.jar
             axelismon/*.log
             axelismon/*.txt
+            axelismon/run/screenshots/*.png
             axelismon/run/logs/latest.log

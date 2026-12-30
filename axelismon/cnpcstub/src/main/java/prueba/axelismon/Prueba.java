@@ -7,6 +7,8 @@ import net.cnpccobblemon.pokemon.economy.EconomyProvider;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.entity.FakePlayer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.core.UUIDUtil;
@@ -24,6 +26,7 @@ import java.util.List;
  * con jugadores de mentira, usa los comandos desde la consola y como jugador, y en la fase 2 revisa que los saldos sigan ahí.
  */
 public final class Prueba implements ModInitializer {
+    private int esperando;
     private final List<String> fallos = new ArrayList<>();
     private int bien;
 
@@ -39,6 +42,19 @@ public final class Prueba implements ModInitializer {
         }, 0);
         String fase = System.getProperty("prueba.fase", "0");
         if (fase.equals("0")) {
+            return;
+        }
+        if (fase.equals("cliente")) {
+            // prueba de la pantalla: a los 4 segundos de entrar, una tienda de CNPC le "paga" 250 al jugador
+            ServerPlayConnectionEvents.JOIN.register((h, sender, server) -> esperando = 80);
+            ServerTickEvents.END_SERVER_TICK.register(server -> {
+                if (esperando > 0 && --esperando == 0) {
+                    for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+                        boolean ok = Economy.get().orElseThrow().deposit(p, 250);
+                        System.out.println("[PRUEBA] depósito de 250 a " + p.getGameProfile().getName() + ": " + ok);
+                    }
+                }
+            });
             return;
         }
         ServerLifecycleEvents.SERVER_STARTED.register(server -> {

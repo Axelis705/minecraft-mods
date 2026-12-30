@@ -4,6 +4,6 @@
   "version": "1.0.3-stub",
   "name": "CNPC Cobblemon Trainers (copia de prueba de su interfaz de economía)",
   "environment": "*",
-  "entrypoints": { "main": ["prueba.axelismon.Prueba"] },
+  "entrypoints": { "main": ["prueba.axelismon.Prueba"], "client": ["prueba.axelismon.PruebaCliente"] },
   "depends": { "fabricloader": "*", "fabric-api": "*" }
 }

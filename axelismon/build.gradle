@@ -41,6 +41,12 @@ loom {
         server {
             vmArg "-Dprueba.fase=${project.findProperty('fase') ?: '0'}"
         }
+        client {
+            vmArg "-Dprueba.fase=${project.findProperty('fase') ?: '0'}"
+            if (project.findProperty('fase') == 'cliente') {
+                programArgs '--quickPlaySingleplayer', 'prueba'
+            }
+        }
     }
 }
 tasks.matching { it.name == 'runServer' }.configureEach {
