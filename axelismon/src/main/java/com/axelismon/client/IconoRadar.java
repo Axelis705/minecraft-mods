@@ -18,9 +18,11 @@ public final class IconoRadar {
     private IconoRadar() {
     }
 
-    /** Lo que mide el retrato en la lista del equipo y lo que mide el ícono de Xaero. */
-    private static final float RETRATO = 21;
+    /** El ícono de Xaero mide 64; la cara ocupa la mitad de en medio, como las de las demás criaturas. */
     private static final float ICONO = 64;
+    private static final float TAMANO = 1.55f;
+    /** A qué altura queda el centro de la cara en el retrato de Cobblemon. */
+    private static final float CARA = 19;
 
     /** Xaero guarda un ícono por cada respuesta distinta: la especie y su forma. */
     public static Object variante(ResourceLocation textura, EntityRenderer<?> r, Entity e) {
@@ -39,9 +41,8 @@ public final class IconoRadar {
         try {
             FloatingState s = new FloatingState();
             s.setCurrentAspects(p.getAspects());
-            ps.translate(ICONO / 2, 3, -250);
-            float k = ICONO / RETRATO;
-            ps.scale(k, k, 1);
+            ps.translate(ICONO / 2, ICONO / 2 - CARA * TAMANO, -250);
+            ps.scale(TAMANO, TAMANO, 1);
             GuiUtilsKt.drawPosablePortrait(p.getPokemon().getSpecies().getResourceIdentifier(), ps, 13f, 1f, false, s, 0f);
             g.flush();
             return true;
