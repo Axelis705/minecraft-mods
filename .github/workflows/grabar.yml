@@ -85,6 +85,9 @@ jobs:
       - name: Otros mods para la toma (si se pidieron)
         if: github.event.inputs.extras != ''
         run: |
+          case ",${{ github.event.inputs.extras }}," in
+            *,axelis,*) git fetch -q --depth 1 origin recursos-axelis && git archive FETCH_HEAD assets | tar x -C axelis/src/main/resources ;;
+          esac
           for m in $(echo "${{ github.event.inputs.extras }}" | tr ',' ' '); do
             (cd "$m" && chmod +x gradlew && ./gradlew jar -x reobfJar --no-daemon -q) || exit 1
             j=$(ls $GITHUB_WORKSPACE/$m/build/libs/*.jar | grep -v -- '-sources' | head -1)

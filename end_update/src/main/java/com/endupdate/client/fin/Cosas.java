@@ -406,6 +406,16 @@ final class Cosas {
             }
             buf.endBatch(CIELO);
         }
+        if (camino > 0.01F) {
+            // el sol grande y tibio, y su resplandor
+            double a = mc.level.getTimeOfDay(e.getPartialTick()) * Math.PI * 2;
+            Vec3 s = new Vec3(-Math.sin(a), Math.cos(a), 0).scale(90);
+            VertexConsumer v = buf.getBuffer(GLOW);
+            plano(v, ps, s, der, arr, 62, 40, 0.42F * camino, 0.20F * camino, 0.08F * camino);
+            plano(v, ps, s, der, arr, 24, 22, 0.55F * camino, 0.32F * camino, 0.14F * camino);
+            plano(v, ps, s, der, arr, 9.5, 9.5, 1.0F * camino, 0.80F * camino, 0.45F * camino);
+            plano(v, ps, s, der, arr, 7.0, 7.0, 1.0F * camino, 0.9F * camino, 0.6F * camino);
+        }
         if (estrellas > 0.01F) {
             VertexConsumer v = buf.getBuffer(GLOW);
             for (float[] s : estrellas()) {

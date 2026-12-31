@@ -37,7 +37,7 @@ final class Lugar {
     static double orilla(double z) {
         double k = Math.max(0, Math.min(1, (z + 58) / 26));
         k = k * k * (3 - 2 * k);
-        return 14 + 9 * k + 0.7 * Math.sin(z * 0.31) + 0.5 * Math.sin(z * 0.83 + 1);
+        return 14 + 12 * k + 0.7 * Math.sin(z * 0.31) + 0.5 * Math.sin(z * 0.83 + 1);
     }
 
     static BlockState bloque(String id) {
@@ -78,7 +78,7 @@ final class Lugar {
                     }
                 } else if (x >= lejos) {
                     // las lomas del otro lado
-                    double h = Math.min(1, (x - lejos) / 12.0) * (3 + 2.2 * Math.sin(z * 0.09 + 1) + 1.4 * Math.sin(z * 0.23));
+                    double h = (claro(z) ? 0.35 : 1) * Math.min(1, (x - lejos) / 12.0) * (3 + 2.2 * Math.sin(z * 0.09 + 1) + 1.4 * Math.sin(z * 0.23));
                     for (int y = 0; y < Math.round(h); y++) {
                         l.setBlock(new BlockPos(x, suelo + 1 + y, z), nieve, 2 | 16);
                     }
@@ -94,19 +94,27 @@ final class Lugar {
         }
     }
 
+    /** Por donde sale el sol (frente a la mesa y frente al mirador) el horizonte va despejado. */
+    static boolean claro(double z) {
+        return Math.abs(z) < 15 || Math.abs(z - MIRADOR) < 19;
+    }
+
     static void arboles(ServerLevel l) {
         Random a = new Random(77);
         for (int i = 0; i < 230; i++) {
             int x = -46 + a.nextInt(66), z = -118 + a.nextInt(158);
             double mesa = Math.max(Math.abs(z) - 10.5, x < -26 ? 1 : -1);
             boolean lejosDelMirador = Math.abs(z - MIRADOR) > 13 || x < -20;
-            if (x > orilla(z) - 3 || mesa < 0 || !lejosDelMirador) {
+            if (x > orilla(z) - 3 || mesa < 0 || !lejosDelMirador || x > -9 && x < 4 && z > 0 && z < 17) {
                 continue;
             }
             arbol(l, x, z, a);
         }
         for (int i = 0; i < 90; i++) {
             int z = -145 + a.nextInt(200), x = 104 + a.nextInt(12);
+            if (claro(z)) {
+                continue;
+            }
             int y = l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE, x, z);
             l.setBlock(new BlockPos(x, y - 1, z), Blocks.DIRT.defaultBlockState(), 2);
             comando(l, "place feature minecraft:spruce " + x + " " + y + " " + z);
@@ -216,23 +224,23 @@ final class Lugar {
     /** Una silla con respaldo; {@code giro}: hacia dónde ve quien se sienta (0 = sur, 90 = oeste, 180 = norte). */
     static void silla(double x, double z, float giro, boolean bonita, String grupo) {
         BlockState m = (bonita ? Blocks.STRIPPED_DARK_OAK_WOOD : Blocks.SPRUCE_PLANKS).defaultBlockState(), pata = (bonita ? Blocks.STRIPPED_DARK_OAK_WOOD : Blocks.STRIPPED_SPRUCE_LOG).defaultBlockState();
-        double w = bonita ? 0.66 : 0.52, h = ASIENTO;
+        double w = bonita ? 0.78 : 0.52, h = ASIENTO;
         pieza(m, x, z, giro, 0, h - 0.07, 0, w, 0.07, w, grupo);
         for (int i = 0; i < 4; i++) {
             double px = ((i & 1) == 0 ? -1 : 1) * (w / 2 - 0.045), pz = ((i & 2) == 0 ? -1 : 1) * (w / 2 - 0.045);
             boolean atras = pz < 0;
-            pieza(pata, x, z, giro, px, PISO, pz, 0.075, atras ? (bonita ? 1.34 : 1.08) : 0.46, 0.075, grupo);
+            pieza(pata, x, z, giro, px, PISO, pz, 0.075, atras ? (bonita ? 1.52 : 1.08) : 0.46, 0.075, grupo);
         }
         double z0 = -(w / 2 - 0.045);
         if (bonita) {
             BlockState rojo = Blocks.RED_WOOL.defaultBlockState(), oro = Blocks.GOLD_BLOCK.defaultBlockState();
             pieza(rojo, x, z, giro, 0, h, 0.02, w * 0.86, 0.075, w * 0.84, grupo);            // cojín
-            pieza(rojo, x, z, giro, 0, h + 0.20, z0 + 0.03, w * 0.70, 0.44, 0.05, grupo);      // respaldo acolchado
+            pieza(rojo, x, z, giro, 0, h + 0.20, z0 + 0.03, w * 0.72, 0.60, 0.05, grupo);      // respaldo acolchado
             pieza(m, x, z, giro, 0, h + 0.14, z0, w, 0.07, 0.07, grupo);
-            pieza(m, x, z, giro, 0, h + 0.64, z0, w, 0.09, 0.08, grupo);
-            pieza(m, x, z, giro, 0, h + 0.73, z0, w * 0.6, 0.06, 0.07, grupo);
+            pieza(m, x, z, giro, 0, h + 0.80, z0, w, 0.10, 0.08, grupo);
+            pieza(m, x, z, giro, 0, h + 0.90, z0, w * 0.6, 0.07, 0.07, grupo);
             for (int s = -1; s <= 1; s += 2) {
-                pieza(oro, x, z, giro, s * (w / 2 - 0.045), PISO + 1.34, z0, 0.085, 0.085, 0.085, grupo);
+                pieza(oro, x, z, giro, s * (w / 2 - 0.045), PISO + 1.52, z0, 0.10, 0.10, 0.10, grupo);
                 pieza(m, x, z, giro, s * (w / 2 - 0.045), h + 0.24, 0.02, 0.07, 0.05, w * 0.9, grupo);      // brazos
                 pieza(pata, x, z, giro, s * (w / 2 - 0.045), h, w / 2 - 0.07, 0.06, 0.25, 0.06, grupo);
             }
@@ -292,8 +300,8 @@ final class Lugar {
         // al centro: velas bajitas, pan, pasteles, ponche, rosca
         String[] centro = {"b:minecraft:cake", "navidad:rosca_reyes", "b:navidad:galletas_leche", "navidad:pavo_navideno", "b:navidad:nochebuena", "minecraft:bread",
                 "b:navidad:taza_chocolate", "navidad:mandarina", "b:minecraft:cake", "navidad:pavo_navideno", "b:navidad:nochebuena", "navidad:rosca_reyes"};
-        for (int i = 0; i < centro.length; i++) {
-            double x = -2.9 - i * 0.95;
+        for (int i = 0; i < centro.length - 1; i++) {
+            double x = -3.75 - i * 0.90;
             String c = centro[i];
             if (c.startsWith("b:")) {
                 Cosas.bloque(bloque(c.substring(2)), x, MESA, 0, 0.52, 0.42, 0.52).giro(a.nextInt(4) * 90 + 12).salta(0.5F).grupo("centro");
@@ -308,14 +316,16 @@ final class Lugar {
         // el celular prendido y las cartas del álbum
         ItemStack cel = objeto("celular:phone");
         cel.getOrCreateTag().putInt("CustomModelData", 1);
-        Cosas.item(cel, lugarX(1) - 0.52, MESA + 0.02, -0.50, 0.42, 200, 90).grupo("celular").brilla = true;
+        Cosas.item(cel, lugarX(1) - 0.52, MESA + 0.03, -0.50, 0.42, 200, -90).grupo("celular").brilla = true;
         String[] cartas = {"carta_fosu", "carta_cookie", "carta_rafa", "carta_ender_dragon"};
         for (int i = 0; i < cartas.length; i++) {
-            Cosas.item(objeto("mundos_de_axelis:" + cartas[i]), lugarX(1) - 0.56 - i * 0.085, MESA + 0.012 + i * 0.006, 0.42 + 0.02 * i, 0.26, 150 + i * 14, 90).salta(0.9F).grupo("cartas");
+            Cosas.item(objeto("mundos_de_axelis:" + cartas[i]), lugarX(1) - 0.56 - i * 0.085, MESA + 0.012 + i * 0.006, 0.42 + 0.02 * i, 0.26, 150 + i * 14, -90).salta(0.9F).grupo("cartas");
         }
         // la silla vacía y su linterna apagada
-        silla(-0.18, 0, 90, true, "vacia");
-        Cosas.Linterna mia = new Cosas.Linterna(new Vec3(-1.32, MESA, 0), 0.36F, 0F, 0.4F);
+        silla(-0.12, 0, 90, true, "vacia");
+        vela(-1.36, -0.34, 1.0);
+        vela(-2.35, 0.10, 0.7);
+        Cosas.Linterna mia = new Cosas.Linterna(new Vec3(-1.42, MESA, 0.40), 0.36F, 0F, 0.4F);
         mia.grupo = "vacia";
         Cosas.LINTERNAS.add(mia);
         // las tiras de luces, de poste a poste
@@ -335,7 +345,7 @@ final class Lugar {
         String c = COMIDA[n % COMIDA.length];
         Cosas.item(objeto(c), x, MESA + 0.045, z, 0.30, a.nextInt(360), 90).salta(1F).grupo("plato_" + g);
         // vaso de ponche
-        Cosas.bloque(Blocks.RED_STAINED_GLASS.defaultBlockState(), x - 0.30, MESA, z - lado * 0.06, 0.10, 0.17, 0.10).salta(0.4F).grupo("vaso_" + g);
+        Cosas.bloque(Blocks.RED_TERRACOTTA.defaultBlockState(), x - 0.30, MESA, z - lado * 0.06, 0.10, 0.15, 0.10).salta(0.4F).grupo("vaso_" + g);
     }
 
     static void vela(double x, double z, double alto) {

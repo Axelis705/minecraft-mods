@@ -181,12 +181,38 @@ final class Amigos {
         }
     }
 
+    /** Voltea a ver un punto sin torcerse: la cabeza hasta 66 grados de donde está sentado, y poco arriba o abajo. */
+    static void mira(Amigo m, Vec3 p) {
+        Entity e = m.e();
+        if (e == null) {
+            return;
+        }
+        if (m.asiento == null) {
+            m.actor.mirar(p);
+            return;
+        }
+        Vec3 o = e.getEyePosition(), d = p.subtract(o);
+        double yaw = Math.toDegrees(Math.atan2(-d.x, d.z)), dif = net.minecraft.util.Mth.wrapDegrees(yaw - m.asiento.getYRot());
+        dif = Math.max(-66, Math.min(66, dif));
+        double alto = Math.toDegrees(Math.atan2(d.y, Math.hypot(d.x, d.z)));
+        alto = Math.max(-34, Math.min(30, alto));
+        double r = Math.toRadians(m.asiento.getYRot() + dif), a = Math.toRadians(alto);
+        m.actor.mirar(o.add(-Math.sin(r) * Math.cos(a) * 6, Math.sin(a) * 6, Math.cos(r) * Math.cos(a) * 6));
+    }
+
+    /** Voltea a ver la cara de otro. */
+    static void mira(Amigo m, Amigo o) {
+        if (m.e() != null && o != null && o.e() != null) {
+            mira(m, new Vec3(o.e().getX(), m.e().getEyeY() + 0.02 + 0.12 * (m.a.nextDouble() - 0.5), o.e().getZ()));
+        }
+    }
+
     /** Todos voltean a un punto, desfasados. */
     static void voltean(Vec3 p, float seg) {
         for (Amigo m : TODOS.values()) {
             m.sigueMirar = tick + 200;
             final Vec3 q = p.add(0, m.a.nextDouble() * 0.6, (m.a.nextDouble() - 0.5) * 1.2);
-            luego(Math.round(m.a.nextFloat() * seg * 20), () -> m.actor.mirar(q));
+            luego(Math.round(m.a.nextFloat() * seg * 20), () -> mira(m, q));
         }
     }
 
@@ -223,8 +249,13 @@ final class Amigos {
             if (tick >= m.sigueMirar) {
                 m.sigueMirar = tick + 26 + m.a.nextInt(46);
                 Amigo o = vecino(m);
-                if (o != null) {
-                    m.actor.volteo(150 + m.a.nextInt(90)).mirar(o::e);
+                m.actor.volteo(150 + m.a.nextInt(90));
+                boolean alFrente = de(m.lado < 0 ? SUR[0] : NORTE[0]) == null && m.a.nextInt(100) < 62;
+                if (o != null && !alFrente) {
+                    mira(m, o);
+                } else {
+                    // a los de enfrente (que en esta toma no salen)
+                    mira(m, new Vec3(m.e().getX() + (m.a.nextDouble() - 0.5) * 3.2, m.e().getEyeY() - 0.05 + 0.1 * m.a.nextDouble(), -m.lado * Lugar.FILA));
                 }
             }
             if (tick >= m.sigueGesto && !PosesJugadorCliente.animando(m.e())) {

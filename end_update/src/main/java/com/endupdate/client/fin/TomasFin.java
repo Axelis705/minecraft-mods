@@ -189,6 +189,12 @@ public final class TomasFin {
         }
         puesto = true;
         MinecraftForge.EVENT_BUS.addListener(Cosas::dibujar);
+        // Minecraft no regresa a su lugar lo que un gesto mueve hacia adelante (se iría sumando en cada cuadro, y a todos)
+        MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.HIGHEST, false, net.minecraftforge.client.event.RenderPlayerEvent.Pre.class, e -> {
+            var m = e.getRenderer().getModel();
+            m.head.x = m.head.z = m.body.x = m.body.z = m.body.yRot = m.body.zRot = m.head.zRot = 0;
+            m.hat.copyFrom(m.head);
+        });
         MinecraftForge.EVENT_BUS.addListener((TickEvent.ClientTickEvent e) -> {
             if (e.phase != TickEvent.Phase.START || MC.level == null) {
                 return;
@@ -344,7 +350,7 @@ public final class TomasFin {
             foto(t, "FOTO-1", () -> {
                 Amigos.sentar(0);
                 dormido();
-            }, v(-15.2, Y + 3.4, 0), v(0.5, Y + 1.15, 0), 56);
+            }, v(-11.8, Y + 3.0, 0), v(0.8, Y + 1.75, 0.1), 60);
         }
         t.add("al mirador", 1500, () -> {
             limpiar();
@@ -361,7 +367,7 @@ public final class TomasFin {
                 Amigos.enElMirador();
                 sillaDelMirador(0);
                 formar(false, -20);
-            }, v(-3.0, Y + 6.2, M), v(60, Y - 0.6, M), 62);
+            }, v(-3.0, Y + 6.2, M), v(60, Y + 2.1, M), 62);
         }
     }
 
@@ -380,7 +386,7 @@ public final class TomasFin {
 
     // ------------------------------------------------------------------ F-01 y su encuadre final
 
-    static final Vec3 FIN_OJO_A = v(-8.6, Y + 2.35, 0.0), FIN_MIRA_A = v(0.4, Y + 1.15, 0), FIN_OJO_B = v(-7.4, Y + 1.95, -0.35), FIN_MIRA_B = v(0.4, Y + 1.10, 0.05);
+    static final Vec3 FIN_OJO_A = v(-7.9, Y + 2.30, 0.0), FIN_MIRA_A = v(0.4, Y + 1.35, 0), FIN_OJO_B = v(-6.9, Y + 1.85, -0.40), FIN_MIRA_B = v(0.4, Y + 1.30, 0.05);
 
     private static Toma gancho(String n, boolean a) {
         Amigos.sentar(0);
@@ -406,9 +412,14 @@ public final class TomasFin {
         }
         Toma t = new Toma("F-02" + (lado < 0 ? desde == 1 ? "a" : "c" : desde == 0 ? "b" : "d") + (a ? "A" : "B"), 8F, s -> {
             double k = suave(0.5, 7.5, s);
-            double dx = a ? -0.35 + 0.7 * k : 0.9 - 0.5 * k, dz = a ? 4.55 : 4.75 - 0.3 * k;
-            return new Vista(v(x + dx, Y + (a ? 1.95 : 1.72), -lado * dz), v(x + dx * (a ? 0.55 : 0.12), Y + 1.36, lado * Lugar.FILA));
-        }).fov(60);
+            if (a) {
+                double dx = -0.30 + 0.6 * k;
+                return new Vista(v(x + dx, Y + 2.75, -lado * 4.35), v(x + dx * 0.6, Y + 1.62, lado * Lugar.FILA));
+            }
+            // desde la esquina: los cuatro en diagonal, más de cerca
+            double s0 = desde >= 4 ? 1 : -1;
+            return new Vista(v(x + s0 * (4.75 - 0.35 * k), Y + 1.98, -lado * (1.75 + 0.25 * k)), v(x + s0 * 0.35, Y + 1.50, lado * 1.52));
+        }).fov(a ? 60 : 57);
         t.en(2.2F, () -> {
             for (int i = 0; i < 4; i++) {
                 final var q = m[i];
@@ -419,8 +430,8 @@ public final class TomasFin {
         });
         t.en(5.4F, () -> {
             Amigos.gesto(m[1], "dar");
-            m[1].actor.mirar(m[2]::e);
-            m[2].actor.mirar(m[1]::e);
+            Amigos.mira(m[1], m[2]);
+            Amigos.mira(m[2], m[1]);
             Amigos.luego(4, () -> Amigos.gesto(m[2], "recibir"));
             marca("se pasan comida");
         });
@@ -429,7 +440,7 @@ public final class TomasFin {
 
     // ------------------------------------------------------------------ el dragón
 
-    static final Vec3 CAMA = v(13.4, Y, 0.2);
+    static final Vec3 CAMA = v(16.2, Y, 1.5);
 
     /** El dragón ya dormido detrás de la silla. */
     static CoreMob dormido() {
@@ -527,7 +538,8 @@ public final class TomasFin {
                     if (m.a.nextInt(4) > 0) {
                         Amigos.gesto(m, "susto");
                     }
-                    m.actor.volteo(260).mirar(v(7, Y + 3.0 + m.a.nextDouble(), (m.a.nextDouble() - 0.5) * 2));
+                    m.actor.volteo(260);
+                    Amigos.mira(m, v(7, Y + 3.0 + m.a.nextDouble(), (m.a.nextDouble() - 0.5) * 2));
                 });
             }
         });
@@ -619,7 +631,7 @@ public final class TomasFin {
             float g = Mth.rotLerp(pt, ((LivingEntity) e).yBodyRotO, ((LivingEntity) e).yBodyRot);
             double r = Math.toRadians(g);
             Vec3 ad = v(-Math.sin(r), 0, Math.cos(r)), der = v(-Math.cos(r), 0, -Math.sin(r));
-            Vec3 mano = p.add(ad.scale(0.66)).add(der.scale(0.14)).add(0, 1.50, 0);
+            Vec3 mano = p.add(ad.scale(0.70)).add(der.scale(0.12)).add(0, 1.60, 0);
             for (var q : plato) {
                 Vec3 q0 = q.pos;
                 Vec3 meta = mano.add(0, q.item == null ? 0 : 0.045, 0);
@@ -630,7 +642,7 @@ public final class TomasFin {
         double mx = paso + (a ? 0.15 : 0.3);
         Toma t = new Toma(n, 10F, x -> {
             double k = suave(0.5, 9.5, x);
-            return a ? new Vista(v(mx - 0.3 + 0.6 * k, Y + 1.95, -3.9), v(mx, Y + 1.42, 1.6)) : new Vista(v(mx - 1.9 + 0.5 * k, Y + 2.15, -3.2), v(mx + 0.05, Y + 1.42, 1.8));
+            return a ? new Vista(v(mx - 0.25 + 0.5 * k, Y + 2.85, -2.9), v(mx, Y + 1.62, 1.8)) : new Vista(v(mx - 2.3 + 0.5 * k, Y + 2.55, -2.1), v(mx + 0.05, Y + 1.60, 1.9));
         }).fov(60);
         c.exacto();
         c.gesto(Amigos.GESTOS, "elegante", 1F);
@@ -638,7 +650,7 @@ public final class TomasFin {
         t.en(0.05F, () -> marca("entra el Coleccionista por la derecha de la mesa"));
         t.en(1.5F, () -> {
             h.solo = false;
-            h.actor.mirar(Amigos.de("Xavierduckyy")::e);
+            Amigos.mira(h, Amigos.de("Xavierduckyy"));
             Amigos.gesto(h, "hablar1");
         });
         t.en(llega - 0.1F, () -> {
@@ -656,7 +668,7 @@ public final class TomasFin {
             marca("lo admira");
         });
         t.en(7.4F, () -> {
-            h.actor.mirar(v(xp, Y + 0.95, 0.74));
+            Amigos.mira(h, v(xp, Y + 1.0, 0.6));
             marca("Hnamiya ve su lugar vacío");
         });
         t.en(sale, () -> {
@@ -722,40 +734,47 @@ public final class TomasFin {
             Cosas.item(Lugar.objeto("minecraft:bread"), x0 + 0.02 * i, Lugar.MESA + 0.05 + 0.04 * i, 0.74, 0.36, 30 + 70 * i, 90).grupo("toma");
         }
         CoreMob[] k = {null};
-        Vec3 donde = v(x0 + 0.05, Y, Lugar.FILA + 1.95);
-        CADA.add(() -> llevar(k[0], donde, 180));
+        Vec3 donde = v(x0 + 0.62, Y, Lugar.FILA + 1.85), viene = donde.add(1.0, 0, 7.5);
+        CADA.add(() -> llevar(k[0], viene.lerp(donde, 1 - Math.pow(1 - Mth.clamp((s() - 1.0) / 1.7, 0, 1), 2)), 180));
         Toma t = new Toma(n, 10F, x -> {
             double q = suave(1.4, 6.0, x);
-            return a ? new Vista(v(x0, Y + 1.75, -2.6 - 0.9 * q), v(x0, Y + 1.45 + 0.62 * q, 2.0)) : new Vista(v(x0 - 1.7, Y + 1.55, -2.3 - 0.8 * q), v(x0 + 0.05, Y + 1.45 + 0.65 * q, 2.1));
+            return a ? new Vista(v(x0 + 0.2, Y + 1.95, -2.6 - 0.8 * q), v(x0 + 0.25 * q, Y + 1.50 + 0.60 * q, 2.0)) : new Vista(v(x0 - 1.8, Y + 1.70, -2.2 - 0.7 * q), v(x0 + 0.10 + 0.15 * q, Y + 1.50 + 0.60 * q, 2.1));
         }).fov(60);
         t.en(0.4F, () -> {
-            r.actor.mirar(v(x0, Y + 1.0, 0.7));
+            Amigos.mira(r, v(x0, Y + 1.0, 0.7));
             Amigos.gesto(r, "comer");
             marca("Rafa come");
         });
-        t.en(1.7F, () -> {
-            k[0] = criatura("navidad:krampus", donde, 180);
+        t.en(1.0F, () -> {
+            k[0] = criatura("navidad:krampus", viene, 180);
             if (k[0] != null) {
                 k[0].playAction("pide", 100000);
             }
             suena("navidad:krampus_cascabeles", donde, 0.5F, 0.9F);
-            marca("aparece el Krampus atrás");
+            marca("sale el Krampus de lo oscuro y se para atrás de él");
         });
         t.en(3.4F, () -> {
-            r.actor.volteo(40).mirar(v(x0 + 1.2, Y + 2.0, Lugar.FILA + 0.4));
+            r.actor.volteo(34);
+            Amigos.mira(r, v(x0 + 2.2, Y + 1.8, 1.0));
             marca("Rafa deja de comer y empieza a voltear");
         });
-        t.en(4.6F, () -> r.actor.volteo(40).mirar(v(x0 + 0.9, Y + 3.2, Lugar.FILA + 1.2)));
+        t.en(4.7F, () -> {
+            r.actor.volteo(34);
+            Amigos.mira(r, v(x0 + 0.9, Y + 3.4, Lugar.FILA + 1.2));
+        });
         t.en(5.0F, () -> marca("el Krampus le señala el pan"));
-        t.en(6.6F, () -> r.actor.volteo(60).mirar(v(x0, Y + 0.95, 0.74)));
-        t.en(7.6F, () -> r.actor.volteo(60).mirar(v(x0 + 0.9, Y + 3.2, Lugar.FILA + 1.2)));
+        t.en(6.5F, () -> {
+            r.actor.volteo(60);
+            Amigos.mira(r, v(x0, Y + 0.95, 0.74));
+        });
+        t.en(7.6F, () -> Amigos.mira(r, v(x0 + 0.9, Y + 3.4, Lugar.FILA + 1.2)));
         t.en(8.4F, () -> marca("se lo pide con la cabeza de lado"));
         return t;
     }
 
     // ------------------------------------------------------------------ F-06 el Gran Herrero
 
-    static final Vec3 PARRILLA = v(-7.0, Y, 8.2);
+    static final Vec3 PARRILLA = v(-2.5, Y, 10.4);
 
     private static Toma herrero(String n, boolean a) {
         Amigos.sentar(1);
@@ -803,12 +822,12 @@ public final class TomasFin {
         CADA.add(() -> {
             MC.level.addParticle(ParticleTypes.SMOKE, x + (R.nextDouble() - 0.5) * 2, Y + 1.1, z, 0, 0.03, 0);
             if (R.nextInt(3) == 0) {
-                MC.level.addParticle(ParticleTypes.CAMPFIRE_COSY_SMOKE, x + (R.nextDouble() - 0.5) * 2, Y + 1.2, z, 0, 0.05, 0);
+                if (R.nextInt(5) == 0) MC.level.addParticle(ParticleTypes.CAMPFIRE_COSY_SMOKE, x + (R.nextDouble() - 0.5) * 2, Y + 1.2, z, 0, 0.05, 0);
             }
         });
         Toma t = new Toma(n, 8F, s -> {
             double k = suave(0.5, 7.5, s);
-            return a ? new Vista(v(x - 0.4 + 0.8 * k, Y + 2.1, z - 5.6 + 0.5 * k), v(x, Y + 2.0, z + 1.2)) : new Vista(v(x + 3.4 - 0.5 * k, Y + 1.9, z - 4.4), v(x, Y + 2.0, z + 1.0));
+            return a ? new Vista(v(x - 0.4 + 0.8 * k, Y + 2.3, z - 7.0 + 0.5 * k), v(x, Y + 2.35, z + 1.2)) : new Vista(v(x + 2.9 - 0.5 * k, Y + 1.7, z - 6.2), v(x, Y + 2.45, z + 1.0));
         }).fov(60);
         for (float g : golpes) {
             t.en(g, () -> {
@@ -883,7 +902,10 @@ public final class TomasFin {
             for (var m : Amigos.TODOS.values()) {
                 if (m.i < 7) {
                     m.sigueMirar = Amigos.tick + 160;
-                    Amigos.luego(m.i * 4 + m.a.nextInt(6), () -> m.actor.volteo(260).mirar(() -> h));
+                    Amigos.luego(m.i * 4 + m.a.nextInt(6), () -> {
+                        m.actor.volteo(260);
+                        Amigos.mira(m, h == null ? v(-6, Y + 1, 0) : h.position().add(0, 0.2, 0));
+                    });
                 }
             }
         });
@@ -895,7 +917,7 @@ public final class TomasFin {
         var s = Amigos.de("Scardax");
         t.en(roba - 1.2F, () -> {
             s.solo = false;
-            s.actor.mirar(() -> h);
+            Amigos.mira(s, v(-7.0, Y + 1.0, -0.3));
         });
         t.en(sigue - 0.18F, () -> {
             Amigos.gesto(s, "agarrar");
@@ -936,7 +958,8 @@ public final class TomasFin {
         });
         t.en(2.9F, () -> m.actor.volteo(60).mirar(v(x0, Y + 1.35, 1.2)));
         t.en(3.9F, () -> {
-            m.actor.volteo(34).mirar(v(-0.2, Y + 1.30, 0));
+            m.actor.volteo(34);
+            Amigos.mira(m, v(-0.2, Y + 1.36, 0));
             marca("voltea hacia la silla vacía");
         });
         t.en(6.3F, () -> {
@@ -949,7 +972,7 @@ public final class TomasFin {
     // ------------------------------------------------------------------ F-11 y F-12
 
     private static void manana(double k) {
-        hora = (int) Math.round(21600 + (23480 - 21600) * k);
+        hora = (int) Math.round(21600 + (23560 - 21600) * k);
         Cosas.amanece = (float) suave(0.12, 0.95, k);
         Cosas.estrellas = (float) (1 - suave(0.05, 0.6, k));
         Cosas.camino = (float) suave(0.7, 1, k);
@@ -960,12 +983,13 @@ public final class TomasFin {
         int i = 0;
         for (var m : Amigos.TODOS.values()) {
             m.solo = false;
-            m.actor.volteo(60).mirar(v(8, Y + 2.2 + 0.3 * (i++ % 3), m.lado * -1));
+            m.actor.volteo(60);
+            Amigos.mira(m, v(8, Y + 2.2 + 0.3 * (i++ % 3), m.lado * -1));
         }
         for (String q : d) {
             var m = Amigos.de(q);
             if (m != null) {
-                m.actor.mirar(v(Lugar.lugarX(m.i), Y + 1.3, 0));
+                m.actor.mirar(v(Lugar.lugarX(m.i), Y + 1.45, 0));
                 Amigos.gesto(m, m.a.nextBoolean() ? "dormir" : "dormir2", 0.9F + 0.2F * m.a.nextFloat());
             }
         }
@@ -996,12 +1020,12 @@ public final class TomasFin {
             int q = (int) Math.round(11 * suave(2.0, 4.4, s()));
             if (q != antes[0]) {
                 antes[0] = q;
-                Lugar.enServidor(sv -> Lugar.luz(sv, -1, -59, 0, q));
+                Lugar.enServidor(sv -> Lugar.luz(sv, -1, -58, 0, q));
             }
         });
         Toma t = new Toma(n, 10.5F, x -> {
             double k = suave(0.5, 9.5, x);
-            return a ? new Vista(v(-4.3 + 0.5 * k, Y + 1.72, -0.12), v(0.6, Y + 1.10, 0)) : new Vista(v(-3.7 + 0.4 * k, Y + 1.38, -1.05), v(0.4, Y + 1.12, 0.12));
+            return a ? new Vista(v(-4.1 + 0.5 * k, Y + 1.78, 0.10), v(0.6, Y + 1.24, 0.10)) : new Vista(v(-3.6 + 0.4 * k, Y + 1.50, -0.85), v(0.4, Y + 1.24, 0.22));
         }).fov(54);
         t.en(2F, () -> {
             marca("se empieza a prender la linterna");
@@ -1020,7 +1044,7 @@ public final class TomasFin {
                 d.playAction("duerme", 100000);
             }
         });
-        t.en(10.4F, () -> Lugar.enServidor(sv -> Lugar.luz(sv, -1, -59, 0, 0)));
+        t.en(10.4F, () -> Lugar.enServidor(sv -> Lugar.luz(sv, -1, -58, 0, 0)));
         return t;
     }
 
@@ -1081,7 +1105,7 @@ public final class TomasFin {
         }
         Toma t = new Toma(n, 10F, x -> {
             double q = suave(1.6, 9.2, x);
-            return a ? new Vista(v(-1.2 - 0.8 * q, Y + 2.5, M), v(14, Y + 2.0 + 3.6 * q, M)) : new Vista(v(1.6 - 0.6 * q, Y + 1.55, M + 2.1 - 0.4 * q), v(13, Y + 2.0 + 3.9 * q, M - 0.25));
+            return a ? new Vista(v(-0.2 - 0.8 * q, Y + 1.9, M), v(14, Y + 3.7 + 3.0 * q, M)) : new Vista(v(2.4 - 0.6 * q, Y + 1.25, M + 2.1 - 0.4 * q), v(13, Y + 3.0 + 3.6 * q, M - 0.25));
         }).fov(60);
         t.en(3.7F, () -> marca("los demás, uno por uno"));
         t.en(7.0F, () -> marca("ya van todas en el aire"));
@@ -1134,7 +1158,7 @@ public final class TomasFin {
 
     /** Las linternas que forman 2027: suben desde la orilla y se acomodan entre los 1 y los 7.6 s. {@code desde}: a qué segundo empieza. */
     private static void formar(boolean cerca, float desde) {
-        double x = 74, casilla = cerca ? 8.3 : 7.9, junto = casilla * 1.23, base = Y + (cerca ? 9.5 : 5.0);
+        double x = 74, casilla = cerca ? 9.6 : 9.9, junto = casilla * 1.21, base = Y + (cerca ? 9.0 : 5.2);
         String num = "2027";
         int[] cuantas = {26, 28, 26, 21};
         Random a = new Random(2027);
@@ -1170,7 +1194,7 @@ public final class TomasFin {
         formar(!a, 0);
         Toma t = new Toma(n, 12F, x -> {
             double k = suave(0.4, 7.4, x);
-            return a ? new Vista(v(-1.5 - 1.5 * k, Y + 5.2 + 1.0 * k, M), v(60, Y + 3.5 - 3.6 * k, M)) : new Vista(v(15.6, Y + 1.7, M), v(74, Y + 14 - 4.5 * k, M));
+            return a ? new Vista(v(-1.5 - 1.5 * k, Y + 5.2 + 1.0 * k, M), v(60, Y + 6.5 - 4.4 * k, M)) : new Vista(v(15.6, Y + 1.7, M), v(74, Y + 15 - 4.5 * k, M));
         }).fov(62);
         t.en(0F, () -> marca("las linternas suben"));
         t.en(4F, () -> marca("se empiezan a acomodar"));
@@ -1187,7 +1211,7 @@ public final class TomasFin {
         manana(0.9);
         CUADRO.add(() -> {
             double k = s() / 10;
-            hora = (int) Math.round(23300 + 260 * k);
+            hora = (int) Math.round(23400 + 280 * k);
             Cosas.amanece = 1;
             Cosas.estrellas = 0;
             Cosas.camino = 1;
@@ -1195,7 +1219,7 @@ public final class TomasFin {
         var ax = Amigos.de("Axel");
         Toma t = new Toma(n, 10F, x -> {
             double k = suave(0.6, 9.4, x);
-            return a ? new Vista(v(2.4 - 6.0 * k, Y + 1.75 + 0.75 * k, M), v(20, Y + 2.0 + 1.9 * k, M)) : new Vista(v(3.2 - 5.0 * k, Y + 1.15 + 0.3 * k, M + 0.9), v(20, Y + 2.5 + 1.7 * k, M - 0.15));
+            return a ? new Vista(v(3.0 - 5.6 * k, Y + 1.7 + 0.5 * k, M), v(20, Y + 3.4 + 2.2 * k, M)) : new Vista(v(3.8 - 4.8 * k, Y + 1.05 + 0.25 * k, M + 0.9), v(20, Y + 4.4 + 1.6 * k, M - 0.15));
         }).fov(60);
         t.en(3F, () -> {
             ax.actor.volteo(50).mirar(v(Amigos.FILA_ATRAS, Y + 1.0, M));
