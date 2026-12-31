@@ -31,6 +31,13 @@ public class PhoneItem extends Item {
         }
     }
 
+    //#if FABRIC
+    //$$ /** Cambiar de app cambia el número de pantalla del celular: eso no debe hacer que la mano lo vuelva a sacar. */
+    //$$ @Override
+    //$$ public boolean allowComponentsUpdateAnimation(Player player, InteractionHand hand, ItemStack oldStack, ItemStack newStack) {
+    //$$     return false;
+    //$$ }
+    //#else
     /** La pose del brazo en tercera persona (escribiendo o alumbrando) según la pantalla que lleva el celular. */
     @Override
     public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
@@ -42,6 +49,7 @@ public class PhoneItem extends Item {
     public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
         return slotChanged || oldStack.getItem() != newStack.getItem();
     }
+    //#endif
 
     //#if MC >= 1.21.2
     //$$ @Override

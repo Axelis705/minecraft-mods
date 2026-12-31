@@ -81,7 +81,12 @@ public final class CelularReg {
     /** Botonera de DJ del Jam: bocina, scratch, aplausos y bajo. */
     public static final List<RegistryObject<SoundEvent>> DJ = List.of(sound("dj_horn"), sound("dj_scratch"), sound("dj_claps"), sound("dj_drop"));
 
-    public static final RegistryObject<CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
+    public static final RegistryObject<CreativeModeTab> TAB = TABS.register("main", () ->
+            //#if FABRIC
+            //$$ net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup.builder()
+            //#else
+            CreativeModeTab.builder()
+            //#endif
             .title(Component.translatable("itemGroup.celular"))
             .icon(() -> new ItemStack(PHONES.get(0).get()))
             .displayItems((params, out) -> {

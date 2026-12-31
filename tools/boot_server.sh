@@ -9,9 +9,10 @@ mkdir -p run; echo "eula=true" > run/eula.txt
 # desde 1.21.2 el servidor se "pausa" a los 60 s sin jugadores (las entidades ya no se mueven): en las pruebas no
 mkdir -p run; grep -q "^pause-when-empty-seconds" run/server.properties 2>/dev/null || echo "pause-when-empty-seconds=0" >> run/server.properties
 log="$(mktemp)"; fifo="$(mktemp -u)"; mkfifo "$fifo"
-chmod +x gradlew
+chmod +x gradlew 2>/dev/null
 # el fifo mantiene abierta la entrada del servidor; luego le mandamos "stop"
-(./gradlew runServer --no-daemon < "$fifo" > "$log" 2>&1; echo "exit=$?" >> "$log") &
+# SERVIDOR_CMD: otra forma de abrir el servidor (el de Fabric se prueba con su lanzador de verdad)
+(${SERVIDOR_CMD:-./gradlew runServer --no-daemon} < "$fifo" > "$log" 2>&1; echo "exit=$?" >> "$log") &
 exec 3> "$fifo"
 ok=0
 for i in $(seq 1 240); do

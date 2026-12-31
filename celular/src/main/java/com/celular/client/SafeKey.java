@@ -28,8 +28,10 @@ final class SafeKey extends KeyMapping {
         super.setKey(clean(k));
     }
 
+    //#if !FABRIC
     @Override
     public void setKeyModifierAndCode(KeyModifier m, InputConstants.Key k) {
         super.setKeyModifierAndCode(m, clean(k));
     }
+    //#endif
 }

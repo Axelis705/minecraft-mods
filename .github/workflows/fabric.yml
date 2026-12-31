@@ -1,0 +1,131 @@
+name: Celular en Fabric
+
+# Compila el celular para Fabric, lo abre en un servidor de Fabric de verdad y luego en el juego (con el .jar final) y toma fotos.
+# Ramas que deja: jar-celular-fabric-1.21.1 y fotos-celular-fabric-1.21.1
+on:
+  push:
+    branches: ['wip-celular-fabric']
+  workflow_dispatch:
+
+concurrency:
+  group: fabric-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  fabric:
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    permissions:
+      contents: write
+    env:
+      P: gen/celular-fabric-1.21.1
+      MC: 1.21.1
+      LOADER: 0.16.14
+      API: 0.116.13+1.21.1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Generar y compilar
+        run: |
+          python3 tools/mcver.py --check celular
+          python3 tools/mkfabric.py celular $MC $P
+          cd $P
+          set -o pipefail
+          ./gradlew build --no-daemon 2>&1 | tee compila.log
+          ls -la build/libs
+          unzip -l build/libs/celular-fabric-*.jar | tail -1
+      - name: Subir el registro si no compila
+        if: failure()
+        run: |
+          d=$(mktemp -d); cp $P/compila.log "$d"/; cd "$d"
+          git init -q -b diag-celular-fabric; git config user.name ci; git config user.email ci@example.com
+          git add -A; git commit -qm diag
+          git push -f -q "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" diag-celular-fabric
+      - name: Servidor de Fabric de verdad
+        run: |
+          mkdir -p $P/run/mods
+          cp $P/build/libs/celular-fabric-$(grep -oP "^version = '\K[^']+" $P/build.gradle).jar $P/run/mods/
+          curl -fsSL -o $P/run/fabric-api.jar "https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/$API/fabric-api-$API.jar"
+          mv $P/run/fabric-api.jar $P/run/mods/
+          curl -fsSL -o $P/run/servidor.jar "https://meta.fabricmc.net/v2/versions/loader/$MC/$LOADER/1.0.1/server/jar"
+          cat > $P/run/server.properties <<'EOF'
+          level-type=minecraft\:flat
+          generator-settings={"layers"\:[{"block"\:"minecraft\:bedrock","height"\:1},{"block"\:"minecraft\:dirt","height"\:2},{"block"\:"minecraft\:grass_block","height"\:1}],"biome"\:"minecraft\:plains"}
+          generate-structures=false
+          spawn-protection=0
+          online-mode=false
+          spawn-monsters=false
+          spawn-animals=false
+          spawn-npcs=false
+          EOF
+          printf 'cd run && exec java -Xmx3G -jar servidor.jar nogui\n' > $P/servidor.sh
+          SERVIDOR_CMD='bash servidor.sh' bash tools/boot_server.sh $P
+      - name: Guardar el jar
+        run: |
+          d=$(mktemp -d); cp $P/run/mods/celular-fabric-*.jar "$d"/; cd "$d"
+          echo "${{ github.sha }}" > LEEME.txt
+          git init -q -b jar-celular-fabric-$MC; git config user.name ci; git config user.email ci@example.com
+          git add -A; git commit -qm "jar ${{ github.sha }}"
+          git push -f -q "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" jar-celular-fabric-$MC
+      - name: Paquetes para dibujar sin pantalla
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q xvfb libgl1-mesa-dri libglx-mesa0 mesa-utils ffmpeg
+      - name: Abrir el juego y tomar las fotos
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: |
+          set +e
+          cd $P
+          mkdir -p run/saves run/celular/musica run/config
+          cp -r run/world run/saves/prueba; rm -f run/saves/prueba/session.lock
+          cp $GITHUB_WORKSPACE/celular/tests/fixtures/tono.mp3 $GITHUB_WORKSPACE/celular/tests/fixtures/tono.lrc run/celular/musica/
+          rm -rf run/mods run/logs
+          cat > run/options.txt <<'EOF'
+          onboardAccessibility:false
+          tutorialStep:none
+          pauseOnLostFocus:false
+          renderDistance:6
+          simulationDistance:5
+          guiScale:3
+          renderClouds:"false"
+          soundCategory_master:0.0
+          skipMultiplayerWarning:true
+          joinedFirstServer:true
+          narrator:0
+          maxFps:60
+          lang:es_mx
+          EOF
+          Xvfb :98 -screen 0 1920x1080x24 &
+          sleep 2
+          export DISPLAY=:98
+          ( sleep 480
+            if ! grep -q "AUTOTEST inicio" run/logs/latest.log 2>/dev/null; then
+              mkdir -p run/screenshots
+              ffmpeg -loglevel error -y -f x11grab -video_size 1920x1080 -i :98 -frames:v 1 run/screenshots/atascado.png
+              for j in $(jps -q); do echo "===== $j"; jstack "$j"; done > run/screenshots/hilos.txt 2>&1
+              pkill -9 java
+            fi ) &
+          timeout 2700 ./gradlew prodClient --no-daemon > cliente.log 2>&1
+          echo "salida del juego: $?"
+          grep -E "AUTOTEST" run/logs/latest.log | sed 's/^.*AUTOTEST/AUTOTEST/' | head -300
+          echo "----- errores -----"
+          grep -nE "Exception|/ERROR\]|/FATAL\]" run/logs/latest.log | head -40
+          grep -q "AUTOTEST_FIN" run/logs/latest.log || { tail -80 cliente.log; exit 1; }
+      - name: Subir fotos
+        if: always()
+        run: |
+          d=$(mktemp -d)
+          cp $P/run/screenshots/* "$d"/ 2>/dev/null || true
+          cp $P/run/logs/latest.log "$d"/ 2>/dev/null || true
+          cp $P/run/crash-reports/*.txt "$d"/ 2>/dev/null || true
+          tail -400 $P/cliente.log > "$d/cliente_tail.log" 2>/dev/null || true
+          cd "$d"; echo "${{ github.sha }}" > LEEME.txt
+          b=fotos-celular-fabric-$MC
+          git init -q -b $b; git config user.name ci; git config user.email ci@example.com
+          git add -A; git commit -qm "fotos ${{ github.sha }}"
+          git push -f -q "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" $b

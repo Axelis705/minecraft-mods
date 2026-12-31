@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "com.celular.fab.mixin.client",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["BlockElementMixin", "BlockElementDeserializerMixin", "BlockModelMixin", "GameRendererMixin", "HumanoidModelMixin", "ItemRendererMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

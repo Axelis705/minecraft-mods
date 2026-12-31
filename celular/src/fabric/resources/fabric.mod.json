@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "celular",
+  "version": "@VERSION@",
+  "name": "Axelis Phone",
+  "description": "Un celular de verdad en Minecraft: 26 apps, cámara con selfies, llamadas con voz (Simple Voice Chat), música y juegos.",
+  "authors": ["Axelis"],
+  "license": "All Rights Reserved",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.celular.Celular"],
+    "client": ["com.celular.fab.Cliente"],
+    "voicechat": ["com.celular.voice.VoicePlugin"]
+  },
+  "mixins": [
+    "celular.mixins.json",
+    { "config": "celular.client.mixins.json", "environment": "client" }
+  ],
+  "accessWidener": "celular.accesswidener",
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "fabric-api": "*",
+    "minecraft": "@MC@",
+    "java": ">=21"
+  },
+  "suggests": {
+    "voicechat": "*"
+  }
+}

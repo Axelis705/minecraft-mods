@@ -32,6 +32,9 @@ def vkey(v):
     return tuple(int(p) for p in v.split("."))
 
 
+# lo prende tools/mkfabric.py; en los proyectos de Forge siempre es falso (//#if FABRIC)
+FABRIC = False
+
 COND = re.compile(r"MC\s*(>=|<=|==|!=|>|<)\s*([0-9.]+)")
 
 
@@ -42,7 +45,7 @@ def evaluate(expr, mc):
         k = vkey(v)
         return {">=": m >= k, "<=": m <= k, "==": m == k, "!=": m != k, ">": m > k, "<": m < k}[op]
 
-    py = COND.sub(lambda g: str(one(g.group(1), g.group(2))), expr)
+    py = COND.sub(lambda g: str(one(g.group(1), g.group(2))), re.sub(r"\bFABRIC\b", str(FABRIC), expr))
     py = py.replace("&&", " and ").replace("||", " or ").replace("!", " not ")
     if re.search(r"[^ TrueFalsandotr()]", py.replace("True", "").replace("False", "")):
         raise ValueError("condición rara: " + expr)

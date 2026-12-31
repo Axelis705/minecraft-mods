@@ -3,6 +3,9 @@ name: Compilar mods
 # Compila cada mod con Gradle real cada vez que se sube un cambio. El .jar queda descargable en la pestaña Actions.
 on:
   push:
+    # el celular de Fabric tiene su propia prueba (fabric.yml)
+    branches-ignore:
+      - 'wip-celular-fabric'
     # los cambios que solo tocan Axelis Core o los mods que lo usan se prueban en core.yml y mods-core.yml (tools/mkmod.py agrega
     # aquí la carpeta de cada mod nuevo)
     paths-ignore:

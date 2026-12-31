@@ -1,0 +1,47 @@
+plugins {
+    id 'fabric-loom' version '@LOOM@'
+}
+
+version = '@VERSION@'
+group = '@GROUP@'
+base { archivesName = '@MODID@-fabric' }
+
+repositories {
+@REPOS@
+}
+
+loom {
+    accessWidenerPath = file('src/main/resources/@MODID@.accesswidener')
+}
+
+dependencies {
+    minecraft 'com.mojang:minecraft:@MC@'
+    mappings loom.officialMojangMappings()
+    modImplementation 'net.fabricmc:fabric-loader:@LOADER@'
+    modImplementation 'net.fabricmc.fabric-api:fabric-api:@API@'
+    productionRuntimeMods 'net.fabricmc.fabric-api:fabric-api:@API@'
+@DEPS@
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(@JAVA@)
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = @JAVA@
+    options.compilerArgs += ['-Xmaxerrs', '400']
+}
+
+// Las pruebas abren el juego con el .jar final, tal como lo van a usar los jugadores (con los nombres "de producción" de Fabric)
+tasks.register('prodServer', net.fabricmc.loom.task.prod.ServerProductionRunTask) {
+    installerVersion = '1.0.1'
+    runDir = file('run')
+}
+tasks.register('prodClient', net.fabricmc.loom.task.prod.ClientProductionRunTask) {
+    runDir = file('run')
+    useXVFB = false
+    jvmArgs.addAll('-Xmx3G', '-Dcelular.autotest=true', '-Dcelular.autotest.solo=' + (System.getenv('SOLO') ?: 'false'),
+            '-Dcelular.autotest.video=false')
+    programArgs.addAll('--quickPlaySingleplayer', 'prueba', '--width', '1280', '--height', '720')
+}

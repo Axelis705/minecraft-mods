@@ -41,7 +41,7 @@ public final class Bolsillo {
 
     public static void poner(ServerPlayer p, ItemStack s) {
         DE.put(p.getUUID(), s);
-        CompoundTag d = p.getPersistentData(), q = compuesto(d, PERSISTE);
+        CompoundTag d = datos(p), q = compuesto(d, PERSISTE);
         if (s.isEmpty()) {
             q.remove(CLAVE);
         } else {
@@ -101,6 +101,15 @@ public final class Bolsillo {
 
     // ------------------------------------------------------------------ guardar
 
+    /** Los datos del mod que se guardan con el jugador (en Fabric, una nota pegada al jugador que no se pierde al morir). */
+    private static CompoundTag datos(ServerPlayer p) {
+        //#if FABRIC
+        //$$ return com.celular.fab.Guardado.de(p);
+        //#else
+        return p.getPersistentData();
+        //#endif
+    }
+
     private static CompoundTag compuesto(CompoundTag t, String k) {
         //#if MC >= 1.21.5
         //$$ return t.getCompoundOrEmpty(k);
@@ -119,7 +128,7 @@ public final class Bolsillo {
     }
 
     private static ItemStack leer(ServerPlayer p) {
-        CompoundTag t = compuesto(compuesto(p.getPersistentData(), PERSISTE), CLAVE);
+        CompoundTag t = compuesto(compuesto(datos(p), PERSISTE), CLAVE);
         if (t.isEmpty()) {
             return ItemStack.EMPTY;
         }

@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "com.celular.fab.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["AnimalMixin", "BlockItemMixin", "FishingTriggerMixin", "ItemStackMixin", "PlayerAdvancementsMixin"],
+  "injectors": { "defaultRequire": 1 }
+}
