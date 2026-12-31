@@ -38,6 +38,7 @@ public final class Serie {
             Cupulas.tick(s, ++reloj);
             Carteles.tick(s);
             Lideres.tick(s);
+            Cajas.tick(s);
             Arreglos.tick(s);
             if (reloj % 20 == 0) {
                 Mina.segundo(s);
@@ -45,6 +46,7 @@ public final class Serie {
                 Parcelas.segundo(s);
                 Zonas.segundo(s);
                 Lideres.segundo(s);
+                Cajas.segundo(s);
                 revisarDia(s);
             }
             if (reloj % 600 == 0) {
@@ -55,6 +57,7 @@ public final class Serie {
         Cupulas.registrar();
         Carteles.registrar();
         ManoIsla.registrar();
+        Cajas.registrar(); // antes que Parcelas: las cajas sí se usan en zona protegida
         Parcelas.registrar();
         Tiempo.registrar();
         Lideres.registrar();
@@ -176,6 +179,7 @@ public final class Serie {
         Carteles.comandos(d);
         Misiones.comandos(d);
         Lideres.comandos(d);
+        Cajas.comandos(d);
     }
 
     private static int listo(CommandSourceStack s) {

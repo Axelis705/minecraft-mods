@@ -110,6 +110,12 @@ public final class CobblemonLideres {
         return hay == 0 ? -1 : vivos;
     }
 
+    /** Le da un Pokémon ("eevee level=5"); si su equipo está lleno, se va a su PC. */
+    public static boolean regalar(ServerPlayer p, String cual) {
+        Pokemon k = com.cobblemon.mod.common.api.pokemon.PokemonProperties.Companion.parse(cual).create(p);
+        return Cobblemon.INSTANCE.getStorage().getParty(p).add(k);
+    }
+
     /** Empieza la batalla; si no se puede, devuelve por qué. */
     public static String retar(ServerPlayer p, Entity e, Entrenador t) {
         if (!(e instanceof NPCEntity n)) {

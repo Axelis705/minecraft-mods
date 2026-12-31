@@ -32,6 +32,8 @@ public final class Datos {
     public Map<String, Cupula> cupulas = new java.util.LinkedHashMap<>();
     /** Dónde está parado cada líder o ayudante. */
     public Map<String, Puesto> lideres = new java.util.LinkedHashMap<>();
+    /** Las cajas de fábrica que ya se pusieron en la isla. */
+    public java.util.Set<String> cajasPuestas = new java.util.HashSet<>();
     public boolean islaProtegida;
     /** Sin carteles: se quitan de cada pedazo de la isla la primera vez que se carga. */
     public boolean sinCarteles;
@@ -59,6 +61,10 @@ public final class Datos {
         /** Entrenadores vencidos → qué día dieron premio por última vez. */
         public Map<String, String> vencidos = new java.util.LinkedHashMap<>();
         public boolean pokeBalls;
+        /** Premios de cajas ya ganados que faltan entregar (la caja todavía se está abriendo, o se desconectó). */
+        public java.util.List<Cajas.Premio> porEntregar = new java.util.ArrayList<>();
+        /** Cuántas cajas de cada tipo lleva sin un premio épico o mejor. */
+        public Map<String, Integer> sinSuerte = new java.util.LinkedHashMap<>();
     }
 
     public static class Zona {

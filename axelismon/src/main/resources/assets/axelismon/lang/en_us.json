@@ -1,6 +1,16 @@
 {
- "item.axelismon.llave": "Llave de premios",
- "item.axelismon.llave.que": "Abre las cajas de premios",
  "block.axelismon.trofeo_rafa": "Trofeo de Rafa",
- "itemGroup.axelismon": "Axelismon"
+ "itemGroup.axelismon": "Axelismon",
+ "block.axelismon.caja_comun": "Caja Común",
+ "item.axelismon.llave_comun": "Llave Común",
+ "item.axelismon.llave_comun.que": "Abre una Caja Común",
+ "block.axelismon.caja_rara": "Caja Rara",
+ "item.axelismon.llave_rara": "Llave Rara",
+ "item.axelismon.llave_rara.que": "Abre una Caja Rara",
+ "block.axelismon.caja_epica": "Caja Épica",
+ "item.axelismon.llave_epica": "Llave Épica",
+ "item.axelismon.llave_epica.que": "Abre una Caja Épica",
+ "block.axelismon.caja_evento": "Caja de Evento",
+ "item.axelismon.llave_evento": "Llave de Evento",
+ "item.axelismon.llave_evento.que": "Abre una Caja de Evento"
 }

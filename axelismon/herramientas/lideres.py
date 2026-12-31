@@ -216,33 +216,6 @@ def materiales():
     im.save(ruta(A, 'textures', 'block', 'trofeo_placa.png'))
 
 
-def llave():
-    pal = {'o': '5A3510', 'd': 'B9771C', 'g': 'F2B632', 'l': 'FFE58A', 'm': 'B06BF0', 'n': '6E35B5', 'w': 'F3DCFF'}
-    f = ['................',
-         '....ooooo.......',
-         '...ogllggo......',
-         '..oglooogdo.....',
-         '..oglomwogdo....',
-         '..ogomnmogdo....',
-         '..oggomnogdo....',
-         '...ogdoogddo....',
-         '...oogdddddoo...',
-         '.....ooddoglo...',
-         '........ooglgo..',
-         '.........oogldo.',
-         '........ogdoglgo',
-         '........oddogdgo',
-         '.........oo.odo.',
-         '.............o..']
-    im = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
-    for y, l in enumerate(f):
-        for x, ch in enumerate(l[:16]):
-            if ch != '.':
-                im.putpixel((x, y), hexa(pal[ch]) + (255,))
-    im.save(ruta(A, 'textures', 'item', 'llave.png'))
-    guarda({'parent': 'item/generated', 'textures': {'layer0': 'axelismon:item/llave'}}, A, 'models', 'item', 'llave.json')
-
-
 # ---------------------------------------------------------------- lo que lee Cobblemon
 def entrenadores():
     for e in json.load(open(os.path.join(D, 'entrenadores.json'), encoding='utf-8')):
@@ -257,8 +230,9 @@ def entrenadores():
 
 entrenadores()
 materiales()
-llave()
 for n in TROFEOS:
     trofeo(n)
-guarda({'item.axelismon.llave': 'Llave de premios', 'item.axelismon.llave.que': 'Abre las cajas de premios',
-        **{'block.axelismon.trofeo_' + n: 'Trofeo de ' + v for n, v in TROFEOS.items()}, 'itemGroup.axelismon': 'Axelismon'}, A, 'lang', 'en_us.json')
+f = os.path.join(A, 'lang', 'en_us.json')
+lang = json.load(open(f, encoding='utf-8')) if os.path.exists(f) else {}
+lang.update({**{'block.axelismon.trofeo_' + n: 'Trofeo de ' + v for n, v in TROFEOS.items()}, 'itemGroup.axelismon': 'Axelismon'})
+guarda(lang, A, 'lang', 'en_us.json')

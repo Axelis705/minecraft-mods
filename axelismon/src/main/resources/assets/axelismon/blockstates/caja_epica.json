@@ -1,0 +1,154 @@
+{
+ "variants": {
+  "facing=north,zona=0": {
+   "model": "axelismon:block/caja_epica"
+  },
+  "facing=east,zona=0": {
+   "model": "axelismon:block/caja_epica",
+   "y": 90
+  },
+  "facing=south,zona=0": {
+   "model": "axelismon:block/caja_epica",
+   "y": 180
+  },
+  "facing=west,zona=0": {
+   "model": "axelismon:block/caja_epica",
+   "y": 270
+  },
+  "facing=north,zona=1": {
+   "model": "axelismon:block/caja_epica"
+  },
+  "facing=east,zona=1": {
+   "model": "axelismon:block/caja_epica",
+   "y": 90
+  },
+  "facing=south,zona=1": {
+   "model": "axelismon:block/caja_epica",
+   "y": 180
+  },
+  "facing=west,zona=1": {
+   "model": "axelismon:block/caja_epica",
+   "y": 270
+  },
+  "facing=north,zona=2": {
+   "model": "axelismon:block/caja_epica"
+  },
+  "facing=east,zona=2": {
+   "model": "axelismon:block/caja_epica",
+   "y": 90
+  },
+  "facing=south,zona=2": {
+   "model": "axelismon:block/caja_epica",
+   "y": 180
+  },
+  "facing=west,zona=2": {
+   "model": "axelismon:block/caja_epica",
+   "y": 270
+  },
+  "facing=north,zona=3": {
+   "model": "axelismon:block/caja_epica"
+  },
+  "facing=east,zona=3": {
+   "model": "axelismon:block/caja_epica",
+   "y": 90
+  },
+  "facing=south,zona=3": {
+   "model": "axelismon:block/caja_epica",
+   "y": 180
+  },
+  "facing=west,zona=3": {
+   "model": "axelismon:block/caja_epica",
+   "y": 270
+  },
+  "facing=north,zona=4": {
+   "model": "axelismon:block/caja_epica"
+  },
+  "facing=east,zona=4": {
+   "model": "axelismon:block/caja_epica",
+   "y": 90
+  },
+  "facing=south,zona=4": {
+   "model": "axelismon:block/caja_epica",
+   "y": 180
+  },
+  "facing=west,zona=4": {
+   "model": "axelismon:block/caja_epica",
+   "y": 270
+  },
+  "facing=north,zona=5": {
+   "model": "axelismon:block/caja_epica"
+  },
+  "facing=east,zona=5": {
+   "model": "axelismon:block/caja_epica",
+   "y": 90
+  },
+  "facing=south,zona=5": {
+   "model": "axelismon:block/caja_epica",
+   "y": 180
+  },
+  "facing=west,zona=5": {
+   "model": "axelismon:block/caja_epica",
+   "y": 270
+  },
+  "facing=north,zona=6": {
+   "model": "axelismon:block/caja_epica"
+  },
+  "facing=east,zona=6": {
+   "model": "axelismon:block/caja_epica",
+   "y": 90
+  },
+  "facing=south,zona=6": {
+   "model": "axelismon:block/caja_epica",
+   "y": 180
+  },
+  "facing=west,zona=6": {
+   "model": "axelismon:block/caja_epica",
+   "y": 270
+  },
+  "facing=north,zona=7": {
+   "model": "axelismon:block/caja_epica"
+  },
+  "facing=east,zona=7": {
+   "model": "axelismon:block/caja_epica",
+   "y": 90
+  },
+  "facing=south,zona=7": {
+   "model": "axelismon:block/caja_epica",
+   "y": 180
+  },
+  "facing=west,zona=7": {
+   "model": "axelismon:block/caja_epica",
+   "y": 270
+  },
+  "facing=north,zona=8": {
+   "model": "axelismon:block/caja_epica"
+  },
+  "facing=east,zona=8": {
+   "model": "axelismon:block/caja_epica",
+   "y": 90
+  },
+  "facing=south,zona=8": {
+   "model": "axelismon:block/caja_epica",
+   "y": 180
+  },
+  "facing=west,zona=8": {
+   "model": "axelismon:block/caja_epica",
+   "y": 270
+  },
+  "facing=north,zona=9": {
+   "model": "axelismon:block/caja_epica"
+  },
+  "facing=east,zona=9": {
+   "model": "axelismon:block/caja_epica",
+   "y": 90
+  },
+  "facing=south,zona=9": {
+   "model": "axelismon:block/caja_epica",
+   "y": 180
+  },
+  "facing=west,zona=9": {
+   "model": "axelismon:block/caja_epica",
+   "y": 270
+  }
+ }
+}

@@ -38,7 +38,62 @@ public final class Cosas {
     /** De qué líderes ya hay trofeo (los dibuja herramientas/lideres.py con su skin). */
     private static final String[] DE = {"rafa"};
     public static final Map<String, Block> TROFEOS = new LinkedHashMap<>();
-    public static Item llave;
+    /** Los 4 tipos de caja, del más común al más raro. */
+    public static final List<String> CAJAS = List.of("comun", "rara", "epica", "evento");
+    public static final Map<String, Block> CAJA = new LinkedHashMap<>();
+    public static final Map<String, Item> LLAVE = new LinkedHashMap<>();
+    public static net.minecraft.world.level.block.entity.BlockEntityType<CajaEntidad> cajaEntidad;
+
+    /** Una caja de premios. Se abre con su llave (ver serie/Cajas); nadie la rompe en supervivencia. La zona solo decide el color de sus franjas. */
+    public static final class Caja extends net.minecraft.world.level.block.BaseEntityBlock {
+        public static final net.minecraft.world.level.block.state.properties.IntegerProperty ZONA =
+                net.minecraft.world.level.block.state.properties.IntegerProperty.create("zona", 0, 9);
+        private static final VoxelShape FORMA = Block.box(0.5, 0, 0.5, 15.5, 14, 15.5);
+        public final String tipo;
+
+        public Caja(String tipo, BlockBehaviour.Properties p) {
+            super(p);
+            this.tipo = tipo;
+            registerDefaultState(stateDefinition.any().setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH).setValue(ZONA, 0));
+        }
+
+        @Override
+        protected MapCodec<? extends net.minecraft.world.level.block.BaseEntityBlock> codec() {
+            return simpleCodec(p -> new Caja(tipo, p));
+        }
+
+        @Override
+        protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
+            b.add(HorizontalDirectionalBlock.FACING, ZONA);
+        }
+
+        @Override
+        public BlockState getStateForPlacement(BlockPlaceContext c) {
+            return defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, c.getHorizontalDirection().getOpposite());
+        }
+
+        @Override
+        protected VoxelShape getShape(BlockState s, BlockGetter w, BlockPos p, CollisionContext c) {
+            return FORMA;
+        }
+
+        @Override
+        protected net.minecraft.world.level.block.RenderShape getRenderShape(BlockState s) {
+            return net.minecraft.world.level.block.RenderShape.MODEL;
+        }
+
+        @Override
+        public net.minecraft.world.level.block.entity.BlockEntity newBlockEntity(BlockPos p, BlockState s) {
+            return new CajaEntidad(p, s);
+        }
+    }
+
+    /** Solo existe para poder dibujar la tapa que se abre y los premios. */
+    public static final class CajaEntidad extends net.minecraft.world.level.block.entity.BlockEntity {
+        public CajaEntidad(BlockPos p, BlockState s) {
+            super(cajaEntidad, p, s);
+        }
+    }
 
     /** Un pedestal con la figura del líder. Se pone como cualquier bloque y mira a quien lo puso. */
     public static final class Trofeo extends HorizontalDirectionalBlock {
@@ -76,12 +131,22 @@ public final class Cosas {
     }
 
     static void registrar() {
-        llave = Registry.register(BuiltInRegistries.ITEM, id("llave"), new Item(new Item.Properties().rarity(Rarity.RARE)) {
-            @Override
-            public void appendHoverText(ItemStack s, TooltipContext c, List<Component> l, TooltipFlag f) {
-                l.add(Component.translatable("item.axelismon.llave.que").withStyle(ChatFormatting.GRAY));
-            }
-        });
+        Rarity[] rareza = {Rarity.COMMON, Rarity.RARE, Rarity.EPIC, Rarity.UNCOMMON};
+        for (String t : CAJAS) {
+            Rarity r = rareza[CAJAS.indexOf(t)];
+            LLAVE.put(t, Registry.register(BuiltInRegistries.ITEM, id("llave_" + t), new Item(new Item.Properties().rarity(r)) {
+                @Override
+                public void appendHoverText(ItemStack s, TooltipContext c, List<Component> l, TooltipFlag f) {
+                    l.add(Component.translatable("item.axelismon.llave_" + t + ".que").withStyle(ChatFormatting.GRAY));
+                }
+            }));
+            Block b = Registry.register(BuiltInRegistries.BLOCK, id("caja_" + t), new Caja(t, BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(-1, 3600000)
+                    .sound(SoundType.WOOD).noOcclusion().lightLevel(x -> 7).noLootTable()));
+            Registry.register(BuiltInRegistries.ITEM, id("caja_" + t), new BlockItem(b, new Item.Properties().rarity(r)));
+            CAJA.put(t, b);
+        }
+        cajaEntidad = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, id("caja"),
+                net.minecraft.world.level.block.entity.BlockEntityType.Builder.of(CajaEntidad::new, CAJA.values().toArray(new Block[0])).build(null));
         for (String n : DE) {
             Block b = Registry.register(BuiltInRegistries.BLOCK, id("trofeo_" + n), new Trofeo(BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).strength(0.6f)
                     .sound(SoundType.METAL).noOcclusion()));
@@ -89,8 +154,9 @@ public final class Cosas {
             TROFEOS.put(n, b);
         }
         Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, id("cosas"), FabricItemGroup.builder().title(Component.translatable("itemGroup.axelismon"))
-                .icon(() -> new ItemStack(llave)).displayItems((p, o) -> {
-                    o.accept(llave);
+                .icon(() -> new ItemStack(LLAVE.get("comun"))).displayItems((p, o) -> {
+                    LLAVE.values().forEach(o::accept);
+                    CAJA.values().forEach(o::accept);
                     TROFEOS.values().forEach(o::accept);
                 }).build());
     }

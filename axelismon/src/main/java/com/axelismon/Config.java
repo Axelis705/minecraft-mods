@@ -87,6 +87,8 @@ public final class Config {
     public double nivelesBajosMasComunes = 1.5;
     /** Nivel del Pokémon inicial (Cobblemon los da a nivel 10, que pasaría el tope del día 1). 0 = no se toca. */
     public int nivelInicial = 5;
+    /** Si una caja no da nada épico tantas veces seguidas, la siguiente sí (0 = apagado). */
+    public int cajaSegura = 0;
     /** Cuántas Poké Balls se regalan al elegir el inicial (una sola vez). */
     public int pokeBallsIniciales = 5;
     /** Recetas que no existen en el servidor. */

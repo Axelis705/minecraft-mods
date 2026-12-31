@@ -1,0 +1,396 @@
+{
+ "cajas": {
+  "comun": {
+   "nombre": "Caja Común",
+   "color": "E08A4A",
+   "premios": [
+    {
+     "objeto": "cobblemon:poke_ball",
+     "cantidad": 5,
+     "peso": 20,
+     "rareza": "comun"
+    },
+    {
+     "objeto": "cobblemon:potion",
+     "cantidad": 3,
+     "peso": 16,
+     "rareza": "comun"
+    },
+    {
+     "dinero": 100,
+     "peso": 15,
+     "rareza": "comun"
+    },
+    {
+     "objeto": "cobblemon:oran_berry",
+     "cantidad": 4,
+     "peso": 12,
+     "rareza": "comun"
+    },
+    {
+     "objeto": "cobblemon:exp_candy_xs",
+     "cantidad": 3,
+     "peso": 10,
+     "rareza": "raro"
+    },
+    {
+     "dinero": 300,
+     "peso": 8,
+     "rareza": "raro"
+    },
+    {
+     "objeto": "cobblemon:great_ball",
+     "cantidad": 3,
+     "peso": 7,
+     "rareza": "raro"
+    },
+    {
+     "objeto": "cobblemon:super_potion",
+     "cantidad": 2,
+     "peso": 5,
+     "rareza": "raro"
+    },
+    {
+     "objeto": "cobblemon:revive",
+     "cantidad": 1,
+     "peso": 3,
+     "rareza": "epico"
+    },
+    {
+     "objeto": "axelismon:llave_rara",
+     "cantidad": 1,
+     "peso": 2,
+     "rareza": "epico"
+    },
+    {
+     "objeto": "cobblemon:rare_candy",
+     "cantidad": 1,
+     "peso": 1.5,
+     "rareza": "epico"
+    },
+    {
+     "pokemon": "eevee level=5",
+     "nombre": "Eevee",
+     "peso": 0.5,
+     "rareza": "legendario"
+    }
+   ]
+  },
+  "rara": {
+   "nombre": "Caja Rara",
+   "color": "4FA3FF",
+   "premios": [
+    {
+     "objeto": "cobblemon:great_ball",
+     "cantidad": 5,
+     "peso": 20,
+     "rareza": "comun"
+    },
+    {
+     "objeto": "cobblemon:super_potion",
+     "cantidad": 3,
+     "peso": 16,
+     "rareza": "comun"
+    },
+    {
+     "dinero": 300,
+     "peso": 14,
+     "rareza": "comun"
+    },
+    {
+     "objeto": "cobblemon:full_heal",
+     "cantidad": 3,
+     "peso": 10,
+     "rareza": "comun"
+    },
+    {
+     "objeto": "cobblemon:exp_candy_s",
+     "cantidad": 3,
+     "peso": 10,
+     "rareza": "raro"
+    },
+    {
+     "dinero": 800,
+     "peso": 8,
+     "rareza": "raro"
+    },
+    {
+     "objeto": "cobblemon:ultra_ball",
+     "cantidad": 3,
+     "peso": 7,
+     "rareza": "raro"
+    },
+    {
+     "objeto": "cobblemon:fire_stone",
+     "cantidad": 1,
+     "peso": 2,
+     "rareza": "raro"
+    },
+    {
+     "objeto": "cobblemon:water_stone",
+     "cantidad": 1,
+     "peso": 2,
+     "rareza": "raro"
+    },
+    {
+     "objeto": "cobblemon:thunder_stone",
+     "cantidad": 1,
+     "peso": 2,
+     "rareza": "raro"
+    },
+    {
+     "objeto": "cobblemon:rare_candy",
+     "cantidad": 2,
+     "peso": 4,
+     "rareza": "epico"
+    },
+    {
+     "objeto": "axelismon:llave_epica",
+     "cantidad": 1,
+     "peso": 2.5,
+     "rareza": "epico"
+    },
+    {
+     "objeto": "cobblemon:link_cable",
+     "cantidad": 1,
+     "peso": 2,
+     "rareza": "epico"
+    },
+    {
+     "pokemon": "riolu level=20",
+     "nombre": "Riolu",
+     "peso": 0.5,
+     "rareza": "legendario"
+    }
+   ]
+  },
+  "epica": {
+   "nombre": "Caja Épica",
+   "color": "B05CFF",
+   "premios": [
+    {
+     "objeto": "cobblemon:ultra_ball",
+     "cantidad": 5,
+     "peso": 20,
+     "rareza": "comun"
+    },
+    {
+     "objeto": "cobblemon:hyper_potion",
+     "cantidad": 3,
+     "peso": 17,
+     "rareza": "comun"
+    },
+    {
+     "dinero": 800,
+     "peso": 14,
+     "rareza": "comun"
+    },
+    {
+     "objeto": "cobblemon:revive",
+     "cantidad": 2,
+     "peso": 11,
+     "rareza": "comun"
+    },
+    {
+     "objeto": "cobblemon:exp_candy_l",
+     "cantidad": 2,
+     "peso": 10,
+     "rareza": "raro"
+    },
+    {
+     "dinero": 2000,
+     "peso": 8,
+     "rareza": "raro"
+    },
+    {
+     "objeto": "cobblemon:quick_ball",
+     "cantidad": 4,
+     "peso": 7,
+     "rareza": "raro"
+    },
+    {
+     "objeto": "cobblemon:max_revive",
+     "cantidad": 1,
+     "peso": 4,
+     "rareza": "raro"
+    },
+    {
+     "objeto": "cobblemon:rare_candy",
+     "cantidad": 4,
+     "peso": 4,
+     "rareza": "epico"
+    },
+    {
+     "objeto": "cobblemon:ability_capsule",
+     "cantidad": 1,
+     "peso": 2.5,
+     "rareza": "epico"
+    },
+    {
+     "objeto": "cobblemon:leftovers",
+     "cantidad": 1,
+     "peso": 1.5,
+     "rareza": "epico"
+    },
+    {
+     "pokemon": "dratini level=40 shiny=yes",
+     "nombre": "Dratini brillante",
+     "peso": 0.7,
+     "rareza": "legendario"
+    },
+    {
+     "objeto": "cobblemon:master_ball",
+     "cantidad": 1,
+     "peso": 0.3,
+     "rareza": "legendario"
+    }
+   ]
+  },
+  "evento": {
+   "nombre": "Caja de Evento",
+   "color": "FF6FB5",
+   "premios": [
+    {
+     "objeto": "cobblemon:premier_ball",
+     "cantidad": 8,
+     "peso": 24,
+     "rareza": "comun"
+    },
+    {
+     "dinero": 1000,
+     "peso": 20,
+     "rareza": "comun"
+    },
+    {
+     "objeto": "cobblemon:exp_candy_m",
+     "cantidad": 3,
+     "peso": 16,
+     "rareza": "comun"
+    },
+    {
+     "objeto": "cobblemon:luxury_ball",
+     "cantidad": 4,
+     "peso": 14,
+     "rareza": "raro"
+    },
+    {
+     "dinero": 2500,
+     "peso": 10,
+     "rareza": "raro"
+    },
+    {
+     "objeto": "cobblemon:rare_candy",
+     "cantidad": 3,
+     "peso": 8,
+     "rareza": "raro"
+    },
+    {
+     "objeto": "cobblemon:ancient_poke_ball",
+     "cantidad": 5,
+     "peso": 4,
+     "rareza": "epico"
+    },
+    {
+     "objeto": "cobblemon:ability_patch",
+     "cantidad": 1,
+     "peso": 2,
+     "rareza": "epico"
+    },
+    {
+     "pokemon": "ditto level=30",
+     "nombre": "Ditto",
+     "peso": 1.5,
+     "rareza": "legendario"
+    },
+    {
+     "objeto": "cobblemon:cherish_ball",
+     "cantidad": 1,
+     "peso": 0.5,
+     "rareza": "legendario"
+    }
+   ]
+  }
+ },
+ "lugares": [
+  {
+   "tipo": "comun",
+   "zona": 1,
+   "x": -16,
+   "y": 69,
+   "z": 1007,
+   "mira": "south"
+  },
+  {
+   "tipo": "evento",
+   "zona": 0,
+   "x": -18,
+   "y": 69,
+   "z": 1007,
+   "mira": "south"
+  },
+  {
+   "tipo": "comun",
+   "zona": 2,
+   "x": -749,
+   "y": 88,
+   "z": 681,
+   "mira": "east"
+  },
+  {
+   "tipo": "comun",
+   "zona": 3,
+   "x": -1117,
+   "y": 96,
+   "z": 43,
+   "mira": "south"
+  },
+  {
+   "tipo": "rara",
+   "zona": 4,
+   "x": -629,
+   "y": 80,
+   "z": -648,
+   "mira": "east"
+  },
+  {
+   "tipo": "rara",
+   "zona": 5,
+   "x": -74,
+   "y": 124,
+   "z": -940,
+   "mira": "east"
+  },
+  {
+   "tipo": "rara",
+   "zona": 6,
+   "x": 606,
+   "y": 95,
+   "z": -681,
+   "mira": "east"
+  },
+  {
+   "tipo": "epica",
+   "zona": 7,
+   "x": 923,
+   "y": 73,
+   "z": 30,
+   "mira": "east"
+  },
+  {
+   "tipo": "epica",
+   "zona": 8,
+   "x": 596,
+   "y": 89,
+   "z": 672,
+   "mira": "east"
+  },
+  {
+   "tipo": "epica",
+   "zona": 9,
+   "x": -74,
+   "y": 139,
+   "z": 5,
+   "mira": "east"
+  }
+ ]
+}

@@ -80,6 +80,12 @@ public final class Lideres {
         ServerPlayNetworking.registerGlobalReceiver(RespuestaPayload.TYPE, (r, c) -> {
             if (hay && "pelear".equals(r.opcion())) {
                 pelear(c.player(), r.id());
+            } else if ("abrir".equals(r.opcion()) && r.id().startsWith("caja:")) {
+                try {
+                    Cajas.abrir(c.player(), BlockPos.of(Long.parseLong(r.id().substring(5))));
+                } catch (NumberFormatException e) {
+                    Axelismon.LOG.debug("Caja sin posición: {}", r.id());
+                }
             }
         });
         ServerPlayConnectionEvents.DISCONNECT.register((h, s) -> PENDIENTES.remove(h.getPlayer().getUUID()));
@@ -294,13 +300,13 @@ public final class Lideres {
         }
         Map<String, Integer> o = new java.util.LinkedHashMap<>(x.objetos);
         if (x.llave > 0 && p.getRandom().nextDouble() < x.llave) {
-            o.merge("axelismon:llave", 1, Integer::sum);
+            o.merge("axelismon:llave_comun", 1, Integer::sum);
         }
         o.forEach((n, c) -> objeto(p, n, c, dados));
     }
 
     /** Al inventario; lo que no quepa cae a sus pies. */
-    private static void objeto(ServerPlayer p, String n, int c, List<String> dados) {
+    static void objeto(ServerPlayer p, String n, int c, List<String> dados) {
         var item = BuiltInRegistries.ITEM.getOptional(ResourceLocation.parse(n)).orElse(null);
         if (item == null) {
             Axelismon.LOG.warn("[Axelismon] No existe el premio {}", n);

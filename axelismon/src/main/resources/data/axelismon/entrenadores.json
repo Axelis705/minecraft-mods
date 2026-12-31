@@ -37,7 +37,7 @@
       "pierde_practica": ["Ya, ya, ganaste. Pero por hoy se acabaron los premios, ¿eh?"],
       "gana": ["No llores, que se me mojan las piedras.", "Cura a tus Pokémon y vuelve cuando quieras. Yo de aquí no me muevo."]
     },
-    "premio": {"dinero": 1500, "objetos": {"axelismon:llave": 3, "cobblemon:poke_ball": 5, "axelismon:trofeo_rafa": 1}},
+    "premio": {"dinero": 1500, "objetos": {"axelismon:llave_comun": 3, "cobblemon:poke_ball": 5, "axelismon:trofeo_rafa": 1}},
     "diario": {"dinero": 150, "llave": 0.2}
   }
 ]

@@ -370,6 +370,7 @@ final class PruebaSerie {
         igual.accept("/misiones", new Object[]{1, cmd(cp, "misiones")});
 
         lideres(s, w, con, p, igual);
+        cajas(s, w, con, p, igual);
     }
 
     /** Rafa y sus ayudantes: quién puede pelear, qué paga cada victoria y que los personajes estén en su lugar. */
@@ -409,17 +410,17 @@ final class PruebaSerie {
         sal = cmd(con, "monedas ver PruebaUno");
         termino.invoke(null, p, "rafa", true);
         igual.accept("medalla 1 y tope 15", new Object[]{true, p.getTags().contains("medalla_1") && p.getTags().contains("cap_15")});
-        igual.accept("premio grande", new Object[]{"1500 3 5 1", (cmd(con, "monedas ver PruebaUno") - sal) + " " + cuantos(p, "axelismon:llave") + " " + cuantos(p, "cobblemon:poke_ball") + " " + cuantos(p, "axelismon:trofeo_rafa")});
+        igual.accept("premio grande", new Object[]{"1500 3 5 1", (cmd(con, "monedas ver PruebaUno") - sal) + " " + cuantos(p, "axelismon:llave_comun") + " " + cuantos(p, "cobblemon:poke_ball") + " " + cuantos(p, "axelismon:trofeo_rafa")});
         igual.accept("el mismo día solo se practica", new Object[]{"practica", estado.invoke(null, p, todos.get("rafa"))});
         termino.invoke(null, p, "rafa", true);
-        igual.accept("y no paga", new Object[]{"1500 3", (cmd(con, "monedas ver PruebaUno") - sal) + " " + cuantos(p, "axelismon:llave")});
+        igual.accept("y no paga", new Object[]{"1500 3", (cmd(con, "monedas ver PruebaUno") - sal) + " " + cuantos(p, "axelismon:llave_comun")});
         int llaves = 0;
         for (int i = 0; i < 200; i++) {
             venc.put("rafa", "2000-01-01");
             termino.invoke(null, p, "rafa", true);
         }
         igual.accept("otro día paga 150", new Object[]{1500 + 200 * 150, cmd(con, "monedas ver PruebaUno") - sal});
-        llaves = cuantos(p, "axelismon:llave") - 3;
+        llaves = cuantos(p, "axelismon:llave_comun") - 3;
         igual.accept("y a veces una llave (" + llaves + " de 200)", new Object[]{true, llaves > 15 && llaves < 75});
         igual.accept("sin trofeos ni Poké Balls de más", new Object[]{"5 1", cuantos(p, "cobblemon:poke_ball") + " " + cuantos(p, "axelismon:trofeo_rafa")});
 
@@ -493,6 +494,101 @@ final class PruebaSerie {
         igual.accept("si desaparece, vuelve", new Object[]{true, otro != null && otro != e && !otro.isRemoved()});
         igual.accept("quitar", new Object[]{1, cmd(con, "lider quitar rafa")});
         igual.accept("ya no está", new Object[]{true, otro.isRemoved()});
+    }
+
+    /** Las cajas: porcentajes completos, premios que existen, llaves, entrega y la garantía. */
+    @SuppressWarnings("unchecked")
+    private static void cajas(MinecraftServer s, ServerLevel w, CommandSourceStack con, ServerPlayer p, BiConsumer<String, Object[]> igual) throws Exception {
+        Class<?> k = Class.forName("com.axelismon.serie.Cajas");
+        Class<?> cp = Class.forName("com.axelismon.serie.Cajas$Premio");
+        java.util.Map<String, Object> tipos = (java.util.Map<String, Object>) k.getMethod("tipos").invoke(null);
+        igual.accept("4 cajas", new Object[]{"[comun, rara, epica, evento]", tipos.keySet().toString()});
+        StringBuilder mal = new StringBuilder();
+        for (var e : tipos.entrySet()) {
+            double t = 0;
+            for (Object x : (java.util.List<?>) e.getValue().getClass().getField("premios").get(e.getValue())) {
+                t += (double) cp.getField("peso").get(x);
+                String o = (String) cp.getField("objeto").get(x);
+                String pk = (String) cp.getField("pokemon").get(x);
+                long din = (long) cp.getField("dinero").get(x);
+                if (din <= 0 && pk.isEmpty() && !net.minecraft.core.registries.BuiltInRegistries.ITEM.containsKey(net.minecraft.resources.ResourceLocation.parse(o))) {
+                    mal.append(o).append(' ');
+                }
+                if (!pk.isEmpty() && PokemonProperties.Companion.parse(pk).getSpecies() == null) {
+                    mal.append(pk).append(' ');
+                }
+            }
+            igual.accept("suman 100 en " + e.getKey(), new Object[]{true, Math.abs(t - 100) < 1e-6});
+        }
+        igual.accept("todos los premios existen", new Object[]{"", mal.toString()});
+
+        BlockPos b = new BlockPos(9, 140, 9);
+        w.setBlockAndUpdate(b, net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(net.minecraft.resources.ResourceLocation.parse("axelismon:caja_comun")).defaultBlockState());
+        p.moveTo(9.5, 140, 12.5, 180, 0);
+        p.getInventory().clearContent();
+        Method abrir = k.getMethod("abrir", ServerPlayer.class, BlockPos.class);
+        igual.accept("sin llave no abre", new Object[]{false, abrir.invoke(null, p, b)});
+        cmd(con, "caja llave PruebaUno rara 1");
+        igual.accept("con otra llave tampoco", new Object[]{false, abrir.invoke(null, p, b)});
+        cmd(con, "caja llave PruebaUno comun 2");
+        Object jug = Class.forName("com.axelismon.serie.Datos").getMethod("jugador", java.util.UUID.class).invoke(null, p.getUUID());
+        java.util.List<?> por = (java.util.List<?>) jug.getClass().getField("porEntregar").get(jug);
+        igual.accept("con su llave sí", new Object[]{true, abrir.invoke(null, p, b)});
+        igual.accept("se gastó una y el premio quedó anotado", new Object[]{"1 1", cuantos(p, "axelismon:llave_comun") + " " + por.size()});
+        igual.accept("dos veces a la vez, no", new Object[]{false, abrir.invoke(null, p, b)});
+        Method tick = k.getDeclaredMethod("tick", MinecraftServer.class);
+        tick.setAccessible(true);
+        for (int i = 0; i < 125; i++) {
+            tick.invoke(null, s);
+        }
+        // PruebaUno no está en la lista de jugadores del servidor: su premio espera a que vuelva, sin perderse
+        igual.accept("si se desconecta, el premio lo espera", new Object[]{1, por.size()});
+        p.getInventory().clearContent();
+        Method todo = k.getDeclaredMethod("entregarTodo", ServerPlayer.class);
+        todo.setAccessible(true);
+        int antes = cmd(con, "monedas ver PruebaUno");
+        var equipo = com.cobblemon.mod.common.Cobblemon.INSTANCE.getStorage().getParty(p);
+        int pk = equipo.occupied();
+        todo.invoke(null, p);
+        igual.accept("y al volver lo recibe", new Object[]{"0 true", por.size() + " " + (!p.getInventory().isEmpty() || cmd(con, "monedas ver PruebaUno") > antes || equipo.occupied() > pk)});
+        igual.accept("la caja queda libre", new Object[]{true, cmd(con, "caja llave PruebaUno comun 1") > 0 && (boolean) abrir.invoke(null, p, b)});
+        for (int i = 0; i < 125; i++) {
+            tick.invoke(null, s);
+        }
+        todo.invoke(null, p);
+        p.moveTo(9.5, 140, 40, 180, 0);
+        cmd(con, "caja llave PruebaUno comun 1");
+        igual.accept("de lejos no", new Object[]{false, abrir.invoke(null, p, b)});
+
+        Object conf = Class.forName("com.axelismon.Config").getField("actual").get(null);
+        Method dec = k.getMethod("decidir", ServerPlayer.class, String.class);
+        java.util.Map<String, Integer> cuenta = new java.util.TreeMap<>();
+        for (int i = 0; i < 20000; i++) {
+            cuenta.merge((String) cp.getField("rareza").get(dec.invoke(null, p, "comun")), 1, Integer::sum);
+        }
+        igual.accept("salen según su porcentaje " + cuenta, new Object[]{true, Math.abs(cuenta.get("comun") - 12600) < 500 && Math.abs(cuenta.get("raro") - 6000) < 500
+                && Math.abs(cuenta.get("epico") - 1300) < 250 && Math.abs(cuenta.get("legendario") - 100) < 60});
+        conf.getClass().getField("cajaSegura").setInt(conf, 8);
+        int peor = 0;
+        int van = 0;
+        for (int i = 0; i < 4000; i++) {
+            String r = (String) cp.getField("rareza").get(dec.invoke(null, p, "comun"));
+            van = r.equals("epico") || r.equals("legendario") ? 0 : van + 1;
+            peor = Math.max(peor, van);
+        }
+        conf.getClass().getField("cajaSegura").setInt(conf, 0);
+        igual.accept("con la garantía en 8, nunca pasa de 7 sin épico", new Object[]{7, peor});
+        igual.accept("regalar un Pokémon", new Object[]{true, (boolean) Class.forName("com.axelismon.compat.CobblemonLideres").getMethod("regalar", ServerPlayer.class, String.class).invoke(null, p, "eevee level=5")});
+
+        w.getChunk(-16 >> 4, 1007 >> 4);
+        Method seg = k.getDeclaredMethod("segundo", MinecraftServer.class);
+        seg.setAccessible(true);
+        w.setBlockAndUpdate(new BlockPos(-16, 69, 1007), Blocks.AIR.defaultBlockState());
+        seg.invoke(null, s);
+        igual.accept("la caja de Pueblo Raíz está en su lugar", new Object[]{"caja_comun", net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(w.getBlockState(new BlockPos(-16, 69, 1007)).getBlock()).getPath()});
+        w.setBlockAndUpdate(new BlockPos(-16, 69, 1007), Blocks.AIR.defaultBlockState());
+        seg.invoke(null, s);
+        igual.accept("si la quitan, no regresa", new Object[]{true, w.getBlockState(new BlockPos(-16, 69, 1007)).isAir()});
     }
 
     private static int cuantos(ServerPlayer p, String id) {
