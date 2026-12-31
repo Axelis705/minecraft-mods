@@ -17,6 +17,11 @@ jobs:
     timeout-minutes: 80
     permissions:
       contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        # con_mods: con Sodium y Simple Voice Chat, como juega casi todo el mundo en Fabric
+        variante: [solo, con_mods]
     env:
       P: gen/celular-fabric-1.21.1
       MC: 1.21.1
@@ -62,9 +67,19 @@ jobs:
           spawn-animals=false
           spawn-npcs=false
           EOF
+          if [ "${{ matrix.variante }}" = con_mods ]; then
+            mkdir -p $P/extra
+            for m in sodium simple-voice-chat; do
+              curl -fsSL -A "Axelis705/minecraft-mods" "https://api.modrinth.com/v2/project/$m/version?loaders=%5B%22fabric%22%5D&game_versions=%5B%22$MC%22%5D" > m.json
+              u=$(python3 -c "import json;v=[x for x in json.load(open('m.json')) if x['version_type']=='release'][0];print([f['url'] for f in v['files'] if f['primary']][0])")
+              echo "$m: $u"; (cd $P/extra && curl -fsSLO "$u")
+            done
+            cp $P/extra/*oice* $P/run/mods/
+          fi
           printf 'cd run && exec java -Xmx3G -jar servidor.jar nogui\n' > $P/servidor.sh
           SERVIDOR_CMD='bash servidor.sh' bash tools/boot_server.sh $P
       - name: Guardar el jar
+        if: matrix.variante == 'solo'
         run: |
           d=$(mktemp -d); cp $P/run/mods/celular-fabric-*.jar "$d"/; cd "$d"
           echo "${{ github.sha }}" > LEEME.txt
@@ -84,7 +99,7 @@ jobs:
           mkdir -p run/saves run/celular/musica run/config
           cp -r run/world run/saves/prueba; rm -f run/saves/prueba/session.lock
           cp $GITHUB_WORKSPACE/celular/tests/fixtures/tono.mp3 $GITHUB_WORKSPACE/celular/tests/fixtures/tono.lrc run/celular/musica/
-          rm -rf run/mods run/logs
+          rm -rf run/mods run/logs; mkdir -p run/mods; cp extra/*.jar run/mods/ 2>/dev/null
           cat > run/options.txt <<'EOF'
           onboardAccessibility:false
           tutorialStep:none
@@ -127,6 +142,7 @@ jobs:
           tail -400 $P/cliente.log > "$d/cliente_tail.log" 2>/dev/null || true
           cd "$d"; echo "${{ github.sha }}" > LEEME.txt
           b=fotos-celular-fabric-$MC
+          [ "${{ matrix.variante }}" = con_mods ] && b=$b-con-mods
           git init -q -b $b; git config user.name ci; git config user.email ci@example.com
           git add -A; git commit -qm "fotos ${{ github.sha }}"
           git push -f -q "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" $b
