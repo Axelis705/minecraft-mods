@@ -202,8 +202,8 @@ final class PruebaSerie {
         igual.accept("abrir a mano", new Object[]{1, cmd(con, "cupula abrir Copper_Mesa")});
         igual.accept("queda abierta", new Object[]{7, ((java.util.Map<?, ?>) cerradas.invoke(null, p)).size()});
         cmd(con, "serie dia 3");
-        String[] med = (String[]) Class.forName("com.axelismon.Config").getField("medallasNombres").get(Class.forName("com.axelismon.Config").getField("actual").get(null));
-        igual.accept("orden de líderes", new Object[]{"Brock Erika Lt. Surge Misty", String.join(" ", java.util.Arrays.copyOf(med, 4))});
+        String[] lideres = (String[]) Class.forName("com.axelismon.Config").getField("medallasNombres").get(Class.forName("com.axelismon.Config").getField("actual").get(null));
+        igual.accept("orden de líderes", new Object[]{"Brock Erika Lt. Surge Misty", String.join(" ", java.util.Arrays.copyOf(lideres, 4))});
         // el choque: ni corriendo ni volando muy rápido se atraviesa, y en diagonal resbala
         Class<?> muro = Class.forName("com.axelismon.Muro");
         Object mu = muro.getConstructors()[0].newInstance(0, 0, 100, 100);
