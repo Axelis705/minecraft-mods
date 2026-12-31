@@ -1,0 +1,10 @@
+0	cajita_musical:sounds/viento.ogg	0.220	1.000	-20.90	-59.11	1.20	false	LINEAR	-20.90	-59.11	1.20	-98.3	24.0	block
+6	minecraft:sounds/mob/wolf/bark1.ogg	0.270	1.468	-28.96	-60.00	13.48	false	LINEAR	-20.89	-58.96	1.20	-98.3	16.0	block
+84	minecraft:sounds/mob/wolf/bark1.ogg	0.270	1.391	-17.09	-60.00	-0.70	false	LINEAR	-20.64	-58.94	1.23	-99.1	16.0	block
+108	minecraft:sounds/mob/wolf/panting.ogg	0.154	1.250	-16.56	-60.00	1.98	false	LINEAR	-20.54	-58.93	1.24	-99.5	16.0	block
+140	minecraft:sounds/mob/wolf/panting.ogg	0.154	1.250	-14.57	-60.00	0.74	false	LINEAR	-20.40	-58.93	1.25	-100.0	16.0	block
+172	minecraft:sounds/mob/wolf/panting.ogg	0.154	1.250	-17.24	-60.00	1.21	false	LINEAR	-20.27	-58.92	1.26	-100.5	16.0	block
+190	cajita_musical:sounds/viento.ogg	0.220	1.000	-20.19	-58.91	1.27	false	LINEAR	-20.19	-58.91	1.27	-100.9	24.0	block
+204	minecraft:sounds/mob/wolf/panting.ogg	0.154	1.250	-17.31	-60.00	1.04	false	LINEAR	-20.13	-58.91	1.28	-101.1	16.0	block
+236	minecraft:sounds/mob/wolf/panting.ogg	0.154	1.250	-17.31	-60.00	1.04	false	LINEAR	-20.02	-58.91	1.29	-101.6	16.0	block
+268	minecraft:sounds/mob/wolf/panting.ogg	0.154	1.250	-17.31	-60.00	1.04	false	LINEAR	-19.93	-58.90	1.30	-102.1	16.0	block

@@ -1,0 +1,4 @@
+C-09A 280 cuadros a 20 fps 54M
+C-09B 280 cuadros a 20 fps 72M
+C-10A 220 cuadros a 20 fps 42M
+C-10B 220 cuadros a 20 fps 49M
