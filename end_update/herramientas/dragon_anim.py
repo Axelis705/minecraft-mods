@@ -388,7 +388,65 @@ def picada(t, L):
     return P.r("mandibula", 22 + 4 * math.sin(2 * f)).r("cabeza", 0.8 * math.sin(t * 66))
 
 
-CLIPS = [(zarpazo, 1.4, False, 28), (pisoton, 2.2, False, 33), (forcejeo, 1.3, True, 20), (nova, 1.8, True, 24), (picada, 0.8, True, 14),
+YC = -48
+
+
+def ovillo(P, k=1.0):
+    """(Video) Dormido: panza al suelo, alas recogidas, el cuello en curva con la barbilla en el piso y la cola abrazándolo."""
+    P.p("cuerpo", 0, -21 * k, 0).r("cuerpo", 2 * k, 0, 0)
+    for h, x, y in (("cuello1", 46, 24), ("cuello2", 26, 18), ("cuello3", 2, 0), ("cuello4", -22, -24), ("cuello5", -26, -26)):
+        P.r(h, x * k, y * k)
+    P.r("cabeza", -20 * k, YC * k, 0).ala(arriba=-26 * k, codo=8 * k)
+    for l, s in (("r", -1), ("l", 1)):
+        P.r(f"brazo_{l}", -58 * k, 0, -s * 10 * k).r(f"brazo2_{l}", -30 * k).r(f"mano_{l}", 74 * k)
+        P.r(f"pierna_{l}", -46 * k, 0, -s * 14 * k).r(f"pierna2_{l}", 52 * k).r(f"tobillo_{l}", -30 * k).r(f"pie_{l}", 24 * k)
+    for i, v in enumerate((14, 8, 3, -6, -9, -9, -7, -5)):
+        P.r(f"cola{i + 1}", v * k, -27 * k)
+    return P
+
+
+def duerme(t, L):
+    f = TAU * t / L
+    P = ovillo(Pose().plegar())
+    s = math.sin(f)
+    P.p("cuerpo", 0, 0.8 * s, 0).r("pecho", -1.8 * s).r("cuello1", 1.8 * s).r("mandibula", -16 + 1.5 * s).e("ojos", 1, 0.06, 1)
+    P.ala(arriba=1.6 * s)
+    return P.r("cola8", 0, 5 * math.sin(f - 0.8)).r("cola7", 0, 3 * math.sin(f - 0.4)).r("cadena", -40)
+
+
+def ojo(t, L):
+    """Abre un ojo despacio, mira la luz, y se vuelve a dormir."""
+    P = duerme(t % 5.0, 5.0)
+    k = curva(t, (0, 0), (0.6, 0), (1.5, 1), (3.6, 1), (4.7, 0), (L, 0))
+    P.e("ojos", 1, 1 + 14 * k, 1)
+    u = curva(t, (0.8, 0), (1.8, 1), (3.5, 1), (4.8, 0), (L, 0))
+    return P.r("cuello5", -4 * u).r("cabeza", -3 * u, 0, 5 * u)
+
+
+def siesta(t, L):
+    """(Video) Se estampa, se sacude la nieve como un perro, bosteza, se enrosca y se duerme."""
+    golpe = math.exp(-max(0, t - 0.05) * 5) * math.sin(min(t, 0.6) / 0.6 * math.pi)
+    caido = 1 - suave(1.1, 2.3, t)
+    dorm = suave(5.3, 7.6, t)
+    P = tirado(Pose(), caido).plegar(max(suave(1.6, 2.6, t) - 0.45 * curva(t, (2.3, 0), (2.7, 1), (3.3, 1), (3.8, 0), (L, 0)), 0))
+    ovillo(P, dorm)
+    P.p("cuerpo", 0, 5 * golpe, 0)
+    # la sacudida
+    k = curva(t, (2.1, 0), (2.5, 1), (3.3, 0.9), (3.8, 0), (L, 0))
+    w = math.sin(t * 24)
+    P.r("cuerpo", 0, 0, 7 * w * k).cuello(y=26 * w * k, z=14 * math.sin(t * 24 - 0.7) * k, cabeza=(0, 0, 24 * math.sin(t * 24 - 1.2) * k)).cola(onda=9 * k, fase=t * 22)
+    # el bostezo
+    b = curva(t, (3.9, 0), (4.5, 1), (5.3, 1), (5.9, 0), (L, 0))
+    P.r("cuello1", -16 * b).r("cuello2", -10 * b).r("cuello5", -10 * b).r("cabeza", -16 * b, 0, 7 * b)
+    P.r("mandibula", -9 + 12 * caido + 54 * b - 7 * dorm)
+    ojos = curva(t, (0, 1), (0.05, 0.1), (0.7, 0.1), (0.95, 1), (1.9, 1), (2.3, 0.1), (3.5, 0.1), (3.8, 0.7), (4.4, 0.1), (5.6, 0.15), (5.9, 0.5), (6.9, 0.06), (L, 0.06))
+    P.e("ojos", 1, ojos, 1)
+    s = math.sin(TAU * t / 5.0) * dorm
+    return P.p("cuerpo", 0, 0.8 * s, 0).r("cadena", -40 * max(caido, dorm))
+
+
+CLIPS = [(duerme, 5.0, True, 30), (ojo, 6.0, False, 60), (siesta, 8.6, "hold", 172),
+         (zarpazo, 1.4, False, 28), (pisoton, 2.2, False, 33), (forcejeo, 1.3, True, 20), (nova, 1.8, True, 24), (picada, 0.8, True, 14),
          (vuelo, 1.15, True, 12), (planeo, 2.6, True, 10), (flota, 0.95, True, 12), (tiron, 1.4, True, 16), (caida, 0.9, "hold", 9), (derribado, 2.6, True, 10), (levanta, 1.9, False, 20),
          (idle, 3.4, True, 68), (walk, 1.7, True, 14), (mordida, 1.15, False, 14), (coletazo, 1.45, False, 18), (aletazo, 1.5, False, 16), (aliento, 3.2, False, 30), (latigazo, 1.6, False, 18),
          (rugido, 2.6, False, 30), (despega, 1.2, False, 14), (muerte, 6.4, "hold", 50)]

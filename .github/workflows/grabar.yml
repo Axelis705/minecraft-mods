@@ -41,6 +41,9 @@ on:
       pieles:
         description: 'Las skins (base64 de un .tgz con los .png). Se leen sin escribirlas en el registro; si hay secreto PIELES, gana el secreto'
         default: ''
+      extras:
+        description: 'Otros mods de Axelis para la toma, separados por coma (navidad, coleccionista, celular, axelis)'
+        default: ''
 
 jobs:
   grabar:
@@ -79,6 +82,16 @@ jobs:
       - name: Compilar Axelis Core (el mod lo usa)
         working-directory: axelis_core
         run: ./gradlew build --no-daemon
+      - name: Otros mods para la toma (si se pidieron)
+        if: github.event.inputs.extras != ''
+        run: |
+          for m in $(echo "${{ github.event.inputs.extras }}" | tr ',' ' '); do
+            (cd "$m" && chmod +x gradlew && ./gradlew jar -x reobfJar --no-daemon -q) || exit 1
+            j=$(ls $GITHUB_WORKSPACE/$m/build/libs/*.jar | grep -v -- '-sources' | head -1)
+            echo "otro mod: $j"
+            printf "\ndependencies {\n    runtimeOnly files('%s')\n}\n" "$j" >> $P/build.gradle
+          done
+          tail -12 $P/build.gradle
       - name: Mundo plano (lo crea el servidor de prueba)
         run: |
           mkdir -p $P/run
@@ -166,7 +179,7 @@ jobs:
         run: |
           d=$(mktemp -d)
           T=$P/run/screenshots/grabar
-          python3 tools/grabar_audio.py "$T" $P/src/main/resources axelis_core/src/main/resources || true
+          python3 tools/grabar_audio.py "$T" $P/src/main/resources axelis_core/src/main/resources navidad/src/main/resources || true
           for t in $T/*/; do
             n=$(basename "$t")
             c=$(ls "$t"/*.jpg 2>/dev/null | wc -l)
