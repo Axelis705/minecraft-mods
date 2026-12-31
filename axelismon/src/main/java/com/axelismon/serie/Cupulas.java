@@ -182,10 +182,10 @@ public final class Cupulas {
     }
 
     /** Las que abren justo ese día, para el anuncio. */
-    static List<String> abren(int dia) {
+    public static List<String> abren(int dia) {
         List<String> l = new ArrayList<>();
         Datos.get().cupulas.forEach((n, c) -> {
-            if (c.dia == dia && c.forzada.isEmpty()) {
+            if (c.dia == dia && c.medalla == 0 && c.forzada.isEmpty()) {
                 l.add(nombre(n, c));
             }
         });

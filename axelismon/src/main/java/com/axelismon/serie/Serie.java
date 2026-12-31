@@ -103,7 +103,7 @@ public final class Serie {
     private static void revisarDia(MinecraftServer s) {
         int d = dia();
         if (diaAnunciado != -1 && d != diaAnunciado && d > 0) {
-            Aviso.todos(s, "dia", Aviso.Icono.RELOJ, Aviso.ORO, "Día " + d, "Pokémon salvajes: nivel 1 a " + maximoSalvaje(), "dia");
+            Aviso.todos(s, "dia", Aviso.Icono.RELOJ, Aviso.ORO, "Día " + d, "Salvajes del nivel 1 al " + maximoSalvaje(), "dia");
             java.util.List<String> abren = Cupulas.abren(d);
             if (!abren.isEmpty()) {
                 Aviso.todos(s, "abren", Aviso.Icono.ESTRELLA, Aviso.VERDE, "Hoy abre", String.join(", ", abren), "");

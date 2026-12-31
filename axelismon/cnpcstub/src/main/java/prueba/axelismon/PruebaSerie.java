@@ -220,6 +220,9 @@ final class PruebaSerie {
         igual.accept("día 2: gimnasio 2 abierto", new Object[]{false, ce.get().contains("Gimnasio 2")});
         cmd(con, "serie dia 20");
         igual.accept("aunque pasen los días, sin vencer a Kiro no hay zona 3", new Object[]{true, ce.get().contains("Zona 3 (Primero vence a Kiro)") && !ce.get().contains("Gimnasio")});
+        Method abren = cup.getMethod("abren", int.class);
+        igual.accept("cada día se anuncia solo su gimnasio", new Object[]{"[Gimnasio de Rafa] [Gimnasio de Kiro] [Gimnasio de Odette] []",
+                abren.invoke(null, 1) + " " + abren.invoke(null, 2) + " " + abren.invoke(null, 9) + " " + abren.invoke(null, 10)});
         igual.accept("abrir a mano", new Object[]{1, cmd(con, "cupula abrir zona3")});
         igual.accept("queda abierta", new Object[]{false, ce.get().contains("Zona 3")});
         cmd(con, "cupula auto zona3");
