@@ -63,7 +63,7 @@ final class PruebaMano {
                     orden(mc, "gamemode survival @a");
                     orden(mc, "serie dia 1");
                     orden(mc, "lugar crear Aviso_de_prueba -30 -64 -60 30 0 -20 0 false");
-                    orden(mc, "cupula crear zona2 -80 14 80 170 3 1 -61");
+                    orden(mc, "cupula crear zona2 -80 14 80 170 1 1 -61");
                     orden(mc, "tp @a 0.5 -60 -45 0 -12");
                 }
                 case 62 -> foto(mc, "cupula_0_lejos");

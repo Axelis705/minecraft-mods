@@ -196,8 +196,8 @@ final class PruebaSerie {
         java.util.function.Supplier<String> ce = () -> {
             try {
                 StringBuilder b = new StringBuilder();
-                for (Object o : (java.util.List<?>) cerradas.invoke(null, p)) {
-                    b.append(o.getClass().getMethod("zona").invoke(o)).append(" (").append(o.getClass().getMethod("motivo").invoke(o)).append(") ");
+                for (Object ca : (java.util.List<?>) cerradas.invoke(null, p)) {
+                    b.append(ca.getClass().getMethod("zona").invoke(ca)).append(" (").append(ca.getClass().getMethod("motivo").invoke(ca)).append(") ");
                 }
                 return b.toString();
             } catch (ReflectiveOperationException e) {
@@ -206,20 +206,20 @@ final class PruebaSerie {
         };
         p.removeTag("medalla_1");
         cmd(con, "serie dia 1");
-        igual.accept("día 1: gimnasio 1 y zona 2 cerrados", new Object[]{true, ce.get().contains("Gimnasio 1 (Abre el día 2)") && ce.get().contains("Zona 2 (Primero vence a Rafa)")});
+        igual.accept("día 1: gimnasio 1 abierto, el 2 mañana y zona 2 cerrada", new Object[]{true, !ce.get().contains("Gimnasio 1") && ce.get().contains("Gimnasio 2 (Abre el día 2)") && ce.get().contains("Zona 2 (Primero vence a Rafa)")});
         p.setPos(-674, 80, 400);
         igual.accept("lejos no pasa nada", new Object[]{false, rev.invoke(null, p, 1)});
         p.setPos(-674, 80, 700);
         igual.accept("adentro lo saca", new Object[]{true, rev.invoke(null, p, 1)});
         igual.accept("lo regresa a donde estaba", new Object[]{"-674 400", (int) p.getX() + " " + (int) p.getZ()});
-        cmd(con, "serie dia 2");
-        igual.accept("día 2: gimnasio 1 abierto", new Object[]{false, ce.get().contains("Gimnasio 1")});
         p.addTag("medalla_1");
-        igual.accept("con la medalla: zona 2 abierta, su gimnasio no", new Object[]{true, !ce.get().contains("Zona 2") && ce.get().contains("Gimnasio 2 (Abre el día 3)")});
+        igual.accept("con la medalla, el mismo día: zona 2 abierta, su gimnasio no", new Object[]{true, !ce.get().contains("Zona 2") && ce.get().contains("Gimnasio 2 (Abre el día 2)")});
         p.setPos(-674, 80, 700);
         igual.accept("ya pasea por la ciudad 2", new Object[]{false, rev.invoke(null, p, 1)});
-        cmd(con, "serie dia 3");
-        igual.accept("día 3: gimnasio 2 abierto y zona 3 no", new Object[]{true, !ce.get().contains("Gimnasio 2") && ce.get().contains("Zona 3 (Primero vence a Erika)")});
+        cmd(con, "serie dia 2");
+        igual.accept("día 2: gimnasio 2 abierto", new Object[]{false, ce.get().contains("Gimnasio 2")});
+        cmd(con, "serie dia 20");
+        igual.accept("aunque pasen los días, sin vencer a Erika no hay zona 3", new Object[]{true, ce.get().contains("Zona 3 (Primero vence a Erika)") && !ce.get().contains("Gimnasio")});
         igual.accept("abrir a mano", new Object[]{1, cmd(con, "cupula abrir zona3")});
         igual.accept("queda abierta", new Object[]{false, ce.get().contains("Zona 3")});
         cmd(con, "cupula auto zona3");

@@ -46,21 +46,20 @@ final class Isla {
         Datos.cambio();
     }
 
-    /** Dónde está el gimnasio de cada zona: x z, x z, día, altura. */
-    private static final int[][] GIMNASIOS = {{-54, 778, 54, 884, 2, 69}, {-727, 529, -623, 631, 3, 88}, {-912, 66, -806, 162, 6, 108}, {-794, -796, -708, -706, 9, 80},
-            {-52, -1091, 52, -989, 12, 123}, {626, -832, 730, -730, 15, 94}, {945, -120, 1049, -18, 18, 72}, {617, 523, 721, 625, 21, 88}};
+    /** Dónde está el gimnasio de cada zona: x z, x z, altura. El gimnasio N abre el día N. */
+    private static final int[][] GIMNASIOS = {{-54, 778, 54, 884, 69}, {-727, 529, -623, 631, 88}, {-912, 66, -806, 162, 108}, {-794, -796, -708, -706, 80},
+            {-52, -1091, 52, -989, 123}, {626, -832, 730, -730, 94}, {945, -120, 1049, -18, 72}, {617, 523, 721, 625, 88}};
 
-    /** La ciudad se abre en cuanto se tiene la medalla anterior; su gimnasio, hasta su día. */
+    /** Las zonas se abren solo con la medalla anterior, sin importar el día; los gimnasios, uno cada día. */
     private static void gimnasios(Datos d) {
         if (!d.cupulas.containsKey("zona2")) {
             return;
         }
-        for (int n = 2; n <= 8; n++) {
-            Datos.Cupula z = d.cupulas.get("zona" + n);
-            if (z != null) {
+        d.cupulas.forEach((k, z) -> {
+            if (k.startsWith("zona") || k.equals("mercado")) {
                 z.dia = 1;
             }
-        }
+        });
         for (int n = 1; n <= GIMNASIOS.length; n++) {
             int[] g = GIMNASIOS[n - 1];
             Datos.Cupula c = new Datos.Cupula();
@@ -68,8 +67,8 @@ final class Isla {
             c.z0 = g[1];
             c.x1 = g[2];
             c.z1 = g[3];
-            c.dia = g[4];
-            c.suelo = g[5];
+            c.dia = n;
+            c.suelo = g[4];
             d.cupulas.put("gimnasio" + n, c);
         }
         Axelismon.LOG.info("[Axelismon] Cada ciudad se abre con la medalla anterior y su gimnasio con su día");
