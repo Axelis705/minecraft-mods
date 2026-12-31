@@ -85,7 +85,10 @@ public final class AxelismonClient implements ClientModInitializer {
             }
             if (npc && !(screen instanceof AbstractContainerScreen<?>)) {
                 // su libro de misiones también toma los colores del estilo elegido
-                ScreenEvents.beforeRender(screen).register((s, g, mx, my, dt) -> Temas.empieza());
+                ScreenEvents.beforeRender(screen).register((s, g, mx, my, dt) -> {
+                    PestanaVentana.cambiar(s); // CustomNPCs rearma su pantalla por su cuenta y vuelve a poner las grises
+                    Temas.empieza();
+                });
                 ScreenEvents.afterRender(screen).register((s, g, mx, my, dt) -> Temas.termina());
             }
         });

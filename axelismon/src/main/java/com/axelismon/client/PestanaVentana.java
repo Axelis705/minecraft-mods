@@ -73,6 +73,11 @@ public final class PestanaVentana extends AbstractButton {
         if (!habia) {
             return;
         }
+        // si la pantalla se volvió a armar sola, las nuestras de antes sobran
+        Predicate<Object> nuestra = o -> o instanceof PestanaVentana;
+        a.axelismon$dibujables().removeIf(nuestra);
+        a.axelismon$hijos().removeIf(nuestra);
+        a.axelismon$narrables().removeIf(nuestra);
         int i = 0;
         for (Tipo t : Tipo.values()) {
             if (t != Tipo.FACCIONES || com.axelismon.Config.actual.pestanaFacciones || s.getClass().getName().equals(t.pantalla)) {
@@ -122,7 +127,7 @@ public final class PestanaVentana extends AbstractButton {
         RenderSystem.defaultBlendFunc();
         float k = elegida || sobre ? 1f : 0.8f;
         g.setColor(k, k, k, 1f);
-        g.blit(tipo.icono, getX() + 6, y + 4, 0, 0, 16, 16, 16, 16);
+        g.blit(tipo.icono, getX() + 6, getY() + (elegida ? 4 : 6), 0, 0, 16, 16, 16, 16);
         g.setColor(1f, 1f, 1f, 1f);
     }
 

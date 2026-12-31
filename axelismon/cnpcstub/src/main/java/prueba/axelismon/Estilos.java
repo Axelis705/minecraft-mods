@@ -35,6 +35,8 @@ final class Estilos {
     private static final List<String> FOTOS = new ArrayList<>();
 
     static void registrar() {
+        // sin avisos encima, para que las fotos muestren la ventana completa
+        net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(c -> c.getToasts().clear());
         // como CustomNPCs: agrega sus tres pestañas a mano después de armar el inventario
         net.fabricmc.fabric.api.client.screen.v1.ScreenEvents.AFTER_INIT.register((c, s, w, h) -> {
             if (s instanceof InventoryScreen) {
