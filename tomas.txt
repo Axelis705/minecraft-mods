@@ -1,0 +1,4 @@
+C-01A 280 cuadros a 20 fps 30M
+C-01B 280 cuadros a 20 fps 35M
+C-02A 220 cuadros a 20 fps 67M
+C-02B 220 cuadros a 20 fps 71M
