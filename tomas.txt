@@ -1,0 +1,3 @@
+FOTO-1 20 cuadros a 20 fps 2.6M
+FOTO-2 20 cuadros a 20 fps 7.2M
+FOTO-3 20 cuadros a 20 fps 2.6M
