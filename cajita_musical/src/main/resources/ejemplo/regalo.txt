@@ -1,0 +1,40 @@
+# ============================================================
+#   LA CAJITA MUSICAL - los datos de la pareja
+#   Cambia lo que va después del signo =  y guarda el archivo.
+#   Las imágenes van en esta misma carpeta.
+#   En el juego: cierra y vuelve a abrir la cajita para ver los cambios.
+# ============================================================
+
+# Los nombres que escriben las linternas (hasta 14 letras cada uno; entre más cortos, más grandes)
+nombre_1 = ANA
+nombre_2 = LEO
+
+# Las skins (archivos .png de 64 x 64) y cómo son sus brazos: delgados o normales
+skin_1 = ella.png
+brazos_1 = delgados
+skin_2 = el.png
+brazos_2 = normales
+
+# La fecha grabada adentro de la tapa (déjala vacía si no quieres)
+fecha = 14 de febrero
+
+# Los 3 recuerdos del camino, en orden. Cada uno puede ser:
+#   banca     una banca bajo un árbol rosa
+#   mascota   su mascota, que corre a saludarlos
+#   foto      un marco grande con su foto
+#   algo.nbt  cualquier construcción tuya, guardada con el bloque de estructura (pon el archivo en esta carpeta)
+recuerdo_1 = banca
+recuerdo_2 = mascota
+recuerdo_3 = foto
+
+# La foto del marco (un .png; mejor si es casi cuadrada)
+foto = foto.png
+
+# La mascota: perro o gato, y su color: cafe, negro, blanco, gris o dorado
+mascota = perro cafe
+
+# Lo que dice la carta (usa \n para saltar de renglón)
+carta = Gracias por ser mi lugar favorito.
+
+# La melodía: canon (la que trae el mod) o el nombre de un archivo .ogg de esta carpeta
+melodia = canon

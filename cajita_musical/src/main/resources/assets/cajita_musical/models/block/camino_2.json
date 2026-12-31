@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/cube_bottom_top",
+ "textures": {
+  "top": "cajita_musical:block/camino_2",
+  "side": "cajita_musical:block/camino_lado",
+  "bottom": "minecraft:block/dirt"
+ }
+}

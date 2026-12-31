@@ -49,6 +49,9 @@ public final class ShadersCore {
     /** ¿Ya toca dibujar otra vez el mapa de sombras? En ultra unas 45 veces por segundo y en media 30: con más no se nota y sí pesa. */
     static boolean tocaMapa() {
         long n = System.nanoTime();
+        if (com.axeliscore.plat.Reloj.detenido()) {
+            return true;
+        }
         if (n - mapaFue < Ajuste.cadaCuanto(calidad() == ULTRA)) {
             return false;
         }

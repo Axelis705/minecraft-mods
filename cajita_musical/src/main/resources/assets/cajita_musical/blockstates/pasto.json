@@ -1,0 +1,22 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "cajita_musical:block/pasto",
+    "y": 0
+   },
+   {
+    "model": "cajita_musical:block/pasto",
+    "y": 90
+   },
+   {
+    "model": "cajita_musical:block/pasto",
+    "y": 180
+   },
+   {
+    "model": "cajita_musical:block/pasto",
+    "y": 270
+   }
+  ]
+ }
+}

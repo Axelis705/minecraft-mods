@@ -434,6 +434,13 @@ public final class Grabadora {
         e.setYaw((float) Math.toDegrees(Math.atan2(-d.x, d.z)));
         e.setPitch((float) Math.toDegrees(-Math.atan2(d.y, Math.hypot(d.x, d.z))));
         e.setRoll(0F);
+        // Forge cambia los ángulos pero no el giro guardado de la cámara (lo que usan las partículas y las letras del celular): sin esto
+        // veían hacia donde ve el jugador (arreglo traído de la rama wip-video-capas)
+        var cm = e.getCamera();
+        cm.rotation().rotationYXZ((float) Math.toRadians(-e.getYaw()), (float) Math.toRadians(e.getPitch()), 0F);
+        cm.getLookVector().set(0F, 0F, 1F).rotate(cm.rotation());
+        cm.getUpVector().set(0F, 1F, 0F).rotate(cm.rotation());
+        cm.getLeftVector().set(1F, 0F, 0F).rotate(cm.rotation());
         try {
             if (ponerPos == null) {
                 // Camera.setPosition(Vec3) es protegido (y en el juego de verdad no se llama así): el único método void con un Vec3

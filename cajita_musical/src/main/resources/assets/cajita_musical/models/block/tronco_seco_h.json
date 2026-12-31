@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/cube_column_horizontal",
+ "textures": {
+  "end": "cajita_musical:block/tronco_seco_punta",
+  "side": "cajita_musical:block/tronco_seco"
+ }
+}

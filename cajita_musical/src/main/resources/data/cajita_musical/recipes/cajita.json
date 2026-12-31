@@ -1,0 +1,25 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "GDG",
+  "PNP",
+  "GPG"
+ ],
+ "key": {
+  "G": {
+   "item": "minecraft:gold_ingot"
+  },
+  "D": {
+   "tag": "minecraft:flowers"
+  },
+  "P": {
+   "item": "minecraft:dark_oak_planks"
+  },
+  "N": {
+   "item": "minecraft:note_block"
+  }
+ },
+ "result": {
+  "item": "cajita_musical:cajita"
+ }
+}

@@ -1,0 +1,137 @@
+{
+ "abrir": {
+  "subtitle": "subtitles.cajita_musical.abrir",
+  "sounds": [
+   {
+    "name": "cajita_musical:abrir",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "cerrar": {
+  "subtitle": "subtitles.cajita_musical.cerrar",
+  "sounds": [
+   {
+    "name": "cajita_musical:cerrar",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "ola": {
+  "subtitle": "subtitles.cajita_musical.ola",
+  "sounds": [
+   {
+    "name": "cajita_musical:ola",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "brote": {
+  "subtitle": "subtitles.cajita_musical.brote",
+  "sounds": [
+   {
+    "name": "cajita_musical:brote1"
+   },
+   {
+    "name": "cajita_musical:brote2"
+   },
+   {
+    "name": "cajita_musical:brote3"
+   }
+  ]
+ },
+ "farol": {
+  "subtitle": "subtitles.cajita_musical.farol",
+  "sounds": [
+   {
+    "name": "cajita_musical:farol1"
+   },
+   {
+    "name": "cajita_musical:farol2"
+   },
+   {
+    "name": "cajita_musical:farol3"
+   }
+  ]
+ },
+ "pieza": {
+  "subtitle": "subtitles.cajita_musical.pieza",
+  "sounds": [
+   {
+    "name": "cajita_musical:pieza1"
+   },
+   {
+    "name": "cajita_musical:pieza2"
+   },
+   {
+    "name": "cajita_musical:pieza3"
+   }
+  ]
+ },
+ "linterna": {
+  "subtitle": "subtitles.cajita_musical.linterna",
+  "sounds": [
+   {
+    "name": "cajita_musical:linterna",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "carta": {
+  "subtitle": "subtitles.cajita_musical.carta",
+  "sounds": [
+   {
+    "name": "cajita_musical:carta",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "melodia": {
+  "subtitle": "subtitles.cajita_musical.melodia",
+  "sounds": [
+   {
+    "name": "cajita_musical:melodia",
+    "stream": true
+   }
+  ]
+ },
+ "perro": {
+  "subtitle": "subtitles.cajita_musical.perro",
+  "sounds": [
+   {
+    "name": "minecraft:mob/wolf/bark1",
+    "pitch": 1.35,
+    "volume": 0.6
+   },
+   {
+    "name": "minecraft:mob/wolf/bark2",
+    "pitch": 1.35,
+    "volume": 0.6
+   },
+   {
+    "name": "minecraft:mob/wolf/bark3",
+    "pitch": 1.35,
+    "volume": 0.6
+   }
+  ]
+ },
+ "jadeo": {
+  "subtitle": "subtitles.cajita_musical.jadeo",
+  "sounds": [
+   {
+    "name": "minecraft:mob/wolf/panting",
+    "pitch": 1.25,
+    "volume": 0.7
+   }
+  ]
+ },
+ "viento": {
+  "subtitle": "subtitles.cajita_musical.viento",
+  "sounds": [
+   {
+    "name": "cajita_musical:viento",
+    "attenuation_distance": 24
+   }
+  ]
+ }
+}
