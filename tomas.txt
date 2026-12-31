@@ -1,0 +1,2 @@
+F-04A 200 cuadros a 20 fps 29M
+F-08B 180 cuadros a 20 fps 21M
