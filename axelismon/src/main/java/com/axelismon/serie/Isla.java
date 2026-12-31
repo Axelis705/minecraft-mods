@@ -48,7 +48,7 @@ final class Isla {
 
     /** Dónde está el gimnasio de cada zona: x z, x z, altura. El gimnasio N abre el día N. */
     private static final int[][] GIMNASIOS = {{-54, 778, 54, 884, 69}, {-727, 529, -623, 631, 88}, {-912, 66, -806, 162, 108}, {-794, -796, -708, -706, 80},
-            {-52, -1091, 52, -989, 123}, {626, -832, 730, -730, 94}, {945, -120, 1049, -18, 72}, {617, 523, 721, 625, 88}};
+            {-52, -1091, 52, -989, 123}, {626, -832, 730, -730, 94}, {945, -120, 1049, -18, 72}, {617, 523, 721, 625, 88}, {-52, -146, 52, -40, 138}};
 
     /** Las zonas se abren solo con la medalla anterior, sin importar el día; los gimnasios, uno cada día. */
     private static void gimnasios(Datos d) {

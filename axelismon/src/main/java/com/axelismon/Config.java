@@ -92,8 +92,8 @@ public final class Config {
     public boolean adminsSinLimite = true;
     public int parcelasPorJugador = 2;
     /** A qué nivel pueden llegar los Pokémon con cada medalla (CobbleLvlCap lee la etiqueta cap_NIVEL). */
-    public int[] medallasTope = {15, 30, 40, 50, 60, 70, 80, 100};
-    public String[] medallasNombres = {"Rafa", "Erika", "Lt. Surge", "Misty", "Koga", "Sabrina", "Blaine", "Giovanni"};
+    public int[] medallasTope = {15, 30, 40, 50, 60, 70, 80, 100, 100};
+    public String[] medallasNombres = {"Rafa", "Kiro", "Ushio", "Hnamiya", "Marizux", "Scardax", "Chafet", "Pavi223", "Odette"};
     /** Sin Nether ni End: los portales no llevan a ningún lado y la mano de la isla los rompe. */
     public boolean sinNetherNiEnd = true;
     public int minaSegundos = 300;
@@ -131,10 +131,6 @@ public final class Config {
             new com.axelismon.serie.Misiones.Mision("minar", "Pica 25 minerales en la mina", "minar", "", 25, 800, 0, 1),
             new com.axelismon.serie.Misiones.Mision("diamantes", "Pica 4 minerales de diamante en la mina", "minar", "diamond_ore", 4, 1200, 0, 2),
             new com.axelismon.serie.Misiones.Mision("explorar", "Descubre 2 lugares nuevos", "explorar", "", 2, 1000, 1, 1)));
-
-    private static final String[] CON_BROCK = {"Brock", "Erika", "Lt. Surge", "Misty", "Koga", "Sabrina", "Blaine", "Giovanni"};
-    /** El orden de antes: quien lo tenga guardado sin cambios pasa al nuevo (Erika en el 2 y Misty en el 4). */
-    private static final String[] ORDEN_VIEJO = {"Brock", "Misty", "Lt. Surge", "Erika", "Koga", "Sabrina", "Blaine", "Giovanni"};
 
     public static Config actual = new Config();
 
@@ -194,8 +190,8 @@ public final class Config {
         minaMinerales = minaMinerales == null ? base.minaMinerales : minaMinerales;
         minaPrecios = minaPrecios == null ? base.minaPrecios : minaPrecios;
         ruletaPremios = ruletaPremios == null ? base.ruletaPremios : ruletaPremios;
-        medallasTope = medallasTope == null ? base.medallasTope : medallasTope;
-        medallasNombres = medallasNombres == null || java.util.Arrays.equals(medallasNombres, ORDEN_VIEJO) || java.util.Arrays.equals(medallasNombres, CON_BROCK) ? base.medallasNombres : medallasNombres;
+        medallasTope = medallasTope == null || java.util.Arrays.equals(medallasTope, new int[]{15, 30, 40, 50, 60, 70, 80, 100}) ? base.medallasTope : medallasTope;
+        medallasNombres = medallasNombres == null || medallasNombres.length == 8 && "Giovanni".equals(medallasNombres[7]) ? base.medallasNombres : medallasNombres;
         misiones = misiones == null ? base.misiones : misiones;
         horaCambio = Math.floorMod(horaCambio, 24);
         tamanoTop = Math.max(1, Math.min(100, tamanoTop));

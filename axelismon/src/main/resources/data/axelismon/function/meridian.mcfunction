@@ -33,6 +33,7 @@ cupula crear gimnasio5 -52 -1091 52 -989 5 0 123
 cupula crear gimnasio6 626 -832 730 -730 6 0 94
 cupula crear gimnasio7 945 -120 1049 -18 7 0 72
 cupula crear gimnasio8 617 523 721 625 8 0 88
+cupula crear gimnasio9 -52 -146 52 -40 9 0 138
 lugar nombre zona1 Pueblo Raíz
 lugar nombre zona2 Ciudad Pétalo
 lugar nombre zona3 Pueblo Cobre

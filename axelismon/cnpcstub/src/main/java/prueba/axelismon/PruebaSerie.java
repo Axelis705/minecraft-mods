@@ -189,7 +189,7 @@ final class PruebaSerie {
         igual.accept("la función de la isla puso 14 lugares más", new Object[]{15, cmd(con, "lugar lista")});
 
         // cúpulas: cada ciudad pide la medalla anterior; cada gimnasio, su día
-        igual.accept("la función puso 17 cúpulas", new Object[]{17, cmd(con, "cupula lista")});
+        igual.accept("la función puso 18 cúpulas", new Object[]{18, cmd(con, "cupula lista")});
         Class<?> cup = Class.forName("com.axelismon.serie.Cupulas");
         Method rev = cup.getMethod("revisar", ServerPlayer.class, int.class);
         Method cerradas = cup.getMethod("cerradas", ServerPlayer.class);
@@ -219,7 +219,7 @@ final class PruebaSerie {
         cmd(con, "serie dia 2");
         igual.accept("día 2: gimnasio 2 abierto", new Object[]{false, ce.get().contains("Gimnasio 2")});
         cmd(con, "serie dia 20");
-        igual.accept("aunque pasen los días, sin vencer a Erika no hay zona 3", new Object[]{true, ce.get().contains("Zona 3 (Primero vence a Erika)") && !ce.get().contains("Gimnasio")});
+        igual.accept("aunque pasen los días, sin vencer a Kiro no hay zona 3", new Object[]{true, ce.get().contains("Zona 3 (Primero vence a Kiro)") && !ce.get().contains("Gimnasio")});
         igual.accept("abrir a mano", new Object[]{1, cmd(con, "cupula abrir zona3")});
         igual.accept("queda abierta", new Object[]{false, ce.get().contains("Zona 3")});
         cmd(con, "cupula auto zona3");
@@ -297,7 +297,7 @@ final class PruebaSerie {
         alDia.invoke(null, viejo);
         String nuevo = new com.google.gson.Gson().toJson(viejo);
         igual.accept("nombres nuevos y sin dinero", new Object[]{true, nuevo.contains("Pueblo Raíz") && nuevo.contains("Ciudad Pétalo") && !nuevo.contains("Bellwater")
-                && !nuevo.contains("2000") && nuevo.contains("gimnasio8") && nuevo.contains("\"sinCarteles\":true")});
+                && !nuevo.contains("2000") && nuevo.contains("gimnasio9") && nuevo.contains("\"sinCarteles\":true")});
 
         // sin Nether ni End
         for (int x = 0; x < 4; x++) {
