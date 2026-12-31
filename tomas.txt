@@ -1,0 +1,5 @@
+FOTO-1 20 cuadros a 20 fps 2.7M
+FOTO-2 20 cuadros a 20 fps 6.1M
+FOTO-3 20 cuadros a 20 fps 2.7M
+MINI-2 20 cuadros a 20 fps 3.2M
+RETRATO 20 cuadros a 20 fps 2.3M

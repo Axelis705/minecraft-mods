@@ -1,0 +1,1 @@
+0	cajita_musical:sounds/viento.ogg	0.220	1.000	-10.05	-58.48	0.48	false	LINEAR	-10.05	-58.48	0.48	90.0	24.0	block
