@@ -1,0 +1,300 @@
+[01:15:58] [Server thread/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Sending ticking packet info 'Config forge-server.toml' to 'fml:handshake' sequence 2
+[01:15:58] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.LoginWrapper/FMLHANDSHAKE]: Recieved login wrapper packet event for channel fml:handshake with index 2
+[01:15:58] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Received config sync from server
+[01:15:58] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.LoginWrapper/FMLHANDSHAKE]: Dispatching wrapped packet reply for channel fml:handshake with index 2
+[01:15:58] [Netty Server IO #1/DEBUG] [ne.mi.ne.LoginWrapper/FMLHANDSHAKE]: Recieved login wrapper packet event for channel fml:handshake with index 2
+[01:15:58] [Netty Server IO #1/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Received client indexed reply 2 of type net.minecraftforge.network.HandshakeMessages$C2SAcknowledge
+[01:15:58] [Netty Server IO #1/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Received acknowledgement from client
+[01:15:58] [Server thread/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Handshake complete!
+[01:15:58] [Netty Local Client IO #0/INFO] [ne.mi.ne.NetworkHooks/]: Connected to a modded server.
+[01:15:58] [Server thread/INFO] [minecraft/PlayerList]: Dev[local:E:48e63120] logged in with entity id 1 at (3.5, -60.0, 1.5)
+[01:15:58] [Server thread/INFO] [minecraft/MinecraftServer]: Dev se conectó
+[01:15:59] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_BIENVENIDA Dev
+[01:15:59] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_LIBRO libro para Dev
+[01:15:59] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST inicio pasos=17
+[01:15:59] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] ★ ¡Feliz Navidad! ★
+[01:15:59] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] • Pon tu Pino de Navidad y cuélgale adornos: entre más bonito, mejores regalos te deja Santa cada Nochebuena (hay una cada pocos días). Tu Libro de Navidad te dice qué hacer.
+[01:15:59] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] • En Nochebuena sale la aurora y Santa cruza el cielo con su trineo soltando regalos en paracaídas. ¡Atrápalos!
+[01:15:59] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] • En la nieve hay pingüinos, renitos, búhos nivales y focas bebé: algunos se vuelven tuyos (pescado, zanahorias, carne cruda).
+[01:15:59] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] • Busca los puestos de árboles de Navidad y al duende viajero: venden cosas navideñas por esmeraldas.
+[01:15:59] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] ★ Santa te mandó tu Libro de Navidad: ábrelo (clic derecho) para ver tus tareas y cómo va tu árbol.
+[01:15:59] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR skin Axelis705 (brazos normales)
+[01:16:00] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_ESTUDIO recargado modelos=0 animaciones=0 texturas=0 errores=0
+[01:16:00] [Server thread/INFO] [minecraft/MinecraftServer]: La regla doDaylightCycle cambió a "false"
+[01:16:00] [Server thread/INFO] [minecraft/MinecraftServer]: La regla doWeatherCycle cambió a "false"
+[01:16:00] [Server thread/INFO] [minecraft/MinecraftServer]: La regla doMobSpawning cambió a "false"
+[01:16:00] [Server thread/INFO] [minecraft/MinecraftServer]: La regla randomTickSpeed cambió a "0"
+[01:16:00] [Server thread/INFO] [minecraft/MinecraftServer]: La regla sendCommandFeedback cambió a "false"
+[01:16:00] [Server thread/INFO] [minecraft/MinecraftServer]: La regla announceAdvancements cambió a "false"
+[01:16:00] [Server thread/INFO] [minecraft/MinecraftServer]: La regla doFireTick cambió a "false"
+[01:16:00] [Server thread/INFO] [minecraft/MinecraftServer]: Cambiando el tiempo a soleado
+[01:16:00] [Server thread/INFO] [minecraft/MinecraftServer]: La dificultad cambió a Pacífico
+[01:16:00] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 18000
+[01:16:00] [Server thread/INFO] [minecraft/MinecraftServer]: Modo de juego de Dev cambiado a Espectador
+[01:16:00] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a -3.500000, -50.000000, -35.500000
+[01:16:00] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[01:16:00] [Server thread/INFO] [minecraft/MinecraftServer]: Modo de juego de Dev cambiado a Creativo
+[01:16:00] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 31 advancements
+[01:16:09] [Render thread/INFO] [co.ax.AxelisCore/]: Shaders del Core: Minecraft declara mezcla en sus shaders
+[01:16:10] [Render thread/INFO] [co.ax.AxelisCore/]: Shaders del Core: 355 dibujos de bloques reconocidos (133 dan luz) de un atlas de 2048x2048 en 47 ms
+[01:16:12] [Render thread/WARN] [minecraft/EffectInstance]: Shader axelis_core:ax_oclusion could not find sampler named DiffuseSampler in the specified shader program.
+[01:16:12] [Render thread/WARN] [minecraft/EffectInstance]: Shader axelis_core:ax_oclusion could not find uniform named InSize in the specified shader program.
+[01:16:13] [Render thread/WARN] [minecraft/EffectInstance]: Shader axelis_core:ax_rayos could not find sampler named DiffuseSampler in the specified shader program.
+[01:16:13] [Render thread/WARN] [minecraft/EffectInstance]: Shader axelis_core:ax_rayos could not find uniform named InSize in the specified shader program.
+[01:16:16] [Render thread/WARN] [minecraft/EffectInstance]: Shader axelis_core:ax_oclusion could not find sampler named DiffuseSampler in the specified shader program.
+[01:16:16] [Render thread/WARN] [minecraft/EffectInstance]: Shader axelis_core:ax_oclusion could not find uniform named InSize in the specified shader program.
+[01:16:16] [Render thread/WARN] [minecraft/EffectInstance]: Shader axelis_core:ax_rayos could not find sampler named DiffuseSampler in the specified shader program.
+[01:16:16] [Render thread/WARN] [minecraft/EffectInstance]: Shader axelis_core:ax_rayos could not find uniform named InSize in the specified shader program.
+[01:16:21] [Server thread/DEBUG] [ne.mi.co.tr.CoreModBaseTransformer/COREMOD]: Transforming net/minecraft/world/level/levelgen/structure/templatesystem/StructureTemplate
+[01:16:38] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR skin Rafa (brazos normales)
+[01:16:38] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR actor Rafa en (-2.15, -59.18999999999999, 1.6199999999999999) (skin Rafa)
+[01:16:38] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR skin Xavierduckyy (brazos delgados)
+[01:16:38] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR actor Xavierduckyy en (-3.5, -59.18999999999999, 1.6199999999999999) (skin Xavierduckyy)
+[01:16:38] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR skin Hnamiya (brazos delgados)
+[01:16:38] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR actor Hnamiya en (-4.85, -59.18999999999999, 1.6199999999999999) (skin Hnamiya)
+[01:16:38] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR skin IvoDarkCamera (brazos normales)
+[01:16:38] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR actor IvoDarkCamera en (-6.200000000000001, -59.18999999999999, 1.6199999999999999) (skin IvoDarkCamera)
+[01:16:38] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR skin Shy1y1 (brazos delgados)
+[01:16:38] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR actor Shy1y1 en (-7.550000000000001, -59.18999999999999, 1.6199999999999999) (skin Shy1y1)
+[01:16:38] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR skin Dani_Waton (brazos normales)
+[01:16:38] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR actor Dani_Waton en (-8.9, -59.18999999999999, 1.6199999999999999) (skin Dani_Waton)
+[01:16:38] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR skin Chafet (brazos delgados)
+[01:16:38] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR actor Chafet en (-10.250000000000002, -59.18999999999999, 1.6199999999999999) (skin Chafet)
+[01:16:38] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR skin Angel (brazos normales)
+[01:16:38] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR actor Angel en (-11.600000000000001, -59.18999999999999, 1.6199999999999999) (skin Angel)
+[01:16:38] [Render thread/INFO] [co.ax.AxelisCore/]: TOMA_MARCA -1 F-05A
+[01:16:40] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR empieza F-05A (200 cuadros)
+[01:17:16] [Render thread/INFO] [co.ax.AxelisCore/]: TOMA_MARCA 0.40 Rafa come
+[01:17:35] [Render thread/INFO] [co.ax.AxelisCore/]: TOMA_MARCA 1.70 aparece el Krampus atrás
+[01:18:01] [Render thread/INFO] [co.ax.AxelisCore/]: TOMA_MARCA 3.40 Rafa deja de comer y empieza a voltear
+[01:18:24] [Render thread/INFO] [co.ax.AxelisCore/]: TOMA_MARCA 5.00 el Krampus le señala el pan
+[01:19:12] [Render thread/INFO] [co.ax.AxelisCore/]: TOMA_MARCA 8.40 se lo pide con la cabeza de lado
+[01:19:35] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR lista F-05A cuadros=200 sonidos=24
+[01:19:37] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: grabó F-05A
+[01:19:37] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR actor Axel en (-2.15, -59.18999999999999, -1.6199999999999999) (skin Axelis705)
+[01:19:37] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR skin Odette (brazos delgados)
+[01:19:37] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR actor Odette en (-3.5, -59.18999999999999, -1.6199999999999999) (skin Odette)
+[01:19:37] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR skin Roier (brazos delgados)
+[01:19:37] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR actor Roier en (-4.85, -59.18999999999999, -1.6199999999999999) (skin Roier)
+[01:19:37] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR skin Pavi223 (brazos delgados)
+[01:19:37] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR actor Pavi223 en (-6.200000000000001, -59.18999999999999, -1.6199999999999999) (skin Pavi223)
+[01:19:37] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR skin Scardax (brazos normales)
+[01:19:37] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR actor Scardax en (-7.550000000000001, -59.18999999999999, -1.6199999999999999) (skin Scardax)
+[01:19:37] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR skin Marizux (brazos delgados)
+[01:19:37] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR actor Marizux en (-8.9, -59.18999999999999, -1.6199999999999999) (skin Marizux)
+[01:19:37] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR skin Ushio (brazos normales)
+[01:19:37] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR actor Ushio en (-10.250000000000002, -59.18999999999999, -1.6199999999999999) (skin Ushio)
+[01:19:37] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR skin Anyael26 (brazos delgados)
+[01:19:37] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR actor Anyael26 en (-11.600000000000001, -59.18999999999999, -1.6199999999999999) (skin Anyael26)
+[01:19:37] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR skin Jadiel (brazos normales)
+[01:19:37] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR actor Jadiel en (-12.950000000000001, -59.18999999999999, -1.6199999999999999) (skin Jadiel)
+[01:19:37] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR actor Rafa en (-2.15, -59.18999999999999, 1.6199999999999999) (skin Rafa)
+[01:19:37] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR actor Xavierduckyy en (-3.5, -59.18999999999999, 1.6199999999999999) (skin Xavierduckyy)
+[01:19:37] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR actor Hnamiya en (-4.85, -59.18999999999999, 1.6199999999999999) (skin Hnamiya)
+[01:19:37] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR actor IvoDarkCamera en (-6.200000000000001, -59.18999999999999, 1.6199999999999999) (skin IvoDarkCamera)
+[01:19:37] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR actor Shy1y1 en (-7.550000000000001, -59.18999999999999, 1.6199999999999999) (skin Shy1y1)
+[01:19:37] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR actor Dani_Waton en (-8.9, -59.18999999999999, 1.6199999999999999) (skin Dani_Waton)
+[01:19:37] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR actor Chafet en (-10.250000000000002, -59.18999999999999, 1.6199999999999999) (skin Chafet)
+[01:19:37] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR actor Angel en (-11.600000000000001, -59.18999999999999, 1.6199999999999999) (skin Angel)
+[01:19:37] [Render thread/INFO] [co.ax.AxelisCore/]: TOMA_MARCA -1 F-07A
+[01:19:39] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR empieza F-07A (190 cuadros)
+[01:19:39] [Render thread/WARN] [minecraft/TextureManager]: Failed to load texture: mundos_de_axelis:textures/vfx/creature3d.png
+java.io.FileNotFoundException: mundos_de_axelis:textures/vfx/creature3d.png
+	at net.minecraft.server.packs.resources.ResourceProvider.lambda$getResourceOrThrow$0(ResourceProvider.java:21) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?] {re:classloading}
+	at java.util.Optional.orElseThrow(Optional.java:403) ~[?:?] {}
+	at net.minecraft.server.packs.resources.ResourceProvider.getResourceOrThrow(ResourceProvider.java:21) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?] {re:classloading}
+	at net.minecraft.client.renderer.texture.SimpleTexture$TextureImage.load(SimpleTexture.java:83) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?] {re:classloading,pl:runtimedistcleaner:A}
+	at net.minecraft.client.renderer.texture.SimpleTexture.getTextureImage(SimpleTexture.java:58) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?] {re:classloading,pl:runtimedistcleaner:A}
+	at net.minecraft.client.renderer.texture.SimpleTexture.load(SimpleTexture.java:29) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?] {re:classloading,pl:runtimedistcleaner:A}
+	at net.minecraft.client.renderer.texture.TextureManager.loadTexture(TextureManager.java:96) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?] {re:classloading,pl:runtimedistcleaner:A}
+	at net.minecraft.client.renderer.texture.TextureManager.register(TextureManager.java:66) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?] {re:classloading,pl:runtimedistcleaner:A}
+	at net.minecraft.client.renderer.texture.TextureManager.getTexture(TextureManager.java:119) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?] {re:classloading,pl:runtimedistcleaner:A}
+	at net.minecraft.client.renderer.RenderStateShard$TextureStateShard.lambda$new$0(RenderStateShard.java:243) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?] {re:classloading,pl:accesstransformer:B,pl:runtimedistcleaner:A}
+	at net.minecraft.client.renderer.RenderStateShard.setupRenderState(RenderStateShard.java:37) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?] {re:classloading,pl:accesstransformer:B,pl:runtimedistcleaner:A}
+	at com.google.common.collect.ImmutableList.forEach(ImmutableList.java:422) ~[guava-31.1-jre.jar:?] {}
+	at net.minecraft.client.renderer.RenderType$CompositeRenderType.lambda$new$1(RenderType.java:490) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?] {re:classloading,pl:runtimedistcleaner:A}
+	at net.minecraft.client.renderer.RenderStateShard.setupRenderState(RenderStateShard.java:37) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?] {re:classloading,pl:accesstransformer:B,pl:runtimedistcleaner:A}
+	at net.minecraft.client.renderer.RenderType.end(RenderType.java:433) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?] {re:classloading,pl:accesstransformer:B,pl:runtimedistcleaner:A}
+	at net.minecraft.client.renderer.MultiBufferSource$BufferSource.endBatch(MultiBufferSource.java:97) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?] {re:classloading,pl:runtimedistcleaner:A}
+	at net.minecraft.client.renderer.MultiBufferSource$BufferSource.getBuffer(MultiBufferSource.java:46) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?] {re:classloading,pl:runtimedistcleaner:A}
+	at com.mundosdeaxelis.client.PetRenderer$1.put(PetRenderer.java:160) ~[mundos_de_axelis-1.0.0.jar:1.0.0] {re:classloading}
+	at com.mundosdeaxelis.client.PetRenderer$1.quadE(PetRenderer.java:153) ~[mundos_de_axelis-1.0.0.jar:1.0.0] {re:classloading}
+	at com.mundosdeaxelis.vfx.Creature3D$Ctx.quad(Creature3D.java:210) ~[mundos_de_axelis-1.0.0.jar:1.0.0] {re:classloading}
+	at com.mundosdeaxelis.vfx.Creature3D.decal(Creature3D.java:390) ~[mundos_de_axelis-1.0.0.jar:1.0.0] {re:classloading}
+	at com.mundosdeaxelis.vfx.Detail.spot(Detail.java:230) ~[mundos_de_axelis-1.0.0.jar:1.0.0] {re:classloading}
+	at com.mundosdeaxelis.vfx.Creatures7.ferret(Creatures7.java:513) ~[mundos_de_axelis-1.0.0.jar:1.0.0] {re:classloading}
+	at com.mundosdeaxelis.vfx.Creature3D.emit(Creature3D.java:757) ~[mundos_de_axelis-1.0.0.jar:1.0.0] {re:classloading}
+	at com.mundosdeaxelis.vfx.Creature3D.emitPet(Creature3D.java:574) ~[mundos_de_axelis-1.0.0.jar:1.0.0] {re:classloading}
+	at com.mundosdeaxelis.client.PetRenderer.render(PetRenderer.java:171) ~[mundos_de_axelis-1.0.0.jar:1.0.0] {re:classloading}
+	at com.mundosdeaxelis.client.PetRenderer.render(PetRenderer.java:35) ~[mundos_de_axelis-1.0.0.jar:1.0.0] {re:classloading}
+	at net.minecraft.client.renderer.entity.EntityRenderDispatcher.render(EntityRenderDispatcher.java:140) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?] {re:classloading,pl:accesstransformer:B,pl:runtimedistcleaner:A}
+	at net.minecraft.client.renderer.LevelRenderer.renderEntity(LevelRenderer.java:1440) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?] {re:classloading,pl:accesstransformer:B,pl:runtimedistcleaner:A}
+	at net.minecraft.client.renderer.LevelRenderer.renderLevel(LevelRenderer.java:1223) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?] {re:classloading,pl:accesstransformer:B,pl:runtimedistcleaner:A}
+	at net.minecraft.client.renderer.GameRenderer.renderLevel(GameRenderer.java:1126) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?] {re:classloading,pl:accesstransformer:B,pl:runtimedistcleaner:A}
+	at net.minecraft.client.renderer.GameRenderer.render(GameRenderer.java:909) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?] {re:classloading,pl:accesstransformer:B,pl:runtimedistcleaner:A}
+	at net.minecraft.client.Minecraft.runTick(Minecraft.java:1146) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?] {re:classloading,pl:accesstransformer:B,pl:runtimedistcleaner:A}
+	at net.minecraft.client.Minecraft.run(Minecraft.java:718) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?] {re:classloading,pl:accesstransformer:B,pl:runtimedistcleaner:A}
+	at net.minecraft.client.main.Main.main(Main.java:218) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?] {re:classloading,pl:runtimedistcleaner:A}
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:?] {}
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[?:?] {}
+	at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:?] {}
+	at java.lang.reflect.Method.invoke(Method.java:569) ~[?:?] {}
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:111) ~[fmlloader-1.20.1-47.4.10.jar:?] {}
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:99) ~[fmlloader-1.20.1-47.4.10.jar:?] {}
+	at net.minecraftforge.fml.loading.targets.ForgeClientUserdevLaunchHandler.devService(ForgeClientUserdevLaunchHandler.java:19) ~[fmlloader-1.20.1-47.4.10.jar:?] {}
+	at net.minecraftforge.fml.loading.targets.CommonDevLaunchHandler.lambda$makeService$7(CommonDevLaunchHandler.java:135) ~[fmlloader-1.20.1-47.4.10.jar:?] {}
+	at cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) ~[modlauncher-10.0.9.jar:?] {}
+	at cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) ~[modlauncher-10.0.9.jar:?] {}
+	at cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) ~[modlauncher-10.0.9.jar:?] {}
+	at cpw.mods.modlauncher.Launcher.run(Launcher.java:108) ~[modlauncher-10.0.9.jar:?] {}
+	at cpw.mods.modlauncher.Launcher.main(Launcher.java:78) ~[modlauncher-10.0.9.jar:?] {}
+	at cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) ~[modlauncher-10.0.9.jar:?] {}
+	at cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) ~[modlauncher-10.0.9.jar:?] {}
+	at cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:141) ~[bootstraplauncher-1.1.2.jar:?] {}
+[01:19:40] [Render thread/WARN] [minecraft/TextureManager]: Failed to load texture: mundos_de_axelis:textures/vfx/soft.png
+java.io.FileNotFoundException: mundos_de_axelis:textures/vfx/soft.png
+	at net.minecraft.server.packs.resources.ResourceProvider.lambda$getResourceOrThrow$0(ResourceProvider.java:21) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?] {re:classloading}
+	at java.util.Optional.orElseThrow(Optional.java:403) ~[?:?] {}
+	at net.minecraft.server.packs.resources.ResourceProvider.getResourceOrThrow(ResourceProvider.java:21) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?] {re:classloading}
+	at net.minecraft.client.renderer.texture.SimpleTexture$TextureImage.load(SimpleTexture.java:83) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?] {re:classloading,pl:runtimedistcleaner:A}
+	at net.minecraft.client.renderer.texture.SimpleTexture.getTextureImage(SimpleTexture.java:58) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?] {re:classloading,pl:runtimedistcleaner:A}
+	at net.minecraft.client.renderer.texture.SimpleTexture.load(SimpleTexture.java:29) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?] {re:classloading,pl:runtimedistcleaner:A}
+	at net.minecraft.client.renderer.texture.TextureManager.loadTexture(TextureManager.java:96) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?] {re:classloading,pl:runtimedistcleaner:A}
+	at net.minecraft.client.renderer.texture.TextureManager.register(TextureManager.java:66) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?] {re:classloading,pl:runtimedistcleaner:A}
+	at net.minecraft.client.renderer.texture.TextureManager.getTexture(TextureManager.java:119) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?] {re:classloading,pl:runtimedistcleaner:A}
+	at net.minecraft.client.renderer.RenderStateShard$TextureStateShard.lambda$new$0(RenderStateShard.java:243) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?] {re:classloading,pl:accesstransformer:B,pl:runtimedistcleaner:A}
+	at net.minecraft.client.renderer.RenderStateShard.setupRenderState(RenderStateShard.java:37) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?] {re:classloading,pl:accesstransformer:B,pl:runtimedistcleaner:A}
+	at com.google.common.collect.ImmutableList.forEach(ImmutableList.java:422) ~[guava-31.1-jre.jar:?] {}
+	at net.minecraft.client.renderer.RenderType$CompositeRenderType.lambda$new$1(RenderType.java:490) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?] {re:classloading,pl:runtimedistcleaner:A}
+	at net.minecraft.client.renderer.RenderStateShard.setupRenderState(RenderStateShard.java:37) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?] {re:classloading,pl:accesstransformer:B,pl:runtimedistcleaner:A}
+	at net.minecraft.client.renderer.RenderType.end(RenderType.java:433) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?] {re:classloading,pl:accesstransformer:B,pl:runtimedistcleaner:A}
+	at net.minecraft.client.renderer.MultiBufferSource$BufferSource.endBatch(MultiBufferSource.java:97) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?] {re:classloading,pl:runtimedistcleaner:A}
+	at net.minecraft.client.renderer.MultiBufferSource$BufferSource.endLastBatch(MultiBufferSource.java:65) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?] {re:classloading,pl:runtimedistcleaner:A}
+	at net.minecraft.client.renderer.LevelRenderer.renderLevel(LevelRenderer.java:1228) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?] {re:classloading,pl:accesstransformer:B,pl:runtimedistcleaner:A}
+	at net.minecraft.client.renderer.GameRenderer.renderLevel(GameRenderer.java:1126) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?] {re:classloading,pl:accesstransformer:B,pl:runtimedistcleaner:A}
+	at net.minecraft.client.renderer.GameRenderer.render(GameRenderer.java:909) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?] {re:classloading,pl:accesstransformer:B,pl:runtimedistcleaner:A}
+	at net.minecraft.client.Minecraft.runTick(Minecraft.java:1146) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?] {re:classloading,pl:accesstransformer:B,pl:runtimedistcleaner:A}
+	at net.minecraft.client.Minecraft.run(Minecraft.java:718) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?] {re:classloading,pl:accesstransformer:B,pl:runtimedistcleaner:A}
+	at net.minecraft.client.main.Main.main(Main.java:218) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?] {re:classloading,pl:runtimedistcleaner:A}
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:?] {}
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[?:?] {}
+	at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:?] {}
+	at java.lang.reflect.Method.invoke(Method.java:569) ~[?:?] {}
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:111) ~[fmlloader-1.20.1-47.4.10.jar:?] {}
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:99) ~[fmlloader-1.20.1-47.4.10.jar:?] {}
+	at net.minecraftforge.fml.loading.targets.ForgeClientUserdevLaunchHandler.devService(ForgeClientUserdevLaunchHandler.java:19) ~[fmlloader-1.20.1-47.4.10.jar:?] {}
+	at net.minecraftforge.fml.loading.targets.CommonDevLaunchHandler.lambda$makeService$7(CommonDevLaunchHandler.java:135) ~[fmlloader-1.20.1-47.4.10.jar:?] {}
+	at cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) ~[modlauncher-10.0.9.jar:?] {}
+	at cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) ~[modlauncher-10.0.9.jar:?] {}
+	at cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) ~[modlauncher-10.0.9.jar:?] {}
+	at cpw.mods.modlauncher.Launcher.run(Launcher.java:108) ~[modlauncher-10.0.9.jar:?] {}
+	at cpw.mods.modlauncher.Launcher.main(Launcher.java:78) ~[modlauncher-10.0.9.jar:?] {}
+	at cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) ~[modlauncher-10.0.9.jar:?] {}
+	at cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) ~[modlauncher-10.0.9.jar:?] {}
+	at cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:141) ~[bootstraplauncher-1.1.2.jar:?] {}
+[01:20:34] [Render thread/INFO] [co.ax.AxelisCore/]: TOMA_MARCA 1.00 sale Cookie corriendo por la mesa
+[01:21:16] [Render thread/INFO] [co.ax.AxelisCore/]: TOMA_MARCA 3.40 se detiene y agarra el pan
+[01:21:29] [Render thread/INFO] [co.ax.AxelisCore/]: TOMA_MARCA 4.15 Scardax intenta agarrarlo y no puede
+[01:21:34] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_SHADERS_TIEMPOS calidad=2 aligerado=0 1920x1080 distancia=8 fps=20 pedazos_en_mapa=131 ms: mapa=164.0 cielo=38.3 mundo=358.8 efectos=263.5 
+[01:21:58] [Render thread/INFO] [co.ax.AxelisCore/]: TOMA_MARCA 5.90 se ríen
+[01:22:58] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR lista F-07A cuadros=190 sonidos=48
+[01:23:00] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: grabó F-07A
+[01:23:07] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST AXCORE_AUTOTEST_FIN fotos=0 fallos=0
+[01:23:08] [Render thread/INFO] [minecraft/Minecraft]: Stopping!
+[01:23:08] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Dev lost connection: Desconectado/a
+[01:23:08] [Server thread/INFO] [minecraft/MinecraftServer]: Dev se desconectó
+[01:23:08] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Stopping singleplayer server as player logged out
+[01:23:08] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[01:23:08] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[01:23:08] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[01:23:09] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[01:23:09] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/mundos_de_axelis:boss_tower_2
+[01:23:09] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/mundos_de_axelis:boss_forge_3
+[01:23:09] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/mundos_de_axelis:boss_tower_3
+[01:23:09] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/mundos_de_axelis:boss_forest_2
+[01:23:09] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/mundos_de_axelis:boss_volcano
+[01:23:09] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/mundos_de_axelis:boss_volcano_3
+[01:23:09] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/mundos_de_axelis:boss_ice_3
+[01:23:09] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/mundos_de_axelis:boss_tower
+[01:23:09] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[01:23:09] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[01:23:09] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/mundos_de_axelis:boss_ice
+[01:23:09] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/mundos_de_axelis:boss_forge_2
+[01:23:09] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/mundos_de_axelis:boss_ice_2
+[01:23:09] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/mundos_de_axelis:boss_forest
+[01:23:09] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/mundos_de_axelis:boss_forge
+[01:23:09] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/mundos_de_axelis:boss_forest_3
+[01:23:09] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/mundos_de_axelis:boss_volcano_2
+[01:23:09] [Server thread/DEBUG] [ne.mi.co.ForgeHooks/WP]: Gathering id map for writing to world save world
+[01:23:09] [Server thread/DEBUG] [ne.mi.co.ForgeHooks/WP]: ID Map collection complete world
+[01:23:09] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (prueba): All chunks are saved
+[01:23:09] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (boss_tower_2): All chunks are saved
+[01:23:09] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (boss_forge_3): All chunks are saved
+[01:23:09] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (boss_tower_3): All chunks are saved
+[01:23:09] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (boss_forest_2): All chunks are saved
+[01:23:09] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (boss_volcano): All chunks are saved
+[01:23:09] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (boss_volcano_3): All chunks are saved
+[01:23:09] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (boss_ice_3): All chunks are saved
+[01:23:09] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (boss_tower): All chunks are saved
+[01:23:09] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[01:23:09] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[01:23:09] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (boss_ice): All chunks are saved
+[01:23:09] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (boss_forge_2): All chunks are saved
+[01:23:09] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (boss_ice_2): All chunks are saved
+[01:23:09] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (boss_forest): All chunks are saved
+[01:23:09] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (boss_forge): All chunks are saved
+[01:23:09] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (boss_forest_3): All chunks are saved
+[01:23:09] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (boss_volcano_2): All chunks are saved
+[01:23:09] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[01:23:09] [Server thread/DEBUG] [ne.mi.re.GameData/REGISTRIES]: Reverting to FROZEN data state.
+[01:23:09] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block Sync: ACTIVE -> FROZEN
+[01:23:09] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:fluid Sync: ACTIVE -> FROZEN
+[01:23:09] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item Sync: ACTIVE -> FROZEN
+[01:23:09] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:mob_effect Sync: ACTIVE -> FROZEN
+[01:23:09] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event Sync: ACTIVE -> FROZEN
+[01:23:09] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:potion Sync: ACTIVE -> FROZEN
+[01:23:09] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:enchantment Sync: ACTIVE -> FROZEN
+[01:23:09] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:entity_type Sync: ACTIVE -> FROZEN
+[01:23:09] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block_entity_type Sync: ACTIVE -> FROZEN
+[01:23:09] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:particle_type Sync: ACTIVE -> FROZEN
+[01:23:09] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:menu Sync: ACTIVE -> FROZEN
+[01:23:09] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:painting_variant Sync: ACTIVE -> FROZEN
+[01:23:09] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:recipe_type Sync: ACTIVE -> FROZEN
+[01:23:09] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:recipe_serializer Sync: ACTIVE -> FROZEN
+[01:23:09] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:attribute Sync: ACTIVE -> FROZEN
+[01:23:09] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:stat_type Sync: ACTIVE -> FROZEN
+[01:23:09] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:command_argument_type Sync: ACTIVE -> FROZEN
+[01:23:09] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:villager_profession Sync: ACTIVE -> FROZEN
+[01:23:09] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:point_of_interest_type Sync: ACTIVE -> FROZEN
+[01:23:09] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:memory_module_type Sync: ACTIVE -> FROZEN
+[01:23:09] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sensor_type Sync: ACTIVE -> FROZEN
+[01:23:09] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:schedule Sync: ACTIVE -> FROZEN
+[01:23:09] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:activity Sync: ACTIVE -> FROZEN
+[01:23:09] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/carver Sync: ACTIVE -> FROZEN
+[01:23:09] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/feature Sync: ACTIVE -> FROZEN
+[01:23:09] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:chunk_status Sync: ACTIVE -> FROZEN
+[01:23:09] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/block_state_provider_type Sync: ACTIVE -> FROZEN
+[01:23:09] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/foliage_placer_type Sync: ACTIVE -> FROZEN
+[01:23:09] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/tree_decorator_type Sync: ACTIVE -> FROZEN
+[01:23:09] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/biome Sync: ACTIVE -> FROZEN
+[01:23:09] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:entity_data_serializers Sync: ACTIVE -> FROZEN
+[01:23:09] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:global_loot_modifier_serializers Sync: ACTIVE -> FROZEN
+[01:23:09] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:biome_modifier_serializers Sync: ACTIVE -> FROZEN
+[01:23:09] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:fluid_type Sync: ACTIVE -> FROZEN
+[01:23:09] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:structure_modifier_serializers Sync: ACTIVE -> FROZEN
+[01:23:09] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:holder_set_type Sync: ACTIVE -> FROZEN
+[01:23:09] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:display_contexts Sync: ACTIVE -> FROZEN
+[01:23:09] [Server thread/DEBUG] [ne.mi.re.ObjectHolderRegistry/REGISTRIES]: Applying holder lookups
+[01:23:09] [Server thread/DEBUG] [ne.mi.re.ObjectHolderRegistry/REGISTRIES]: Holder lookups applied
+[01:23:09] [Server thread/DEBUG] [ne.mi.re.GameData/REGISTRIES]: FROZEN state restored.
+[01:23:09] [Server thread/DEBUG] [ne.mi.fm.co.ConfigTracker/CONFIG]: Unloading configs type SERVER
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_8-1798679724012.json
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.8/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 7m 49s
+10 actionable tasks: 3 executed, 7 up-to-date
