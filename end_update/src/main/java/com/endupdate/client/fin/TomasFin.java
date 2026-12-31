@@ -209,6 +209,32 @@ public final class TomasFin {
         });
     }
 
+    /** Con el RPG puesto, Minecraft pregunta antes de abrir el mundo (trae su propia dimensión): aquí nadie puede dar clic. */
+    public static void entrar() {
+        if (!Grabadora.ACTIVA) {
+            return;
+        }
+        MinecraftForge.EVENT_BUS.addListener((TickEvent.ClientTickEvent e) -> {
+            var p = MC.screen;
+            if (e.phase != TickEvent.Phase.END || MC.level != null || p == null) {
+                return;
+            }
+            boolean respaldo = p instanceof net.minecraft.client.gui.screens.BackupConfirmScreen;
+            if (respaldo || p instanceof net.minecraft.client.gui.screens.ConfirmScreen) {
+                List<net.minecraft.client.gui.components.Button> b = new ArrayList<>();
+                for (var c : p.children()) {
+                    if (c instanceof net.minecraft.client.gui.components.Button q) {
+                        b.add(q);
+                    }
+                }
+                AxelisCore.LOGGER.info("FIN pantalla {} con {} botones", p.getClass().getSimpleName(), b.size());
+                if (!b.isEmpty()) {
+                    b.get(respaldo && b.size() > 1 ? 1 : 0).onPress();
+                }
+            }
+        });
+    }
+
     private static int tickAmb;
 
     /** Nieve suave, y los sonidos del lugar: la lumbre, el agua, los platos. */
