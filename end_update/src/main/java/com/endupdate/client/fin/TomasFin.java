@@ -420,7 +420,7 @@ public final class TomasFin {
             }
             // desde la esquina: los cuatro en diagonal, más de cerca
             double s0 = desde >= 4 ? 1 : -1;
-            return new Vista(v(x + s0 * (4.05 - 0.35 * k), Y + 2.15, -lado * (2.55 + 0.25 * k)), v(x + s0 * 0.32, Y + 1.50, lado * 1.52));
+            return new Vista(v(x + s0 * (4.7 - 0.3 * k), Y + 2.2, -lado * (2.95 + 0.2 * k)), v(x + s0 * (0.58 - 0.14 * k), Y + 1.45, lado * 1.52));
         }).fov(a ? 60 : 57);
         t.en(2.2F, () -> {
             for (int i = 0; i < 4; i++) {
@@ -915,8 +915,8 @@ public final class TomasFin {
         Vec3 o = a ? v(-10.7, Y + 2.15, 0.02) : v(-10.3, Y + 1.75, 0.62);
         Toma t = new Toma(n, 9.5F, x -> {
             double k = suave(0.6, 8.6, x);
-            return new Vista(o.add(-0.9 * k, 0.1 * k, 0), v(-6.2 - 0.7 * k, Y + 1.12, -0.08));
-        }).fov(58);
+            return new Vista(o.add(-0.9 * k, 0.1 * k, 0), v(-6.7 - 0.5 * k, Y + 1.12, -0.24));
+        }).fov(a ? 43 : 46);
         t.en(1.0F, () -> marca("sale Cookie corriendo por la mesa"));
         t.en(1.6F, () -> {
             for (var m : Amigos.TODOS.values()) {
@@ -1045,7 +1045,7 @@ public final class TomasFin {
         });
         Toma t = new Toma(n, 10.5F, x -> {
             double k = suave(0.5, 9.5, x);
-            return a ? new Vista(v(-4.1 + 0.5 * k, Y + 1.78, 0.10), v(0.6, Y + 1.24, 0.10)) : new Vista(v(-3.0 + 0.35 * k, Y + 1.52, -0.28), v(0.4, Y + 1.24, 0.10));
+            return a ? new Vista(v(-4.1 + 0.5 * k, Y + 1.78, 0.10), v(0.6, Y + 1.24, 0.03)) : new Vista(v(-4.75 + 0.5 * k, Y + 1.5, -0.12), v(0.6, Y + 1.36, -0.16));
         }).fov(54);
         t.en(2F, () -> {
             marca("se empieza a prender la linterna");
@@ -1178,7 +1178,7 @@ public final class TomasFin {
 
     /** Las linternas que forman 2027: suben desde la orilla y se acomodan entre los 1 y los 7.6 s. {@code desde}: a qué segundo empieza. */
     private static void formar(boolean cerca, float desde) {
-        double x = 74, casilla = cerca ? 7.9 : 10.7, junto = casilla * 1.21, base = Y + (cerca ? 9.0 : 5.2);
+        double x = 74, casilla = cerca ? 7.9 : 9.9, junto = casilla * 1.21, base = Y + (cerca ? 9.0 : 5.2);
         String num = "2027";
         int[] cuantas = {26, 28, 26, 21};
         Random a = new Random(2027);
