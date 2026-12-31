@@ -28,6 +28,7 @@ public final class Fondo {
     }
 
     private static final ResourceLocation PAISAJE = ResourceLocation.fromNamespaceAndPath(Axelismon.ID, "textures/gui/paisaje.png");
+    private static final ResourceLocation MANO = ResourceLocation.fromNamespaceAndPath(Axelismon.ID, "textures/gui/mano.png");
     private static final ResourceLocation IMAGEN = ResourceLocation.fromNamespaceAndPath(Axelismon.ID, "fondo_propio");
     /** Tamaño del paisaje en su propia medida; todo lo demás se coloca con estas coordenadas. */
     private static final int W = 1920;
@@ -225,6 +226,39 @@ public final class Fondo {
             estallido(g, fx, fy - mide * 0.55f, ck / 0.8f, mide * 0.6f, color, clics);
         }
         petalos(g, ancho, alto, t);
+        if (a >= 1) {
+            manita(g, Math.min(fx + bw * 1.2f, ancho - 26), fy - mide * 0.13f, t, (entrada - PantallaInicio.APARECE - LLEGA - 1.2f) / 0.6f, ck);
+        }
+    }
+
+    /** Una mano que hace clic junto al Pokémon, para que se entienda que se puede tocar. Se esconde un rato después de cada clic. */
+    private static void manita(GuiGraphics g, float x, float y, float t, float sale, float desdeClic) {
+        float a = Mth.clamp(sale, 0, 1) * (clics == 0 ? 1 : Mth.clamp((desdeClic - 14) / 0.6f, 0, 1));
+        if (a <= 0.02f) {
+            return;
+        }
+        float f = t % 1.7f / 1.7f;
+        // baja, toca y vuelve a subir
+        float toca = f < 0.3f ? f / 0.3f : f < 0.45f ? 1 : Math.max(0, 1 - (f - 0.45f) / 0.25f);
+        toca = toca * toca * (3 - 2 * toca);
+        float p = (f - 0.32f) / 0.5f;
+        if (p > 0 && p < 1) {
+            for (int i = 0; i < 8; i++) {
+                float ang = i / 8f * Mth.TWO_PI + 0.39f;
+                float r = 4 + 8 * p;
+                punto(g, x + Mth.cos(ang) * r - 1, y + Mth.sin(ang) * r - 1, 2, (int) (230 * a * (1 - p)) << 24 | 0xFFF1B0);
+            }
+        }
+        g.pose().pushPose();
+        g.pose().translate(x - 4, y + 4 - 5 * toca + 2, 0);
+        float s = 1.12f - 0.12f * toca;
+        g.pose().scale(s, s, 1);
+        RenderSystem.enableBlend();
+        RenderSystem.defaultBlendFunc();
+        g.setColor(1f, 1f, 1f, a);
+        g.blit(MANO, 0, 0, 0, 0, 14, 17, 14, 17);
+        g.setColor(1f, 1f, 1f, 1f);
+        g.pose().popPose();
     }
 
     /** Cuánto tiembla la pantalla por el aterrizaje o el rugido (0 = nada). */
@@ -245,6 +279,7 @@ public final class Fondo {
         String[] orden = {"cry", "special", "physical", "status"};
         PokemonVivo.animar("menu", especie, orden[clics++ % orden.length], "cry");
         Sonidos.grito(especie);
+        Sonidos.tocar("ataque", 0.95f + 0.05f * (clics % 3), 0.7f);
         return true;
     }
 

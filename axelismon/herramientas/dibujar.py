@@ -98,5 +98,5 @@ def pantalla(nombre, logo=True):
     return im
 os.makedirs(SALIDA,exist_ok=True)
 for n in ['inventory','generic_54','shulker_box','furnace','blast_furnace','smoker','crafting_table','dispenser','hopper']:
-    pantalla(n).save(os.path.join(SALIDA,n+'.png'))
+    pantalla(n, "--sin-logo" not in sys.argv).save(os.path.join(SALIDA,n+'.png'))
 print('listo')

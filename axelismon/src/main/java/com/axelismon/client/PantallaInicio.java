@@ -2,7 +2,6 @@ package com.axelismon.client;
 
 import com.axelismon.Axelismon;
 import com.axelismon.Config;
-import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.Util;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -26,7 +25,6 @@ import java.util.List;
  * directo al servidor de la config; si no hay ninguno puesto, abre tus mundos.
  */
 public final class PantallaInicio extends Screen {
-    private static final ResourceLocation LOGO = ResourceLocation.fromNamespaceAndPath(Axelismon.ID, "textures/gui/logo_grande.png");
     private static final ResourceLocation TITULO = ResourceLocation.fromNamespaceAndPath(Axelismon.ID, "textures/gui/titulo.png");
     private static final int TW = 256;
     private static final int TH = 64;
@@ -46,6 +44,9 @@ public final class PantallaInicio extends Screen {
     private static final float FIN = 5.6f;
     /** Cuando el Pokémon entra volando; aterriza justo al caer los botones. */
     static final float APARECE = 3.2f;
+
+    /** Las letras suenan como una escala que sube (pentatónica). */
+    private static final float[] TONOS = {0.8f, 0.9f, 1f, 1.2f, 1.35f, 1.6f};
 
     private static boolean yaVista;
 
@@ -83,7 +84,11 @@ public final class PantallaInicio extends Screen {
 
     /** Tamaño del título: 0 = grande y al centro (entrada), 1 = en su columna. */
     private float escala(float quieto) {
-        return Math.min(Mth.lerp(quieto, 1.6f, 1.45f), Mth.lerp(quieto, width * 0.8f, width * 0.42f) / 175f);
+        float grande = Math.min(1.6f, width * 0.8f / 175f);
+        // en reposo, cada punto de las letras mide un número entero de píxeles: así todas quedan parejas
+        float gs = Logo.escala();
+        float chico = Math.max(1f, Mth.floor(Math.min(1.7f, width * 0.43f / 175f) * gs) / gs);
+        return Mth.lerp(quieto, grande, chico);
     }
 
     /** Todo el bloque (logo, letras y botones) va centrado de arriba a abajo. */
@@ -153,7 +158,16 @@ public final class PantallaInicio extends Screen {
             }
             return true;
         }
+        if (enNombre(x, y)) {
+            Pagina.abrir(this);
+            return true;
+        }
         return super.mouseClicked(x, y, boton) || Fondo.propio() && Fondo.clic(x, y);
+    }
+
+    /** "Axelis Studio", abajo a la izquierda: abre la página. */
+    private boolean enNombre(double x, double y) {
+        return Pagina.hay() && x >= 4 && x < 24 + font.width("Axelis Studio") && y >= height - 19 && y < height - 3;
     }
 
     @Override
@@ -298,7 +312,7 @@ public final class PantallaInicio extends Screen {
             g.pose().pushPose();
             g.pose().translate(cx, y, 0);
             g.pose().scale(giro * s, s, 1);
-            g.blit(LOGO, -24, -24, 48, 48, 0, 0, 96, 96, 96, 96);
+            Logo.grande(g);
             g.pose().popPose();
             chispas(g, cx, yLogo + 22, t - TOCA_LOGO, 60, 11);
         }
@@ -314,7 +328,7 @@ public final class PantallaInicio extends Screen {
             float y = Mth.lerp(rebote(p), -50f, yTitulo);
             // ya en su lugar, una ola muy suave las recorre
             y += t > FIN ? Mth.sin(t * 2f - i * 0.6f) * 1.2f : 0;
-            trozo(g, lx, y, esc, LETRAS[i][0], 0, LETRAS[i][1], CORTE);
+            trozo(g, parejo(lx), parejo(y), esc, LETRAS[i][0], 0, LETRAS[i][1], CORTE);
             chispas(g, lx + LETRAS[i][1] * esc / 2, yTitulo + CORTE * esc, t - sale - CAIDA * 0.8f, 16, 31 + i * 7);
         }
 
@@ -322,7 +336,7 @@ public final class PantallaInicio extends Screen {
         float ps = suave(paso(t, ESTUDIO, 0.5f));
         if (ps > 0) {
             float y = Mth.lerp(ps, height + 10f, yTitulo + CORTE * esc);
-            trozo(g, cx - TW / 2f * esc, y, esc, 0, CORTE, TW, TH - CORTE);
+            trozo(g, parejo(cx - TW / 2f * esc), parejo(y), esc, 0, CORTE, TW, TH - CORTE);
         }
         // destello que cruza cuando todo queda armado
         float d = paso(t, ESTUDIO + 0.45f, 0.35f);
@@ -335,9 +349,12 @@ public final class PantallaInicio extends Screen {
 
         int as = (int) (255 * paso(t, BOTONES + 0.4f, 0.6f));
         if (as > 8) {
-            RenderSystem.enableBlend();
-            g.blit(LOGO, 4, height - 15, 11, 11, 0, 0, 96, 96, 96, 96);
-            g.drawString(font, "Axelis Studio", 18, height - 13, (as << 24) | 0xFFFFFF, true);
+            Logo.chica(g, 5, height - 17);
+            boolean encima = enNombre(mx, my);
+            g.drawString(font, "Axelis Studio", 21, height - 15, (as << 24) | (encima ? 0xFFE27A : 0xFFFFFF), true);
+            if (encima) {
+                g.fill(21, height - 6, 21 + font.width("Axelis Studio"), height - 5, (as << 24) | 0xFFE27A);
+            }
         }
         if (t > 0.6f && t < BOTONES && !yaVista) {
             g.drawCenteredString(font, "Clic para saltar", width / 2, height - 14, 0x55FFFFFF);
@@ -346,7 +363,7 @@ public final class PantallaInicio extends Screen {
         sonar(0, t, 0.1f, "portal", 0.9f, 0.7f);
         sonar(1, t, TOCA_LOGO, "logo", 1f, 0.9f);
         for (int i = 0; i < LETRAS.length; i++) {
-            sonar(2 + i, t, LETRA_1 + i * ENTRE_LETRAS + CAIDA * 0.8f, "letra", 0.85f + i * 0.1f, 0.6f);
+            sonar(2 + i, t, LETRA_1 + i * ENTRE_LETRAS + CAIDA * 0.8f, "letra", TONOS[i], 0.7f);
         }
         sonar(8, t, ESTUDIO + 0.4f, "final", 1f, 0.75f);
     }
@@ -386,6 +403,12 @@ public final class PantallaInicio extends Screen {
             }
             g.pose().popPose();
         }
+    }
+
+    /** Al píxel de la pantalla más cercano. */
+    private static float parejo(float v) {
+        float gs = Logo.escala();
+        return Math.round(v * gs) / gs;
     }
 
     private static void trozo(GuiGraphics g, float x, float y, float esc, int u, int v, int w, int h) {

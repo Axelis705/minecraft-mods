@@ -35,6 +35,15 @@ final class Estilos {
     private static final List<String> FOTOS = new ArrayList<>();
 
     static void registrar() {
+        // como CustomNPCs: agrega sus tres pestañas a mano después de armar el inventario
+        net.fabricmc.fabric.api.client.screen.v1.ScreenEvents.AFTER_INIT.register((c, s, w, h) -> {
+            if (s instanceof InventoryScreen) {
+                var l = net.fabricmc.fabric.api.client.screen.v1.Screens.getButtons(s);
+                l.add(new noppes.npcs.client.gui.player.tabs.InventoryTabVanilla(s));
+                l.add(new noppes.npcs.client.gui.player.tabs.InventoryTabFactions(s));
+                l.add(new noppes.npcs.client.gui.player.tabs.InventoryTabQuests(s));
+            }
+        });
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
             if (mc.getOverlay() != null) {
                 return;
@@ -107,6 +116,16 @@ final class Estilos {
                 estilo(e);
                 mc.setScreen(new InventoryScreen(mc.player));
             });
+            paso("est_" + e + "_8_misiones", () -> {
+                for (var w : List.copyOf(mc.screen.children())) {
+                    if (w instanceof net.minecraft.client.gui.components.AbstractButton b && b.getMessage().getString().equals("Misiones")) {
+                        System.out.println("[PRUEBA] pestaña de misiones: clic");
+                        b.onPress();
+                        break;
+                    }
+                }
+                System.out.println("[PRUEBA] abrió: " + mc.screen.getClass().getSimpleName());
+            });
             abrir(mc, e, "2_cofre", "Cofre", (id, inv, pl) -> ChestMenu.threeRows(id, inv, cosas(27)));
             abrir(mc, e, "3_horno", "Horno", (id, inv, pl) -> new FurnaceMenu(id, inv, cosas(3), datos()));
             abrir(mc, e, "4_mesa", "Fabricación", (id, inv, pl) -> new CraftingMenu(id, inv, ContainerLevelAccess.NULL));
@@ -114,6 +133,12 @@ final class Estilos {
             abrir(mc, e, "6_yunque", "Yunque", (id, inv, pl) -> new AnvilMenu(id, inv));
             abrir(mc, e, "7_pociones", "Pociones", (id, inv, pl) -> new BrewingStandMenu(id, inv, cosas(5), new SimpleContainerData(2)));
         }
+        paso("est_pagina", () -> {
+            mc.setScreen(new InventoryScreen(mc.player));
+            mc.screen.render(new net.minecraft.client.gui.GuiGraphics(mc, mc.renderBuffers().bufferSource()), 0, 0, 0);
+            boolean si = mc.screen.mouseClicked(mc.screen.width / 2.0, (mc.screen.height + 166) / 2.0 + 6, 0);
+            System.out.println("[PRUEBA] clic en Axelis Studio: " + si + " -> " + mc.screen.getClass().getSimpleName());
+        });
         paso("est_cofre_grande", () -> servidor(mc, new SimpleMenuProvider((id, inv, pl) -> ChestMenu.sixRows(id, inv, cosas(54)), Component.literal("Cofre grande"))));
         mc.getSingleplayerServer().execute(() -> {
             ServerPlayer sp = mc.getSingleplayerServer().getPlayerList().getPlayers().get(0);

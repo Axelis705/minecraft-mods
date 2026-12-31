@@ -1,5 +1,5 @@
 """Los dos estilos extra de las ventanas: 'morado' y 'pokemon' (cada ventana es de un elemento). Usa geometria.json.
-uso: temas.py <assets/axelismon/textures/gui/temas> <paquete estilo_axelis/assets/cobbledollars/textures/gui>"""
+uso: temas.py <textures/gui/temas> <textures/gui/temas/normal/cobbledollars>"""
 import json, os, sys, math, random
 from PIL import Image
 AQ=os.path.dirname(os.path.abspath(__file__)); G=json.load(open(os.path.join(AQ,'geometria.json')))

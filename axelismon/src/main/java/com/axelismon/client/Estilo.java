@@ -14,6 +14,7 @@ import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.FastColor;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
@@ -24,7 +25,6 @@ public final class Estilo {
     private Estilo() {
     }
 
-    private static final ResourceLocation MONEDA = ResourceLocation.fromNamespaceAndPath(Axelismon.ID, "textures/gui/moneda.png");
     private static final long DURA_ENTRADA = 220;
     private static boolean avisado;
 
@@ -85,7 +85,9 @@ public final class Estilo {
         }
         // en ventanas muy altas (cofre grande con interfaz grande) no cabe: mejor nada que letras cortadas
         if (c.logoEnVentanas && y + h + 15 <= s.height) {
-            pestanaAbajo(g, font, x, y, w, h);
+            pestanaAbajo(g, font, x, y, w, h, mx, my);
+        } else {
+            NOMBRE[2] = 0;
         }
         if (c.pestanaDinero && s instanceof InventoryScreen) {
             pestana(g, font, x, y, w);
@@ -106,14 +108,41 @@ public final class Estilo {
             return;
         }
         String especie = Temas.pokemonDe(abierta);
-        if (especie != null) {
-            float px = Math.min(34, (y - 4) * 0.95f);
-            PokemonVivo.dibujar(g, "ventana", especie, x + 26, y + 2, px, 28, "STAND", 0, 0);
+        if (especie == null) {
+            return;
         }
+        // entre las pestañas y la del dinero; si no hay lugar, mejor no estorba
+        int desde = PestanaVentana.ocupan(s);
+        int hasta = s instanceof InventoryScreen && izquierdaDinero > 0 ? izquierdaDinero - x : w;
+        float medio = desde == 0 ? 26 : desde + 16;
+        if (medio + 15 > hasta) {
+            return;
+        }
+        float px = Math.min(34, (y - 4) * 0.95f);
+        PokemonVivo.dibujar(g, "ventana", especie, x + medio, y + 2, px, desde == 0 ? 28 : 12, "STAND", 0, 0);
+    }
+
+    private static int izquierdaDinero;
+    private static final int[] NOMBRE = new int[4];
+
+    /** Clic en la pestaña "Axelis Studio": abre la página. */
+    public static boolean clicEnNombre(Screen s, double mx, double my) {
+        if (!enNombre(mx, my) || !Pagina.hay() || !propia(s) || Minecraft.getInstance().player == null
+                || !Minecraft.getInstance().player.containerMenu.getCarried().isEmpty()) {
+            return false;
+        }
+        Pagina.abrir(s);
+        return true;
+    }
+
+    private static boolean enNombre(double mx, double my) {
+        return NOMBRE[2] > 0 && mx >= NOMBRE[0] && mx < NOMBRE[0] + NOMBRE[2] && my >= NOMBRE[1] + 3 && my < NOMBRE[1] + NOMBRE[3];
     }
 
     public static void alAbrir() {
         abierta = null;
+        NOMBRE[2] = 0;
+        izquierdaDinero = 0;
     }
 
     private static boolean enEsquina(int x, int y, int w, double mx, double my) {
@@ -137,39 +166,41 @@ public final class Estilo {
         }
         String tema = Temas.actual();
         boolean encima = enEsquina(x, y, w, mx, my);
-        if (!tema.equals("normal")) {
-            if (bola == null) {
-                bola = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("cobblemon", "poke_ball")));
-            }
-            g.pose().pushPose();
-            g.pose().translate(x + w - 11, y + 9.5f, 0);
-            float k = encima ? 1.15f : 1f;
-            g.pose().scale(k, k, 1);
-            if (tema.equals("pokemon") && !bola.isEmpty()) {
-                g.pose().scale(0.75f, 0.75f, 0.75f);
-                g.renderItem(bola, -8, -8);
-            } else {
-                g.blit(MONEDA, -5, -5, 10, 10, 0, 0, 20, 20, 20, 20);
-            }
-            g.pose().popPose();
-        } else if (encima) {
-            g.fill(x + w - 18, y + 4, x + w - 5, y + 15, 0x40B57BFF);
+        if (bola == null) {
+            bola = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("cobblemon", "poke_ball")));
         }
+        g.pose().pushPose();
+        g.pose().translate(x + w - 11, y + 10, 0);
+        if (encima) {
+            g.pose().scale(1.15f, 1.15f, 1);
+        }
+        if (tema.equals("pokemon") && !bola.isEmpty()) {
+            g.pose().scale(0.75f, 0.75f, 0.75f);
+            g.renderItem(bola, -8, -8);
+        } else {
+            Logo.chica(g, -6, -6);
+        }
+        g.pose().popPose();
         if (encima) {
             g.renderComponentTooltip(font, List.of(Component.literal("Estilo: " + Temas.bonito(tema)),
                     Component.literal("Clic para cambiarlo").withStyle(ChatFormatting.GRAY)), mx, my);
         }
     }
 
-    /** "AXELIS STUDIO" en una pestaña pegada abajo de la ventana, con los colores de cada estilo. */
-    private static void pestanaAbajo(GuiGraphics g, Font font, int x, int y, int w, int h) {
+    /** "AXELIS STUDIO" en una pestaña pegada abajo de la ventana, con los colores de cada estilo. Un clic abre la página. */
+    private static void pestanaAbajo(GuiGraphics g, Font font, int x, int y, int w, int h, int mx, int my) {
         int[] c = Temas.colores();
         String texto = "AXELIS STUDIO";
-        int ancho = 8 + 10 + 4 + font.width(texto) + 8;
-        int alto = 17;
+        int ancho = 7 + Logo.CHICA + 4 + font.width(texto) + 8;
+        int alto = 18;
         int px = x + (w - ancho) / 2;
         int py = y + h - 3;
-        int fondo = c[0];
+        NOMBRE[0] = px;
+        NOMBRE[1] = py;
+        NOMBRE[2] = ancho;
+        NOMBRE[3] = alto;
+        boolean encima = Pagina.hay() && enNombre(mx, my);
+        int fondo = encima ? FastColor.ARGB32.lerp(0.22f, c[0], 0xFFFFFFFF) : c[0];
         int borde = c[1];
         int luz = c[2];
         int sombra = c[3];
@@ -186,8 +217,28 @@ public final class Estilo {
         g.fill(px + 1, py + 1, px + 3, py + alto - 2, luz);
         g.fill(px + ancho - 3, py + 1, px + ancho - 1, py + alto - 2, sombra);
         g.fill(px + 2, py + alto - 3, px + ancho - 2, py + alto - 1, sombra);
-        g.blit(MONEDA, px + 8, py + 2, 10, 10, 0, 0, 20, 20, 20, 20);
-        g.drawString(font, texto, px + 22, py + 3, c[4], c[4] == 0xFFFFFFFF);
+        Logo.chica(g, px + 7, py + 2);
+        int tx = px + 7 + Logo.CHICA + 4;
+        g.drawString(font, texto, tx, py + 4, c[4], c[4] == 0xFFFFFFFF);
+        if (encima) {
+            g.fill(tx, py + 13, tx + font.width(texto) - 1, py + 14, c[4]);
+            g.renderComponentTooltip(font, List.of(Component.literal("Visita la página de Axelis Studio"),
+                    Component.literal(Config.actual.pagina.replaceFirst("^https?://", "")).withStyle(ChatFormatting.GRAY)), mx, my);
+        }
+    }
+
+    /** Una pestaña pegada arriba de la ventana, con las esquinas redondeadas y relieve. */
+    static void pestana(GuiGraphics g, int px, int py, int ancho, int abajo, int fondo, int borde, int luz, int sombra) {
+        g.fill(px + 2, py, px + ancho - 2, py + 1, borde);
+        g.fill(px + 1, py + 1, px + 2, py + 2, borde);
+        g.fill(px + ancho - 2, py + 1, px + ancho - 1, py + 2, borde);
+        g.fill(px, py + 2, px + 1, abajo - 1, borde);
+        g.fill(px + ancho - 1, py + 2, px + ancho, abajo - 1, borde);
+        g.fill(px + 1, py + 2, px + ancho - 1, abajo, fondo);
+        g.fill(px + 2, py + 1, px + ancho - 2, py + 2, fondo);
+        g.fill(px + 2, py + 1, px + ancho - 2, py + 3, luz);
+        g.fill(px + 1, py + 2, px + 3, abajo, luz);
+        g.fill(px + ancho - 3, py + 3, px + ancho - 1, abajo - 2, sombra);
     }
 
     /** La pestaña con el dinero, pegada arriba a la derecha de la ventana del inventario (como las pestañas de creativo). */
@@ -197,30 +248,14 @@ public final class Estilo {
             return;
         }
         String texto = Config.formatear(p.saldo(), p.nombre(), p.simbolo(), p.formato(), p.miles());
-        int ancho = 6 + 10 + 4 + font.width(texto) + 7;
+        int ancho = 6 + Logo.CHICA + 4 + font.width(texto) + 7;
         int alto = 20;
         int px = x + w - ancho - 4;
         int py = y - alto + 3;
-        int borde = 0xFF1C1921;
-        String tema = Temas.actual();
-        boolean morado = tema.equals("morado");
-        boolean poke = tema.equals("pokemon");
-        int fondo = morado ? 0xFF68449E : poke ? 0xFF52A460 : 0xFFD2CFCB;
-        int luz = morado ? 0xFFECBC5C : poke ? 0xFFF6FAEC : 0xFFFCFAF6;
-        int sombra = morado ? 0xFF96602A : poke ? 0xFFB2CAB0 : 0xFF5C5660;
-        // contorno con esquinas redondeadas arriba
-        g.fill(px + 2, py, px + ancho - 2, py + 1, borde);
-        g.fill(px + 1, py + 1, px + 2, py + 2, borde);
-        g.fill(px + ancho - 2, py + 1, px + ancho - 1, py + 2, borde);
-        g.fill(px, py + 2, px + 1, py + alto, borde);
-        g.fill(px + ancho - 1, py + 2, px + ancho, py + alto, borde);
-        // cuerpo (se funde con la ventana: tapa su borde de arriba)
-        g.fill(px + 1, py + 2, px + ancho - 1, py + alto + 1, fondo);
-        g.fill(px + 2, py + 1, px + ancho - 2, py + 2, fondo);
-        g.fill(px + 2, py + 1, px + ancho - 2, py + 3, luz);
-        g.fill(px + 1, py + 2, px + 3, py + alto + 1, luz);
-        g.fill(px + ancho - 3, py + 3, px + ancho - 1, py + alto - 1, sombra);
-        g.blit(MONEDA, px + 6, py + 6, 10, 10, 0, 0, 20, 20, 20, 20);
-        g.drawString(font, texto, px + 20, py + 7, morado || poke ? 0xFFFFFFFF : 0xFF3F3A46, morado || poke);
+        izquierdaDinero = px;
+        int[] c = Temas.coloresArriba();
+        pestana(g, px, py, ancho, py + alto + 1, c[0], c[1], c[2], c[3]);
+        Logo.chica(g, px + 6, py + 5);
+        g.drawString(font, texto, px + 6 + Logo.CHICA + 4, py + 7, c[4], c[4] == 0xFFFFFFFF);
     }
 }

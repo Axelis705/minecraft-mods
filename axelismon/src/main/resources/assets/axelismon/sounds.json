@@ -58,5 +58,10 @@
   "sounds": [
    "axelismon:aterriza"
   ]
+ },
+ "ataque": {
+  "sounds": [
+   "axelismon:ataque"
+  ]
  }
 }

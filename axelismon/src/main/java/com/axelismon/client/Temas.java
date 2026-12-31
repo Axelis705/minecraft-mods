@@ -87,7 +87,7 @@ public final class Temas {
     public static int[] colores() {
         String v = ventana();
         if (normal()) {
-            return new int[]{v == null ? 0xFFC6C6C6 : 0xFFBCB8B4, v == null ? 0xFF000000 : 0xFF1C1921, 0xFFFFFFFF, v == null ? 0xFF555555 : 0xFF5C5660, 0xFF3F3A46};
+            return new int[]{0xFFBCB8B4, 0xFF1C1921, 0xFFFCFAF6, 0xFF5C5660, 0xFF3F3A46};
         }
         if (actual().equals("morado")) {
             return v == null ? new int[]{0xFF3A2266, 0xFF160A2A, 0xFF9670D2, 0xFF160A2A, 0xFFFFFFFF} : new int[]{0xFF3A2266, 0xFF160A2A, 0xFFECBC5C, 0xFFA06A34, 0xFFFFFFFF};
@@ -105,13 +105,39 @@ public final class Temas {
         };
     }
 
+    /** Lo mismo, para lo que se pega arriba (el panel es más claro en esa parte). */
+    public static int[] coloresArriba() {
+        int[] c = colores().clone();
+        String v = ventana();
+        c[0] = normal() ? 0xFFD2CFCB : actual().equals("morado") ? 0xFF68449E : "inventory".equals(v) ? 0xFF52A460 : 0xFF4E96D6;
+        if (v == null && !normal()) {
+            c[2] = actual().equals("morado") ? 0xFF9670D2 : 0xFFA0C4E8;
+        }
+        return c;
+    }
+
+    /** La flecha y la llama del horno se cambian por las nuestras, que no traen fondo. */
+    public static ResourceLocation sprite(ResourceLocation r) {
+        if (!dentro || r == null || !r.getNamespace().equals("minecraft")) {
+            return r;
+        }
+        return switch (r.getPath()) {
+            case "container/furnace/burn_progress", "container/blast_furnace/burn_progress", "container/smoker/burn_progress" -> FLECHA;
+            case "container/furnace/lit_progress", "container/blast_furnace/lit_progress", "container/smoker/lit_progress" -> LLAMA;
+            default -> r;
+        };
+    }
+
+    private static final ResourceLocation FLECHA = ResourceLocation.fromNamespaceAndPath(Axelismon.ID, "horno/burn_progress");
+    private static final ResourceLocation LLAMA = ResourceLocation.fromNamespaceAndPath(Axelismon.ID, "horno/lit_progress");
+
     public static String pokemonDe(String ventana) {
         return ELEMENTO.get(ventana);
     }
 
     /** Las letras grises oscuras de siempre no se leen sobre un panel oscuro. */
     public static int letra(int color) {
-        return dentro && letrasClaras && (color & 0xFFFFFF) == 0x404040 ? (normal() ? color : 0xFFF6EEFF) : color;
+        return dentro && letrasClaras && (color & 0xFFFFFF) == 0x404040 ? 0xFFF6EEFF : color;
     }
 
     /** La textura que de verdad se va a usar. */
@@ -124,7 +150,8 @@ public final class Temas {
         if (contenedor && ventana == null) {
             ventana = r.getNamespace().equals("minecraft") ? ruta.substring(CARPETA.length(), ruta.length() - 4) : "";
         }
-        if (normal() || !contenedor && !(r.getNamespace().equals("cobbledollars") && ruta.startsWith("textures/gui/"))) {
+        boolean npc = dentro && r.getNamespace().equals("customnpcs") && ruta.startsWith("textures/gui/");
+        if (!contenedor && !npc && !(r.getNamespace().equals("cobbledollars") && ruta.startsWith("textures/gui/"))) {
             return r;
         }
         String tema = actual();
@@ -134,10 +161,10 @@ public final class Temas {
         }
         ResourceLocation n = CAMBIOS.get(r);
         if (n == null) {
-            n = buscar(r, tema, contenedor);
+            n = npc ? pintada(Minecraft.getInstance(), r, tema) : buscar(r, tema, contenedor);
             CAMBIOS.put(r, n);
         }
-        if (contenedor && n != r) {
+        if ((contenedor || npc) && n != r && !normal()) {
             letrasClaras = true;
         }
         return n;
@@ -164,11 +191,12 @@ public final class Temas {
             try (InputStream in = res.open()) {
                 NativeImage im = NativeImage.read(in);
                 boolean m = tema.equals("morado");
-                int[] panelA = m ? new int[]{104, 68, 158} : new int[]{78, 150, 214};
-                int[] panelB = m ? new int[]{58, 34, 102} : new int[]{38, 84, 160};
-                int[] casilla = m ? new int[]{46, 28, 79} : new int[]{28, 65, 128};
-                int[] luz = m ? new int[]{150, 112, 210} : new int[]{160, 196, 232};
-                int[] borde = m ? new int[]{22, 10, 42} : new int[]{12, 26, 58};
+                boolean n0 = tema.equals("normal");
+                int[] panelA = n0 ? new int[]{210, 207, 203} : m ? new int[]{104, 68, 158} : new int[]{78, 150, 214};
+                int[] panelB = n0 ? new int[]{188, 184, 180} : m ? new int[]{58, 34, 102} : new int[]{38, 84, 160};
+                int[] casilla = n0 ? new int[]{139, 135, 146} : m ? new int[]{46, 28, 79} : new int[]{28, 65, 128};
+                int[] luz = n0 ? new int[]{255, 255, 255} : m ? new int[]{150, 112, 210} : new int[]{160, 196, 232};
+                int[] borde = n0 ? new int[]{52, 48, 58} : m ? new int[]{22, 10, 42} : new int[]{12, 26, 58};
                 int alto = Math.max(1, im.getHeight() * 166 / 256);
                 for (int y = 0; y < im.getHeight(); y++) {
                     for (int x = 0; x < im.getWidth(); x++) {

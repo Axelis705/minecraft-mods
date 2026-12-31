@@ -56,7 +56,7 @@ public abstract class PantallaContenedorMixin extends Screen {
     /** Clic en el logo de la esquina: cambia el estilo de las ventanas. */
     @Inject(method = "mouseClicked", at = @At("HEAD"), cancellable = true)
     private void axelismon$clic(double x, double y, int boton, CallbackInfoReturnable<Boolean> cir) {
-        if (Estilo.clicEnEstilo((Screen) (Object) this, leftPos, topPos, imageWidth, x, y)) {
+        if (Estilo.clicEnEstilo((Screen) (Object) this, leftPos, topPos, imageWidth, x, y) || Estilo.clicEnNombre((Screen) (Object) this, x, y)) {
             cir.setReturnValue(true);
         }
     }

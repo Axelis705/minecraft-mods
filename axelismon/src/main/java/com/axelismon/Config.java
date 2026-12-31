@@ -59,6 +59,10 @@ public final class Config {
     public String estiloVentanas = "pokemon";
     /** En el estilo pokemon, uno se para arriba de la ventana. */
     public boolean pokemonEnVentanas = true;
+    /** La página que se abre al hacer clic en "Axelis Studio". Vacío = no hace nada. */
+    public String pagina = "https://axelis705.netlify.app";
+    /** Mostrar también la pestaña de Facciones de CustomNPCs. */
+    public boolean pestanaFacciones = false;
     /** Sonidos de los menús y las ventanas. */
     public boolean sonidos = true;
     /** Servidor al que entra el botón Jugar (vacío = abre Multijugador). Ejemplo: "play.miserver.net" o "123.45.67.89:25565". */

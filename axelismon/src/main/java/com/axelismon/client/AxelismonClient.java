@@ -13,10 +13,10 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
+import net.fabricmc.fabric.api.event.Event;
 import net.minecraft.client.gui.screens.TitleScreen;
-import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
-import net.fabricmc.fabric.api.resource.ResourcePackActivationType;
-import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.ChatFormatting;
 import net.minecraft.Util;
 import net.minecraft.client.DeltaTracker;
@@ -31,7 +31,6 @@ import java.util.List;
 
 /** La esquina de la pantalla con el saldo, y el comando /hudsaldo para moverla u ocultarla. */
 public final class AxelismonClient implements ClientModInitializer {
-    private static final ResourceLocation MONEDA = ResourceLocation.fromNamespaceAndPath(Axelismon.ID, "textures/gui/moneda.png");
     private static final List<String> POSICIONES = List.of("arriba_izquierda", "arriba_derecha", "abajo_izquierda", "abajo_derecha");
     private static final long DURA_CAMBIO = 2500;
 
@@ -76,11 +75,20 @@ public final class AxelismonClient implements ClientModInitializer {
                 });
             }
         });
-        // el aspecto de inventario, cofres y hornos: un paquete de recursos que viene dentro del mod, prendido de fábrica
-        // (se puede apagar en Opciones > Paquetes de recursos)
-        FabricLoader.getInstance().getModContainer(Axelismon.ID).ifPresent(mod -> ResourceManagerHelper.registerBuiltinResourcePack(
-                ResourceLocation.fromNamespaceAndPath(Axelismon.ID, "estilo_axelis"), mod,
-                Component.literal("Axelis Studio: estilo"), ResourcePackActivationType.DEFAULT_ENABLED));
+        // las pestañas de CustomNPCs (inventario, misiones) con nuestro estilo: después de que él ponga las suyas
+        ResourceLocation despues = ResourceLocation.fromNamespaceAndPath(Axelismon.ID, "despues");
+        ScreenEvents.AFTER_INIT.addPhaseOrdering(Event.DEFAULT_PHASE, despues);
+        ScreenEvents.AFTER_INIT.register(despues, (client, screen, w, h) -> {
+            boolean npc = PestanaVentana.deCnpc(screen);
+            if (npc || screen instanceof InventoryScreen) {
+                PestanaVentana.cambiar(screen);
+            }
+            if (npc && !(screen instanceof AbstractContainerScreen<?>)) {
+                // su libro de misiones también toma los colores del estilo elegido
+                ScreenEvents.beforeRender(screen).register((s, g, mx, my, dt) -> Temas.empieza());
+                ScreenEvents.afterRender(screen).register((s, g, mx, my, dt) -> Temas.termina());
+            }
+        });
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> {
             dispatcher.register(ClientCommandManager.literal("ventanas")
                     .then(ClientCommandManager.argument("estilo", StringArgumentType.word())
@@ -166,8 +174,8 @@ public final class AxelismonClient implements ClientModInitializer {
         }
         Font font = mc.font;
         String texto = Config.formatear(p.saldo(), p.nombre(), p.simbolo(), p.formato(), p.miles());
-        int ancho = 10 + 3 + font.width(texto);
-        int alto = 10;
+        int ancho = Logo.CHICA + 4 + font.width(texto);
+        int alto = Logo.CHICA;
         boolean derecha = c.posicion.endsWith("derecha");
         boolean abajo = c.posicion.startsWith("abajo");
         int x = derecha ? g.guiWidth() - c.margenX - ancho : c.margenX;
@@ -179,9 +187,8 @@ public final class AxelismonClient implements ClientModInitializer {
         if (c.fondo) {
             g.fill(x - 3, y - 3, x + ancho + 3, y + alto + 2, 0x90000000);
         }
-        // la moneda con el logo de Axelis: dibujo de 20x20 mostrado en 10x10
-        g.blit(MONEDA, x, y, 10, 10, 0, 0, 20, 20, 20, 20);
-        g.drawString(font, texto, x + 13, y + 1, c.color(), true);
+        Logo.chica(g, x, y);
+        g.drawString(font, texto, x + Logo.CHICA + 4, y + 2, c.color(), true);
 
         long hace = Util.getMillis() - cambioDesde;
         if (cambio != 0 && hace < DURA_CAMBIO) {
@@ -189,7 +196,7 @@ public final class AxelismonClient implements ClientModInitializer {
             int alfa = (int) (255 * Math.min(1.0, (DURA_CAMBIO - hace) / 600.0));
             int color = (Math.max(8, alfa) << 24) | (cambio > 0 ? 0x6BE06B : 0xFF6B6B);
             int sube = (int) (hace / 160);
-            int dx = derecha ? x + ancho - font.width(d) : x + 13;
+            int dx = derecha ? x + ancho - font.width(d) : x + Logo.CHICA + 4;
             int dy = abajo ? y - 12 - sube : y + alto + 5 + sube;
             g.drawString(font, d, dx, dy, color, true);
         }
