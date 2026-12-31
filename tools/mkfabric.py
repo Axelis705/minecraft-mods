@@ -71,6 +71,7 @@ def main(mod, mc, out):
                     t = fh.read()
                 t = "".join(l for l in t.splitlines(True) if not re.match(r"\s*//(\$\$|#(if|elif|else|endif))", l))
                 t = re.sub(r"\bnet\.minecraftforge\.(?:[a-z_]+\.)+(?=[A-Z])", f"com.{mod}.fab.", t)
+                t = t.replace("import javax.annotation.Nullable;", "import org.jetbrains.annotations.Nullable;")
                 with open(ruta, "w", encoding="utf-8") as fh:
                     fh.write(t)
     shutil.copytree(os.path.join(base, "src", "fabric"), dst, dirs_exist_ok=True)

@@ -123,6 +123,7 @@ jobs:
           cp $P/run/screenshots/* "$d"/ 2>/dev/null || true
           cp $P/run/logs/latest.log "$d"/ 2>/dev/null || true
           cp $P/run/crash-reports/*.txt "$d"/ 2>/dev/null || true
+          cp $P/compila.log "$d"/ 2>/dev/null || true
           tail -400 $P/cliente.log > "$d/cliente_tail.log" 2>/dev/null || true
           cd "$d"; echo "${{ github.sha }}" > LEEME.txt
           b=fotos-celular-fabric-$MC
