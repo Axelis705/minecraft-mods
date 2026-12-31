@@ -227,7 +227,7 @@ final class Recuerdos {
         ps.pushPose();
         if (que[i].equals("mascota")) {
             ps.mulPose(new Quaternionf().rotationY((float) Math.toRadians(-perroGiro)));
-            float e = 1.22F * Tiempos.suave(0, 0.5F, h) * fuera;
+            float e = 1.02F * Tiempos.suave(0, 0.5F, h) * fuera;
             ps.scale(e, e, e);
             perro.dibujar(ps, buf, luz);
         } else {

@@ -87,6 +87,8 @@ final class Efectos {
             k = Tiempos.suave(0, 0.5F, c.cierre) * (1 - Tiempos.suave(Tiempos.CIERRA - 0.5F, Tiempos.CIERRA, c.cierre)) * 0.7F;
         }
         if (k > 0.004F) {
+            // al nacer, chiquita, es tenue: nada de fogonazos
+            k *= 0.30F + 0.70F * Tiempos.suave(1, 11, R);
             anillo(c, ps, buf, R, k, t);
             // chispas de luz que brotan de la orilla
             VertexConsumer v = buf.getBuffer(GLOW);
@@ -110,7 +112,7 @@ final class Efectos {
             VertexConsumer v = buf.getBuffer(GLOW);
             brillo(v, ps, o.add(0, 0.06, 0), der, arr, 0.75, 0.62, 0.36F * p, 0.215F * p, 0.085F * p);
             brillo(v, ps, o.add(0, 0.25, 0), der, arr, 3.0, 2.4, 0.17F * p, 0.095F * p, 0.045F * p);
-            piso(v, ps, c.centro.add(0, 0.02, 0), 4.0, 0.30F * p, 0.165F * p, 0.070F * p);
+            piso(v, ps, c.centro.add(0, 0.02, 0), 3.4, 0.15F * p, 0.070F * p, 0.022F * p);
             // rayos finos que suben, girando muy despacio
             VertexConsumer w = buf.getBuffer(LRAYO);
             for (int i = 0; i < 9; i++) {
@@ -174,7 +176,7 @@ final class Efectos {
             // una cortina bajita de luz (tres, cada vez más atrás y más tenues)
             for (int j = 0; j < 4; j++) {
                 double at = j * 0.5, h = (j == 0 ? 0.42 : 1.55 - j * 0.22) * alza;
-                float q = k * (j == 0 ? 0.80F : 0.42F - 0.09F * j);
+                float q = k * (j == 0 ? 0.42F : 0.24F - 0.05F * j);
                 float[] ca = color(a[4], q * (float) a[5]), cb = color(b[4], q * (float) b[5]);
                 punto(v, ps, a[0] - a[2] * at, a[6] + 0.02, a[1] - a[3] * at, 0, 1, ca[0], ca[1], ca[2]);
                 punto(v, ps, b[0] - b[2] * at, b[6] + 0.02, b[1] - b[3] * at, 1, 1, cb[0], cb[1], cb[2]);
@@ -183,7 +185,7 @@ final class Efectos {
             }
             // y en el suelo, una estela que se apaga hacia adentro
             double la = Math.min(6, R * 0.5);
-            float[] ca = color(a[4], k * 0.55F * (float) a[5]), cb = color(b[4], k * 0.55F * (float) b[5]);
+            float[] ca = color(a[4], k * 0.16F * (float) a[5]), cb = color(b[4], k * 0.16F * (float) b[5]);
             punto(v, ps, a[0] + a[2] * 0.22, a[6] + 0.035, a[1] + a[3] * 0.22, 0, 1, ca[0], ca[1], ca[2]);
             punto(v, ps, b[0] + b[2] * 0.22, b[6] + 0.035, b[1] + b[3] * 0.22, 1, 1, cb[0], cb[1], cb[2]);
             punto(v, ps, b[0] - b[2] * la, b[6] + 0.035, b[1] - b[3] * la, 1, 0, cb[0], cb[1], cb[2]);
@@ -243,7 +245,8 @@ final class Efectos {
                 double g = z[2] * Math.PI * 2, s = e * vida, emp = 2.0 * (1 - Math.exp(-s * 1.4)), rr = ra + emp * (0.5 + z[3]);
                 double x = c.centro.x + Math.cos(g) * rr + 0.25 * Math.sin(s * 3 + z[4] * 6), zz = c.centro.z + Math.sin(g) * rr + 0.25 * Math.cos(s * 2.6 + z[5] * 6);
                 double y = c.piso(c.centro.x + Math.cos(g) * ra, c.centro.z + Math.sin(g) * ra) + 0.08 + (0.75 + 1.9 * z[6]) * Math.sin(Math.PI * Math.min(1, e * 1.02)) * (1 - 0.25 * e);
-                uno(v, ps, x, y, zz, s, z, (float) Math.min(1, Math.min(e * 8, (1 - e) * 5)), cam, c);
+                double cd = Math.sqrt((x - cam.x) * (x - cam.x) + (y - cam.y) * (y - cam.y) + (zz - cam.z) * (zz - cam.z));
+                uno(v, ps, x, y, zz, s, z, (float) (Math.min(1, Math.min(e * 8, (1 - e) * 5)) * Mth.clamp((cd - 1.3) / 1.2, 0, 1)), cam, c);
             }
         }
         // los que siguen cayendo: una nube fija alrededor de quien mira, solo donde ya hay flores

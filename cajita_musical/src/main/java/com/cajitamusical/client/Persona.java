@@ -91,7 +91,10 @@ final class Persona {
     private float[] hacia(Vec3 p, float s) {
         Vec3 d = p.subtract(ojos(s));
         float y = Mth.wrapDegrees((float) Math.toDegrees(Math.atan2(-d.x, d.z)) - rumbo(s)), x = (float) -Math.toDegrees(Math.atan2(d.y, Math.hypot(d.x, d.z)));
-        return new float[]{Mth.clamp(y, -80, 80), Mth.clamp(x, -50, 42)};
+        // lo que queda atrás no se alcanza a ver: la cabeza regresa al frente poco a poco (sin latigazos)
+        float a = Math.abs(y), k = Math.min(1, (180 - a) / 70);
+        y = Math.signum(y) * Math.min(64, a) * k * k * (3 - 2 * k);
+        return new float[]{y, Mth.clamp(x, -46, 32 - Math.abs(y) * 0.12F) * (0.4F + 0.6F * k)};
     }
 
     Postura postura(float s) {
@@ -133,7 +136,7 @@ final class Persona {
         }
         if (hay) {
             // el tronco acompaña si voltea mucho
-            float t = Mth.sign(hy) * Math.max(0, Math.abs(hy) - 38) * 0.55F;
+            float t = Mth.sign(hy) * Math.max(0, Math.abs(hy) - 28) * 0.62F;
             // (la cabeza gira hacia su izquierda en positivo; el rumbo de Minecraft, hacia su derecha)
             p.troncoY -= t;
             p.cabezaY -= hy - t;

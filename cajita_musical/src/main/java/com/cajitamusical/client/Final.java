@@ -51,6 +51,7 @@ final class Final {
 
     private static List<Linterna> linternas = List.of();
     private static String hechas = "";
+    static float vuelo;
     static float celda = 1.45F;
 
     private static int columnas(String s) {
@@ -143,6 +144,13 @@ final class Final {
         double v = l.suelta ? 0.5 : 0.035;
         x += v * e * Math.sin(c.fin * 0.5 + z[5] * 6.3);
         y += v * e * Math.cos(c.fin * 0.42 + z[2] * 6.3) + (l.suelta ? 0.12 * Math.max(0, t - ACOMODAN) : 0);
+        // (videos) ya después de los nombres: cada una sigue su camino hacia arriba
+        if (vuelo > 0 && !l.suelta) {
+            double q2 = vuelo * vuelo / (vuelo + 6);
+            y += q2 * (0.9 + 1.5 * z[0]);
+            x += q2 * (z[1] - 0.5) * 3.4 + Math.signum(z[3] - 0.5) * Math.min(6, q2);
+            s += q2 * (z[2] - 0.3) * 2;
+        }
         return new Object[]{c.en(s, x, y - c.caja.getY()), Tiempos.suave(0, 1.4F, t) * c.todo(), e};
     }
 

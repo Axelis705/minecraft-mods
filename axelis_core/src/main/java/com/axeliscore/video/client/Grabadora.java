@@ -339,8 +339,8 @@ public final class Grabadora {
         if (v == null) {
             return;
         }
+        vista = v;
         if (tercera) {
-            vista = v;
             return;
         }
         Vec3 d = v.mira().subtract(v.ojo());
@@ -427,7 +427,8 @@ public final class Grabadora {
 
     /** En tercera persona: la cámara de Minecraft (que sigue al jugador) se pone donde dice la toma, mirando a donde dice. */
     private static void camara(ViewportEvent.ComputeCameraAngles e) {
-        if (!grabando || !tercera || vista == null || sinMover) {
+        // (también con la cámara aparte: Minecraft acomoda la altura de los ojos poco a poco y los primeros cuadros se movían)
+        if (!grabando || toma.primera || vista == null || sinMover) {
             return;
         }
         Vec3 d = vista.mira().subtract(vista.ojo());

@@ -93,6 +93,9 @@ final class Cuento {
 
     /** Lo alto (coordenada y) donde se pisa en ese lugar. */
     double piso(double x, double z) {
+        if (!planeado) {
+            return caja.getY();
+        }
         int i = Mth.floor(x) - caja.getX() + 45, j = Mth.floor(z) - caja.getZ() + 45;
         return i < 0 || j < 0 || i > 90 || j > 90 ? caja.getY() : suelo[j * 91 + i];
     }
@@ -355,7 +358,7 @@ final class Cuento {
         float bt = brinco ? t - 100 : t;
         for (int i = pendientes.size() - 1; i >= 0; i--) {
             Pieza p = pendientes.get(i);
-            if (p.reloj == Pieza.R_AVANCE && Float.isNaN(p.empezo) && avance + 3.6F >= p.t0) {
+            if (p.reloj == Pieza.R_AVANCE && Float.isNaN(p.empezo) && avance + 3.6F >= p.t0 && t > Tiempos.llega(p.t0) + 0.7F) {
                 p.empezo = bt;
             }
             if (lleva(p) >= 0) {
@@ -382,10 +385,10 @@ final class Cuento {
             }
         }
         for (Farol x : faroles) {
-            if (Float.isNaN(x.sale) && avance + 6.5F >= x.s) {
+            if (Float.isNaN(x.sale) && avance + 6.5F >= x.s && t > Tiempos.llega(Math.abs(x.s)) + 0.7F) {
                 x.sale = bt;
             }
-            if (Float.isNaN(x.prende) && avance + 2.6F >= x.s) {
+            if (Float.isNaN(x.prende) && !Float.isNaN(x.sale) && t - x.sale > 0.9F && avance + 2.6F >= x.s) {
                 x.prende = bt;
                 if (!brinco) {
                     Sonidos.en(CajitaMusical.S_FAROL.get(), Vec3.atCenterOf(x.pos).add(0, 1.5, 0), 0.5F, 0.92F + 0.03F * (x.s % 5));
