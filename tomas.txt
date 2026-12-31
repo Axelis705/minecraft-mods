@@ -1,0 +1,4 @@
+C-11A 300 cuadros a 20 fps 46M
+C-11B 300 cuadros a 20 fps 48M
+C-12A 320 cuadros a 20 fps 33M
+C-12B 320 cuadros a 20 fps 29M
