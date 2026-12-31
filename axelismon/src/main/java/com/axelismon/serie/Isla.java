@@ -11,7 +11,7 @@ final class Isla {
     private Isla() {
     }
 
-    private static final int VERSION = 2;
+    private static final int VERSION = 3;
 
     /** Nombre viejo → clave nueva, nombre para los jugadores y altura del suelo. */
     private record Cambio(String clave, String titulo, int suelo) {
@@ -38,6 +38,44 @@ final class Isla {
         if (d.version >= VERSION) {
             return;
         }
+        if (d.version < 2) {
+            nombres(d);
+        }
+        gimnasios(d);
+        d.version = VERSION;
+        Datos.cambio();
+    }
+
+    /** Dónde está el gimnasio de cada zona: x z, x z, día, altura. */
+    private static final int[][] GIMNASIOS = {{-54, 778, 54, 884, 2, 69}, {-727, 529, -623, 631, 3, 88}, {-912, 66, -806, 162, 6, 108}, {-794, -796, -708, -706, 9, 80},
+            {-52, -1091, 52, -989, 12, 123}, {626, -832, 730, -730, 15, 94}, {945, -120, 1049, -18, 18, 72}, {617, 523, 721, 625, 21, 88}};
+
+    /** La ciudad se abre en cuanto se tiene la medalla anterior; su gimnasio, hasta su día. */
+    private static void gimnasios(Datos d) {
+        if (!d.cupulas.containsKey("zona2")) {
+            return;
+        }
+        for (int n = 2; n <= 8; n++) {
+            Datos.Cupula z = d.cupulas.get("zona" + n);
+            if (z != null) {
+                z.dia = 1;
+            }
+        }
+        for (int n = 1; n <= GIMNASIOS.length; n++) {
+            int[] g = GIMNASIOS[n - 1];
+            Datos.Cupula c = new Datos.Cupula();
+            c.x0 = g[0];
+            c.z0 = g[1];
+            c.x1 = g[2];
+            c.z1 = g[3];
+            c.dia = g[4];
+            c.suelo = g[5];
+            d.cupulas.put("gimnasio" + n, c);
+        }
+        Axelismon.LOG.info("[Axelismon] Cada ciudad se abre con la medalla anterior y su gimnasio con su día");
+    }
+
+    private static void nombres(Datos d) {
         boolean preparada = d.lugares.containsKey("Bellwater") || d.cupulas.containsKey("Petalstep");
         if (preparada) {
             Map<String, Datos.Lugar> l = new LinkedHashMap<>();
@@ -66,7 +104,5 @@ final class Isla {
             d.sinCarteles = true;
             Axelismon.LOG.info("[Axelismon] La isla quedó al día: nombres en español, sin premio por llegar y sin carteles");
         }
-        d.version = VERSION;
-        Datos.cambio();
     }
 }

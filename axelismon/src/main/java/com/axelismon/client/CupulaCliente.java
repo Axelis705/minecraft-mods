@@ -174,6 +174,7 @@ public final class CupulaCliente {
                 x.y = suelo;
             }
             RandomSource azar = RandomSource.create();
+            renglon(x.cubos, "Axelis Studio", 0.05f, 7.25f, false, azar);
             renglon(x.cubos, cerca.zona(), 0.085f, 6.35f, true, azar);
             renglon(x.cubos, "Zona no", 0.15f, 5.2f, false, azar);
             renglon(x.cubos, "permitida", 0.15f, 3.45f, false, azar);
@@ -203,8 +204,12 @@ public final class CupulaCliente {
         RenderType pared = RenderType.entityTranslucentEmissive(PANAL, false);
         if (letrero != null) {
             RenderType letra = RenderType.entityCutoutNoCull(LISO);
-            letras(letrero, buf.getBuffer(letra), ps.last(), cam, Mth.lerp(pt, letrero.antes, letrero.t));
+            float va = Mth.lerp(pt, letrero.antes, letrero.t);
+            letras(letrero, buf.getBuffer(letra), ps.last(), cam, va);
             buf.endBatch(letra);
+            RenderType moneda = RenderType.entityTranslucent(Logo.textura());
+            logo(letrero, buf.getBuffer(moneda), ps.last(), cam, va);
+            buf.endBatch(moneda);
         }
         double vista = mc.options.getEffectiveRenderDistance() * 16;
         VertexConsumer v = buf.getBuffer(pared);
@@ -327,6 +332,36 @@ public final class CupulaCliente {
             int lado = x.oro ? 0xB8822E : mezcla(c, 0x101018, 0.25f);
             cubo(v, p, ox, oy, oz, w.nx(), w.nz(), h, frente, lado);
         }
+    }
+
+    /** El logo de Axelis arriba del letrero: llega girando como moneda, se planta y cada tanto da otra vuelta. */
+    private static void logo(Letrero q, VertexConsumer v, PoseStack.Pose p, Vec3 cam, float t) {
+        float k = Mth.clamp((t - 4) / 20, 0, 1);
+        if (k <= 0) {
+            return;
+        }
+        float e = 1 + 2.7f * (k - 1) * (k - 1) * (k - 1) + 1.7f * (k - 1) * (k - 1);
+        double seg = net.minecraft.Util.getMillis() / 1000.0 % 7;
+        double giro = (1 - k) * (1 - k) * Math.PI * 4 + (k >= 1 && seg < 1.1 ? (1 - Math.cos(seg / 1.1 * Math.PI)) * Math.PI : 0);
+        Muro.Punto w = q.de.muro().punto(q.s);
+        double x = w.x() + w.nx() * 0.3 - cam.x;
+        double z = w.z() + w.nz() * 0.3 - cam.z;
+        double y = q.y + 8.35 + (1 - k) * 1.5 - cam.y;
+        double h = 0.98 * e;
+        double c = Math.cos(giro);
+        double s = Math.sin(giro);
+        // a la derecha de quien mira, girado sobre su eje
+        double rx = (w.nz() * c + w.nx() * s) * h;
+        double rz = (-w.nx() * c + w.nz() * s) * h;
+        // de espaldas se dibuja igual que de frente, para que nunca salga al revés
+        if (c < 0) {
+            rx = -rx;
+            rz = -rz;
+        }
+        punto(v, p, x - rx, y + h, z - rz, 0, 0, 0xFFFFFF, 1);
+        punto(v, p, x + rx, y + h, z + rz, 1, 0, 0xFFFFFF, 1);
+        punto(v, p, x + rx, y - h, z + rz, 1, 1, 0xFFFFFF, 1);
+        punto(v, p, x - rx, y - h, z - rz, 0, 1, 0xFFFFFF, 1);
     }
 
     private static int mezcla(int a, int b, float k) {

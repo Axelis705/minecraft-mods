@@ -64,7 +64,7 @@ public final class CobblemonNiveles {
         if (min > max) {
             return false;
         }
-        int nivel = min >= max ? max : ThreadLocalRandom.current().nextInt(min, max + 1);
+        int nivel = sortear(min, max, ThreadLocalRandom.current());
         if (nivel != p.getLevel()) {
             p.setLevel(nivel);
             p.initializeMoveset(true);
@@ -72,6 +72,29 @@ public final class CobblemonNiveles {
         p.heal();
         entidad.setHealth(entidad.getMaxHealth());
         return true;
+    }
+
+    /**
+     * Lo normal es que salgan de nivel bajo: cada nivel es menos probable que el anterior, y el máximo del día es raro. Con máximo 5: 40 %, 28 %, 18 %,
+     * 10 % y 4 %.
+     */
+    public static int sortear(int min, int max, java.util.Random azar) {
+        if (min >= max) {
+            return max;
+        }
+        double fuerza = Config.actual.nivelesBajosMasComunes;
+        double total = 0;
+        for (int n = min; n <= max; n++) {
+            total += Math.pow(max - n + 1, fuerza);
+        }
+        double q = azar.nextDouble() * total;
+        for (int n = min; n < max; n++) {
+            q -= Math.pow(max - n + 1, fuerza);
+            if (q < 0) {
+                return n;
+            }
+        }
+        return max;
     }
 
     /** El nivel más bajo en que puede existir una especie: 1 si es la primera de su familia; si no, el nivel al que evoluciona. */

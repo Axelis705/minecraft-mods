@@ -33,6 +33,12 @@ public final class Logo {
         poner(g, CHICAS[escala() - 1], x, y, CHICA, CHICA * escala());
     }
 
+    /** El logo más fino, suavizado, para dibujarlo en el mundo. */
+    static ResourceLocation textura() {
+        Minecraft.getInstance().getTextureManager().getTexture(GRANDES[5]).setFilter(true, false);
+        return GRANDES[5];
+    }
+
     /** Centrada en (0, 0) de la pila: se usa girando y creciendo, por eso va suavizada. */
     static void grande(GuiGraphics g) {
         ResourceLocation r = GRANDES[escala() - 1];

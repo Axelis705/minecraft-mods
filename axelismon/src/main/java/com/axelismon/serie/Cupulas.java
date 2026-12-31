@@ -86,9 +86,11 @@ public final class Cupulas {
             Datos.get().cupulas.forEach((n, c) -> {
                 String f = falta(p, c);
                 if (f != null) {
-                    int zona = numero(n);
-                    l.add(new Cerrada(new Muro(c.x0, c.z0, c.x1, c.z1), c.suelo, zona > 0 && zona <= COLORES.length ? COLORES[zona - 1] : 0xB58CF0,
-                            zona > 0 ? "Zona " + zona : nombre(n, c), f));
+                    int zona = numero(n, "zona");
+                    int gim = numero(n, "gimnasio");
+                    int de = Math.max(zona, gim);
+                    l.add(new Cerrada(new Muro(c.x0, c.z0, c.x1, c.z1), c.suelo, de > 0 && de <= COLORES.length ? COLORES[de - 1] : 0xB58CF0,
+                            zona > 0 ? "Zona " + zona : gim > 0 ? "Gimnasio " + gim : nombre(n, c), f));
                 }
             });
         }
@@ -96,11 +98,15 @@ public final class Cupulas {
     }
 
     /** "zona4" → 4; las demás, 0. */
-    private static int numero(String clave) {
-        return clave.matches("zona[0-9]{1,2}") ? Integer.parseInt(clave.substring(4)) : 0;
+    private static int numero(String clave, String tipo) {
+        return clave.matches(tipo + "[0-9]{1,2}") ? Integer.parseInt(clave.substring(tipo.length())) : 0;
     }
 
     private static String nombre(String clave, Datos.Cupula c) {
+        int g = numero(clave, "gimnasio");
+        if (g > 0 && c.titulo.isEmpty() && g <= Config.actual.medallasNombres.length) {
+            return "Gimnasio de " + Config.actual.medallasNombres[g - 1];
+        }
         return c.titulo.isEmpty() ? Zonas.bonito(clave) : c.titulo;
     }
 

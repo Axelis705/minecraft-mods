@@ -46,18 +46,29 @@ final class PruebaSerie {
             igual.accept("poner el día " + d, new Object[]{d, cmd(con, "serie dia " + d)});
             int m = (int) max.invoke(null);
             igual.accept("máximo del día " + d, new Object[]{esperado[d - 1], m});
+            Method sortear = Class.forName("com.axelismon.compat.CobblemonNiveles").getMethod("sortear", int.class, int.class, java.util.Random.class);
+            int[] veces = new int[m + 1];
+            java.util.Random r = new java.util.Random(d);
+            for (int i = 0; i < 200000; i++) {
+                veces[(int) sortear.invoke(null, 1, m, r)]++;
+            }
+            boolean baja = veces[0] == 0;
+            for (int i = 2; i <= m; i++) {
+                baja &= veces[i] > 0 && veces[i] < veces[i - 1] * 1.12;
+            }
+            System.out.println("[PRUEBA] día " + d + ", de cada 1000: nivel 1 = " + veces[1] / 200 + ", nivel " + m + " = " + veces[m] / 200.0);
+            igual.accept("día " + d + ": mientras más nivel, más raro", new Object[]{true, baja && veces[1] > veces[m] * 8});
             int lo = 999;
             int hi = 0;
-            for (int i = 0; i < 400; i++) {
+            for (int i = 0; i < 200; i++) {
                 PokemonEntity e = PokemonProperties.Companion.parse("pidgey level=42").createEntity(w);
-                boolean sale = (boolean) ajustar.invoke(null, e, m);
-                if (!sale) {
+                if (!(boolean) ajustar.invoke(null, e, m)) {
                     hi = 999;
                 }
                 lo = Math.min(lo, e.getPokemon().getLevel());
                 hi = Math.max(hi, e.getPokemon().getLevel());
             }
-            igual.accept("día " + d + ": pidgey del nivel 1 al " + m, new Object[]{"1-" + m, lo + "-" + hi});
+            igual.accept("día " + d + ": pidgey del nivel 1 al " + m, new Object[]{true, lo == 1 && hi <= m});
         }
         PokemonEntity pg = PokemonProperties.Companion.parse("pidgeot level=60").createEntity(w);
         igual.accept("pidgeot no sale con máximo 30", new Object[]{false, ajustar.invoke(null, pg, 30)});
@@ -177,33 +188,41 @@ final class PruebaSerie {
         s.getCommands().performPrefixedCommand(con, "function axelismon:meridian");
         igual.accept("la función de la isla puso 14 lugares más", new Object[]{15, cmd(con, "lugar lista")});
 
-        // cúpulas: Petalstep (día 3, medalla 1) y Copper Mesa (día 6, medalla 2)
-        igual.accept("la función puso 10 cúpulas", new Object[]{10, cmd(con, "cupula lista")});
+        // cúpulas: cada ciudad pide la medalla anterior; cada gimnasio, su día
+        igual.accept("la función puso 17 cúpulas", new Object[]{17, cmd(con, "cupula lista")});
         Class<?> cup = Class.forName("com.axelismon.serie.Cupulas");
         Method rev = cup.getMethod("revisar", ServerPlayer.class, int.class);
         Method cerradas = cup.getMethod("cerradas", ServerPlayer.class);
-        cmd(con, "serie dia 2");
-        igual.accept("día 2: abre el gimnasio de Brock, 9 cerradas", new Object[]{9, ((java.util.List<?>) cerradas.invoke(null, p)).size()});
+        java.util.function.Supplier<String> ce = () -> {
+            try {
+                StringBuilder b = new StringBuilder();
+                for (Object o : (java.util.List<?>) cerradas.invoke(null, p)) {
+                    b.append(o.getClass().getMethod("zona").invoke(o)).append(" (").append(o.getClass().getMethod("motivo").invoke(o)).append(") ");
+                }
+                return b.toString();
+            } catch (ReflectiveOperationException e) {
+                return e.toString();
+            }
+        };
+        p.removeTag("medalla_1");
+        cmd(con, "serie dia 1");
+        igual.accept("día 1: gimnasio 1 y zona 2 cerrados", new Object[]{true, ce.get().contains("Gimnasio 1 (Abre el día 2)") && ce.get().contains("Zona 2 (Primero vence a Rafa)")});
         p.setPos(-674, 80, 400);
         igual.accept("lejos no pasa nada", new Object[]{false, rev.invoke(null, p, 1)});
-        p.setPos(-674, 80, 600);
+        p.setPos(-674, 80, 700);
         igual.accept("adentro lo saca", new Object[]{true, rev.invoke(null, p, 1)});
         igual.accept("lo regresa a donde estaba", new Object[]{"-674 400", (int) p.getX() + " " + (int) p.getZ()});
-        cmd(con, "serie dia 3");
-        igual.accept("día 3 con medalla: Petalstep abre", new Object[]{8, ((java.util.List<?>) cerradas.invoke(null, p)).size()});
-        p.setPos(-674, 80, 600);
-        igual.accept("ya puede entrar", new Object[]{false, rev.invoke(null, p, 1)});
-        p.removeTag("medalla_1");
-        String falta = ((java.util.List<?>) cerradas.invoke(null, p)).get(0).toString().replaceAll(".*zona=", "");
-        igual.accept("sin medalla dice qué falta", new Object[]{"Zona 2, motivo=Primero vence a Brock]", falta});
+        cmd(con, "serie dia 2");
+        igual.accept("día 2: gimnasio 1 abierto", new Object[]{false, ce.get().contains("Gimnasio 1")});
         p.addTag("medalla_1");
-        cmd(con, "serie dia 6");
-        igual.accept("día 6 sin la 2: Copper Mesa sigue cerrada", new Object[]{8, ((java.util.List<?>) cerradas.invoke(null, p)).size()});
-        igual.accept("abrir a mano", new Object[]{1, cmd(con, "cupula abrir zona3")});
-        igual.accept("queda abierta", new Object[]{7, ((java.util.List<?>) cerradas.invoke(null, p)).size()});
+        igual.accept("con la medalla: zona 2 abierta, su gimnasio no", new Object[]{true, !ce.get().contains("Zona 2") && ce.get().contains("Gimnasio 2 (Abre el día 3)")});
+        p.setPos(-674, 80, 700);
+        igual.accept("ya pasea por la ciudad 2", new Object[]{false, rev.invoke(null, p, 1)});
         cmd(con, "serie dia 3");
-        String[] lideres = (String[]) Class.forName("com.axelismon.Config").getField("medallasNombres").get(Class.forName("com.axelismon.Config").getField("actual").get(null));
-        igual.accept("orden de líderes", new Object[]{"Brock Erika Lt. Surge Misty", String.join(" ", java.util.Arrays.copyOf(lideres, 4))});
+        igual.accept("día 3: gimnasio 2 abierto y zona 3 no", new Object[]{true, !ce.get().contains("Gimnasio 2") && ce.get().contains("Zona 3 (Primero vence a Erika)")});
+        igual.accept("abrir a mano", new Object[]{1, cmd(con, "cupula abrir zona3")});
+        igual.accept("queda abierta", new Object[]{false, ce.get().contains("Zona 3")});
+        cmd(con, "cupula auto zona3");
         // el choque: ni corriendo ni volando muy rápido se atraviesa, y en diagonal resbala
         Class<?> muro = Class.forName("com.axelismon.Muro");
         Object mu = muro.getConstructors()[0].newInstance(0, 0, 100, 100);
@@ -278,7 +297,7 @@ final class PruebaSerie {
         alDia.invoke(null, viejo);
         String nuevo = new com.google.gson.Gson().toJson(viejo);
         igual.accept("nombres nuevos y sin dinero", new Object[]{true, nuevo.contains("Pueblo Raíz") && nuevo.contains("Ciudad Pétalo") && !nuevo.contains("Bellwater")
-                && !nuevo.contains("2000") && nuevo.contains("\"sinCarteles\":true")});
+                && !nuevo.contains("2000") && nuevo.contains("gimnasio8") && nuevo.contains("\"sinCarteles\":true")});
 
         // sin Nether ni End
         for (int x = 0; x < 4; x++) {
