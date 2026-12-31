@@ -1,0 +1,2 @@
+44	minecraft:sounds/block/campfire/crackle6.ogg	0.550	0.972	-6.00	-59.00	5.00	false	LINEAR	-3.00	-53.80	-72.00	-90.0	16.0	block
+74	minecraft:sounds/liquid/water.ogg	0.160	0.911	6.00	-60.00	-68.00	false	LINEAR	-3.00	-53.80	-72.00	-90.0	16.0	block
