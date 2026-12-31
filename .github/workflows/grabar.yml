@@ -80,8 +80,11 @@ jobs:
           sudo apt-get install -y -q xvfb libgl1-mesa-dri libglx-mesa0 mesa-utils mesa-vulkan-drivers ffmpeg
           python3 -c "import numpy" 2>/dev/null || pip install --break-system-packages -q numpy || pip install -q numpy
       - name: Compilar Axelis Core (el mod lo usa)
-        working-directory: axelis_core
-        run: ./gradlew build --no-daemon
+        # el servidor de Forge a veces falla un momento: se reintenta
+        run: |
+          intenta() { for i in 1 2 3 4 5; do (cd "$1" && ./gradlew $2 --no-daemon $([ $i -gt 1 ] && echo --refresh-dependencies)) && return 0; echo "intento $i falló"; sleep $((i * 25)); done; return 1; }
+          chmod +x $P/gradlew
+          intenta axelis_core build && intenta $P classes
       - name: Otros mods para la toma (si se pidieron)
         if: github.event.inputs.extras != ''
         run: |
