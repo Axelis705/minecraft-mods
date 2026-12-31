@@ -1067,6 +1067,9 @@ public final class Sombreado {
         if (nubesAntes == null) {
             conNubes = mc.options.getCloudsType() != net.minecraft.client.CloudStatus.OFF;
         }
+        // donde nieva no hay charcos
+        BlockPos aqui = BlockPos.containing(cx, cy, cz);
+        boolean nieva = w.getRainLevel(parcial) > 0 && w.getBiome(aqui).value().getPrecipitationAt(aqui) == net.minecraft.world.level.biome.Biome.Precipitation.SNOW;
         for (ShaderInstance s : NUESTROS.values()) {
             s.setSampler("Mascara", mascara);
             s.setSampler("MapaSombra", conMapa ? mapa.getDepthTextureId() : mascara);
@@ -1081,7 +1084,7 @@ public final class Sombreado {
             s.safeGetUniform("SombraFuerza").set(conMapa || ShadersCore.calidad() == ShadersCore.PATATA ? fuerzaSol : 0F);
             s.safeGetUniform("Camara").set(cx, cy, cz);
             s.safeGetUniform("Tiempo").set(tiempo);
-            s.safeGetUniform("Lluvia").set(w.getRainLevel(parcial));
+            s.safeGetUniform("Lluvia").set(nieva ? 0F : w.getRainLevel(parcial));
             s.safeGetUniform("VistaInv").set(vistaInversa);
             s.safeGetUniform("Pixel").set(conMapa ? 1F / mapa.width : 0.001F);
             if (ShadersCore.calidad() > ShadersCore.PATATA) {

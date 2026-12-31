@@ -203,7 +203,7 @@ final class TomasCajita {
         };
         gente(0).quieto(33, -0.42, 3).mira(-9, 1, s -> v(82, 0, 17));
         gente(1).quieto(33, 0.42, -3).mira(-9, 1, s -> v(82, 0, 15));
-        return new Toma(n, 1.0F, cam(v(26.2, 0, 5.0), v(26.3, 0, 5.0), v(60, 0, 8.6), v(60, 0, 8.6), 1)).fov(72);
+        return new Toma(n, 1.0F, cam(v(26.2, 0, 5.0), v(26.3, 0, 5.0), v(60, 0, 5.4), v(60, 0, 5.4), 1)).fov(74);
     }
 
     static float ss(float a, float b, float t) {

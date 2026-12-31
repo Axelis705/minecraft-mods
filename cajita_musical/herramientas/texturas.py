@@ -207,3 +207,33 @@ for j in range(16):
         q = max(abs(i - 7.5), abs(j - 7.5)); s[j, i] = np.array([150, 138, 128]) * ((.86 if int(q) % 2 else 1.0) + (g.random() - .5) * .07) if q < 7 else np.array([92, 84, 82])
 guarda(rgb(s), 'block/tronco_seco_punta.png')
 P = Image.new('RGB', (64 * 5, 128)); [P.paste(T[n].convert('RGB').resize((64, 64)), (i % 5 * 64, i // 5 * 64)) for i, n in enumerate(['madera', 'tallada', 'oro', 'filigrana', 'terciopelo', 'espejo', 'hierro', 'clara', 'farolito', 'crema'])]; P.resize((1600, 640), 0).save('/tmp/mat.png'); C.convert('RGBA').save('/tmp/car.png')
+
+# ---- la cortina de la ola con transparencia (se ve también sobre la nieve blanca) y las ramitas de los árboles secos
+def ramitas(sem, nieve, flor=False):
+    S = 32; im = Image.new('RGBA', (S, S)); g = np.random.default_rng(sem); px = im.load()
+    def linea(x, y, an, largo, gr, n):
+        dob = 0
+        for k in range(int(largo)):
+            x += math.cos(an); y -= math.sin(an); an += (g.random() - .5) * .28
+            i, j = int(x), int(y)
+            if not (0 <= i < S and 0 <= j < S): return
+            to = .82 + .3 * g.random(); px[i, j] = (int(118 * to), int(105 * to), int(97 * to), 255)
+            if gr and i + 1 < S: px[i + 1, j] = (int(92 * to), int(82 * to), int(77 * to), 255)
+            if nieve and abs(math.cos(an)) > .45 and j > 0 and g.random() < .6 and px[i, j - 1][3] == 0: px[i, j - 1] = (240, 246, 252, 255)
+            if n and k > 3 and g.random() < .30 and dob < 4:
+                dob += 1; linea(x, y, an + (1 if dob % 2 else -1) * (.55 + .4 * g.random()), largo * (.62 - .06 * dob), False, n - 1)
+    for a in (.5, 1.15, 1.75, 2.6): linea(16, 20, a + (g.random() - .5) * .3, 15 + 4 * g.random(), True, 2)
+    linea(16, 18, -.35, 9, False, 1); linea(16, 18, 3.5, 9, False, 1)
+    return im
+def florida(im):
+    im = im.copy(); px = im.load(); g = np.random.default_rng(3)
+    for i in range(32):
+        for j in range(32):
+            r, gg, b, a = px[i, j]
+            if a and r > 200: px[i, j] = [(250, 176, 200, 255), (255, 206, 220, 255), (240, 150, 182, 255)][g.integers(0, 3)]
+            elif a: px[i, j] = (int(r * .66), int(gg * .46), int(b * .55), 255)
+    return im
+for v in range(3): guarda(ramitas(31 + v, True), f'block/ramita_{v}.png'); guarda(florida(ramitas(31 + v, True)), f'block/ramita_v{v}.png')
+P2 = Image.new('RGB', (900, 300), (120, 130, 150)); [P2.paste(ramitas(31 + v, True).resize((300, 300), 0), (300 * v, 0), ramitas(31 + v, True).resize((300, 300), 0)) for v in range(3)]; P2.save('/tmp/ram.png')
+hz = np.asarray(Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../src/main/resources/assets/cajita_musical/textures/entity/cortina.png')).convert('L'))
+guarda(Image.fromarray(np.dstack([np.full(hz.shape + (3,), 255, np.uint8), hz]), 'RGBA'), 'entity/cortina_a.png')

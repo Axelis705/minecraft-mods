@@ -563,6 +563,118 @@
    "apply": {
     "model": "cajita_musical:block/rama_neast2"
    }
+  },
+  {
+   "when": {
+    "grosor": "0",
+    "viva": "false"
+   },
+   "apply": [
+    {
+     "model": "cajita_musical:block/ramita_0",
+     "y": 0
+    },
+    {
+     "model": "cajita_musical:block/ramita_0",
+     "y": 90
+    },
+    {
+     "model": "cajita_musical:block/ramita_0",
+     "y": 180
+    },
+    {
+     "model": "cajita_musical:block/ramita_0",
+     "y": 270
+    },
+    {
+     "model": "cajita_musical:block/ramita_1",
+     "y": 0
+    },
+    {
+     "model": "cajita_musical:block/ramita_1",
+     "y": 90
+    },
+    {
+     "model": "cajita_musical:block/ramita_1",
+     "y": 180
+    },
+    {
+     "model": "cajita_musical:block/ramita_1",
+     "y": 270
+    },
+    {
+     "model": "cajita_musical:block/ramita_2",
+     "y": 0
+    },
+    {
+     "model": "cajita_musical:block/ramita_2",
+     "y": 90
+    },
+    {
+     "model": "cajita_musical:block/ramita_2",
+     "y": 180
+    },
+    {
+     "model": "cajita_musical:block/ramita_2",
+     "y": 270
+    }
+   ]
+  },
+  {
+   "when": {
+    "grosor": "0",
+    "viva": "true"
+   },
+   "apply": [
+    {
+     "model": "cajita_musical:block/ramita_v0",
+     "y": 0
+    },
+    {
+     "model": "cajita_musical:block/ramita_v0",
+     "y": 90
+    },
+    {
+     "model": "cajita_musical:block/ramita_v0",
+     "y": 180
+    },
+    {
+     "model": "cajita_musical:block/ramita_v0",
+     "y": 270
+    },
+    {
+     "model": "cajita_musical:block/ramita_v1",
+     "y": 0
+    },
+    {
+     "model": "cajita_musical:block/ramita_v1",
+     "y": 90
+    },
+    {
+     "model": "cajita_musical:block/ramita_v1",
+     "y": 180
+    },
+    {
+     "model": "cajita_musical:block/ramita_v1",
+     "y": 270
+    },
+    {
+     "model": "cajita_musical:block/ramita_v2",
+     "y": 0
+    },
+    {
+     "model": "cajita_musical:block/ramita_v2",
+     "y": 90
+    },
+    {
+     "model": "cajita_musical:block/ramita_v2",
+     "y": 180
+    },
+    {
+     "model": "cajita_musical:block/ramita_v2",
+     "y": 270
+    }
+   ]
   }
  ]
 }

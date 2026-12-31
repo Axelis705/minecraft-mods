@@ -149,13 +149,14 @@ final class Cuento {
                 }
                 // la orilla de la ola no es un círculo perfecto: se deshace
                 double borde = d + 1.8 * Math.sin(Math.atan2(dz, dx) * 7) + (a.nextDouble() - 0.5) * 3;
-                if (borde > Tiempos.RADIO) {
+                double sl = dx * f.getStepX() + dz * f.getStepZ(), wl = dx * r.getStepX() + dz * r.getStepZ();
+                // (hacia el lago llega completa: no quedan manchas de nieve en la playa)
+                if (borde > Tiempos.RADIO && (sl < 26 || Math.abs(wl) > 30)) {
                     continue;
                 }
                 BlockPos p = new BlockPos(x, y, z);
                 BlockState s = nivel.getBlockState(p), capa = nivel.getBlockState(p.above());
                 float t0 = Tiempos.llega(d) + (a.nextFloat() - 0.5F) * 0.10F;
-                double sl = dx * f.getStepX() + dz * f.getStepZ(), wl = dx * r.getStepX() + dz * r.getStepZ();
                 boolean lago = s.is(Blocks.ICE) || s.is(Blocks.PACKED_ICE) || s.is(Blocks.FROSTED_ICE);
                 if (lago) {
                     lagoAlto[0] = Math.max(lagoAlto[0], y);
@@ -179,6 +180,9 @@ final class Cuento {
                 }
                 BlockState flor = camino || d < 1.2 || recuerdos.ocupa(sl, wl) ? null : flor(a, d, c, x, z);
                 if (flor != null) {
+                    if (eraCapa) {
+                        l.add(new Pieza(p.above(), capa, aire, Pieza.QUITA, Pieza.R_OLA, t0, 0, 0.3F, 0));
+                    }
                     l.add(new Pieza(p.above(), capa, flor, Pieza.BROTE, Pieza.R_OLA, t0 + 0.22F + a.nextFloat() * 1.25F, 0, 0.75F + a.nextFloat() * 0.35F, a.nextFloat()));
                 } else if (eraCapa) {
                     l.add(new Pieza(p.above(), capa, aire, Pieza.QUITA, Pieza.R_OLA, t0, 0, 0.3F, 0));

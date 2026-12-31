@@ -51,7 +51,7 @@ final class Final {
 
     private static List<Linterna> linternas = List.of();
     private static String hechas = "";
-    static float celda = 1.6F;
+    static float celda = 1.45F;
 
     private static int columnas(String s) {
         return Math.max(1, s.length() * 6 - 1);
@@ -68,7 +68,7 @@ final class Final {
         Random r = new Random(77);
         int max = Math.max(columnas(a), columnas(b));
         // que quepan completos en un video vertical, por largos que sean
-        celda = Math.min(1.6F, 28F / max);
+        celda = Math.min(1.45F, 27F / max);
         float esp = 1.4F, y = 7.5F;
         renglon(l, b, y, 0, r);
         y += (7 + esp) * celda;
@@ -84,7 +84,7 @@ final class Final {
         renglon(l, a, y, 0, r);
         // otras que se quedan flotando lejos, a los lados y atrás
         for (int i = 0; i < 46; i++) {
-            float x = (12 + r.nextFloat() * 42) * (r.nextBoolean() ? 1 : -1);
+            float x = (17 + r.nextFloat() * 42) * (r.nextBoolean() ? 1 : -1);
             l.add(new Linterna(x, 6 + r.nextFloat() * 34, r.nextFloat() * 6, r.nextFloat() < 0.25F ? 0.7F : 0, 8 + r.nextFloat() * 40, azar(r), true));
         }
         return linternas = l;
@@ -195,6 +195,7 @@ final class Final {
         }
         VertexConsumer v = buf.getBuffer(Efectos.GLOW);
         double ag = agua(c);
+        boolean conShaders = com.axeliscore.shaders.client.ShadersCore.activos() && com.axeliscore.shaders.client.ShadersCore.calidad() >= 1;
         for (Linterna l : linternas()) {
             Object[] a = ahora(c, l, (float) ag);
             float k = (Float) a[1];
@@ -205,8 +206,11 @@ final class Final {
             float tam = (l.suelta ? 0.95F : 0.80F * celda), f = k * (1 + 0.05F * Mth.sin(c.fin * 4.3F + l.azar[3] * 8));
             float r = 0.36F * f, g = (l.rosa > 0 ? 0.115F : 0.20F) * f, b = (l.rosa > 0 ? 0.135F : 0.065F) * f;
             Efectos.brillo(v, ps, p, der, arr, tam * 1.55, tam * 1.55, r, g, b);
-            reflejo(c, v, ps, cam, p, der, tam * 0.55, tam * 0.62, 0.78F * f, (l.rosa > 0 ? 0.30F : 0.52F) * f, (l.rosa > 0 ? 0.33F : 0.20F) * f, l.azar[4], ag);
-            reflejo(c, v, ps, cam, p, der, tam * 1.7, tam * 3.0, r * 0.55F, g * 0.55F, b * 0.55F, l.azar[4], ag);
+            if (!conShaders) {
+                // con los shaders, el agua ya las refleja
+                reflejo(c, v, ps, cam, p, der, tam * 0.55, tam * 0.62, 0.78F * f, (l.rosa > 0 ? 0.30F : 0.52F) * f, (l.rosa > 0 ? 0.33F : 0.20F) * f, l.azar[4], ag);
+            }
+            reflejo(c, v, ps, cam, p, der, tam * 2.2, tam * 3.4, r * 0.62F, g * 0.62F, b * 0.62F, l.azar[4], ag);
         }
     }
 

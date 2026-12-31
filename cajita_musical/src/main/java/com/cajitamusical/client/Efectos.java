@@ -25,7 +25,7 @@ final class Efectos {
 
     static final ResourceLocation BRILLO = CajitaMusical.rl("textures/entity/brillo.png"), PETALO = CajitaMusical.rl("textures/entity/petalo.png"), CORTINA = CajitaMusical.rl("textures/entity/cortina.png"),
             RAYO = CajitaMusical.rl("textures/entity/rayo.png");
-    static final RenderType GLOW = Tipos.suma("brillo", BRILLO), LCORTINA = Tipos.suma("cortina", CORTINA), LRAYO = Tipos.suma("rayo", RAYO), COPO = Tipos.mezcla("copo", CajitaMusical.rl("textures/entity/copo.png")), CIELO = Tipos.cielo();
+    static final RenderType GLOW = Tipos.suma("brillo", BRILLO), LCORTINA = Tipos.suma("cortina", CORTINA), LRAYO = Tipos.suma("rayo", RAYO), COPO = Tipos.mezcla("copo", CajitaMusical.rl("textures/entity/copo.png")), ORILLA = Tipos.mezcla("orilla", CajitaMusical.rl("textures/entity/cortina_a.png")), CIELO = Tipos.cielo();
 
     private static final class Tipos extends RenderType {
         private Tipos() {
@@ -188,6 +188,22 @@ final class Efectos {
             punto(v, ps, b[0] + b[2] * 0.22, b[6] + 0.035, b[1] + b[3] * 0.22, 1, 1, cb[0], cb[1], cb[2]);
             punto(v, ps, b[0] - b[2] * la, b[6] + 0.035, b[1] - b[3] * la, 1, 0, cb[0], cb[1], cb[2]);
             punto(v, ps, a[0] - a[2] * la, a[6] + 0.035, a[1] - a[3] * la, 0, 0, ca[0], ca[1], ca[2]);
+        }
+        // la misma orilla en color (no solo luz): así también se ve sobre la nieve blanca
+        v = buf.getBuffer(ORILLA);
+        for (int i = 0; i < n; i++) {
+            double[] a = p[i], b = p[i + 1];
+            double[][] fr = {{0.55, 0, -Math.min(4.5, R * 0.45), 0, 0.80}, {0.02, 1.25 * alza, 0.02, 0, 0.62}};
+            for (double[] o : fr) {
+                double[][] e = {{0, 0}, {1, 0}, {1, 1}, {0, 1}};
+                for (double[] q : e) {
+                    double[] z = q[0] == 0 ? a : b;
+                    boolean lejos = q[1] == 1;
+                    double se = o[1] == 0 ? lejos ? o[2] : o[0] : o[0], y = o[1] == 0 ? 0.045 : lejos ? o[1] : 0.02;
+                    float f = Mth.clamp(k * (float) (o[4] * z[5]), 0, 1), m = (float) z[4];
+                    v.vertex(ps.last().pose(), (float) (z[0] + z[2] * se), (float) (z[6] + y), (float) (z[1] + z[3] * se)).color(1F, 0.74F - 0.24F * m, 0.42F + 0.30F * m, f).uv((float) q[0], lejos ? 0 : 1).endVertex();
+                }
+            }
         }
     }
 
