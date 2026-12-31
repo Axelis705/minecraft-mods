@@ -257,9 +257,12 @@ public final class PantallaInicio extends Screen {
     public void render(GuiGraphics g, int mx, int my, float pt) {
         float t = tiempo();
         for (Boton b : botones) {
-            float p = paso(t, BOTONES + (2 - b.turno()) * 0.12f, 0.6f);
+            float p = paso(t, BOTONES + (2 - b.turno()) * 0.16f, 0.42f);
             b.b().visible = p > 0;
-            b.b().setY(Math.round(Mth.lerp(rebote(p), -30f, b.y())));
+            // caen de abajo hacia arriba y casi sin rebote, para que ninguno cruce por encima de otro
+            float q = p - 1;
+            float cae = 1 + 1.6f * q * q * q + 0.6f * q * q;
+            b.b().setY(Math.round(Mth.lerp(cae, -40f, b.y())));
         }
         super.render(g, mx, my, pt);
 

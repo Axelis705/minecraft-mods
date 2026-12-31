@@ -45,7 +45,7 @@ final class Estilos {
                 }
                 ticks++;
                 switch (ticks) {
-                    case 60, 66, 70, 74, 78, 82, 86, 90, 96, 130, 260, 312, 320, 330, 380 -> foto(mc, "pk_menu_" + (100 + ticks));
+                    case 60, 66, 70, 74, 78, 82, 86, 89, 91, 93, 95, 97, 100, 104, 130, 260, 312, 320, 330, 380 -> foto(mc, "pk_menu_" + (100 + ticks));
                     case 300 -> {
                         try {
                             Class<?> f = Class.forName("com.axelismon.client.Fondo");
