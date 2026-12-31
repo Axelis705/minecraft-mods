@@ -1,0 +1,4 @@
+F-10B 240 cuadros a 20 fps 36M
+F-13B 200 cuadros a 20 fps 24M
+FOTO-1 30 cuadros a 20 fps 3.4M
+FOTO-2 30 cuadros a 20 fps 2.8M
