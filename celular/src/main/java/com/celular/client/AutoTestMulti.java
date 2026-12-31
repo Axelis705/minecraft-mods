@@ -1,6 +1,6 @@
 package com.celular.client;
 
-//#if MC < 1.20.2
+//#if MC < 1.20.2 || FABRIC
 import com.celular.PhoneUse;
 import com.celular.net.AppNet;
 import com.celular.net.CelularNet;
@@ -27,12 +27,12 @@ final class AutoTestMulti {
     }
 
     static void tick() {
-        //#if MC < 1.20.2
+        //#if MC < 1.20.2 || FABRIC
         run();
         //#endif
     }
 
-    //#if MC < 1.20.2
+    //#if MC < 1.20.2 || FABRIC
     private record Step(long at, String name, Runnable r) {
     }
 
