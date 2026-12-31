@@ -45,11 +45,6 @@ public final class AxelismonClient implements ClientModInitializer {
     private static long cambio;
     private static long cambioDesde;
 
-    /** Si abajo del dinero se está viendo cuánto subió o bajó. */
-    static boolean cambiando() {
-        return cambio != 0 && Util.getMillis() - cambioDesde < DURA_CAMBIO;
-    }
-
     @Override
     public void onInitializeClient() {
         ClientPlayNetworking.registerGlobalReceiver(SaldoPayload.TYPE, (payload, context) -> {
@@ -71,7 +66,7 @@ public final class AxelismonClient implements ClientModInitializer {
             Avisos.limpiar();
         });
         HudRenderCallback.EVENT.register(AxelismonClient::dibujar);
-        HudRenderCallback.EVENT.register((g, dt) -> Avisos.dibujar(g, ultimo != null && Config.actual.mostrarEnPantalla));
+        HudRenderCallback.EVENT.register((g, dt) -> Avisos.dibujar(g));
         // la pantalla de inicio de Axelis Studio en lugar de la de Minecraft (se puede apagar en la config: menuPropio)
         ScreenEvents.AFTER_INIT.register((client, screen, w, h) -> {
             if (screen instanceof TitleScreen && !(screen instanceof PantallaInicio) && Config.actual.menuPropio && !clasicoUnaVez) {
@@ -196,6 +191,9 @@ public final class AxelismonClient implements ClientModInitializer {
         boolean abajo = c.posicion.startsWith("abajo");
         int x = derecha ? g.guiWidth() - c.margenX - ancho : c.margenX;
         int y = abajo ? g.guiHeight() - c.margenY - alto : c.margenY;
+        if (derecha && !abajo) {
+            y = Math.max(y, Mapa.debajo());
+        }
         if (abajo && !derecha) {
             // abajo a la izquierda está el chat: se sube un poco para no taparlo cuando está cerrado
             y -= 40;

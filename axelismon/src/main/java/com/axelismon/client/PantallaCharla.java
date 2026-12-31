@@ -193,7 +193,7 @@ public final class PantallaCharla extends Screen {
         int n = letras();
         hablar(n);
         g.fillGradient(0, height - 130, width, height, 0, Pincel.alfa(0xFF000000, 0.55f * a));
-        Avisos.dibujar(g, false);
+        Avisos.dibujar(g);
 
         int color = 0xFF000000 | de.color();
         int w = Math.min(380, width - 2 * MARGEN);

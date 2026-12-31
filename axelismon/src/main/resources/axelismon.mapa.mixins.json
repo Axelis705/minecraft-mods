@@ -1,0 +1,12 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.axelismon.client.mapa",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "RadarMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

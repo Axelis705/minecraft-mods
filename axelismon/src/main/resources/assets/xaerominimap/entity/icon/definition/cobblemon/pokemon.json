@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "default": "item"
+  },
+  "variantMethod": "com.axelismon.client.IconoRadar.variante"
+}

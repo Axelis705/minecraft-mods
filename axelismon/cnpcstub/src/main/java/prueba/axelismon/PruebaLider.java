@@ -146,7 +146,7 @@ final class PruebaLider {
                         orden(mc, "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "time set 5000", "serie iniciar", "gamemode survival @a",
                                 "fill -9 99 -9 9 99 9 minecraft:polished_andesite", "fill -9 100 -9 9 106 -9 minecraft:deepslate_bricks",
                                 "setblock 2 100 -1 axelismon:trofeo_rafa[facing=south]", "setblock 1 100 -1 minecraft:lantern", "setblock 3 100 -1 axelismon:trofeo_rafa[facing=east]", "lugar crear Santuario_de_Prueba -8 90 -8 8 120 8 0 true", "tp @a 0.5 100 3.6 180 5", "lider poner rafa 0.5 100 0.5 0",
-                                "lider poner beto -2.5 100 0.5 0", "lider poner rocio 5.5 100 0.5 0", "cupula crear zona5 60 -20 120 40 1 4 100", "cupula crear zona2 -120 -20 -60 40 1 1 100");
+                                "lider poner beto -2.5 100 0.5 0", "lider poner rocio 5.5 100 0.5 0", "cupula crear zona5 60 -20 120 40 1 4 100", "cupula crear zona2 -120 -20 -60 40 1 1 100", "spawnpokemonat 6 100 6 charmander level=5 noai", "spawnpokemonat -6 100 6 pikachu level=5", "spawnpokemonat 6 100 -6 onix level=5", "spawnpokemonat -6 100 -5 snorlax level=5", "summon minecraft:cow 3 100 7");
                         mc.getSingleplayerServer().execute(() -> {
                             ServerPlayer sp = mc.getSingleplayerServer().getPlayerList().getPlayers().get(0);
                             Cobblemon.INSTANCE.getStorage().getParty(sp).add(PokemonProperties.Companion.parse("squirtle level=40").create(sp));

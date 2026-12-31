@@ -2,7 +2,6 @@ package com.axelismon.client;
 
 import com.axelismon.Aviso;
 import com.axelismon.AvisoPayload;
-import com.axelismon.Config;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
@@ -14,7 +13,7 @@ import net.minecraft.world.item.ItemStack;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Los avisos: tarjetas que entran por la derecha, debajo del dinero, una bajo la otra, y se van solas. */
+/** Los avisos: tarjetas chicas que bajan arriba al centro, una bajo la otra, y se van solas. */
 public final class Avisos {
     private Avisos() {
     }
@@ -55,7 +54,7 @@ public final class Avisos {
         x.p = p;
         x.nace = x.toca = t;
         LISTA.add(x);
-        while (LISTA.size() > 4) {
+        while (LISTA.size() > 3) {
             LISTA.remove(0);
         }
         if (!p.sonido().isEmpty()) {
@@ -66,48 +65,42 @@ public final class Avisos {
     /** Los que se ven mejor con un objeto de Cobblemon girando que con el dibujo plano. */
     private static final java.util.Map<Aviso.Icono, String> OBJETOS = java.util.Map.of(Aviso.Icono.BROTE, "cobblemon:poke_ball", Aviso.Icono.CORAZON, "cobblemon:potion",
             Aviso.Icono.PLUMA, "cobblemon:pokedex_red");
-    private static final int CUADRO = 26;
+    private static final int CUADRO = 18;
 
-    static void dibujar(GuiGraphics g, boolean conDinero) {
+    static void dibujar(GuiGraphics g) {
         Minecraft mc = Minecraft.getInstance();
         if (LISTA.isEmpty() || mc.options.hideGui) {
             return;
         }
         long t = Util.getMillis();
         LISTA.removeIf(x -> t - x.toca > VIDA);
-        // debajo del dinero (que está arriba a la derecha de fábrica)
-        int y = conDinero && "arriba_derecha".equals(Config.actual.posicion) ? Config.actual.margenY + Logo.CHICA + (AxelismonClient.cambiando() ? 32 : 16) : 8;
-        // los del celular salen en la misma esquina: los nuestros se acomodan debajo
-        int celular = delCelular();
-        if (celular > 0) {
-            y = Math.max(y, 8 + celular * 40);
-        }
-        if (EnBatalla.si()) {
-            y = Math.max(y, 52);
-        }
-        int pantalla = g.guiWidth();
+        int y = 5;
         for (Tarjeta x : LISTA) {
             float e = Math.min(1, (t - x.nace) / 420f) - 1;
-            // entra un poquito de más y regresa
+            // baja un poquito de más y regresa
             float entra = 1 + 2.3f * e * e * e + 1.3f * e * e;
             float sale = Math.max(0, (t - x.toca - (VIDA - 350)) / 350f);
             float k = entra - sale * sale * 1.2f;
             x.y = x.y < 0 ? y : x.y + (y - x.y) * 0.25f;
-            int tope = Math.min(230, pantalla * 2 / 5);
-            int w = Math.max(124, Math.min(tope, CUADRO + 16 + Math.max(etiqueta(x.p.titulo()), Pincel.letra().width(Pincel.fina(x.p.texto()))) + 10));
-            int px = pantalla - Math.round((w + 8) * k);
-            int py = Math.round(x.y);
-            int color = 0xFF000000 | x.p.color();
-            var lineas = Pincel.letra().split(Pincel.fina(x.p.texto()), w - CUADRO - 22);
+            int tope = Math.min(210, g.guiWidth() * 2 / 5);
+            var lineas = Pincel.letra().split(Pincel.fina(x.p.texto()), tope - CUADRO - 18);
             int n = Math.min(2, Math.max(1, lineas.size()));
-            int alto = 34 + (n - 1) * 11;
-            tarjeta(g, x, px, py, w, alto, color, t);
-            int tx = px + CUADRO + 12;
-            etiqueta(g, x.p.titulo(), tx, py + 7, color);
+            int largo = etiqueta(x.p.titulo());
             for (int i = 0; i < Math.min(n, lineas.size()); i++) {
-                g.drawString(Pincel.letra(), lineas.get(i), tx, py + 19 + i * 11, Pincel.BLANCO, false);
+                largo = Math.max(largo, Pincel.letra().width(lineas.get(i)));
             }
-            y += alto + 6;
+            int w = Math.max(90, CUADRO + 18 + largo);
+            int alto = 26 + (n - 1) * 10;
+            int px = (g.guiWidth() - w) / 2;
+            int py = Math.round(x.y - (1 - k) * (alto + 12 + x.y));
+            int color = 0xFF000000 | x.p.color();
+            tarjeta(g, x, px, py, w, alto, color, t);
+            int tx = px + CUADRO + 10;
+            etiqueta(g, x.p.titulo(), tx, py + 4, color);
+            for (int i = 0; i < Math.min(n, lineas.size()); i++) {
+                g.drawString(Pincel.letra(), lineas.get(i), tx, py + 14 + i * 10, Pincel.BLANCO, false);
+            }
+            y += alto + 4;
         }
     }
 
@@ -131,7 +124,7 @@ public final class Avisos {
             }
         }
         // el cuadro del dibujo, con su orilla de color
-        int qx = px + 5;
+        int qx = px + 4;
         int qy = py + (alto - CUADRO) / 2;
         g.fill(qx + 1, qy, qx + CUADRO - 1, qy + CUADRO, Pincel.alfa(color, 0.95f));
         g.fill(qx, qy + 1, qx + CUADRO, qy + CUADRO - 1, Pincel.alfa(color, 0.95f));
@@ -144,10 +137,9 @@ public final class Avisos {
         g.pose().scale(salto, salto, 1);
         ItemStack o = objeto(x.p.icono());
         if (o.isEmpty()) {
-            g.pose().scale(1.5f, 1.5f, 1);
-            Pincel.icono(g, -6, -6, x.p.icono(), 1);
+                        Pincel.icono(g, -6, -6, x.p.icono(), 1);
         } else {
-            g.pose().scale(1.15f, 1.15f, 1);
+            g.pose().scale(0.85f, 0.85f, 1);
             g.renderItem(o, -8, -8);
         }
         g.pose().popPose();
@@ -156,7 +148,7 @@ public final class Avisos {
             float c = (vive - 120) / 780f;
             for (int i = 0; i < 9; i++) {
                 double a = i * Math.PI * 2 / 9 + x.nace % 7;
-                double r = 12 + (14 + i % 3 * 6) * (1 - (1 - c) * (1 - c));
+                double r = 9 + (10 + i % 3 * 5) * (1 - (1 - c) * (1 - c));
                 int sx = (int) Math.round(qx + CUADRO / 2.0 + Math.cos(a) * r);
                 int sy = (int) Math.round(qy + CUADRO / 2.0 + Math.sin(a) * r * 0.75 + c * c * 6);
                 int m = c < 0.5f ? 2 : 1;
@@ -164,7 +156,7 @@ public final class Avisos {
             }
         }
         float queda = 1 - Math.min(1, (t - x.toca) / (float) VIDA);
-        g.fill(px + 1, py + alto - 2, px + 1 + Math.round((w - 2) * queda), py + alto, color);
+        g.fill(px + 1, py + alto - 1, px + 1 + Math.round((w - 2) * queda), py + alto, color);
     }
 
     private static int mezcla(int a, int b, float k) {
@@ -194,26 +186,6 @@ public final class Avisos {
 
     private static int etiqueta(String s) {
         return Pincel.letra().width(Pincel.fina(s.toUpperCase(java.util.Locale.ROOT))) + s.length() - 1;
-    }
-
-    private static List<?> celular;
-    private static boolean sinCelular;
-
-    /** Cuántas notificaciones de Axelis Phone hay en pantalla (0 si no está instalado). */
-    private static int delCelular() {
-        if (celular == null && !sinCelular) {
-            sinCelular = true;
-            if (net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("celular")) {
-                try {
-                    var f = Class.forName("com.celular.client.PhoneHud").getDeclaredField("TOASTS");
-                    f.setAccessible(true);
-                    celular = (List<?>) f.get(null);
-                } catch (ReflectiveOperationException | RuntimeException | LinkageError e) {
-                    com.axelismon.Axelismon.LOG.warn("[Axelismon] No se encontraron las notificaciones del celular: {}", e.toString());
-                }
-            }
-        }
-        return celular == null ? 0 : celular.size();
     }
 
     static void limpiar() {
