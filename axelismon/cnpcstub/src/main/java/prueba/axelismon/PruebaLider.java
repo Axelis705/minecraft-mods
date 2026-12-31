@@ -112,6 +112,18 @@ final class PruebaLider {
         });
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
             if (mc.level == null) {
+                if (ticks == 0 && mc.getOverlay() == null) {
+                    java.util.Map<String, String> usa = new java.util.TreeMap<>();
+                    for (var k : mc.options.keyMappings) {
+                        if (!k.isUnbound()) {
+                            String otra = usa.put(k.saveString(), k.getName());
+                            if (otra != null) {
+                                di("FALLA: tecla repetida " + k.saveString() + ": " + otra + " y " + k.getName());
+                            }
+                        }
+                    }
+                    di("teclas: " + usa);
+                }
                 if (mc.getOverlay() == null && mc.screen != null && mc.screen.getClass().getSimpleName().equals("PantallaInicio") && ++ticks == 40) {
                     ticks = 41;
                     mc.createWorldOpenFlows().openWorld("prueba", () -> di("FALLA: no abrió el mundo"));
@@ -133,7 +145,7 @@ final class PruebaLider {
                     if (desde == 40) {
                         orden(mc, "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "time set 5000", "serie iniciar", "gamemode survival @a",
                                 "fill -9 99 -9 9 99 9 minecraft:polished_andesite", "fill -9 100 -9 9 106 -9 minecraft:deepslate_bricks",
-                                "setblock 2 100 -1 axelismon:trofeo_rafa[facing=south]", "setblock 1 100 -1 minecraft:lantern", "setblock 3 100 -1 axelismon:trofeo_rafa[facing=east]", "tp @a 0.5 100 3.6 180 5", "lider poner rafa 0.5 100 0.5 0",
+                                "setblock 2 100 -1 axelismon:trofeo_rafa[facing=south]", "setblock 1 100 -1 minecraft:lantern", "setblock 3 100 -1 axelismon:trofeo_rafa[facing=east]", "lugar crear Santuario_de_Prueba -8 90 -8 8 120 8 0 true", "tp @a 0.5 100 3.6 180 5", "lider poner rafa 0.5 100 0.5 0",
                                 "lider poner beto -2.5 100 0.5 0", "lider poner rocio 5.5 100 0.5 0", "cupula crear zona5 60 -20 120 40 1 4 100", "cupula crear zona2 -120 -20 -60 40 1 1 100");
                         mc.getSingleplayerServer().execute(() -> {
                             ServerPlayer sp = mc.getSingleplayerServer().getPlayerList().getPlayers().get(0);
@@ -158,6 +170,9 @@ final class PruebaLider {
                     }
                     if (desde == 240) {
                         orden(mc, "lider ganar beto @p");
+                    }
+                    if (desde == 246 || desde == 256 || desde == 275) {
+                        foto(mc, "lider_c2_aviso_" + (1000 + desde));
                     }
                     if (desde == 330) {
                         di("Beto felicita: " + charla(mc));

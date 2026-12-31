@@ -37,6 +37,8 @@ public final class Datos {
     public boolean sinCarteles;
     /** Qué pedazos ya se limpiaron. */
     public java.util.Set<Long> limpios = new java.util.HashSet<>();
+    /** Qué pedazos ya tienen arreglado lo que flotaba (ver Arreglos). */
+    public java.util.Set<Long> arreglados = new java.util.HashSet<>();
     /** Sube cuando cambian los nombres o las reglas de la isla, para poner al día los mundos ya preparados. */
     public int version;
 

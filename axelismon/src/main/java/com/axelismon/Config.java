@@ -75,6 +75,11 @@ public final class Config {
     /** La pestaña con tu dinero arriba a la derecha del inventario. */
     public boolean pestanaDinero = true;
 
+    /** Acomodar las teclas la primera vez: una acción por tecla y sin las que nadie usa. Lo que cambies después se respeta. */
+    public boolean ordenarTeclas = true;
+    /** Las teclas que ya se acomodaron (para no volver a tocarlas). */
+    public java.util.List<String> teclasVistas = new java.util.ArrayList<>();
+
     // ---- la serie (servidor); nada actúa hasta usar /serie iniciar
     /** Nivel máximo de los salvajes en el día 1, 2, 3...; el mínimo siempre es 1. Después del último se queda ese. */
     public int[] nivelesSalvajes = {5, 15, 30, 40, 50, 60, 70, 80, 90, 100};
@@ -84,6 +89,10 @@ public final class Config {
     public int nivelInicial = 5;
     /** Cuántas Poké Balls se regalan al elegir el inicial (una sola vez). */
     public int pokeBallsIniciales = 5;
+    /** Recetas que no existen en el servidor. */
+    public java.util.List<String> recetasFuera = new java.util.ArrayList<>(java.util.List.of("cobblemon:healing_machine"));
+    /** Los Pokémon solo se curan en las máquinas de las ciudades (y con pociones): ni caminando, ni esperando, ni durmiendo. */
+    public boolean curarSoloEnMaquinas = true;
     /** Los legendarios no salen mientras el máximo del día sea menor a esto. */
     public int legendariosDesde = 60;
     /** Hora (0 a 23) en que empieza cada día. */
@@ -132,7 +141,7 @@ public final class Config {
             new com.axelismon.serie.Misiones.Mision("entrenadores", "Vence a 3 entrenadores", "entrenador", "", 3, 1500, 0, 1),
             new com.axelismon.serie.Misiones.Mision("minar", "Pica 25 minerales en la mina", "minar", "", 25, 800, 0, 1),
             new com.axelismon.serie.Misiones.Mision("diamantes", "Pica 4 minerales de diamante en la mina", "minar", "diamond_ore", 4, 1200, 0, 2),
-            new com.axelismon.serie.Misiones.Mision("explorar", "Descubre 2 lugares nuevos", "explorar", "", 2, 1000, 1, 1)));
+            new com.axelismon.serie.Misiones.Mision("explorar", "Descubre 2 lugares nuevos", "explorar", "", 2, 250, 1, 1)));
 
     public static Config actual = new Config();
 
@@ -195,6 +204,13 @@ public final class Config {
         medallasTope = medallasTope == null || java.util.Arrays.equals(medallasTope, new int[]{15, 30, 40, 50, 60, 70, 80, 100}) ? base.medallasTope : medallasTope;
         medallasNombres = medallasNombres == null || medallasNombres.length == 8 && "Giovanni".equals(medallasNombres[7]) ? base.medallasNombres : medallasNombres;
         misiones = misiones == null ? base.misiones : misiones;
+        for (com.axelismon.serie.Misiones.Mision m : misiones) {
+            if ("explorar".equals(m.id) && m.dinero == 1000) {
+                m.dinero = 250; // pagaba demasiado por solo pasear
+            }
+        }
+        recetasFuera = recetasFuera == null ? base.recetasFuera : recetasFuera;
+        teclasVistas = teclasVistas == null ? base.teclasVistas : teclasVistas;
         horaCambio = Math.floorMod(horaCambio, 24);
         tamanoTop = Math.max(1, Math.min(100, tamanoTop));
         if (posicion == null) {

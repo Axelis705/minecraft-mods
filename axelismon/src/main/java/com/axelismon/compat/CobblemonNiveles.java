@@ -33,6 +33,14 @@ public final class CobblemonNiveles {
             inicial(e.getPokemon());
             com.axelismon.serie.Lideres.primerasPokeBalls(e.getPlayer());
         });
+        net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTED.register(s -> {
+            if (Config.actual.curarSoloEnMaquinas) {
+                // Cobblemon los cura poco a poco y revive a los debilitados a los 5 minutos: aquí hay que ir a una máquina (no se guarda en su archivo)
+                var c = com.cobblemon.mod.common.Cobblemon.INSTANCE.getConfig();
+                c.setHealPercent(0);
+                c.setFaintAwakenHealthPercent(0);
+            }
+        });
         Axelismon.LOG.info("[Axelismon] Conectado con Cobblemon: los niveles salvajes siguen el día de la serie");
     }
 

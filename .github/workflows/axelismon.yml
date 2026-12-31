@@ -127,6 +127,8 @@ jobs:
           mkdir -p real13s/mods real13/mods-prueba real13/saves run/screenshots
           cp libs/cobblemon.jar libs/kotlin.jar libs/fabric-api.jar $J real13s/mods/
           cp libs/cobblemon.jar libs/kotlin.jar libs/fabric-api.jar $J real13/mods-prueba/
+          printf "xaeros-minimap\nxaeros-world-map\n" > /tmp/xaero.txt && python3 prueba/paquete.py real13/mods-prueba /tmp/xaero.txt cliente || true
+          mkdir -p real13/config && cp prueba/xaerohud.txt real13/config/ && cp -r prueba/xaero real13/config/
           prueba/servidor_real.sh real13s arranque prueba13s.log 300
           cp -r real13s/world real13/saves/prueba && rm -rf real13/saves/prueba/session.lock real13/saves/prueba/playerdata
           printf "onboardAccessibility:false\npauseOnLostFocus:false\ntutorialStep:none\nnarrator:0\nsoundCategory_master:0.0\nguiScale:2\nlang:es_mx\njoinedFirstServer:true\nrenderDistance:6\noverrideWidth:1280\noverrideHeight:720\n" > real13/options.txt

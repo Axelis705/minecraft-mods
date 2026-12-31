@@ -1,0 +1,12 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.axelismon.compat.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "DormirMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

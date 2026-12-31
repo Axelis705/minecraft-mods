@@ -429,6 +429,49 @@ final class PruebaSerie {
         balls.invoke(null, p);
         igual.accept("5 Poké Balls al empezar, una sola vez", new Object[]{5, cuantos(p, "cobblemon:poke_ball")});
 
+        // lo que flota en el mapa se arregla una vez
+        BlockPos la = new BlockPos(5, 130, 5);
+        w.setBlock(la, Blocks.STONE.defaultBlockState(), 2);
+        w.setBlock(la.below(5), Blocks.CHAIN.defaultBlockState(), 18);
+        w.setBlock(la.east(3), Blocks.STONE_BRICK_SLAB.defaultBlockState().setValue(net.minecraft.world.level.block.SlabBlock.TYPE, net.minecraft.world.level.block.state.properties.SlabType.TOP), 18);
+        w.setBlock(la.east(3).below(), Blocks.CHAIN.defaultBlockState(), 18);
+        ((java.util.Set<Long>) datos.getClass().getField("arreglados").get(datos)).clear();
+        Method arr = Class.forName("com.axelismon.serie.Arreglos").getMethod("arreglar", ServerLevel.class, net.minecraft.world.level.chunk.LevelChunk.class);
+        igual.accept("2 lámparas arregladas", new Object[]{"2 0", arr.invoke(null, w, w.getChunkAt(la)) + " " + arr.invoke(null, w, w.getChunkAt(la))});
+        igual.accept("la cadena llega al techo y la losa se completa", new Object[]{true, w.getBlockState(la.below()).is(Blocks.CHAIN) && w.getBlockState(la.below(4)).is(Blocks.CHAIN)
+                && w.getBlockState(la.east(3)).getValue(net.minecraft.world.level.block.SlabBlock.TYPE) == net.minecraft.world.level.block.state.properties.SlabType.DOUBLE});
+        for (int[] q0 : new int[][]{{-1004, 122, -113}}) {
+            BlockPos b0 = new BlockPos(q0[0], q0[1], q0[2]);
+            var lista = com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(Class.forName("com.axelismon.Axelismon").getResourceAsStream("/data/axelismon/arreglos.json"))).getAsJsonObject();
+            var grupo = lista.getAsJsonArray("baja").get(lista.getAsJsonArray("baja").size() - 1).getAsJsonArray();
+            for (var c0 : grupo) {
+                var a0 = c0.getAsJsonArray();
+                w.setBlock(new BlockPos(a0.get(0).getAsInt(), a0.get(1).getAsInt() + 100, a0.get(2).getAsInt()), Blocks.AIR.defaultBlockState(), 18);
+                w.setBlock(new BlockPos(a0.get(0).getAsInt(), a0.get(1).getAsInt(), a0.get(2).getAsInt()), Blocks.BARREL.defaultBlockState(), 18);
+            }
+            var p0 = grupo.get(0).getAsJsonArray();
+            BlockPos u = new BlockPos(p0.get(0).getAsInt(), p0.get(1).getAsInt(), p0.get(2).getAsInt());
+            ((net.minecraft.world.level.block.entity.BarrelBlockEntity) w.getBlockEntity(u)).setItem(0, new ItemStack(Items.APPLE, 7));
+            int y0 = 999;
+            for (var c0 : grupo) {
+                y0 = Math.min(y0, c0.getAsJsonArray().get(1).getAsInt());
+            }
+            int hizo = (int) arr.invoke(null, w, w.getChunkAt(u));
+            igual.accept("un puesto baja un bloque con lo que tiene dentro", new Object[]{"1 7", hizo + " " + (w.getBlockEntity(u.below()) instanceof net.minecraft.world.level.block.entity.BarrelBlockEntity bb ? bb.getItem(0).getCount() : -1)});
+        }
+
+        // curar: sin receta y sin curarse solos
+        igual.accept("no hay receta de la máquina de curar", new Object[]{false, s.getRecipeManager().byKey(net.minecraft.resources.ResourceLocation.parse("cobblemon:healing_machine")).isPresent()});
+        igual.accept("sí hay receta de Poké Ball", new Object[]{true, s.getRecipeManager().byKey(net.minecraft.resources.ResourceLocation.parse("cobblemon:poke_ball")).isPresent()});
+        var conf = com.cobblemon.mod.common.Cobblemon.INSTANCE.getConfig();
+        igual.accept("no se curan solos", new Object[]{"0.0 0.0", conf.getHealPercent() + " " + conf.getFaintAwakenHealthPercent()});
+        var par = com.cobblemon.mod.common.Cobblemon.INSTANCE.getStorage().getParty(p);
+        var herido = PokemonProperties.Companion.parse("pidgey level=20").createEntity(w).getPokemon();
+        par.add(herido);
+        herido.setCurrentHealth(3);
+        par.didSleep();
+        igual.accept("ni durmiendo", new Object[]{3, herido.getCurrentHealth()});
+
         // los personajes: uno solo, con su equipo, y vuelven si se mueven o desaparecen
         w.setBlockAndUpdate(new BlockPos(3, 109, 3), Blocks.STONE.defaultBlockState());
         cmd(con, "lider poner rafa 3.5 110 3.5 0");
