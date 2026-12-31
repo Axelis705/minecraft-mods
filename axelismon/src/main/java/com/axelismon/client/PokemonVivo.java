@@ -58,6 +58,8 @@ public final class PokemonVivo {
         }
         PoseStack ps = g.pose();
         g.flush();
+        // lo ya dibujado (fondo, sombra) no debe cortarle partes que quedan hacia atrás
+        RenderSystem.clear(256, Minecraft.ON_OSX);
         ps.pushPose();
         try {
             pintar(ps, ACTORES.computeIfAbsent(clave + ":" + especie, k -> new Actor()), ResourceLocation.fromNamespaceAndPath("cobblemon", especie),

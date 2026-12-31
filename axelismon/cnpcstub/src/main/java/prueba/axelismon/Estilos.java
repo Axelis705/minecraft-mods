@@ -45,7 +45,18 @@ final class Estilos {
                 }
                 ticks++;
                 switch (ticks) {
-                    case 60, 130, 165, 172, 180, 188, 194, 202, 260, 380 -> foto(mc, "pk_menu_" + (100 + ticks));
+                    case 60, 66, 70, 74, 78, 82, 86, 90, 96, 130, 260, 312, 320, 330, 380 -> foto(mc, "pk_menu_" + (100 + ticks));
+                    case 300 -> {
+                        try {
+                            Class<?> f = Class.forName("com.axelismon.client.Fondo");
+                            for (int i = 0; i < 2; i++) {
+                                System.out.println("[PRUEBA] clic en el Pokémon: " + f.getMethod("clic", double.class, double.class)
+                                        .invoke(null, mc.getWindow().getGuiScaledWidth() * 0.7, mc.getWindow().getGuiScaledHeight() * 0.6));
+                            }
+                        } catch (Exception e) {
+                            System.out.println("[PRUEBA] FALLA clic: " + e);
+                        }
+                    }
                     case 390 -> mc.setScreen(new net.minecraft.client.gui.screens.options.OptionsScreen(mc.screen, mc.options));
                     case 420 -> foto(mc, "pk_opciones");
                     case 430 -> {
