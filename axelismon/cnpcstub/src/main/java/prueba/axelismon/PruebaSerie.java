@@ -213,7 +213,7 @@ final class PruebaSerie {
         java.util.Random az = new java.util.Random(4);
         for (int i = 0; i < 20000; i++) {
             net.minecraft.world.phys.Vec3 a = new net.minecraft.world.phys.Vec3(az.nextDouble() * 160 - 30, 0, az.nextDouble() * 160 - 30);
-            if ((double) dist.invoke(mu, a.x, a.z) < 0.45) {
+            if ((double) dist.invoke(mu, a.x, a.z) < 2) {
                 continue;
             }
             double fuerza = az.nextInt(4) == 0 ? 200 : 6;
@@ -222,7 +222,7 @@ final class PruebaSerie {
             nunca &= (double) dist.invoke(mu, a.x + q.x, a.z + q.z) > 0.2;
         }
         igual.accept("nadie atraviesa la cúpula", new Object[]{true, nunca});
-        net.minecraft.world.phys.Vec3 dia = (net.minecraft.world.phys.Vec3) frenar.invoke(mu, new net.minecraft.world.phys.Vec3(50, 0, -0.45),
+        net.minecraft.world.phys.Vec3 dia = (net.minecraft.world.phys.Vec3) frenar.invoke(mu, new net.minecraft.world.phys.Vec3(50, 0, -2),
                 new net.minecraft.world.phys.Vec3(1, 0, 1));
         igual.accept("en diagonal resbala", new Object[]{"1.0 0.0", Math.round(dia.x * 1000) / 1000.0 + " " + Math.abs(Math.round(dia.z * 1000) / 1000.0)});
 
@@ -243,7 +243,7 @@ final class PruebaSerie {
         igual.accept("la orilla de la cúpula cuadra", new Object[]{true, peor < 0.05});
 
         // carteles: se quitan una vez por pedazo, se anotan y se pueden devolver
-        BlockPos car = new BlockPos(300, 100, 300);
+        BlockPos car = new BlockPos(290, 100, 292);
         w.setBlockAndUpdate(car.below(), Blocks.STONE.defaultBlockState());
         w.setBlockAndUpdate(car, Blocks.OAK_SIGN.defaultBlockState());
         w.setBlockAndUpdate(car.east(2).below(), Blocks.STONE.defaultBlockState());

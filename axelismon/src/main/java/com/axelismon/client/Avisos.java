@@ -70,6 +70,11 @@ public final class Avisos {
         LISTA.removeIf(x -> t - x.toca > VIDA);
         // debajo del dinero (que está arriba a la derecha de fábrica)
         int y = conDinero && "arriba_derecha".equals(Config.actual.posicion) ? Config.actual.margenY + Logo.CHICA + 16 : 8;
+        // los del celular salen en la misma esquina: los nuestros se acomodan debajo
+        int celular = delCelular();
+        if (celular > 0) {
+            y = Math.max(y, 8 + celular * 40);
+        }
         int pantalla = g.guiWidth();
         for (Tarjeta x : LISTA) {
             float entra = Math.min(1, (t - x.nace) / 280f);
@@ -82,13 +87,18 @@ public final class Avisos {
             int px = pantalla - Math.round((w + 8) * k);
             int py = Math.round(x.y);
             int color = 0xFF000000 | x.p.color();
-            Pincel.panel(g, px, py, w, ALTO, 1);
+            var lineas = Pincel.letra().split(Pincel.fina(x.p.texto()), w - 32);
+            int n = Math.min(2, Math.max(1, lineas.size()));
+            int alto = ALTO + (n - 1) * 11;
+            Pincel.panel(g, px, py, w, alto, 1);
             Pincel.icono(g, px + 7, py + 9, x.p.icono(), 1);
             etiqueta(g, x.p.titulo(), px + 24, py + 6, color);
-            g.drawString(Pincel.letra(), Pincel.fina(Pincel.cabe(x.p.texto(), w - 32)), px + 24, py + 17, Pincel.BLANCO, false);
+            for (int i = 0; i < Math.min(n, lineas.size()); i++) {
+                g.drawString(Pincel.letra(), lineas.get(i), px + 24, py + 17 + i * 11, Pincel.BLANCO, false);
+            }
             float queda = 1 - Math.min(1, (t - x.toca) / (float) VIDA);
-            g.fill(px + 1, py + ALTO - 1, px + 1 + Math.round((w - 2) * queda), py + ALTO, color);
-            y += ALTO + 6;
+            g.fill(px + 1, py + alto - 1, px + 1 + Math.round((w - 2) * queda), py + alto, color);
+            y += alto + 6;
         }
     }
 
@@ -103,6 +113,26 @@ public final class Avisos {
 
     private static int etiqueta(String s) {
         return Pincel.letra().width(Pincel.fina(s.toUpperCase(java.util.Locale.ROOT))) + s.length() - 1;
+    }
+
+    private static List<?> celular;
+    private static boolean sinCelular;
+
+    /** Cuántas notificaciones de Axelis Phone hay en pantalla (0 si no está instalado). */
+    private static int delCelular() {
+        if (celular == null && !sinCelular) {
+            sinCelular = true;
+            if (net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("celular")) {
+                try {
+                    var f = Class.forName("com.celular.client.PhoneHud").getDeclaredField("TOASTS");
+                    f.setAccessible(true);
+                    celular = (List<?>) f.get(null);
+                } catch (ReflectiveOperationException | RuntimeException | LinkageError e) {
+                    com.axelismon.Axelismon.LOG.warn("[Axelismon] No se encontraron las notificaciones del celular: {}", e.toString());
+                }
+            }
+        }
+        return celular == null ? 0 : celular.size();
     }
 
     static void limpiar() {

@@ -74,15 +74,4 @@ final class Pincel {
         g.blit(ICONOS, x, y, 12, 12, n % 8 * 16, n / 8 * 16, 12, 12, 128, 64);
         g.setColor(1, 1, 1, 1);
     }
-
-    /** El renglón más largo que quepa, con puntos suspensivos si sobra. */
-    static String cabe(String s, int w) {
-        if (letra().width(fina(s)) <= w) {
-            return s;
-        }
-        while (s.length() > 1 && letra().width(fina(s + "…")) > w) {
-            s = s.substring(0, s.length() - 1);
-        }
-        return s.stripTrailing() + "…";
-    }
 }

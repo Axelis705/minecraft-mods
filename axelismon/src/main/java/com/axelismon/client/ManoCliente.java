@@ -482,9 +482,9 @@ public final class ManoCliente {
             float lado = i % 2 == 0 ? -1 : 1;
             float esc = 0.16f * e.p.escala() * crece;
             ps.pushPose();
-            ps.translate(e.p.x() - cam.x, e.p.y() + (8.6f + 1.4f * q) * e.p.escala() - cam.y, e.p.z() - cam.z);
+            ps.translate(e.p.x() - cam.x, e.p.y() + (9.4f + 1.4f * q) * e.p.escala() - cam.y, e.p.z() - cam.z);
             ps.mulPose(camara.rotation());
-            ps.translate(lado * 2.9f * e.p.escala(), 0, 0);
+            ps.translate(lado * 3.7f * e.p.escala(), 0, 0);
             ps.mulPose(Axis.ZP.rotationDegrees(lado * -9));
             ps.scale(esc, -esc, esc);
             int al = Math.max(8, (int) (255 * a)) << 24;

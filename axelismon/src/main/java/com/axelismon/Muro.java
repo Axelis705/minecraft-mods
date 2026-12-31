@@ -5,7 +5,7 @@ import net.minecraft.world.phys.Vec3;
 /** Una zona cerrada vista desde arriba: un rectángulo con las esquinas redondeadas, desde el fondo del mundo hasta el cielo. */
 public record Muro(int x0, int z0, int x1, int z1) {
     /** A qué distancia de la pared se detiene el jugador (deja lugar para leer las letras). */
-    private static final double MARGEN = 1.0;
+    private static final double MARGEN = 2.0;
 
     private double radio() {
         return Math.min(24, Math.min(x1 - x0, z1 - z0) / 2.0);

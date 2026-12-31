@@ -167,19 +167,25 @@ public final class CupulaCliente {
             x.de = cerca;
             x.s = cerca.muro().donde(p.x, p.z);
             x.y = p.y;
+            // apoyado en el suelo que hay junto a la pared, para que ningún renglón quede enterrado
+            Muro.Punto pie = cerca.muro().punto(x.s);
+            int suelo = mc.level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mth.floor(pie.x() + pie.nx()), Mth.floor(pie.z() + pie.nz()));
+            if (suelo > x.y && suelo < x.y + 6) {
+                x.y = suelo;
+            }
             RandomSource azar = RandomSource.create();
-            renglon(x.cubos, cerca.zona(), 0.085f, 5.1f, true, azar);
-            renglon(x.cubos, "Zona no", 0.15f, 3.95f, false, azar);
-            renglon(x.cubos, "permitida", 0.15f, 2.2f, false, azar);
-            renglon(x.cubos, cerca.motivo(), 0.075f, 0.35f, true, azar);
+            renglon(x.cubos, cerca.zona(), 0.085f, 6.35f, true, azar);
+            renglon(x.cubos, "Zona no", 0.15f, 5.2f, false, azar);
+            renglon(x.cubos, "permitida", 0.15f, 3.45f, false, azar);
+            renglon(x.cubos, cerca.motivo(), 0.085f, 1.55f, true, azar);
             letrero = x;
             Sonidos.tocar("cupula", 1f, 0.55f);
         }
-        boolean toca = menor < 1.12;
+        boolean toca = menor < 2.12;
         if (toca && !tocaba) {
             Sonidos.tocar("cupula_choca", 0.95f + 0.1f * mc.player.getRandom().nextFloat(), 0.5f);
         }
-        tocaba = toca || tocaba && menor < 2;
+        tocaba = toca || tocaba && menor < 3;
     }
 
     // ------------------------------------------------------------------ el dibujo
@@ -227,12 +233,12 @@ public final class CupulaCliente {
         double cz = (m.z0() + m.z1()) / 2.0;
         // anillos: altura, cuánto se encoge hacia el centro y qué tan fuerte se ve
         double[][] r = new double[12][];
-        r[0] = new double[]{x.suelo() - 45, 1, 0.20};
-        r[1] = new double[]{x.suelo() + 6, 1, 0.20};
-        r[2] = new double[]{x.suelo() + 24, 1, 0.11};
+        r[0] = new double[]{x.suelo() - 45, 1, 0.34};
+        r[1] = new double[]{x.suelo() + 6, 1, 0.34};
+        r[2] = new double[]{x.suelo() + 24, 1, 0.20};
         for (int i = 3; i < 12; i++) {
             double a = (i - 3) / 8.0 * Math.PI / 2;
-            r[i] = new double[]{x.suelo() + 48 + 46 * Math.sin(a), Math.cos(a), 0.09 + 0.05 * Math.sin(a)};
+            r[i] = new double[]{x.suelo() + 48 + 46 * Math.sin(a), Math.cos(a), 0.16 + 0.08 * Math.sin(a)};
         }
         float sube = t * 0.0025f;
         for (int i = 0; i < GAJOS; i++) {
@@ -316,7 +322,7 @@ public final class CupulaCliente {
             double ox = w.x() + w.nx() * n - cam.x;
             double oz = w.z() + w.nz() * n - cam.z;
             double oy = q.y + x.y + x.dy * falta - cam.y;
-            float h = x.lado / 2 * Math.min(1, k * 1.6f) * 0.985f;
+            float h = x.lado / 2 * Math.min(1, k * 1.6f);
             int frente = x.oro ? 0xFFD766 : 0xFFFFFF;
             int lado = x.oro ? 0xB8822E : mezcla(c, 0x101018, 0.25f);
             cubo(v, p, ox, oy, oz, w.nx(), w.nz(), h, frente, lado);
