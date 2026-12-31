@@ -223,7 +223,7 @@ public final class CajaCliente implements BlockEntityRenderer<Cosas.CajaEntidad>
                 ps.pushPose();
                 ps.translate(0.5, 0.55, 0.5);
                 ps.mulPose(Axis.YP.rotationDegrees(i * 45 + t * 40));
-                rayo(v, ps.last().pose(), 0.16f, 0.16f, alto * gano * fuera, 0, g.color(), 0.38f * gano * fuera);
+                rayo(v, ps.last().pose(), 0.13f, 0.13f, alto * gano * fuera, 0, g.color(), 0.24f * gano * fuera);
                 ps.popPose();
             }
         }
@@ -338,6 +338,7 @@ public final class CajaCliente implements BlockEntityRenderer<Cosas.CajaEntidad>
         ps.pushPose();
         ps.translate(x, y, z);
         ps.mulPose(mc.getEntityRenderDispatcher().cameraOrientation());
+        ps.translate(0, 0, 0.45); // delante de la luz
         ps.scale(k, -k, k);
         Font f = mc.font;
         float w = f.width(c);
@@ -403,7 +404,7 @@ public final class CajaCliente implements BlockEntityRenderer<Cosas.CajaEntidad>
             if (leg) {
                 suena(p, "final", 1f, 1f);
             }
-            chispas(p, g.color() & 0xFFFFFF, leg ? 90 : g.rareza().equals("epico") ? 55 : 22, leg ? 2.4 : 1.4, 1.1);
+            chispas(p, g.color() & 0xFFFFFF, leg ? 55 : g.rareza().equals("epico") ? 55 : 22, leg ? 3 : 1.4, 1.1);
         }
         if (s.parte == 3 && t > CIERRA + 0.2f) {
             s.parte = 4;
