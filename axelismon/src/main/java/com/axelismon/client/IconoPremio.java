@@ -12,24 +12,31 @@ import net.minecraft.world.item.Items;
 import java.util.HashMap;
 import java.util.Map;
 
-/** Un premio como lo manda el servidor ("objeto|cantidad|nombre|rareza|porcentaje"), listo para dibujarse. */
-record IconoPremio(ItemStack cosa, boolean moneda, int cantidad, String nombre, String rareza, String porcentaje) {
+/** Un premio como lo manda el servidor ("objeto|cantidad|nombre|rareza|porcentaje|grupo"), listo para dibujarse. */
+record IconoPremio(ItemStack cosa, boolean moneda, int cantidad, String nombre, String rareza, String porcentaje,
+                   java.util.List<IconoPremio> grupo) {
     private static final Map<String, Integer> COLORES = Map.of("comun", 0xFFD5DAE3, "raro", 0xFF4FA3FF, "epico", 0xFFB05CFF, "legendario", 0xFFFFC02E);
     private static final Map<String, String> NOMBRES = Map.of("comun", "Común", "raro", "Raro", "epico", "Épico", "legendario", "Legendario");
     private static final Map<String, ItemStack> POKEMON = new HashMap<>();
 
     static IconoPremio leer(String s) {
-        String[] q = s.split("\\|", 5);
+        String[] q = s.split("\\|", 6);
+        java.util.List<IconoPremio> l = new java.util.ArrayList<>();
+        if (q.length > 5 && !q[5].isEmpty()) {
+            for (String k : q[5].split(",")) {
+                l.add(leer(k + "|" + q[1] + "||" + q[3] + "|"));
+            }
+        }
         ItemStack c;
-        if (q[0].equals("moneda")) {
+        if (q[0].equals("moneda") || q[0].equals("grupo")) {
             c = ItemStack.EMPTY;
         } else if (q[0].startsWith("pokemon:")) {
             c = POKEMON.computeIfAbsent(q[0].substring(8), IconoPremio::pokemon);
         } else {
             c = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(q[0])));
         }
-        String n = q[2].isEmpty() ? c.getHoverName().getString() : q[2];
-        return new IconoPremio(c, q[0].equals("moneda"), Integer.parseInt(q[1]), n, q[3], q[4]);
+        String n = q[2].isEmpty() ? c.getHoverName().getString() + (q[0].contains("shiny=yes") ? " brillante" : "") : q[2];
+        return new IconoPremio(c, q[0].equals("moneda"), Integer.parseInt(q[1]), n, q[3], q[4], l);
     }
 
     private static ItemStack pokemon(String que) {
@@ -47,6 +54,11 @@ record IconoPremio(ItemStack cosa, boolean moneda, int cantidad, String nombre, 
         static ItemStack modelo(String que) {
             return PokemonItem.Companion.from(PokemonProperties.Companion.parse(que).create());
         }
+    }
+
+    /** De un grupo, el que toca enseñar en este momento (van pasando); si no, él mismo. */
+    IconoPremio ahora() {
+        return grupo.isEmpty() ? this : grupo.get((int) (net.minecraft.Util.getMillis() / 650 % grupo.size()));
     }
 
     int color() {

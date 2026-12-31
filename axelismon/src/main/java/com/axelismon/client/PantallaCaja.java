@@ -16,11 +16,15 @@ import java.util.List;
 /** Lo que puede salir de una caja, con su porcentaje a la vista, y el botón para abrirla si traes su llave. */
 public final class PantallaCaja extends Screen {
     private static final int FILA = 22;
-    private static final int COLUMNAS = 2;
 
     private final CajaPayload p;
-    private final List<IconoPremio> premios;
-    private final long nace = Util.getMillis();
+    private final List<IconoPremio> todos;
+    private List<IconoPremio> premios;
+    /** Si está viendo uno por uno los de un grupo. */
+    private IconoPremio dentro;
+    private int columnas = 2;
+    private IconoPremio sobre;
+    private long nace = Util.getMillis();
     private float corre;
     private float va;
     private int encima = -1;
@@ -30,12 +34,24 @@ public final class PantallaCaja extends Screen {
     PantallaCaja(CajaPayload p) {
         super(Component.literal(p.nombre()));
         this.p = p;
-        this.premios = p.premios().stream().map(IconoPremio::leer).toList();
+        this.todos = p.premios().stream().map(IconoPremio::leer).toList();
+        this.premios = todos;
         Sonidos.tocar("abre", 1f, 0.5f);
     }
 
     private int filas() {
-        return (premios.size() + COLUMNAS - 1) / COLUMNAS;
+        return (premios.size() + columnas - 1) / columnas;
+    }
+
+    private void entrar(IconoPremio g) {
+        Sonidos.tocar(g == null ? "cierra" : "abre", 1.2f, 0.4f);
+        dentro = g;
+        premios = g == null ? todos : g.grupo();
+        // los Pokémon tienen nombres cortos: caben de a tres
+        columnas = g != null && premios.size() > 20 ? 3 : 2;
+        corre = 0;
+        va = 0;
+        nace = Util.getMillis() - 200;
     }
 
     private int alto() {
@@ -64,10 +80,10 @@ public final class PantallaCaja extends Screen {
         // encabezado: la llave, el nombre y cuántas tienes
         ItemStack k = new ItemStack(Cosas.LLAVE.get(p.tipo()));
         g.renderItem(k, x + 12, y + 10);
-        g.drawString(font, Pincel.negra(p.nombre()), x + 34, y + 8, Pincel.alfa(color, a), false);
-        g.drawString(font, Pincel.fina(p.llaves() == 0 ? "Necesitas su llave" : p.llaves() == 1 ? "Tienes 1 llave" : "Tienes " + p.llaves() + " llaves"), x + 34, y + 23,
+        g.drawString(font, Pincel.negra(dentro == null ? p.nombre() : dentro.nombre()), x + 34, y + 8, Pincel.alfa(color, a), false);
+        g.drawString(font, Pincel.fina(dentro != null ? "Te toca uno de estos " + premios.size() : p.llaves() == 0 ? "Necesitas su llave" : p.llaves() == 1 ? "Tienes 1 llave" : "Tienes " + p.llaves() + " llaves"), x + 34, y + 23,
                 Pincel.alfa(Pincel.BLANCO, 0.75f * a), false);
-        if (p.seguro() > 0) {
+        if (p.seguro() > 0 && dentro == null) {
             Component s = Pincel.fina(p.seguro() == 1 ? "¡La siguiente trae épico!" : "Épico seguro en " + p.seguro());
             g.drawString(font, s, x + w - 12 - font.width(s), y + 14, Pincel.alfa(0xFFB05CFF, a), false);
         }
@@ -76,16 +92,21 @@ public final class PantallaCaja extends Screen {
         corre = Mth.clamp(corre, 0, tope);
         va += (corre - va) * 0.35f;
         g.enableScissor(x + 1, ty, x + w - 1, ty + alto());
-        int cw = (w - 24 - (COLUMNAS - 1) * 6) / COLUMNAS;
+        int cw = (w - 24 - (columnas - 1) * 6) / columnas;
+        sobre = null;
         for (int i = 0; i < premios.size(); i++) {
             IconoPremio q = premios.get(i);
-            int px = x + 12 + i % COLUMNAS * (cw + 6);
-            int py = ty + i / COLUMNAS * FILA - Math.round(va);
+            int px = x + 12 + i % columnas * (cw + 6);
+            int py = ty + i / columnas * FILA - Math.round(va);
             float b = a * Mth.clamp((Util.getMillis() - nace - 60 - i * 22) / 160f, 0, 1);
             if (b <= 0 || py > ty + alto() || py + FILA < ty) {
                 continue;
             }
-            g.fill(px, py, px + cw, py + FILA - 3, Pincel.alfa(Pincel.BLANCO, 0.06f * b));
+            boolean si = my >= ty && my < ty + alto() && mx >= px && mx < px + cw && my >= py && my < py + FILA - 3;
+            if (si) {
+                sobre = q;
+            }
+            g.fill(px, py, px + cw, py + FILA - 3, Pincel.alfa(Pincel.BLANCO, (si ? 0.16f : 0.06f) * b));
             g.fill(px, py, px + 2, py + FILA - 3, Pincel.alfa(q.color(), b));
             for (int j = 0; j < 24; j++) {
                 g.fill(px + 2 + j, py, px + 3 + j, py + FILA - 3, Pincel.alfa(q.color(), 0.18f * b * (1 - j / 24f)));
@@ -93,9 +114,9 @@ public final class PantallaCaja extends Screen {
             if (q.moneda()) {
                 Logo.chica(g, px + 12 - Logo.CHICA / 2, py + (FILA - 3) / 2 - Logo.CHICA / 2);
             } else {
-                g.renderItem(q.cosa(), px + 4, py + 1);
+                g.renderItem(q.ahora().cosa(), px + 4, py + 1);
             }
-            Component pc = Pincel.fina(q.porcentaje() + "%");
+            Component pc = Pincel.fina(q.porcentaje().isEmpty() ? "" : q.porcentaje() + "%");
             int wp = font.width(pc);
             g.drawString(font, pc, px + cw - 5 - wp, py + 6, Pincel.alfa(q.color(), b), false);
             String n = q.completo();
@@ -117,16 +138,48 @@ public final class PantallaCaja extends Screen {
         encima = -1;
         int by = y + h - 25;
         int bw = 86;
-        boolean puede = p.llaves() > 0;
+        boolean puede = p.llaves() > 0 && dentro == null;
         cerrar = new int[]{x + w - 12 - bw, by, bw, 17};
         abrir = puede ? new int[]{x + w - 18 - 2 * bw, by, bw, 17} : new int[4];
-        boton(g, cerrar, "Cerrar", 0, mx, my, puede ? 0xFF3A3F4A : color, a);
+        boton(g, cerrar, dentro == null ? "Cerrar" : "Volver", 0, mx, my, puede ? 0xFF3A3F4A : color, a);
         if (puede) {
             boton(g, abrir, "Abrir", 1, mx, my, color, a);
         }
         if (encima >= 0 && encima != antes) {
             Sonidos.tocar("encima", 1f, 0.25f);
         }
+        if (sobre != null) {
+            explicar(g, sobre, mx, my);
+        }
+    }
+
+    /** Para qué sirve el que está bajo el ratón, con la explicación que trae el propio objeto. */
+    private void explicar(GuiGraphics g, IconoPremio q, int mx, int my) {
+        List<net.minecraft.util.FormattedCharSequence> l = new java.util.ArrayList<>();
+        if (!q.grupo().isEmpty()) {
+            l.addAll(font.split(Pincel.fina("Te toca uno de " + q.grupo().size() + ", al azar. Haz clic para verlos."), 190));
+        } else if (!q.cosa().isEmpty()) {
+            List<Component> t = getTooltipFromItem(minecraft, q.cosa());
+            for (int i = 1; i < t.size(); i++) {
+                l.addAll(font.split(Pincel.fina(t.get(i).getString()), 190));
+            }
+        }
+        Component n = Pincel.fina(q.completo());
+        int w = l.stream().mapToInt(font::width).max().orElse(0);
+        w = Math.max(w, font.width(n)) + 14;
+        int h = 19 + l.size() * 11 + (l.isEmpty() ? 0 : 3);
+        int x = mx + 12 + w > width ? Math.max(2, mx - 8 - w) : mx + 12;
+        int y = Mth.clamp(my - 8, 2, Math.max(2, height - h - 2));
+        g.pose().pushPose();
+        g.pose().translate(0, 0, 400);
+        g.fill(x, y, x + w, y + h, 0xF00B0C12);
+        Pincel.panel(g, x, y, w, h, 1);
+        g.fill(x, y + 1, x + 2, y + h - 1, q.color());
+        g.drawString(font, n, x + 8, y + 6, q.color(), false);
+        for (int i = 0; i < l.size(); i++) {
+            g.drawString(font, l.get(i), x + 8, y + 20 + i * 11, Pincel.alfa(Pincel.BLANCO, 0.85f), false);
+        }
+        g.pose().popPose();
     }
 
     private void boton(GuiGraphics g, int[] r, String t, int n, int mx, int my, int color, float a) {
@@ -158,8 +211,14 @@ public final class PantallaCaja extends Screen {
         if (dentro(abrir, mx, my)) {
             abrirla();
         } else if (dentro(cerrar, mx, my)) {
+            if (dentro != null) {
+                entrar(null);
+                return true;
+            }
             Sonidos.tocar("cierra", 1f, 0.5f);
             onClose();
+        } else if (sobre != null && !sobre.grupo().isEmpty()) {
+            entrar(sobre);
         }
         return true;
     }
@@ -172,7 +231,11 @@ public final class PantallaCaja extends Screen {
 
     @Override
     public boolean keyPressed(int k, int s, int m) {
-        if ((k == 257 || k == 335) && p.llaves() > 0) {
+        if (k == 256 && dentro != null) {
+            entrar(null);
+            return true;
+        }
+        if ((k == 257 || k == 335) && p.llaves() > 0 && dentro == null) {
             abrirla();
             return true;
         }

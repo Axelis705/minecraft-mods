@@ -111,8 +111,11 @@ public final class CobblemonLideres {
     }
 
     /** Le da un Pokémon ("eevee level=5"); si su equipo está lleno, se va a su PC. */
-    public static boolean regalar(ServerPlayer p, String cual) {
+    public static boolean regalar(ServerPlayer p, String cual, int tope) {
         Pokemon k = com.cobblemon.mod.common.api.pokemon.PokemonProperties.Companion.parse(cual).create(p);
+        if (k.getLevel() > tope) {
+            k.setLevel(tope);
+        }
         return Cobblemon.INSTANCE.getStorage().getParty(p).add(k);
     }
 

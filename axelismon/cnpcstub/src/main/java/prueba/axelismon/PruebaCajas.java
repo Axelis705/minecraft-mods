@@ -40,6 +40,31 @@ final class PruebaCajas {
         mc.gameMode.useItemOn(mc.player, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(p), Direction.SOUTH, p, false));
     }
 
+    private static void apunta(Minecraft mc, double x, double y) {
+        org.lwjgl.glfw.GLFW.glfwSetCursorPos(mc.getWindow().getWindow(), mc.getWindow().getScreenWidth() * x, mc.getWindow().getScreenHeight() * y);
+    }
+
+    /** Entra al grupo número n de la lista. */
+    private static void grupo(Minecraft mc, int n) {
+        try {
+            var c = mc.screen.getClass();
+            var f = c.getDeclaredField("premios");
+            f.setAccessible(true);
+            for (Object o : (java.util.List<?>) f.get(mc.screen)) {
+                var g = o.getClass().getDeclaredMethod("grupo");
+                g.setAccessible(true);
+                if (!((java.util.List<?>) g.invoke(o)).isEmpty() && n-- == 0) {
+                    var m = c.getDeclaredMethod("entrar", o.getClass());
+                    m.setAccessible(true);
+                    m.invoke(mc.screen, o);
+                    return;
+                }
+            }
+        } catch (ReflectiveOperationException e) {
+            System.out.println("[PRUEBA] FALLA: " + e);
+        }
+    }
+
     static void registrar() {
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
             mc.getToasts().clear();
@@ -64,7 +89,7 @@ final class PruebaCajas {
                     cual++;
                     if (cual == 1) {
                         orden(mc, "clear @a", "caja llave @a evento 1", "tp @a 6.5 100 4.2 180 -4", "time set 14500");
-                        ticks = 400;
+                        ticks = 440;
                     } else {
                         System.out.println("[PRUEBA] cajas terminadas");
                         mc.stop();
@@ -91,18 +116,28 @@ final class PruebaCajas {
                     orden(mc, "tp @a 3.5 100 3.2 180 8");
                 }
                 case 240 -> clic(mc, 3);
+                case 250 -> apunta(mc, 0.62, 0.36);
                 case 270 -> foto(mc, "caja_b_lista_epica");
-                case 275 -> {
+                case 272 -> grupo(mc, 0);
+                case 285 -> foto(mc, "caja_b_pokemon");
+                case 287 -> {
+                    mc.screen.keyPressed(256, 0, 0);
+                    grupo(mc, 1);
+                    apunta(mc, 0.4, 0.45);
+                }
+                case 300 -> foto(mc, "caja_b_accesorios");
+                case 302 -> mc.screen.keyPressed(256, 0, 0);
+                case 310 -> {
                     if (mc.screen != null) {
                         mc.screen.keyPressed(257, 0, 0);
                     }
                     orden(mc, "tp @a 3.5 100 4.6 180 -2");
                     abierta = ticks;
                 }
-                case 430 -> {
+                case 470 -> {
                     mc.player.getInventory().selected = 0;
                 }
-                case 440 -> {
+                case 480 -> {
                     clic(mc, 6);
                     abierta = ticks;
                 }

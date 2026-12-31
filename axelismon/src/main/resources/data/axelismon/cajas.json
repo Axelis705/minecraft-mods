@@ -7,55 +7,77 @@
     {
      "objeto": "cobblemon:poke_ball",
      "cantidad": 5,
-     "peso": 20,
+     "peso": 16,
      "rareza": "comun"
     },
     {
      "objeto": "cobblemon:potion",
      "cantidad": 3,
-     "peso": 16,
+     "peso": 12,
      "rareza": "comun"
     },
     {
      "dinero": 100,
-     "peso": 15,
+     "peso": 12,
      "rareza": "comun"
     },
     {
-     "objeto": "cobblemon:oran_berry",
+     "grupo": "bayas",
+     "nombre": "Bayas",
      "cantidad": 4,
-     "peso": 12,
+     "peso": 10,
+     "rareza": "comun"
+    },
+    {
+     "grupo": "curas",
+     "nombre": "Medicina",
+     "cantidad": 2,
+     "peso": 7,
+     "rareza": "comun"
+    },
+    {
+     "objeto": "cobblemon:premier_ball",
+     "cantidad": 3,
+     "peso": 6,
      "rareza": "comun"
     },
     {
      "objeto": "cobblemon:exp_candy_xs",
      "cantidad": 3,
-     "peso": 10,
-     "rareza": "raro",
-     "nombre": "Caramelo Exp. XS"
+     "peso": 7,
+     "nombre": "Caramelo Exp. XS",
+     "rareza": "raro"
     },
     {
      "dinero": 300,
-     "peso": 8,
+     "peso": 6,
      "rareza": "raro"
     },
     {
      "objeto": "cobblemon:great_ball",
      "cantidad": 3,
-     "peso": 7,
+     "peso": 6,
      "rareza": "raro"
     },
     {
      "objeto": "cobblemon:super_potion",
      "cantidad": 2,
-     "peso": 5,
+     "peso": 4,
      "rareza": "raro"
     },
     {
-     "objeto": "cobblemon:revive",
+     "grupo": "balls",
+     "nombre": "Poké Ball especial",
+     "cantidad": 2,
+     "peso": 4,
+     "rareza": "raro"
+    },
+    {
+     "grupo": "accesorio_1",
+     "nombre": "Accesorio sencillo",
      "cantidad": 1,
      "peso": 3,
-     "rareza": "epico"
+     "rareza": "raro"
     },
     {
      "objeto": "axelismon:llave_rara",
@@ -64,15 +86,43 @@
      "rareza": "epico"
     },
     {
-     "objeto": "cobblemon:rare_candy",
+     "objeto": "cobblemon:revive",
      "cantidad": 1,
      "peso": 1.5,
      "rareza": "epico"
     },
     {
-     "pokemon": "eevee level=5",
-     "nombre": "Eevee",
-     "peso": 0.5,
+     "objeto": "cobblemon:rare_candy",
+     "cantidad": 1,
+     "peso": 1.3,
+     "rareza": "epico"
+    },
+    {
+     "grupo": "piedras",
+     "nombre": "Piedra evolutiva",
+     "cantidad": 1,
+     "peso": 1,
+     "rareza": "epico"
+    },
+    {
+     "grupo": "accesorio_2",
+     "nombre": "Accesorio bueno",
+     "cantidad": 1,
+     "peso": 0.7,
+     "rareza": "epico"
+    },
+    {
+     "grupo": "pokemon_comun",
+     "pokemon": "level=5",
+     "nombre": "Pokémon sorpresa",
+     "peso": 0.4,
+     "rareza": "legendario"
+    },
+    {
+     "grupo": "accesorio_3",
+     "nombre": "Accesorio potente",
+     "cantidad": 1,
+     "peso": 0.1,
      "rareza": "legendario"
     }
    ]
@@ -84,84 +134,124 @@
     {
      "objeto": "cobblemon:great_ball",
      "cantidad": 5,
-     "peso": 20,
+     "peso": 15,
      "rareza": "comun"
     },
     {
      "objeto": "cobblemon:super_potion",
      "cantidad": 3,
-     "peso": 16,
+     "peso": 12,
      "rareza": "comun"
     },
     {
      "dinero": 300,
-     "peso": 14,
+     "peso": 12,
      "rareza": "comun"
     },
     {
      "objeto": "cobblemon:full_heal",
      "cantidad": 3,
-     "peso": 10,
+     "peso": 8,
+     "rareza": "comun"
+    },
+    {
+     "grupo": "bayas_buenas",
+     "nombre": "Bayas buenas",
+     "cantidad": 3,
+     "peso": 7,
+     "rareza": "comun"
+    },
+    {
+     "grupo": "balls",
+     "nombre": "Poké Ball especial",
+     "cantidad": 3,
+     "peso": 6,
      "rareza": "comun"
     },
     {
      "objeto": "cobblemon:exp_candy_s",
      "cantidad": 3,
-     "peso": 10,
-     "rareza": "raro",
-     "nombre": "Caramelo Exp. S"
+     "peso": 7,
+     "nombre": "Caramelo Exp. S",
+     "rareza": "raro"
     },
     {
      "dinero": 800,
-     "peso": 8,
+     "peso": 6,
      "rareza": "raro"
     },
     {
      "objeto": "cobblemon:ultra_ball",
      "cantidad": 3,
-     "peso": 7,
+     "peso": 6,
      "rareza": "raro"
     },
     {
-     "objeto": "cobblemon:fire_stone",
+     "grupo": "piedras",
+     "nombre": "Piedra evolutiva",
      "cantidad": 1,
-     "peso": 2,
+     "peso": 5,
      "rareza": "raro"
     },
     {
-     "objeto": "cobblemon:water_stone",
+     "grupo": "accesorio_1",
+     "nombre": "Accesorio sencillo",
      "cantidad": 1,
-     "peso": 2,
+     "peso": 4,
      "rareza": "raro"
     },
     {
-     "objeto": "cobblemon:thunder_stone",
-     "cantidad": 1,
-     "peso": 2,
+     "grupo": "vitaminas",
+     "nombre": "Vitaminas",
+     "cantidad": 2,
+     "peso": 3,
      "rareza": "raro"
     },
     {
      "objeto": "cobblemon:rare_candy",
      "cantidad": 2,
-     "peso": 4,
+     "peso": 2.5,
      "rareza": "epico"
     },
     {
      "objeto": "axelismon:llave_epica",
      "cantidad": 1,
-     "peso": 2.5,
+     "peso": 2,
      "rareza": "epico"
     },
     {
-     "objeto": "cobblemon:link_cable",
+     "grupo": "evolucion",
+     "nombre": "Objeto para evolucionar",
      "cantidad": 1,
      "peso": 2,
      "rareza": "epico"
     },
     {
-     "pokemon": "riolu level=20",
-     "nombre": "Riolu",
+     "grupo": "accesorio_2",
+     "nombre": "Accesorio bueno",
+     "cantidad": 1,
+     "peso": 1.5,
+     "rareza": "epico"
+    },
+    {
+     "grupo": "mentas",
+     "nombre": "Menta",
+     "cantidad": 1,
      "peso": 0.5,
+     "rareza": "epico"
+    },
+    {
+     "grupo": "pokemon_rara",
+     "pokemon": "level=20",
+     "nombre": "Pokémon sorpresa",
+     "peso": 0.4,
+     "rareza": "legendario"
+    },
+    {
+     "grupo": "accesorio_3",
+     "nombre": "Accesorio potente",
+     "cantidad": 1,
+     "peso": 0.1,
      "rareza": "legendario"
     }
    ]
@@ -173,42 +263,50 @@
     {
      "objeto": "cobblemon:ultra_ball",
      "cantidad": 5,
-     "peso": 20,
+     "peso": 15,
      "rareza": "comun"
     },
     {
      "objeto": "cobblemon:hyper_potion",
      "cantidad": 3,
-     "peso": 17,
+     "peso": 13,
      "rareza": "comun"
     },
     {
      "dinero": 800,
-     "peso": 14,
+     "peso": 12,
      "rareza": "comun"
     },
     {
      "objeto": "cobblemon:revive",
      "cantidad": 2,
-     "peso": 11,
+     "peso": 10,
+     "rareza": "comun"
+    },
+    {
+     "grupo": "balls",
+     "nombre": "Poké Ball especial",
+     "cantidad": 5,
+     "peso": 7,
+     "rareza": "comun"
+    },
+    {
+     "grupo": "vitaminas",
+     "nombre": "Vitaminas",
+     "cantidad": 3,
+     "peso": 5,
      "rareza": "comun"
     },
     {
      "objeto": "cobblemon:exp_candy_l",
      "cantidad": 2,
-     "peso": 10,
-     "rareza": "raro",
-     "nombre": "Caramelo Exp. L"
-    },
-    {
-     "dinero": 2000,
-     "peso": 8,
+     "peso": 7,
+     "nombre": "Caramelo Exp. L",
      "rareza": "raro"
     },
     {
-     "objeto": "cobblemon:quick_ball",
-     "cantidad": 4,
-     "peso": 7,
+     "dinero": 2000,
+     "peso": 6,
      "rareza": "raro"
     },
     {
@@ -218,26 +316,67 @@
      "rareza": "raro"
     },
     {
+     "objeto": "cobblemon:full_restore",
+     "cantidad": 2,
+     "peso": 4,
+     "rareza": "raro"
+    },
+    {
+     "grupo": "accesorio_2",
+     "nombre": "Accesorio bueno",
+     "cantidad": 1,
+     "peso": 4,
+     "rareza": "raro"
+    },
+    {
+     "grupo": "mentas",
+     "nombre": "Menta",
+     "cantidad": 1,
+     "peso": 2,
+     "rareza": "raro"
+    },
+    {
+     "grupo": "evolucion",
+     "nombre": "Objeto para evolucionar",
+     "cantidad": 1,
+     "peso": 2,
+     "rareza": "raro"
+    },
+    {
      "objeto": "cobblemon:rare_candy",
      "cantidad": 4,
-     "peso": 4,
+     "peso": 2.5,
      "rareza": "epico"
     },
     {
-     "objeto": "cobblemon:ability_capsule",
+     "grupo": "accesorio_3",
+     "nombre": "Accesorio potente",
      "cantidad": 1,
      "peso": 2.5,
      "rareza": "epico"
     },
     {
-     "objeto": "cobblemon:leftovers",
+     "objeto": "cobblemon:ability_capsule",
      "cantidad": 1,
      "peso": 1.5,
      "rareza": "epico"
     },
     {
-     "pokemon": "dratini level=40 shiny=yes",
-     "nombre": "Dratini brillante",
+     "objeto": "cobblemon:lucky_egg",
+     "cantidad": 1,
+     "peso": 1,
+     "rareza": "epico"
+    },
+    {
+     "objeto": "cobblemon:ability_patch",
+     "cantidad": 1,
+     "peso": 0.5,
+     "rareza": "epico"
+    },
+    {
+     "grupo": "pokemon_epica",
+     "pokemon": "level=40 shiny=yes",
+     "nombre": "Pokémon brillante",
      "peso": 0.7,
      "rareza": "legendario"
     },
@@ -254,66 +393,462 @@
    "color": "FF6FB5",
    "premios": [
     {
-     "objeto": "cobblemon:premier_ball",
-     "cantidad": 8,
-     "peso": 24,
+     "dinero": 1000,
+     "peso": 16,
      "rareza": "comun"
     },
     {
-     "dinero": 1000,
-     "peso": 20,
+     "objeto": "cobblemon:premier_ball",
+     "cantidad": 8,
+     "peso": 14,
      "rareza": "comun"
     },
     {
      "objeto": "cobblemon:exp_candy_m",
      "cantidad": 3,
-     "peso": 16,
-     "rareza": "comun",
-     "nombre": "Caramelo Exp. M"
+     "peso": 12,
+     "nombre": "Caramelo Exp. M",
+     "rareza": "comun"
     },
     {
-     "objeto": "cobblemon:luxury_ball",
+     "grupo": "balls",
+     "nombre": "Poké Ball especial",
      "cantidad": 4,
-     "peso": 14,
-     "rareza": "raro"
+     "peso": 10,
+     "rareza": "comun"
+    },
+    {
+     "grupo": "bayas_batalla",
+     "nombre": "Bayas de batalla",
+     "cantidad": 2,
+     "peso": 8,
+     "rareza": "comun"
     },
     {
      "dinero": 2500,
-     "peso": 10,
+     "peso": 8,
      "rareza": "raro"
     },
     {
      "objeto": "cobblemon:rare_candy",
      "cantidad": 3,
-     "peso": 8,
+     "peso": 7,
      "rareza": "raro"
     },
     {
-     "objeto": "cobblemon:ancient_poke_ball",
-     "cantidad": 5,
-     "peso": 4,
+     "grupo": "balls_coleccion",
+     "nombre": "Poké Ball de colección",
+     "cantidad": 3,
+     "peso": 7,
+     "rareza": "raro"
+    },
+    {
+     "grupo": "accesorio_2",
+     "nombre": "Accesorio bueno",
+     "cantidad": 1,
+     "peso": 5,
+     "rareza": "raro"
+    },
+    {
+     "grupo": "piedras",
+     "nombre": "Piedra evolutiva",
+     "cantidad": 2,
+     "peso": 5,
+     "rareza": "raro"
+    },
+    {
+     "grupo": "accesorio_3",
+     "nombre": "Accesorio potente",
+     "cantidad": 1,
+     "peso": 2.5,
      "rareza": "epico"
     },
     {
      "objeto": "cobblemon:ability_patch",
      "cantidad": 1,
-     "peso": 2,
+     "peso": 1.5,
      "rareza": "epico"
     },
     {
-     "pokemon": "ditto level=30",
-     "nombre": "Ditto",
-     "peso": 1.5,
+     "objeto": "axelismon:llave_epica",
+     "cantidad": 1,
+     "peso": 1,
+     "rareza": "epico"
+    },
+    {
+     "objeto": "cobblemon:lucky_egg",
+     "cantidad": 1,
+     "peso": 1,
+     "rareza": "epico"
+    },
+    {
+     "grupo": "pokemon_evento",
+     "pokemon": "level=30",
+     "nombre": "Pokémon sorpresa",
+     "peso": 1.7,
      "rareza": "legendario"
     },
     {
-     "objeto": "cobblemon:cherish_ball",
+     "objeto": "cobblemon:master_ball",
      "cantidad": 1,
-     "peso": 0.5,
+     "peso": 0.3,
      "rareza": "legendario"
     }
    ]
   }
+ },
+ "grupos": {
+  "pokemon_comun": [
+   "pokemon:eevee",
+   "pokemon:pikachu",
+   "pokemon:bulbasaur",
+   "pokemon:charmander",
+   "pokemon:squirtle",
+   "pokemon:chikorita",
+   "pokemon:cyndaquil",
+   "pokemon:totodile",
+   "pokemon:treecko",
+   "pokemon:torchic",
+   "pokemon:mudkip",
+   "pokemon:turtwig",
+   "pokemon:chimchar",
+   "pokemon:piplup",
+   "pokemon:snivy",
+   "pokemon:tepig",
+   "pokemon:oshawott",
+   "pokemon:chespin",
+   "pokemon:fennekin",
+   "pokemon:froakie",
+   "pokemon:rowlet",
+   "pokemon:litten",
+   "pokemon:popplio",
+   "pokemon:grookey",
+   "pokemon:scorbunny",
+   "pokemon:sobble",
+   "pokemon:sprigatito",
+   "pokemon:fuecoco",
+   "pokemon:quaxly",
+   "pokemon:togepi",
+   "pokemon:abra",
+   "pokemon:gastly",
+   "pokemon:machop",
+   "pokemon:geodude",
+   "pokemon:magnemite",
+   "pokemon:growlithe",
+   "pokemon:vulpix",
+   "pokemon:ponyta",
+   "pokemon:ralts",
+   "pokemon:shinx",
+   "pokemon:rockruff",
+   "pokemon:litwick",
+   "pokemon:fletchling",
+   "pokemon:swablu",
+   "pokemon:trapinch",
+   "pokemon:houndour",
+   "pokemon:cubone",
+   "pokemon:minccino",
+   "pokemon:wooloo",
+   "pokemon:yamper",
+   "pokemon:tinkatink",
+   "pokemon:fidough"
+  ],
+  "pokemon_rara": [
+   "pokemon:riolu",
+   "pokemon:larvitar",
+   "pokemon:dratini",
+   "pokemon:bagon",
+   "pokemon:beldum",
+   "pokemon:gible",
+   "pokemon:deino",
+   "pokemon:goomy",
+   "pokemon:jangmoo",
+   "pokemon:dreepy",
+   "pokemon:larvesta",
+   "pokemon:zorua",
+   "pokemon:honedge",
+   "pokemon:porygon",
+   "pokemon:scyther",
+   "pokemon:onix",
+   "pokemon:lapras",
+   "pokemon:snorlax",
+   "pokemon:absol",
+   "pokemon:rotom",
+   "pokemon:mimikyu",
+   "pokemon:aerodactyl",
+   "pokemon:kangaskhan",
+   "pokemon:pinsir",
+   "pokemon:heracross",
+   "pokemon:tauros",
+   "pokemon:skarmory",
+   "pokemon:sneasel",
+   "pokemon:misdreavus",
+   "pokemon:murkrow",
+   "pokemon:gligar",
+   "pokemon:feebas",
+   "pokemon:lunatone",
+   "pokemon:solrock",
+   "pokemon:mawile",
+   "pokemon:sableye",
+   "pokemon:spiritomb",
+   "pokemon:axew",
+   "pokemon:drilbur",
+   "pokemon:scraggy",
+   "pokemon:golett",
+   "pokemon:pawniard",
+   "pokemon:noibat",
+   "pokemon:salandit",
+   "pokemon:toxel",
+   "pokemon:hatenna",
+   "pokemon:impidimp",
+   "pokemon:charcadet",
+   "pokemon:varoom"
+  ],
+  "pokemon_epica": [
+   "pokemon:dragonair",
+   "pokemon:pupitar",
+   "pokemon:shelgon",
+   "pokemon:metang",
+   "pokemon:gabite",
+   "pokemon:zweilous",
+   "pokemon:sliggoo",
+   "pokemon:hakamoo",
+   "pokemon:drakloak",
+   "pokemon:charmeleon",
+   "pokemon:wartortle",
+   "pokemon:ivysaur",
+   "pokemon:haunter",
+   "pokemon:kadabra",
+   "pokemon:machoke",
+   "pokemon:kirlia",
+   "pokemon:lairon",
+   "pokemon:vibrava",
+   "pokemon:electabuzz",
+   "pokemon:magmar",
+   "pokemon:scyther",
+   "pokemon:gyarados",
+   "pokemon:arcanine",
+   "pokemon:ninetales",
+   "pokemon:rapidash",
+   "pokemon:milotic",
+   "pokemon:lucario",
+   "pokemon:zoroark",
+   "pokemon:absol",
+   "pokemon:lapras",
+   "pokemon:snorlax",
+   "pokemon:houndoom",
+   "pokemon:umbreon",
+   "pokemon:espeon",
+   "pokemon:sylveon",
+   "pokemon:gardevoir",
+   "pokemon:volcarona",
+   "pokemon:chandelure",
+   "pokemon:aegislash",
+   "pokemon:corviknight",
+   "pokemon:mimikyu",
+   "pokemon:tyranitar"
+  ],
+  "pokemon_evento": [
+   "pokemon:ditto",
+   "pokemon:pikachu",
+   "pokemon:vaporeon",
+   "pokemon:jolteon",
+   "pokemon:flareon",
+   "pokemon:espeon",
+   "pokemon:umbreon",
+   "pokemon:leafeon",
+   "pokemon:glaceon",
+   "pokemon:sylveon",
+   "pokemon:lucario",
+   "pokemon:gengar",
+   "pokemon:gardevoir",
+   "pokemon:gallade",
+   "pokemon:arcanine",
+   "pokemon:ninetales",
+   "pokemon:gyarados",
+   "pokemon:milotic",
+   "pokemon:lapras",
+   "pokemon:snorlax",
+   "pokemon:absol",
+   "pokemon:zoroark",
+   "pokemon:mimikyu",
+   "pokemon:chandelure",
+   "pokemon:luxray",
+   "pokemon:scizor",
+   "pokemon:aerodactyl",
+   "pokemon:togekiss",
+   "pokemon:dragonair",
+   "pokemon:altaria",
+   "pokemon:charizard",
+   "pokemon:blastoise",
+   "pokemon:venusaur"
+  ],
+  "balls": [
+   "cobblemon:net_ball",
+   "cobblemon:nest_ball",
+   "cobblemon:dive_ball",
+   "cobblemon:heal_ball",
+   "cobblemon:repeat_ball",
+   "cobblemon:timer_ball",
+   "cobblemon:dusk_ball",
+   "cobblemon:quick_ball",
+   "cobblemon:luxury_ball",
+   "cobblemon:friend_ball",
+   "cobblemon:lure_ball",
+   "cobblemon:level_ball",
+   "cobblemon:heavy_ball",
+   "cobblemon:fast_ball",
+   "cobblemon:love_ball",
+   "cobblemon:moon_ball"
+  ],
+  "balls_coleccion": [
+   "cobblemon:cherish_ball",
+   "cobblemon:dream_ball",
+   "cobblemon:safari_ball",
+   "cobblemon:sport_ball",
+   "cobblemon:park_ball",
+   "cobblemon:beast_ball",
+   "cobblemon:ancient_poke_ball",
+   "cobblemon:ancient_great_ball",
+   "cobblemon:ancient_ultra_ball",
+   "cobblemon:ancient_feather_ball",
+   "cobblemon:ancient_wing_ball",
+   "cobblemon:ancient_jet_ball",
+   "cobblemon:ancient_heavy_ball",
+   "cobblemon:ancient_leaden_ball",
+   "cobblemon:ancient_gigaton_ball"
+  ],
+  "bayas": [
+   "cobblemon:oran_berry",
+   "cobblemon:cheri_berry",
+   "cobblemon:chesto_berry",
+   "cobblemon:pecha_berry",
+   "cobblemon:rawst_berry",
+   "cobblemon:aspear_berry",
+   "cobblemon:persim_berry",
+   "cobblemon:leppa_berry"
+  ],
+  "bayas_buenas": [
+   "cobblemon:sitrus_berry",
+   "cobblemon:lum_berry",
+   "cobblemon:leppa_berry"
+  ],
+  "bayas_batalla": [
+   "cobblemon:liechi_berry",
+   "cobblemon:ganlon_berry",
+   "cobblemon:salac_berry",
+   "cobblemon:petaya_berry",
+   "cobblemon:apicot_berry",
+   "cobblemon:lansat_berry",
+   "cobblemon:starf_berry",
+   "cobblemon:micle_berry",
+   "cobblemon:custap_berry"
+  ],
+  "curas": [
+   "cobblemon:antidote",
+   "cobblemon:burn_heal",
+   "cobblemon:paralyze_heal",
+   "cobblemon:awakening",
+   "cobblemon:ice_heal"
+  ],
+  "vitaminas": [
+   "cobblemon:hp_up",
+   "cobblemon:protein",
+   "cobblemon:iron",
+   "cobblemon:calcium",
+   "cobblemon:zinc",
+   "cobblemon:carbos"
+  ],
+  "piedras": [
+   "cobblemon:fire_stone",
+   "cobblemon:water_stone",
+   "cobblemon:thunder_stone",
+   "cobblemon:leaf_stone",
+   "cobblemon:ice_stone",
+   "cobblemon:sun_stone",
+   "cobblemon:moon_stone",
+   "cobblemon:dawn_stone",
+   "cobblemon:dusk_stone",
+   "cobblemon:shiny_stone"
+  ],
+  "evolucion": [
+   "cobblemon:link_cable",
+   "cobblemon:metal_coat",
+   "cobblemon:kings_rock",
+   "cobblemon:dragon_scale",
+   "cobblemon:upgrade",
+   "cobblemon:dubious_disc",
+   "cobblemon:protector",
+   "cobblemon:electirizer",
+   "cobblemon:magmarizer",
+   "cobblemon:reaper_cloth",
+   "cobblemon:prism_scale",
+   "cobblemon:razor_claw",
+   "cobblemon:razor_fang",
+   "cobblemon:deep_sea_tooth",
+   "cobblemon:deep_sea_scale"
+  ],
+  "mentas": [
+   "cobblemon:adamant_mint",
+   "cobblemon:modest_mint",
+   "cobblemon:jolly_mint",
+   "cobblemon:timid_mint",
+   "cobblemon:bold_mint",
+   "cobblemon:calm_mint",
+   "cobblemon:careful_mint",
+   "cobblemon:impish_mint",
+   "cobblemon:brave_mint",
+   "cobblemon:quiet_mint"
+  ],
+  "accesorio_1": [
+   "cobblemon:charcoal_stick",
+   "cobblemon:mystic_water",
+   "cobblemon:miracle_seed",
+   "cobblemon:magnet",
+   "cobblemon:never_melt_ice",
+   "cobblemon:black_belt",
+   "cobblemon:poison_barb",
+   "cobblemon:soft_sand",
+   "cobblemon:sharp_beak",
+   "cobblemon:twisted_spoon",
+   "cobblemon:silver_powder",
+   "cobblemon:hard_stone",
+   "cobblemon:spell_tag",
+   "cobblemon:dragon_fang",
+   "cobblemon:black_glasses",
+   "cobblemon:silk_scarf",
+   "cobblemon:fairy_feather"
+  ],
+  "accesorio_2": [
+   "cobblemon:muscle_band",
+   "cobblemon:wise_glasses",
+   "cobblemon:scope_lens",
+   "cobblemon:quick_claw",
+   "cobblemon:shell_bell",
+   "cobblemon:focus_band",
+   "cobblemon:bright_powder",
+   "cobblemon:exp_share",
+   "cobblemon:soothe_bell",
+   "cobblemon:wide_lens",
+   "cobblemon:black_sludge",
+   "cobblemon:light_clay",
+   "cobblemon:eviolite"
+  ],
+  "accesorio_3": [
+   "cobblemon:leftovers",
+   "cobblemon:life_orb",
+   "cobblemon:choice_band",
+   "cobblemon:choice_specs",
+   "cobblemon:choice_scarf",
+   "cobblemon:focus_sash",
+   "cobblemon:assault_vest",
+   "cobblemon:rocky_helmet",
+   "cobblemon:heavy_duty_boots",
+   "cobblemon:weakness_policy",
+   "cobblemon:loaded_dice",
+   "cobblemon:expert_belt",
+   "cobblemon:covert_cloak",
+   "cobblemon:punching_glove"
+  ]
  },
  "lugares": [
   {

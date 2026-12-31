@@ -58,10 +58,14 @@ public final class Cajas {
     private Cajas() {
     }
 
-    /** Un premio: dinero, un objeto o un Pokémon ("eevee level=5"). */
+    /**
+     * Un premio: dinero, un objeto, un Pokémon ("eevee level=5") o un grupo: al abrir la caja toca uno de los de la lista, todos con la misma
+     * suerte. Si el grupo es de Pokémon, "pokemon" dice cómo salen ("level=20 shiny=yes").
+     */
     public static final class Premio {
         public String objeto = "";
         public String pokemon = "";
+        public String grupo = "";
         public String nombre = "";
         public int cantidad = 1;
         public long dinero;
@@ -70,7 +74,7 @@ public final class Cajas {
         public String rareza = "comun";
 
         String clave() {
-            return dinero > 0 ? "moneda" : !pokemon.isEmpty() ? "pokemon:" + pokemon : objeto;
+            return !grupo.isEmpty() ? "grupo" : dinero > 0 ? "moneda" : !pokemon.isEmpty() ? "pokemon:" + pokemon : objeto;
         }
 
         String texto() {
@@ -80,8 +84,34 @@ public final class Cajas {
             if (!nombre.isEmpty()) {
                 return nombre;
             }
-            Item i = BuiltInRegistries.ITEM.get(ResourceLocation.parse(objeto));
-            return new ItemStack(i).getHoverName().getString();
+            return pokemon.isEmpty() ? Nombres.objeto(objeto) : Nombres.pokemon(pokemon);
+        }
+
+        /** Todos los que pueden tocar, ya con todos sus datos (sin grupo: él mismo). */
+        public List<Premio> opciones() {
+            List<String> g = grupo.isEmpty() ? null : lista().grupos.get(grupo);
+            if (g == null || g.isEmpty()) {
+                return List.of(this);
+            }
+            List<Premio> l = new ArrayList<>();
+            for (String s : g) {
+                Premio p = new Premio();
+                if (s.startsWith("pokemon:")) {
+                    p.pokemon = (s.substring(8) + " " + pokemon).trim();
+                } else {
+                    p.objeto = s;
+                }
+                p.cantidad = cantidad;
+                p.rareza = rareza;
+                p.peso = peso / g.size();
+                l.add(p);
+            }
+            return l;
+        }
+
+        Premio uno(RandomSource r) {
+            List<Premio> l = opciones();
+            return l.get(r.nextInt(l.size()));
         }
 
         boolean bueno() {
@@ -110,6 +140,7 @@ public final class Cajas {
 
     private static final class Lista {
         Map<String, Tipo> cajas = new LinkedHashMap<>();
+        Map<String, List<String>> grupos = new HashMap<>();
         List<Lugar> lugares = new ArrayList<>();
     }
 
@@ -144,7 +175,9 @@ public final class Cajas {
         Path p = net.fabricmc.loader.api.FabricLoader.getInstance().getConfigDir().resolve("axelismon-cajas.json");
         if (Files.exists(p)) {
             try (Reader r = Files.newBufferedReader(p)) {
-                l.cajas.putAll(g.fromJson(r, Lista.class).cajas);
+                Lista m = g.fromJson(r, Lista.class);
+                l.cajas.putAll(m.cajas);
+                l.grupos.putAll(m.grupos);
             } catch (Exception e) {
                 Axelismon.LOG.error("[Axelismon] config/axelismon-cajas.json está mal escrito; uso las cajas del mod", e);
             }
@@ -199,7 +232,7 @@ public final class Cajas {
         }
         Tipo t = tipos().get(c.tipo);
         double total = t.total();
-        List<String> l = t.premios.stream().sorted(Comparator.comparingDouble((Premio x) -> x.peso)).map(x -> escribir(x, x.peso * 100 / total)).toList();
+        List<String> l = t.premios.stream().sorted(Comparator.comparingDouble((Premio x) -> x.peso)).map(x -> escribir(x, x.peso * 100 / total) + "|" + juntos(x)).toList();
         int seguro = Config.actual.cajaSegura <= 0 ? 0 : Math.max(1, Config.actual.cajaSegura - Datos.jugador(p.getUUID()).sinSuerte.getOrDefault(c.tipo, 0));
         mandar(p, new CajaPayload(pos, c.tipo, t.nombre, color(t), llaves(p, c.tipo), seguro, -1, 0, "", l));
     }
@@ -211,6 +244,11 @@ public final class Cajas {
     private static String escribir(Premio x, double pct) {
         String s = String.format(java.util.Locale.ROOT, "%.2f", pct).replaceAll("0+$", "").replaceAll("\\.$", "");
         return x.clave() + "|" + x.cantidad + "|" + x.nombre + (x.dinero > 0 ? Config.formatear(x.dinero) : "") + "|" + x.rareza + "|" + s;
+    }
+
+    /** Los de un grupo, como "clave,clave,...". */
+    private static String juntos(Premio x) {
+        return x.grupo.isEmpty() ? "" : String.join(",", x.opciones().stream().map(Premio::clave).toList());
     }
 
     private static void mandar(ServerPlayer p, CajaPayload m) {
@@ -240,7 +278,7 @@ public final class Cajas {
         int van = m.getOrDefault(tipo, 0);
         Premio x = azar(t, p.getRandom(), Config.actual.cajaSegura > 0 && van + 1 >= Config.actual.cajaSegura);
         m.put(tipo, x.bueno() ? 0 : van + 1);
-        return x;
+        return x.uno(p.getRandom());
     }
 
     /** La abre si trae su llave, está cerca y nadie más la está abriendo. */
@@ -267,7 +305,7 @@ public final class Cajas {
         ABRIENDO.add(new Abriendo(pos.immutable(), mundo, p.getUUID(), t, x, ahora, new boolean[1]));
         List<String> tira = new ArrayList<>();
         for (int i = 0; i < TIRA; i++) {
-            tira.add(escribir(i == GANA ? x : azar(t, p.getRandom(), false), 0));
+            tira.add(escribir(i == GANA ? x : azar(t, p.getRandom(), false).uno(p.getRandom()), 0));
         }
         CajaPayload m = new CajaPayload(pos, c.tipo, t.nombre, color(t), 0, 0, GANA, p.getId(), p.getGameProfile().getName(), tira);
         for (ServerPlayer q : PlayerLookup.around(p.serverLevel(), pos, 64)) {
@@ -325,6 +363,17 @@ public final class Cajas {
         }
     }
 
+    /** Hasta qué nivel puede llegar hoy ese jugador: un premio nunca llega más arriba, o no lo podría usar. */
+    public static int tope(ServerPlayer p) {
+        int n = Config.actual.nivelInicial > 0 ? Config.actual.nivelInicial : 5;
+        for (String s : p.getTags()) {
+            if (s.matches("cap_\\d{1,3}")) {
+                n = Math.max(n, Integer.parseInt(s.substring(4)));
+            }
+        }
+        return n;
+    }
+
     private static final Map<String, Integer> COLORES = Map.of("comun", 0xD5DAE3, "raro", 0x4FA3FF, "epico", 0xB05CFF, "legendario", 0xFFC02E);
 
     static void entregar(ServerPlayer p, Premio x, Tipo t) {
@@ -332,7 +381,7 @@ public final class Cajas {
         if (x.dinero > 0) {
             Banco.depositar(p.getUUID(), x.dinero);
         } else if (!x.pokemon.isEmpty()) {
-            if (!Lideres.hay || !com.axelismon.compat.CobblemonLideres.regalar(p, x.pokemon)) {
+            if (!Lideres.hay || !com.axelismon.compat.CobblemonLideres.regalar(p, x.pokemon, tope(p))) {
                 Axelismon.LOG.error("[Axelismon] No se pudo entregar el Pokémon {}", x.pokemon);
             }
         } else {

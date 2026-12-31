@@ -506,15 +506,25 @@ final class PruebaSerie {
         StringBuilder mal = new StringBuilder();
         for (var e : tipos.entrySet()) {
             double t = 0;
+            java.util.List<Object> uno = new java.util.ArrayList<>();
             for (Object x : (java.util.List<?>) e.getValue().getClass().getField("premios").get(e.getValue())) {
                 t += (double) cp.getField("peso").get(x);
+                java.util.List<?> op = (java.util.List<?>) cp.getMethod("opciones").invoke(x);
+                if (!((String) cp.getField("grupo").get(x)).isEmpty() && op.size() < 3) {
+                    mal.append("grupo ").append(cp.getField("grupo").get(x)).append(' ');
+                }
+                uno.addAll(op);
+            }
+            System.out.println("[PRUEBA] " + e.getKey() + ": " + uno.size() + " premios distintos");
+            for (Object x : uno) {
                 String o = (String) cp.getField("objeto").get(x);
                 String pk = (String) cp.getField("pokemon").get(x);
                 long din = (long) cp.getField("dinero").get(x);
                 if (din <= 0 && pk.isEmpty() && !net.minecraft.core.registries.BuiltInRegistries.ITEM.containsKey(net.minecraft.resources.ResourceLocation.parse(o))) {
                     mal.append(o).append(' ');
                 }
-                if (!pk.isEmpty() && PokemonProperties.Companion.parse(pk).getSpecies() == null) {
+                if (!pk.isEmpty() && (PokemonProperties.Companion.parse(pk).getSpecies() == null
+                        || !com.cobblemon.mod.common.api.pokemon.PokemonSpecies.INSTANCE.getByName(PokemonProperties.Companion.parse(pk).getSpecies()).getImplemented())) {
                     mal.append(pk).append(' ');
                 }
             }
@@ -578,7 +588,24 @@ final class PruebaSerie {
         }
         conf.getClass().getField("cajaSegura").setInt(conf, 0);
         igual.accept("con la garantía en 8, nunca pasa de 7 sin épico", new Object[]{7, peor});
-        igual.accept("regalar un Pokémon", new Object[]{true, (boolean) Class.forName("com.axelismon.compat.CobblemonLideres").getMethod("regalar", ServerPlayer.class, String.class).invoke(null, p, "eevee level=5")});
+        igual.accept("regalar un Pokémon", new Object[]{true, (boolean) Class.forName("com.axelismon.compat.CobblemonLideres").getMethod("regalar", ServerPlayer.class, String.class, int.class).invoke(null, p, "eevee level=30", 5)});
+        int ultimo = 0;
+        for (var q : com.cobblemon.mod.common.Cobblemon.INSTANCE.getStorage().getParty(p)) {
+            ultimo = q.getSpecies().getName().equals("Eevee") ? q.getLevel() : ultimo;
+        }
+        igual.accept("sin pasar del tope del jugador", new Object[]{5, ultimo});
+        java.util.Set<String> salen = new java.util.HashSet<>();
+        for (int i = 0; i < 60000; i++) {
+            Object x = dec.invoke(null, p, "evento");
+            String q = (String) cp.getField("pokemon").get(x);
+            if (!q.isEmpty()) {
+                salen.add(q);
+            }
+        }
+        igual.accept("salen muchos Pokémon distintos: " + salen.size(), new Object[]{true, salen.size() >= 30});
+        Method nom = Class.forName("com.axelismon.serie.Nombres").getDeclaredMethod("objeto", String.class);
+        nom.setAccessible(true);
+        igual.accept("los premios se dicen en español", new Object[]{"Restos", nom.invoke(null, "cobblemon:leftovers")});
 
         w.getChunk(-16 >> 4, 1007 >> 4);
         Method seg = k.getDeclaredMethod("segundo", MinecraftServer.class);

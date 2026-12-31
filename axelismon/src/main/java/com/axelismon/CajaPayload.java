@@ -10,7 +10,7 @@ import java.util.List;
 
 /**
  * Servidor → cliente. gana &lt; 0: mostrar lo que trae la caja (premios ordenados, con su porcentaje) y cuántas llaves tiene. gana ≥ 0: alguien la está
- * abriendo; premios es la tira que va saliendo y gana es en cuál se detiene. Cada premio: "objeto|cantidad|nombre|rareza|porcentaje".
+ * abriendo; premios es la tira que va saliendo y gana es en cuál se detiene. Cada premio: "objeto|cantidad|nombre|rareza|porcentaje|los del grupo, con comas".
  */
 public record CajaPayload(BlockPos pos, String tipo, String nombre, int color, int llaves, int seguro, int gana, int quien, String jugador,
                           List<String> premios) implements CustomPacketPayload {
