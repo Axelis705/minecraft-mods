@@ -123,7 +123,7 @@ public final class ManoIsla {
         Vec3 centro = new Vec3((a.getX() + b.getX() + 1) / 2.0, a.getY(), (a.getZ() + b.getZ() + 1) / 2.0);
         double medio = (x ? b.getX() - a.getX() : b.getZ() - a.getZ()) / 2.0 + 0.5;
         int alto = b.getY() - a.getY() + 1;
-        float escala = 0.8f * Math.max(1f, Math.min(2.4f, alto / 5f));
+        float escala = Math.max(1f, Math.min(2.4f, alto / 5f));
         double lejos = medio + 6.25 * escala;
         ServerPlayer cerca = null;
         for (ServerPlayer p : w.players()) {

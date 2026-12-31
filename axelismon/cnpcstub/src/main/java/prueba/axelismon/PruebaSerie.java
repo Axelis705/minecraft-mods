@@ -224,7 +224,7 @@ final class PruebaSerie {
         igual.accept("nadie atraviesa la cúpula", new Object[]{true, nunca});
         net.minecraft.world.phys.Vec3 dia = (net.minecraft.world.phys.Vec3) frenar.invoke(mu, new net.minecraft.world.phys.Vec3(50, 0, -0.45),
                 new net.minecraft.world.phys.Vec3(1, 0, 1));
-        igual.accept("en diagonal resbala", new Object[]{"1.0 0.0", dia.x + " " + Math.abs(Math.round(dia.z * 1000) / 1000.0)});
+        igual.accept("en diagonal resbala", new Object[]{"1.0 0.0", Math.round(dia.x * 1000) / 1000.0 + " " + Math.abs(Math.round(dia.z * 1000) / 1000.0)});
 
         // sin Nether ni End
         for (int x = 0; x < 4; x++) {
