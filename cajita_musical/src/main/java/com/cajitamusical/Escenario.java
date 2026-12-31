@@ -90,7 +90,7 @@ public final class Escenario {
     public static List<int[]> arboles() {
         List<int[]> l = new ArrayList<>();
         l.add(new int[]{15, -11, 9});
-        int[][] fijos = {{5, 9, 6}, {22, 10, 7}, {28, -10, 7}, {33, 9, 6}, {3, -15, 6}, {-7, 8, 7}, {-9, -9, 6}, {34, -13, 6}};
+        int[][] fijos = {{5, 9, 6}, {22, 10, 7}, {28, -10, 7}, {33, 9, 6}, {3, -15, 6}, {-7, 13, 7}, {-9, -14, 6}, {34, -13, 6}};
         l.addAll(List.of(fijos));
         Random a = new Random(214);
         for (int k = 0; k < 900 && l.size() < 30; k++) {

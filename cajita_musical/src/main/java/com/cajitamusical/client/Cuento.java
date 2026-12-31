@@ -178,7 +178,7 @@ final class Cuento {
                 if (camino) {
                     l.add(new Pieza(p, pasto, CajitaMusical.CAMINO.get().defaultBlockState(), Pieza.CAMINO, Pieza.R_AVANCE, (float) sl, (float) (c * 0.09 + a.nextFloat() * 0.16), 0.55F, a.nextFloat()));
                 }
-                BlockState flor = camino || d < 1.2 || recuerdos.ocupa(sl, wl) ? null : flor(a, d, c, x, z);
+                BlockState flor = camino || d < 1.2 || DESPEJAR.stream().anyMatch(o -> Math.hypot(o[0] - sl, o[1] - wl) < o[2]) || recuerdos.ocupa(sl, wl) ? null : flor(a, d, c, x, z);
                 if (flor != null) {
                     if (eraCapa) {
                         l.add(new Pieza(p.above(), capa, aire, Pieza.QUITA, Pieza.R_OLA, t0, 0, 0.3F, 0));
@@ -405,6 +405,9 @@ final class Cuento {
             luzCaja = lc;
             nivel.setBlock(caja, nivel.getBlockState(caja).setValue(CajitaBlock.LUZ, lc), 18);
         }
+        if (cierre < 0) {
+            vigilar();
+        }
         if (!brinco && cierre < 0) {
             ecos(antes);
         }
@@ -483,6 +486,38 @@ final class Cuento {
             originales.putIfAbsent(p.immutable(), o);
             nivel.setBlock(p, s, 2 | 16);
         }
+        puestos.put(p.immutable(), s);
+    }
+
+    private final Map<BlockPos, BlockState> puestos = new HashMap<>();
+    private int columna;
+    /** (Videos) Lugares sin flores, para que no tapen a la cámara: {a lo largo, a un lado, radio}. */
+    static final List<double[]> DESPEJAR = new ArrayList<>();
+
+    /** Si el servidor cambia algo aquí (por ejemplo, sigue cayendo nieve de verdad), se apunta y se vuelve a poner lo de la ilusión. */
+    private void vigilar() {
+        double R = Tiempos.radio(t) - 1.5;
+        BlockPos.MutableBlockPos q = new BlockPos.MutableBlockPos();
+        for (int n = 0; n < 160; n++) {
+            columna = (columna + 1) % suelo.length;
+            int dx = columna % 91 - 45, dz = columna / 91 - 45;
+            if (dx * dx + dz * dz > R * R || R < 0) {
+                continue;
+            }
+            for (int y = -1; y <= 0; y++) {
+                q.set(caja.getX() + dx, suelo[columna] + y, caja.getZ() + dz);
+                BlockState hay = nivel.getBlockState(q), va = puestos.get(q);
+                if (va == null && y == 0 && hay.is(Blocks.SNOW)) {
+                    va = Blocks.AIR.defaultBlockState();
+                }
+                if (va != null && va != hay) {
+                    BlockPos p = q.immutable();
+                    originales.put(p, hay);
+                    nivel.setBlock(p, va, 2 | 16);
+                    puestos.put(p, va);
+                }
+            }
+        }
     }
 
     /** Al cerrar: la ola regresa hacia la cajita y cada bloque vuelve a ser el que era. */
@@ -510,6 +545,7 @@ final class Cuento {
     void deshacer() {
         originales.forEach((p, s) -> nivel.setBlock(p, s, 2 | 16));
         originales.clear();
+        puestos.clear();
         if (nivel.getBlockState(caja).is(CajitaMusical.CAJITA.get())) {
             nivel.setBlock(caja, nivel.getBlockState(caja).setValue(CajitaBlock.LUZ, 0), 18);
         }

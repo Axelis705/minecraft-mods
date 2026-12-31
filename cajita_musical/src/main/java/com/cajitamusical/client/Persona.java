@@ -115,6 +115,11 @@ final class Persona {
         }
         // los pies van al ritmo de lo que avanza: no se deslizan
         p = p.caminar(distancia(s) / 1.62F + fase * 0.1F, k);
+        if (quien == 0 && TomasCajita.caricia > 0) {
+            float q = suave(TomasCajita.caricia, TomasCajita.caricia + 0.8F, s);
+            p.biX += q * 7 * (float) Math.sin((s - TomasCajita.caricia) * 2.9);
+            p.codoI += q * 6 * (float) Math.cos((s - TomasCajita.caricia) * 2.9);
+        }
         float hy = 0, hx = 0;
         boolean hay = false;
         for (Object[] o : miradas) {
@@ -140,7 +145,7 @@ final class Persona {
     private float[] metros;
 
     /** Cuánto ha caminado hasta ese segundo. */
-    private float distancia(float s) {
+    float distancia(float s) {
         if (metros == null) {
             metros = new float[2400];
             for (int i = 1; i < metros.length; i++) {

@@ -168,7 +168,7 @@ final class Efectos {
             }
             p[i][6] = s / 5;
         }
-        double alza = Math.min(1, 0.35 + R * 0.09);
+        double alza = Math.min(1.7, 0.35 + R * 0.09);
         for (int i = 0; i < n; i++) {
             double[] a = p[i], b = p[i + 1];
             // una cortina bajita de luz (tres, cada vez más atrás y más tenues)
@@ -193,7 +193,7 @@ final class Efectos {
         v = buf.getBuffer(ORILLA);
         for (int i = 0; i < n; i++) {
             double[] a = p[i], b = p[i + 1];
-            double[][] fr = {{0.55, 0, -Math.min(4.5, R * 0.45), 0, 0.80}, {0.02, 1.25 * alza, 0.02, 0, 0.62}};
+            double[][] fr = {{0.55, 0, -Math.min(6.5, R * 0.45), 0, 0.92}, {0.02, 1.25 * alza, 0.02, 0, 0.72}};
             for (double[] o : fr) {
                 double[][] e = {{0, 0}, {1, 0}, {1, 1}, {0, 1}};
                 for (double[] q : e) {

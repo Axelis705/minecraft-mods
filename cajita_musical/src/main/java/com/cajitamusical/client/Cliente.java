@@ -91,6 +91,10 @@ public final class Cliente {
             return;
         }
         if (guion != null) {
+            if (horaDe == Long.MIN_VALUE) {
+                horaDe = Math.floorDiv(nivel.getDayTime(), 24000L) * 24000L + 8200;
+            }
+            lluviaDe = 1;           // en los videos empieza nublado y nevando
             guion.actualizar();
             guion.recuerdos.actualizar(dt);
             ambiente(guion);
@@ -160,6 +164,12 @@ public final class Cliente {
     private static float lluviaDe, lluvia;
 
     private static void ambiente(Cuento c) {
+        if (guion != null && c != null && c.t < 0) {
+            nivel.setDayTime(horaDe);
+            nivel.setRainLevel(1);
+            nivel.setThunderLevel(0);
+            return;
+        }
         if (c == null || c.t < 0) {
             horaDe = Long.MIN_VALUE;
             return;
