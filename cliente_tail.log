@@ -1,0 +1,400 @@
+[11:32:45] [Server thread/INFO]: Espacio en Player298 reemplazado con [Celular rojo]
+[11:32:45] [Server thread/INFO]: Player298 teletransportado a 0.500000, -60.000000, 6.500000
+[11:32:48] [Render thread/INFO]: AUTOTEST foto f_k_con_espada
+[11:32:48] [Render thread/INFO]: AUTOTEST ok: k_no_quita_lo_de_la_mano
+[11:32:49] [Render thread/INFO]: AUTOTEST foto f_k_con_espada_afuera
+[11:32:50] [Render thread/INFO]: AUTOTEST ok: k_todo_en_su_lugar
+[11:32:51] [Server thread/INFO]: Modo de juego de Player298 cambiado a Supervivencia
+[11:32:53] [Render thread/INFO]: AUTOTEST foto f_bolsillo_vacio
+[11:32:54] [Render thread/INFO]: AUTOTEST ok: bolsillo_cursor
+[11:32:55] [Render thread/INFO]: AUTOTEST ok: bolsillo_puesto
+[11:32:55] [Render thread/INFO]: AUTOTEST foto f_bolsillo_puesto
+[11:32:55] [Server thread/INFO]: La regla doImmediateRespawn cambió a "true"
+[11:32:55] [Server thread/INFO]: Player298 murió
+[11:32:56] [Server thread/INFO]: Mataste a Player298
+[11:32:56] [Render thread/INFO]: [System] [CHAT] Player298 murió
+[11:32:58] [Render thread/INFO]: AUTOTEST ok: bolsillo_despues_de_morir
+[11:32:58] [Server thread/INFO]: AUTOTEST bolsillo en el servidor=celular:phone_red|0|-25160|-1
+[11:32:58] [Server thread/INFO]: Player298 teletransportado a 0.500000, -60.000000, 6.500000
+[11:33:01] [Render thread/INFO]: AUTOTEST foto f_bolsillo_abierto
+[11:33:02] [Render thread/INFO]: AUTOTEST ok: bolsillo_k
+[11:33:04] [Render thread/INFO]: AUTOTEST ok: bolsillo_sacar
+[11:33:04] [Server thread/INFO]: Modo de juego de Player298 cambiado a Creativo
+[11:33:04] [Server thread/INFO]: 1 ítem(s) eliminado(s) de Player298
+[11:33:04] [Server thread/INFO]: Espacio en Player298 reemplazado con [Celular]
+[11:33:04] [Server thread/INFO]: Espacio en Player298 reemplazado con [Bocina Bluetooth]
+[11:33:04] [Server thread/INFO]: Espacio en Player298 reemplazado con [Audífonos]
+[11:33:05] [Server thread/INFO]: 999 bloque(s) llenado(s) con éxito
+[11:33:05] [Server thread/INFO]: 910 bloque(s) llenado(s) con éxito
+[11:33:05] [Server thread/INFO]: 825 bloque(s) llenado(s) con éxito
+[11:33:05] [Server thread/INFO]: 744 bloque(s) llenado(s) con éxito
+[11:33:05] [Server thread/INFO]: 667 bloque(s) llenado(s) con éxito
+[11:33:05] [Server thread/INFO]: 594 bloque(s) llenado(s) con éxito
+[11:33:05] [Server thread/INFO]: 525 bloque(s) llenado(s) con éxito
+[11:33:05] [Server thread/INFO]: 460 bloque(s) llenado(s) con éxito
+[11:33:05] [Server thread/INFO]: 399 bloque(s) llenado(s) con éxito
+[11:33:05] [Server thread/INFO]: 342 bloque(s) llenado(s) con éxito
+[11:33:05] [Server thread/INFO]: 289 bloque(s) llenado(s) con éxito
+[11:33:05] [Server thread/INFO]: Elemento "minecraft:oak" colocado en -14, -60, 84
+[11:33:05] [Server thread/INFO]: Elemento "minecraft:birch" colocado en 15, -60, 86
+[11:33:05] [Server thread/INFO]: Elemento "minecraft:birch" colocado en -19, -60, 78
+[11:33:05] [Server thread/INFO]: Elemento "minecraft:oak" colocado en 20, -60, 77
+[11:33:05] [Server thread/INFO]: Elemento "minecraft:oak" colocado en -8, -60, 90
+[11:33:05] [Server thread/INFO]: Entidad Vaca generada
+[11:33:05] [Server thread/INFO]: Entidad Oveja generada
+[11:33:05] [Server thread/INFO]: Entidad Cerdo generada
+[11:33:05] [Server thread/INFO]: Entidad Vaca generada
+[11:33:05] [Server thread/INFO]: 136 bloque(s) llenado(s) con éxito
+[11:33:05] [Server thread/INFO]: 136 bloque(s) llenado(s) con éxito
+[11:33:05] [Server thread/INFO]: Player298 teletransportado a 0.500000, -60.000000, 60.500000
+[11:33:11] [Render thread/INFO]: AUTOTEST foto c_letras_contigo
+[11:33:12] [Render thread/INFO]: AUTOTEST ok: letras_contigo 0 8
+[11:33:13] [Render thread/INFO]: AUTOTEST foto c_letras_anillo
+[11:33:13] [Render thread/INFO]: AUTOTEST ok: letras_anillo 7 8
+[11:33:15] [Render thread/INFO]: AUTOTEST foto c_letras_cielo
+[11:33:15] [Render thread/INFO]: AUTOTEST ok: letras_cielo 1 8
+[11:33:17] [Render thread/INFO]: AUTOTEST foto c_letras_criaturas
+[11:33:17] [Render thread/INFO]: AUTOTEST ok: letras_criaturas 2 8
+[11:33:19] [Render thread/INFO]: AUTOTEST foto c_letras_cerro
+[11:33:19] [Render thread/INFO]: AUTOTEST ok: letras_cerro 3 8
+[11:33:21] [Render thread/INFO]: AUTOTEST foto c_letras_camino
+[11:33:21] [Render thread/INFO]: AUTOTEST ok: letras_camino 0 8
+[11:33:22] [Server thread/INFO]: Player298 teletransportado a 48.500000, -59.000000, 58.500000
+[11:33:23] [Render thread/INFO]: AUTOTEST foto c_letras_pared
+[11:33:23] [Render thread/INFO]: AUTOTEST ok: letras_pared 5 8
+[11:33:24] [Server thread/INFO]: Player298 teletransportado a 97.500000, -60.000000, 60.500000
+[11:33:27] [Render thread/INFO]: AUTOTEST foto c_letras_terreno_suelo
+[11:33:27] [Render thread/INFO]: AUTOTEST ok: letras_terreno_suelo 8 1
+[11:33:28] [Render thread/INFO]: AUTOTEST foto c_letras_terreno_suelo_abre
+[11:33:29] [Render thread/INFO]: AUTOTEST ok: letras_terreno_suelo_abre 8 1
+[11:33:30] [Render thread/INFO]: AUTOTEST foto c_letras_terreno_suelo_brota
+[11:33:30] [Render thread/INFO]: AUTOTEST ok: letras_terreno_suelo_brota 8 1
+[11:33:30] [Server thread/INFO]: 1247 bloque(s) llenado(s) con éxito
+[11:33:32] [Render thread/INFO]: AUTOTEST foto c_letras_terreno_lava_sale
+[11:33:32] [Render thread/INFO]: AUTOTEST ok: letras_terreno_lava_sale 8 2
+[11:33:33] [Render thread/INFO]: AUTOTEST foto c_letras_terreno_lava
+[11:33:34] [Render thread/INFO]: AUTOTEST ok: letras_terreno_lava 8 2
+[11:33:34] [Server thread/INFO]: 1247 bloque(s) llenado(s) con éxito
+[11:33:36] [Render thread/INFO]: AUTOTEST foto c_letras_terreno_agua_sale
+[11:33:36] [Render thread/INFO]: AUTOTEST ok: letras_terreno_agua_sale 8 3
+[11:33:37] [Render thread/INFO]: AUTOTEST foto c_letras_terreno_agua
+[11:33:37] [Render thread/INFO]: AUTOTEST ok: letras_terreno_agua 8 3
+[11:33:37] [Server thread/INFO]: 1247 bloque(s) llenado(s) con éxito
+[11:33:37] [Server thread/INFO]: 1935 bloque(s) llenado(s) con éxito
+[11:33:39] [Render thread/INFO]: AUTOTEST foto c_letras_terreno_piedra_rompe
+[11:33:39] [Render thread/INFO]: AUTOTEST ok: letras_terreno_piedra_rompe 8 4
+[11:33:41] [Render thread/INFO]: AUTOTEST foto c_letras_terreno_piedra
+[11:33:41] [Render thread/INFO]: AUTOTEST ok: letras_terreno_piedra 8 4
+[11:33:41] [Server thread/INFO]: Bloque en 85, -60, 71 cambiado
+[11:33:41] [Server thread/INFO]: Bloque en 92, -55, 71 cambiado
+[11:33:41] [Server thread/INFO]: Bloque en 99, -50, 71 cambiado
+[11:33:41] [Server thread/INFO]: Bloque en 106, -58, 71 cambiado
+[11:33:41] [Server thread/INFO]: Bloque en 113, -53, 71 cambiado
+[11:33:41] [Server thread/INFO]: Bloque en 120, -48, 71 cambiado
+[11:33:41] [Server thread/INFO]: Bloque en 87, -56, 71 cambiado
+[11:33:41] [Server thread/INFO]: Bloque en 94, -51, 71 cambiado
+[11:33:41] [Server thread/INFO]: Bloque en 101, -59, 71 cambiado
+[11:33:41] [Server thread/INFO]: Bloque en 108, -54, 71 cambiado
+[11:33:41] [Server thread/INFO]: Bloque en 115, -49, 71 cambiado
+[11:33:41] [Server thread/INFO]: Bloque en 122, -57, 71 cambiado
+[11:33:41] [Server thread/INFO]: Bloque en 89, -52, 71 cambiado
+[11:33:41] [Server thread/INFO]: Bloque en 96, -60, 71 cambiado
+[11:33:41] [Server thread/INFO]: Bloque en 103, -55, 71 cambiado
+[11:33:41] [Server thread/INFO]: Bloque en 110, -50, 71 cambiado
+[11:33:41] [Server thread/INFO]: Bloque en 117, -58, 71 cambiado
+[11:33:41] [Server thread/INFO]: Bloque en 124, -53, 71 cambiado
+[11:33:41] [Server thread/INFO]: Bloque en 91, -48, 71 cambiado
+[11:33:41] [Server thread/INFO]: Bloque en 98, -56, 71 cambiado
+[11:33:41] [Server thread/INFO]: Bloque en 105, -51, 71 cambiado
+[11:33:41] [Server thread/INFO]: Bloque en 112, -59, 71 cambiado
+[11:33:41] [Server thread/INFO]: Bloque en 119, -54, 71 cambiado
+[11:33:41] [Server thread/INFO]: Bloque en 86, -49, 71 cambiado
+[11:33:41] [Server thread/INFO]: Bloque en 93, -57, 71 cambiado
+[11:33:41] [Server thread/INFO]: Bloque en 100, -52, 71 cambiado
+[11:33:41] [Server thread/INFO]: Bloque en 107, -60, 71 cambiado
+[11:33:41] [Server thread/INFO]: Bloque en 114, -55, 71 cambiado
+[11:33:41] [Server thread/INFO]: Bloque en 121, -50, 71 cambiado
+[11:33:41] [Server thread/INFO]: Bloque en 88, -58, 71 cambiado
+[11:33:41] [Server thread/INFO]: Bloque en 95, -53, 71 cambiado
+[11:33:41] [Server thread/INFO]: Bloque en 102, -48, 71 cambiado
+[11:33:41] [Server thread/INFO]: Bloque en 109, -56, 71 cambiado
+[11:33:41] [Server thread/INFO]: Bloque en 116, -51, 71 cambiado
+[11:33:41] [Server thread/INFO]: Bloque en 123, -59, 71 cambiado
+[11:33:41] [Server thread/INFO]: Bloque en 90, -54, 71 cambiado
+[11:33:41] [Server thread/INFO]: Bloque en 97, -49, 71 cambiado
+[11:33:41] [Server thread/INFO]: Bloque en 104, -57, 71 cambiado
+[11:33:41] [Server thread/INFO]: Bloque en 111, -52, 71 cambiado
+[11:33:41] [Server thread/INFO]: Bloque en 118, -60, 71 cambiado
+[11:33:43] [Render thread/INFO]: AUTOTEST foto c_letras_terreno_cueva_rompe
+[11:33:43] [Render thread/INFO]: AUTOTEST ok: letras_terreno_cueva_rompe 8 5
+[11:33:44] [Render thread/INFO]: AUTOTEST foto c_letras_terreno_cueva
+[11:33:45] [Render thread/INFO]: AUTOTEST ok: letras_terreno_cueva 8 5
+[11:33:45] [Server thread/INFO]: 1975 bloque(s) llenado(s) con éxito
+[11:33:45] [Server thread/INFO]: 196 bloque(s) llenado(s) con éxito
+[11:33:45] [Server thread/INFO]: 9 bloque(s) llenado(s) con éxito
+[11:33:47] [Render thread/INFO]: AUTOTEST foto c_letras_terreno_arbol_abre
+[11:33:47] [Render thread/INFO]: AUTOTEST ok: letras_terreno_arbol_abre 8 6
+[11:33:48] [Render thread/INFO]: AUTOTEST foto c_letras_terreno_arbol_sale
+[11:33:48] [Render thread/INFO]: AUTOTEST ok: letras_terreno_arbol_sale 8 6
+[11:33:49] [Render thread/INFO]: AUTOTEST foto c_letras_terreno_arbol
+[11:33:50] [Render thread/INFO]: AUTOTEST ok: letras_terreno_arbol 8 6
+[11:33:50] [Server thread/INFO]: 202 bloque(s) llenado(s) con éxito
+[11:33:50] [Server thread/INFO]: Player298 teletransportado a 0.500000, -60.000000, 60.500000
+[11:33:52] [Render thread/INFO]: AUTOTEST foto c_letras_cerro_brota
+[11:33:52] [Server thread/INFO]: Player298 teletransportado a -13.500000, -60.000000, 79.500000
+[11:33:54] [Render thread/INFO]: AUTOTEST foto c_letras_arbol
+[11:33:54] [Server thread/INFO]: 81 bloque(s) llenado(s) con éxito
+[11:33:54] [Server thread/INFO]: Player298 teletransportado a 0.500000, 184.000000, 60.500000
+[11:33:58] [Render thread/INFO]: AUTOTEST foto c_letras_nubes_cielo
+[11:33:58] [Server thread/INFO]: Player298 teletransportado a 0.500000, 184.000000, 60.500000
+[11:34:00] [Render thread/INFO]: AUTOTEST foto c_letras_nubes_contigo
+[11:34:00] [Server thread/INFO]: Player298 teletransportado a 0.500000, -60.000000, 20.500000
+[11:34:02] [Render thread/INFO]: AUTOTEST ok: letras_piso
+[11:34:02] [Render thread/INFO]: AUTOTEST foto c_letras_piso_antes
+[11:34:03] [Server thread/INFO]: Player298 teletransportado a 4.500000, -60.000000, 11.500000
+[11:34:04] [Render thread/INFO]: AUTOTEST foto c_letras_piso_despues
+[11:34:05] [Server thread/INFO]: Player298 teletransportado a 4.500000, -60.000000, -2.500000
+[11:34:06] [Render thread/INFO]: AUTOTEST foto c_letras_se_queda_atras
+[11:34:06] [Server thread/INFO]: Player298 teletransportado a 0.500000, -60.000000, 60.500000
+[11:34:07] [Render thread/INFO]: AUTOTEST foto c_letras_sin_neon
+[11:34:07] [Server thread/INFO]: Esa posición no está cargada
+[11:34:07] [Server thread/INFO]: Esa posición no está cargada
+[11:34:07] [Server thread/INFO]: Player298 teletransportado a 0.500000, -60.000000, 26.500000
+[11:34:12] [Render thread/INFO]: AUTOTEST foto c_letras_corriendo_1
+[11:34:15] [Render thread/INFO]: AUTOTEST foto c_letras_corriendo_2
+[11:34:18] [Render thread/INFO]: AUTOTEST foto c_letras_corriendo_3
+[11:34:21] [Render thread/INFO]: AUTOTEST foto c_letras_corriendo_4
+[11:34:24] [Render thread/INFO]: AUTOTEST foto c_letras_corriendo_5
+[11:34:25] [Render thread/INFO]: AUTOTEST ok: letras_corriendo fuera=73 de 241 velocidad=0.0
+[11:34:25] [Server thread/INFO]: Player298 teletransportado a 0.500000, -60.000000, 60.500000
+[11:34:27] [Render thread/INFO]: AUTOTEST foto c_letras_yo_afuera
+[11:34:29] [Render thread/INFO]: AUTOTEST foto c_yo_escribiendo
+[11:34:31] [Render thread/INFO]: AUTOTEST foto c_yo_escribiendo_atras
+[11:34:33] [Render thread/INFO]: AUTOTEST foto c_yo_guardado
+[11:34:33] [Server thread/INFO]: Tiempo ajustado a 18000
+[11:34:33] [Server thread/INFO]: Player298 teletransportado a 0.500000, -60.000000, 60.500000
+[11:34:36] [Render thread/INFO]: AUTOTEST foto c_linterna_suelo
+[11:34:36] [Render thread/INFO]: AUTOTEST ok: linterna_cadena 4 caras=123
+[11:34:36] [Server thread/INFO]: Player298 teletransportado a 0.500000, -60.000000, 60.500000
+[11:34:38] [Render thread/INFO]: AUTOTEST foto c_linterna_lejos
+[11:34:38] [Server thread/INFO]: Player298 teletransportado a 48.500000, -59.000000, 58.500000
+[11:34:40] [Render thread/INFO]: AUTOTEST foto c_linterna_pared
+[11:34:40] [Server thread/INFO]: Player298 teletransportado a 0.500000, -60.000000, 60.500000
+[11:34:42] [Render thread/INFO]: AUTOTEST foto c_linterna_afuera
+[11:34:43] [Render thread/INFO]: AUTOTEST foto c_linterna_de_frente
+[11:34:45] [Render thread/INFO]: AUTOTEST ok: linterna_apagada 0
+[11:34:45] [Server thread/INFO]: Tiempo ajustado a 6000
+[11:34:45] [Server thread/INFO]: Espacio en Player298 reemplazado con [Celular]
+[11:34:45] [Server thread/INFO]: Player298 teletransportado a 0.500000, -60.000000, 6.500000
+[11:34:47] [Render thread/INFO]: AUTOTEST foto 1_bloqueo
+[11:34:49] [Render thread/INFO]: AUTOTEST foto 1_inicio
+[11:34:52] [Render thread/INFO]: AUTOTEST foto 1_inicio_cancion
+[11:34:54] [Render thread/INFO]: AUTOTEST foto 2_app_insta
+[11:34:57] [Render thread/INFO]: AUTOTEST foto 2_app_gallery
+[11:34:59] [Render thread/INFO]: AUTOTEST foto 2_app_phone
+[11:35:01] [Render thread/INFO]: AUTOTEST foto 2_app_patreon
+[11:35:03] [Render thread/INFO]: AUTOTEST foto 2_app_settings
+[11:35:05] [Render thread/INFO]: AUTOTEST foto 2_app_music
+[11:35:07] [Render thread/INFO]: AUTOTEST foto 2_app_weather
+[11:35:09] [Render thread/INFO]: AUTOTEST foto 2_app_compass
+[11:35:11] [Render thread/INFO]: AUTOTEST foto 2_app_calc
+[11:35:14] [Render thread/INFO]: AUTOTEST foto 2_app_flash
+[11:35:16] [Render thread/INFO]: AUTOTEST foto 2_app_messages
+[11:35:18] [Render thread/INFO]: AUTOTEST foto 2_app_notes
+[11:35:22] [Render thread/INFO]: AUTOTEST foto 2_app_map
+[11:35:24] [Render thread/INFO]: AUTOTEST foto 2_app_wallet
+[11:35:26] [Render thread/INFO]: AUTOTEST foto 2_app_activity
+[11:35:28] [Render thread/INFO]: AUTOTEST foto 2_app_shop
+[11:35:30] [Render thread/INFO]: AUTOTEST foto 2_app_pet
+[11:35:32] [Render thread/INFO]: AUTOTEST foto 2_app_boom
+[11:35:34] [Render thread/INFO]: AUTOTEST foto 2_app_sleep
+[11:35:37] [Render thread/INFO]: AUTOTEST foto 2_app_mobdex
+[11:35:39] [Render thread/INFO]: AUTOTEST foto 2_app_xcraft
+[11:35:41] [Render thread/INFO]: AUTOTEST foto 2_app_cases
+[11:35:46] [Render thread/INFO]: AUTOTEST foto c_insta
+[11:35:48] [Render thread/INFO]: AUTOTEST foto c_notas
+[11:35:51] [Render thread/INFO]: AUTOTEST foto 2_app_camera
+[11:35:54] [Render thread/INFO]: AUTOTEST foto 2_app_camera_zoom
+[11:35:54] [Render thread/INFO]: AUTOTEST ok: camara_zoom 2.0
+[11:35:57] [Render thread/INFO]: AUTOTEST foto 2_app_camera_selfie
+[11:36:04] [Render thread/INFO]: AUTOTEST foto 5_shop_inicio
+[11:36:04] [Render thread/INFO]: AUTOTEST ok: tiendas_lista 5
+[11:36:05] [Render thread/INFO]: AUTOTEST foto 5_shop_inicio_abajo
+[11:36:07] [Render thread/INFO]: AUTOTEST foto 5_shop_categoria
+[11:36:08] [Render thread/INFO]: AUTOTEST foto 5_shop_buscar
+[11:36:11] [Render thread/INFO]: AUTOTEST foto 5_shop_tienda
+[11:36:11] [Render thread/INFO]: AUTOTEST ok: tienda_abierta
+[11:36:13] [Render thread/INFO]: AUTOTEST foto 5_shop_tienda_productos
+[11:36:14] [Render thread/INFO]: AUTOTEST foto 5_shop_tienda_info
+[11:36:17] [Render thread/INFO]: AUTOTEST foto 5_shop_tienda_fotos
+[11:36:18] [Render thread/INFO]: AUTOTEST foto 5_shop_tienda_resenas
+[11:36:20] [Render thread/INFO]: AUTOTEST foto 5_shop_tienda_arriba_resenas
+[11:36:21] [Render thread/INFO]: AUTOTEST foto 5_shop_resena
+[11:36:24] [Render thread/INFO]: AUTOTEST foto 5_shop_otra_tienda
+[11:36:26] [Render thread/INFO]: AUTOTEST foto 5_shop_crear
+[11:36:30] [Render thread/INFO]: AUTOTEST ok: tienda_mia_guardada
+[11:36:32] [Server thread/INFO]: Player298 teletransportado a 4.500000, -60.000000, -3.000000
+[11:36:41] [Render thread/INFO]: AUTOTEST ok: tienda_fotos_y_lugar
+[11:36:43] [Render thread/INFO]: AUTOTEST foto 5_shop_editar
+[11:36:45] [Render thread/INFO]: AUTOTEST foto 5_shop_editar_abajo
+[11:36:47] [Render thread/INFO]: AUTOTEST foto 5_shop_editar_productos
+[11:36:48] [Render thread/INFO]: AUTOTEST foto 5_shop_producto
+[11:36:50] [Render thread/INFO]: AUTOTEST foto 5_shop_elegir_objeto
+[11:36:53] [Render thread/INFO]: AUTOTEST foto 5_shop_mia
+[11:36:56] [Render thread/INFO]: AUTOTEST foto 5_shop_inicio_con_la_mia
+[11:36:59] [Render thread/INFO]: AUTOTEST foto 6_pet_adoptar
+[11:37:02] [Render thread/INFO]: AUTOTEST ok: mascota_adoptada
+[11:37:04] [Render thread/INFO]: AUTOTEST foto 6_pet_huevo
+[11:37:07] [Render thread/INFO]: AUTOTEST foto 6_pet_bebe
+[11:37:08] [Render thread/INFO]: AUTOTEST foto 6_pet_jugando
+[11:37:10] [Render thread/INFO]: AUTOTEST foto 6_pet_refri
+[11:37:12] [Render thread/INFO]: AUTOTEST foto 6_pet_comiendo
+[11:37:16] [Render thread/INFO]: AUTOTEST foto 6_pet_nino
+[11:37:18] [Render thread/INFO]: AUTOTEST ok: mascota_compras
+[11:37:20] [Render thread/INFO]: AUTOTEST foto 6_pet_vestido
+[11:37:22] [Render thread/INFO]: AUTOTEST foto 6_pet_tienda_comida
+[11:37:23] [Render thread/INFO]: AUTOTEST foto 6_pet_tienda_ropa
+[11:37:25] [Render thread/INFO]: AUTOTEST foto 6_pet_tienda_cuartos
+[11:37:26] [Render thread/INFO]: AUTOTEST foto 6_pet_misiones
+[11:37:28] [Render thread/INFO]: AUTOTEST foto 6_pet_equipo
+[11:37:32] [Render thread/INFO]: AUTOTEST foto 6_pet_adulto
+[11:37:34] [Render thread/INFO]: AUTOTEST foto 6_pet_durmiendo
+[11:37:37] [Render thread/INFO]: AUTOTEST foto 7_boom_app
+[11:37:40] [Render thread/INFO]: AUTOTEST ok: boom_mesa_con_bots
+[11:37:41] [Render thread/INFO]: AUTOTEST foto 7_boom_sala
+[11:37:43] [Render thread/INFO]: AUTOTEST ok: boom_reparto
+[11:37:44] [Render thread/INFO]: AUTOTEST foto 7_boom_partida
+[11:37:46] [Render thread/INFO]: AUTOTEST foto 7_boom_mi_turno_1
+[11:37:52] [Render thread/INFO]: AUTOTEST foto 7_boom_mi_turno_2
+[11:38:21] [Render thread/INFO]: AUTOTEST boom terminado=true
+[11:38:23] [Render thread/INFO]: AUTOTEST foto 7_boom_final
+[11:38:28] [Render thread/INFO]: AUTOTEST foto 8_mobdex_camara
+[11:38:29] [Render thread/INFO]: AUTOTEST ok: mobdex_apunta_al_cerdo
+[11:38:31] [Server thread/INFO]: AUTOTEST cerca: entity.minecraft.pig id=198 dist=3.9999998 vista=true
+[11:38:31] [Server thread/INFO]: AUTOTEST mobdex: foto=true datos={"caught":{"minecraft:pig":1798717109268},"gifts":[],"total":82}
+[11:38:32] [Render thread/INFO]: AUTOTEST ok: mobdex_foto_registra
+[11:38:36] [Render thread/INFO]: AUTOTEST foto 8_mobdex_lista
+[11:38:37] [Render thread/INFO]: AUTOTEST foto 8_mobdex_ficha
+[11:38:39] [Render thread/INFO]: AUTOTEST foto 8_mobdex_falta
+[11:38:39] [Render thread/INFO]: Loaded 3 advancements
+[11:38:42] [Render thread/INFO]: AUTOTEST ok: mobdex_regalo {"caught":{"minecraft:pig":1798717109268,"minecraft:allay":1798717112601,"minecraft:axolotl":1798717112601,"minecraft:bat":1798717112601,"minecraft:blaze":1798717112601,"minecraft:bogged":1798717112601,"minecraft:camel":1798717112601,"minecraft:cat":1798717112601,"minecraft:chicken":1798717112602,"minecraft:cod":1798717112602,"minecraft:creeper":1798717112602,"minecraft:dolphin":1798717112602,"minecraft:drowned":1798717112602},"gifts":[1],"total":82}
+[11:38:42] [Render thread/INFO]: AUTOTEST foto 8_mobdex_regalo
+[11:38:47] [Render thread/INFO]: AUTOTEST foto 9_xcraft_muro
+[11:38:47] [Render thread/INFO]: AUTOTEST ok: xcraft_muro
+[11:38:49] [Render thread/INFO]: AUTOTEST foto 9_xcraft_hilo
+[11:38:51] [Render thread/INFO]: AUTOTEST foto 9_xcraft_perfil
+[11:38:54] [Render thread/INFO]: AUTOTEST foto 9_xcraft_noticias
+[11:38:55] [Render thread/INFO]: AUTOTEST foto 9_xcraft_escribir
+[11:38:59] [Render thread/INFO]: AUTOTEST foto 9_xcraft_mi_post
+[11:38:59] [Render thread/INFO]: AUTOTEST ok: xcraft_postear
+[11:39:02] [Render thread/INFO]: AUTOTEST foto 3_mano_bloqueo
+[11:39:04] [Render thread/INFO]: AUTOTEST foto 3_mano_inicio
+[11:39:05] [Render thread/INFO]: AUTOTEST foto 3_mano_musica
+[11:39:08] [Server thread/INFO]: Player298 teletransportado a 0.500000, -60.000000, -1.700000
+[11:39:09] [Render thread/INFO]: AUTOTEST foto 4_pose_texto_frente
+[11:39:09] [Server thread/INFO]: Player298 teletransportado a 2.700000, -60.000000, 0.500000
+[11:39:10] [Render thread/INFO]: AUTOTEST foto 4_pose_texto_derecha
+[11:39:11] [Server thread/INFO]: Player298 teletransportado a 2.060000, -60.000000, -1.060000
+[11:39:12] [Render thread/INFO]: AUTOTEST foto 4_pose_texto_34
+[11:39:12] [Server thread/INFO]: Player298 teletransportado a -1.700000, -60.000000, 0.500000
+[11:39:14] [Render thread/INFO]: AUTOTEST foto 4_pose_texto_izquierda
+[11:39:14] [Server thread/INFO]: Player298 teletransportado a 0.500000, -60.000000, -1.700000
+[11:39:15] [Render thread/INFO]: AUTOTEST foto 4_pose_oreja_frente
+[11:39:15] [Server thread/INFO]: Player298 teletransportado a 2.700000, -60.000000, 0.500000
+[11:39:17] [Render thread/INFO]: AUTOTEST foto 4_pose_oreja_derecha
+[11:39:17] [Server thread/INFO]: Player298 teletransportado a 2.060000, -60.000000, -1.060000
+[11:39:18] [Render thread/INFO]: AUTOTEST foto 4_pose_oreja_34
+[11:39:18] [Server thread/INFO]: Player298 teletransportado a -1.700000, -60.000000, 0.500000
+[11:39:20] [Render thread/INFO]: AUTOTEST foto 4_pose_oreja_izquierda
+[11:39:20] [Server thread/INFO]: Player298 teletransportado a 2.060000, -60.000000, -1.060000
+[11:39:21] [Render thread/INFO]: AUTOTEST foto 4_pose_oreja_mira_abajo
+[11:39:21] [Server thread/INFO]: Player298 teletransportado a 2.060000, -60.000000, -1.060000
+[11:39:23] [Render thread/INFO]: AUTOTEST foto 4_pose_oreja_gira_cabeza
+[11:39:23] [Server thread/INFO]: Player298 teletransportado a 0.500000, -60.000000, -1.700000
+[11:39:24] [Render thread/INFO]: AUTOTEST foto 4_pose_foto_frente
+[11:39:25] [Server thread/INFO]: Player298 teletransportado a 2.700000, -60.000000, 0.500000
+[11:39:26] [Render thread/INFO]: AUTOTEST foto 4_pose_foto_derecha
+[11:39:26] [Server thread/INFO]: Player298 teletransportado a 2.060000, -60.000000, -1.060000
+[11:39:27] [Render thread/INFO]: AUTOTEST foto 4_pose_foto_34
+[11:39:28] [Server thread/INFO]: Player298 teletransportado a 0.500000, -60.000000, -1.700000
+[11:39:29] [Render thread/INFO]: AUTOTEST foto 4_pose_linterna_frente
+[11:39:29] [Server thread/INFO]: Player298 teletransportado a 2.700000, -60.000000, 0.500000
+[11:39:30] [Render thread/INFO]: AUTOTEST foto 4_pose_linterna_derecha
+[11:39:31] [Server thread/INFO]: Player298 teletransportado a 2.060000, -60.000000, -1.060000
+[11:39:32] [Render thread/INFO]: AUTOTEST foto 4_pose_linterna_34
+[11:39:33] [Server thread/INFO]: Player298 teletransportado a 0.500000, -60.000000, -1.700000
+[11:39:34] [Render thread/INFO]: AUTOTEST foto 4_pose_audifonos_frente
+[11:39:34] [Server thread/INFO]: Player298 teletransportado a 2.700000, -60.000000, 0.500000
+[11:39:35] [Render thread/INFO]: AUTOTEST foto 4_pose_audifonos_derecha
+[11:39:36] [Server thread/INFO]: Player298 teletransportado a 2.060000, -60.000000, -1.060000
+[11:39:37] [Render thread/INFO]: AUTOTEST foto 4_pose_audifonos_34
+[11:39:37] [Server thread/INFO]: Player298 teletransportado a 0.500000, -60.000000, 6.500000
+[11:39:39] [Render thread/INFO]: AUTOTEST ok: la letra de tono.mp3 se lee del .lrc de al lado (lista)
+[11:39:39] [Render thread/INFO]: AUTOTEST ok: las letras flotan y el subtítulo va en la línea correcta (8, Letras que flotan a tu alrededor)
+[11:39:39] [Render thread/INFO]: AUTOTEST ok: lo que está delante de la cámara cae en el centro de la pantalla (213.0,120.0 / 213.00003,120.0)
+[11:39:40] [Render thread/INFO]: AUTOTEST foto 9_letras_primera_persona
+[11:39:41] [Render thread/INFO]: AUTOTEST foto 9_letras_tercera_persona
+[11:39:43] [Render thread/INFO]: AUTOTEST foto 9_letras_de_frente
+[11:39:43] [Server thread/INFO]: Player298 teletransportado a 3.300000, -60.000000, -2.300000
+[11:39:44] [Render thread/INFO]: AUTOTEST ok: letras alrededor del otro jugador (8)
+[11:39:45] [Render thread/INFO]: AUTOTEST foto 9_letras_de_otro
+[11:39:46] [Render thread/INFO]: AUTOTEST foto 9_pc_cancion_del_otro
+[11:39:49] [Render thread/INFO]: AUTOTEST foto 9_musica_letra
+[11:39:49] [Render thread/INFO]: AUTOTEST ok: se abre la letra completa
+[11:39:50] [Render thread/INFO]: AUTOTEST foto 9_musica_buscar_letra
+[11:39:51] [Render thread/INFO]: AUTOTEST ok: la caja de búsqueda trae el nombre de la canción (Celular Tono)
+[11:39:51] [Render thread/INFO]: AUTOTEST ok: la canción de la PC tiene pedido de letra
+[11:39:54] [Render thread/INFO]: AUTOTEST foto 9_pc_pestana
+[11:39:55] [Render thread/INFO]: AUTOTEST foto 9_pc_letra
+[11:39:55] [Render thread/INFO]: AUTOTEST ok: la canción de la PC avanza sola (16.463 s)
+[11:39:56] [Render thread/INFO]: AUTOTEST ok: llegan las estadísticas del servidor a la app de Actividad
+[11:39:59] [Render thread/INFO]: AUTOTEST foto 9_actividad_hoy
+[11:40:01] [Render thread/INFO]: AUTOTEST foto 9_actividad_semana
+[11:40:03] [Render thread/INFO]: AUTOTEST foto 9_actividad_logros
+[11:40:04] [Server thread/INFO]: Player298 teletransportado a 7.500000, -60.000000, -3.600000
+[11:40:06] [Render thread/INFO]: AUTOTEST foto 5_bocinas
+[11:40:06] [Server thread/INFO]: Player298 teletransportado a 6.500000, -60.000000, -4.400000
+[11:40:07] [Render thread/INFO]: AUTOTEST foto 5_bocina_cerca
+[11:40:08] [Server thread/INFO]: 72 bloque(s) llenado(s) con éxito
+[11:40:08] [Server thread/INFO]: 9 bloque(s) llenado(s) con éxito
+[11:40:08] [Server thread/INFO]: Tiempo ajustado a 18000
+[11:40:08] [Server thread/INFO]: Player298 teletransportado a 5.000000, -60.000000, 3.000000
+[11:40:11] [Render thread/INFO]: AUTOTEST foto 6_noche_linterna_otro
+[11:40:12] [Render thread/INFO]: AUTOTEST ok: haz_otro 1 46
+[11:40:12] [Server thread/INFO]: Player298 teletransportado a 7.000000, -60.000000, -3.000000
+[11:40:14] [Render thread/INFO]: AUTOTEST foto 6_noche_linterna_lado
+[11:40:14] [Server thread/INFO]: Player298 teletransportado a 1.100000, -60.000000, -5.000000
+[11:40:17] [Render thread/INFO]: AUTOTEST foto 6_noche_encandila
+[11:40:17] [Server thread/INFO]: Cambiando el tiempo a lluvioso
+[11:40:17] [Server thread/INFO]: Player298 teletransportado a 5.000000, -60.000000, 3.000000
+[11:40:21] [Render thread/INFO]: AUTOTEST foto 6_noche_lluvia
+[11:40:21] [Server thread/INFO]: Cambiando el tiempo a soleado
+[11:40:21] [Server thread/INFO]: Player298 teletransportado a 0.500000, -60.000000, 8.500000
+[11:40:24] [Render thread/INFO]: AUTOTEST foto 6_noche_mi_linterna
+[11:40:24] [Render thread/INFO]: AUTOTEST ok: haz_mio 1 43
+[11:40:25] [Server thread/INFO]: Player298 teletransportado a 0.500000, -60.000000, 1.500000
+[11:40:28] [Render thread/INFO]: AUTOTEST foto 6_noche_mi_linterna_pared
+[11:40:28] [Server thread/INFO]: Player298 teletransportado a 2.500000, -60.000000, 3.500000
+[11:40:31] [Render thread/INFO]: AUTOTEST foto 6_noche_mi_linterna_3p
+[11:40:31] [Server thread/INFO]: Tiempo ajustado a 6000
+[11:40:31] [Server thread/INFO]: 72 bloque(s) llenado(s) con éxito
+[11:40:31] [Server thread/INFO]: 9 bloque(s) llenado(s) con éxito
+[11:40:32] [Render thread/INFO]: AUTOTEST AUTOTEST_FIN fotos=264 fallos=0
+[11:40:37] [Render thread/INFO]: Stopping!
+[11:40:37] [Server thread/INFO]: Player298 lost connection: Desconectado/a
+[11:40:37] [Server thread/INFO]: Player298 se desconectó
+[11:40:37] [Server thread/INFO]: Stopping singleplayer server as player logged out
+[11:40:37] [Server thread/INFO]: Stopping server
+[11:40:37] [Server thread/INFO]: Saving players
+[11:40:37] [Server thread/INFO]: Saving worlds
+[11:40:37] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[11:40:37] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[11:40:37] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[11:40:37] [Server thread/INFO]: ThreadedAnvilChunkStorage (prueba): All chunks are saved
+[11:40:37] [Server thread/INFO]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[11:40:37] [Server thread/INFO]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[11:40:37] [Server thread/INFO]: ThreadedAnvilChunkStorage: All dimensions are saved
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_6-1798716257376.json
+
+BUILD SUCCESSFUL in 16m 23s
+7 actionable tasks: 2 executed, 5 up-to-date
