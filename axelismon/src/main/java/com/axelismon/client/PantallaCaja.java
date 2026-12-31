@@ -52,7 +52,7 @@ public final class PantallaCaja extends Screen {
         renderBackground(g, mx, my, dt);
         float a = Mth.clamp((Util.getMillis() - nace) / 220f, 0, 1);
         a = 1 - (1 - a) * (1 - a);
-        int w = Math.min(340, width - 20);
+        int w = Math.min(372, width - 20);
         int h = alto() + 74;
         int x = (width - w) / 2;
         int y = (height - h) / 2 + Math.round((1 - a) * 14);
@@ -64,8 +64,8 @@ public final class PantallaCaja extends Screen {
         // encabezado: la llave, el nombre y cuántas tienes
         ItemStack k = new ItemStack(Cosas.LLAVE.get(p.tipo()));
         g.renderItem(k, x + 12, y + 10);
-        g.drawString(font, Pincel.negra(p.nombre()), x + 34, y + 10, Pincel.alfa(color, a), false);
-        g.drawString(font, Pincel.fina(p.llaves() == 0 ? "Necesitas su llave" : p.llaves() == 1 ? "Tienes 1 llave" : "Tienes " + p.llaves() + " llaves"), x + 34, y + 21,
+        g.drawString(font, Pincel.negra(p.nombre()), x + 34, y + 8, Pincel.alfa(color, a), false);
+        g.drawString(font, Pincel.fina(p.llaves() == 0 ? "Necesitas su llave" : p.llaves() == 1 ? "Tienes 1 llave" : "Tienes " + p.llaves() + " llaves"), x + 34, y + 23,
                 Pincel.alfa(Pincel.BLANCO, 0.75f * a), false);
         if (p.seguro() > 0) {
             Component s = Pincel.fina(p.seguro() == 1 ? "¡La siguiente trae épico!" : "Épico seguro en " + p.seguro());
@@ -99,12 +99,11 @@ public final class PantallaCaja extends Screen {
             int wp = font.width(pc);
             g.drawString(font, pc, px + cw - 5 - wp, py + 6, Pincel.alfa(q.color(), b), false);
             String n = q.completo();
-            while (n.length() > 4 && font.width(Pincel.fina(n)) > cw - 34 - wp) {
-                n = n.substring(0, n.length() - 2).stripTrailing() + "…";
-                if (font.width(Pincel.fina(n)) <= cw - 34 - wp) {
-                    break;
+            if (font.width(Pincel.fina(n)) > cw - 34 - wp) {
+                while (n.length() > 3 && font.width(Pincel.fina(n + "...")) > cw - 34 - wp) {
+                    n = n.substring(0, n.length() - 1);
                 }
-                n = n.substring(0, n.length() - 1);
+                n = n.stripTrailing() + "...";
             }
             g.drawString(font, Pincel.fina(n), px + 25, py + 6, Pincel.alfa(Pincel.BLANCO, b), false);
         }

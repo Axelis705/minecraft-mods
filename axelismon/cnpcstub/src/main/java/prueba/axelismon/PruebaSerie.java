@@ -528,9 +528,9 @@ final class PruebaSerie {
         p.getInventory().clearContent();
         Method abrir = k.getMethod("abrir", ServerPlayer.class, BlockPos.class);
         igual.accept("sin llave no abre", new Object[]{false, abrir.invoke(null, p, b)});
-        cmd(con, "caja llave PruebaUno rara 1");
+        p.getInventory().add(llave("rara", 1));
         igual.accept("con otra llave tampoco", new Object[]{false, abrir.invoke(null, p, b)});
-        cmd(con, "caja llave PruebaUno comun 2");
+        p.getInventory().add(llave("comun", 2));
         Object jug = Class.forName("com.axelismon.serie.Datos").getMethod("jugador", java.util.UUID.class).invoke(null, p.getUUID());
         java.util.List<?> por = (java.util.List<?>) jug.getClass().getField("porEntregar").get(jug);
         igual.accept("con su llave sí", new Object[]{true, abrir.invoke(null, p, b)});
@@ -551,13 +551,13 @@ final class PruebaSerie {
         int pk = equipo.occupied();
         todo.invoke(null, p);
         igual.accept("y al volver lo recibe", new Object[]{"0 true", por.size() + " " + (!p.getInventory().isEmpty() || cmd(con, "monedas ver PruebaUno") > antes || equipo.occupied() > pk)});
-        igual.accept("la caja queda libre", new Object[]{true, cmd(con, "caja llave PruebaUno comun 1") > 0 && (boolean) abrir.invoke(null, p, b)});
+        igual.accept("la caja queda libre", new Object[]{true, p.getInventory().add(llave("comun", 1)) && (boolean) abrir.invoke(null, p, b)});
         for (int i = 0; i < 125; i++) {
             tick.invoke(null, s);
         }
         todo.invoke(null, p);
         p.moveTo(9.5, 140, 40, 180, 0);
-        cmd(con, "caja llave PruebaUno comun 1");
+        p.getInventory().add(llave("comun", 1));
         igual.accept("de lejos no", new Object[]{false, abrir.invoke(null, p, b)});
 
         Object conf = Class.forName("com.axelismon.Config").getField("actual").get(null);
@@ -589,6 +589,10 @@ final class PruebaSerie {
         w.setBlockAndUpdate(new BlockPos(-16, 69, 1007), Blocks.AIR.defaultBlockState());
         seg.invoke(null, s);
         igual.accept("si la quitan, no regresa", new Object[]{true, w.getBlockState(new BlockPos(-16, 69, 1007)).isAir()});
+    }
+
+    private static ItemStack llave(String t, int n) {
+        return new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse("axelismon:llave_" + t)), n);
     }
 
     private static int cuantos(ServerPlayer p, String id) {

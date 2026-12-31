@@ -31,7 +31,8 @@
      "objeto": "cobblemon:exp_candy_xs",
      "cantidad": 3,
      "peso": 10,
-     "rareza": "raro"
+     "rareza": "raro",
+     "nombre": "Caramelo Exp. XS"
     },
     {
      "dinero": 300,
@@ -107,7 +108,8 @@
      "objeto": "cobblemon:exp_candy_s",
      "cantidad": 3,
      "peso": 10,
-     "rareza": "raro"
+     "rareza": "raro",
+     "nombre": "Caramelo Exp. S"
     },
     {
      "dinero": 800,
@@ -195,7 +197,8 @@
      "objeto": "cobblemon:exp_candy_l",
      "cantidad": 2,
      "peso": 10,
-     "rareza": "raro"
+     "rareza": "raro",
+     "nombre": "Caramelo Exp. L"
     },
     {
      "dinero": 2000,
@@ -265,7 +268,8 @@
      "objeto": "cobblemon:exp_candy_m",
      "cantidad": 3,
      "peso": 16,
-     "rareza": "comun"
+     "rareza": "comun",
+     "nombre": "Caramelo Exp. M"
     },
     {
      "objeto": "cobblemon:luxury_ball",

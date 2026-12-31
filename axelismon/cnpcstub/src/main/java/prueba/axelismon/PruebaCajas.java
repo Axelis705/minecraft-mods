@@ -20,7 +20,7 @@ final class PruebaCajas {
     private static int ticks;
     private static int abierta = -1;
     private static int cual;
-    private static final Set<Integer> FOTOS = Set.of(5, 12, 20, 25, 30, 42, 60, 78, 86, 94, 102, 107, 112);
+    private static final Set<Integer> FOTOS = Set.of(9, 16, 24, 32, 46, 62, 76, 84, 88, 94, 100, 105);
 
     private static void orden(Minecraft mc, String... c) {
         MinecraftServer s = mc.getSingleplayerServer();
@@ -96,7 +96,7 @@ final class PruebaCajas {
                     if (mc.screen != null) {
                         mc.screen.keyPressed(257, 0, 0);
                     }
-                    orden(mc, "tp @a 3.5 100 3.9 180 -4");
+                    orden(mc, "tp @a 3.5 100 4.6 180 -2");
                     abierta = ticks;
                 }
                 case 430 -> {

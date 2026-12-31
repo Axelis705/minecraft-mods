@@ -171,10 +171,8 @@ public final class CajaCliente implements BlockEntityRenderer<Cosas.CajaEntidad>
         if (s != null && t < ABRE) {
             float entra = suave(0, 0.4f, t);
             ps.pushPose();
-            ps.translate(0.5, 0.60, -0.75 + 0.62 * entra);
-            ps.mulPose(Axis.ZP.rotationDegrees(-90 * suave(0.45f, LLAVE, t)));
-            ps.mulPose(Axis.YP.rotationDegrees(90));
-            ps.mulPose(Axis.ZP.rotationDegrees(45));
+            ps.translate(0.5, 0.62, -0.9 + 0.78 * entra);
+            ps.mulPose(Axis.ZP.rotationDegrees(45 + 90 * suave(0.45f, LLAVE, t)));
             float k = 0.5f * suave(0, 0.2f, t);
             ps.scale(k, k, k);
             mc.getItemRenderer().renderStatic(new ItemStack(Cosas.LLAVE.get(c.tipo)), ItemDisplayContext.FIXED, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, ps, buf, mc.level, 0);
@@ -203,7 +201,7 @@ public final class CajaCliente implements BlockEntityRenderer<Cosas.CajaEntidad>
         float gano = suave(PARA, PARA + 0.25f, t);
         int c = gano > 0 ? mezcla(color, g.color(), gano) : color;
         // chorro de luz que sale de la caja: abanico que gira despacio
-        VertexConsumer v = buf.getBuffer(RenderType.lightning());
+        VertexConsumer v = buf.getBuffer(RenderType.dragonRays());
         float nace = suave(ABRE - 0.15f, ABRE + 0.25f, t) * fuera;
         for (int i = 0; i < 7; i++) {
             ps.pushPose();
@@ -234,18 +232,18 @@ public final class CajaCliente implements BlockEntityRenderer<Cosas.CajaEntidad>
         int cerca = Math.round(va);
         for (int i = Math.max(0, cerca - 1); i <= Math.min(s.tira.size() - 1, cerca + 1); i++) {
             float d = va - i;
-            float k = Math.max(0, 1 - Math.abs(d) * 0.85f) * suave(ABRE - 0.1f, ABRE + 0.15f, t);
+            float k = Math.max(0, 1 - Math.abs(d) * 0.62f) * suave(ABRE - 0.1f, ABRE + 0.15f, t);
             if (i != s.p.gana() || t < PARA) {
                 k *= 1 - gano;
             }
             if (k <= 0.02f) {
                 continue;
             }
-            Vec3 donde = new Vec3(0.5, 1.42 + d * 0.62, 0.5);
-            float tam = 0.62f * k;
+            Vec3 donde = new Vec3(0.5, 1.72 + d * 0.72, 0.5);
+            float tam = 0.95f * k;
             if (i == s.p.gana() && gano > 0) {
                 float salto = suave(PARA, PARA + 0.18f, t) - 0.5f * suave(PARA + 0.18f, PARA + 0.4f, t);
-                tam = 0.62f + 0.34f * salto;
+                tam = 0.95f + 0.5f * salto;
                 donde = donde.add(0, 0.06 * Mth.sin(t * 4), 0);
                 float vuela = suave(VUELA, VUELA + 0.4f, t);
                 Entity q = mc.level == null ? null : mc.level.getEntity(s.p.quien());
@@ -261,8 +259,8 @@ public final class CajaCliente implements BlockEntityRenderer<Cosas.CajaEntidad>
         }
         if (gano > 0 && t < VUELA) {
             float a = gano * (1 - suave(VUELA - 0.2f, VUELA, t));
-            texto(mc, Pincel.fina(g.completo()), 0.5, 2.18, 0.5, 0.019f, 0xFFFFFFFF, a, ps, buf);
-            texto(mc, Pincel.negra(g.comoRareza()), 0.5, 2.42, 0.5, 0.015f, g.color(), a, ps, buf);
+            texto(mc, Pincel.fina(g.completo()), 0.5, 2.55, 0.5, 0.019f, 0xFFFFFFFF, a, ps, buf);
+            texto(mc, Pincel.negra(g.comoRareza()), 0.5, 2.80, 0.5, 0.015f, g.color(), a, ps, buf);
         }
     }
 
@@ -285,7 +283,8 @@ public final class CajaCliente implements BlockEntityRenderer<Cosas.CajaEntidad>
                 }
             }
         } else {
-            ps.mulPose(Axis.YP.rotationDegrees(t * 110));
+            // de frente a quien lo mira (de canto no se distinguen), meciéndose un poco
+            ps.mulPose(Axis.YP.rotationDegrees(-mc.gameRenderer.getMainCamera().getYRot() + 28 * Mth.sin(t * 2.4f)));
             ps.scale(tam, tam, tam);
             mc.getItemRenderer().renderStatic(p.cosa(), ItemDisplayContext.FIXED, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, ps, buf, mc.level, 0);
         }
@@ -305,10 +304,13 @@ public final class CajaCliente implements BlockEntityRenderer<Cosas.CajaEntidad>
         int g = c >> 8 & 255;
         int b = c & 255;
         int q = Math.round(255 * Mth.clamp(a, 0, 1));
+        // de a triángulos: este dibujo suma luz pero no tapa a los premios ni a las letras
         for (int l = 0; l < 2; l++) {
             float s = l == 0 ? 1 : -1;
             v.addVertex(m, -abajo * s, 0, 0).setColor(r, g, b, q);
             v.addVertex(m, abajo * s, 0, 0).setColor(r, g, b, q);
+            v.addVertex(m, arriba * s, alto, afuera).setColor(r, g, b, 0);
+            v.addVertex(m, -abajo * s, 0, 0).setColor(r, g, b, q);
             v.addVertex(m, arriba * s, alto, afuera).setColor(r, g, b, 0);
             v.addVertex(m, -arriba * s, alto, afuera).setColor(r, g, b, 0);
         }
