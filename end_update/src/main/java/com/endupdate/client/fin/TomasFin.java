@@ -1179,7 +1179,7 @@ public final class TomasFin {
 
     /** Las linternas que forman 2027: suben desde la orilla y se acomodan entre los 1 y los 7.6 s. {@code desde}: a qué segundo empieza. */
     private static void formar(boolean cerca, float desde) {
-        double x = 74, casilla = cerca ? 7.7 : 9.1, junto = casilla * 1.21, base = Y + (cerca ? 9.0 : 5.2);
+        double x = 74, casilla = cerca ? 7.9 : 9.7, junto = casilla * 1.21, base = Y + (cerca ? 9.0 : 5.2);
         String num = "2027";
         int[] cuantas = {26, 28, 26, 21};
         Random a = new Random(2027);
