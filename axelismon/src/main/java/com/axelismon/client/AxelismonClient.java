@@ -63,8 +63,10 @@ public final class AxelismonClient implements ClientModInitializer {
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
             ultimo = null;
             cambio = 0;
+            Avisos.limpiar();
         });
         HudRenderCallback.EVENT.register(AxelismonClient::dibujar);
+        HudRenderCallback.EVENT.register((g, dt) -> Avisos.dibujar(g, ultimo != null && Config.actual.mostrarEnPantalla));
         // la pantalla de inicio de Axelis Studio en lugar de la de Minecraft (se puede apagar en la config: menuPropio)
         ScreenEvents.AFTER_INIT.register((client, screen, w, h) -> {
             if (screen instanceof TitleScreen && !(screen instanceof PantallaInicio) && Config.actual.menuPropio && !clasicoUnaVez) {
@@ -125,6 +127,8 @@ public final class AxelismonClient implements ClientModInitializer {
         });
         ClientTickEvents.END_CLIENT_TICK.register(Fondo::tic);
         ManoCliente.registrar();
+        CupulaCliente.registrar();
+        Avisos.registrar();
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> dispatcher.register(
                 ClientCommandManager.literal("hudsaldo")
                         .executes(c -> estado(c.getSource()))

@@ -31,6 +31,12 @@ public final class Datos {
     public Map<String, Lugar> lugares = new java.util.LinkedHashMap<>();
     public Map<String, Cupula> cupulas = new java.util.LinkedHashMap<>();
     public boolean islaProtegida;
+    /** Sin carteles: se quitan de cada pedazo de la isla la primera vez que se carga. */
+    public boolean sinCarteles;
+    /** Qué pedazos ya se limpiaron. */
+    public java.util.Set<Long> limpios = new java.util.HashSet<>();
+    /** Sube cuando cambian los nombres o las reglas de la isla, para poner al día los mundos ya preparados. */
+    public int version;
 
     public static final class Jugador {
         public String nombre = "";
@@ -88,6 +94,8 @@ public final class Datos {
 
     /** Un lugar por descubrir. */
     public static final class Lugar extends Zona {
+        /** Cómo se llama para los jugadores (vacío = la clave). */
+        public String titulo = "";
         public long premio;
         public boolean secreto;
     }
@@ -100,6 +108,8 @@ public final class Datos {
         public int z1;
         public int dia = 1;
         public int medalla;
+        public int suelo = 70;
+        public String titulo = "";
         /** "abierta" o "cerrada" a mano; vacío = según el día y la medalla. */
         public String forzada = "";
     }
@@ -149,6 +159,7 @@ public final class Datos {
                 Datos d = GSON.fromJson(Files.readString(archivo, StandardCharsets.UTF_8), Datos.class);
                 if (d != null) {
                     actual = d;
+                    Isla.alDia(d);
                 }
             } catch (Exception e) {
                 Axelismon.LOG.error("[Axelismon] No se pudo leer {}: {}. Se guarda aparte como serie.json.danado", archivo, e.toString());

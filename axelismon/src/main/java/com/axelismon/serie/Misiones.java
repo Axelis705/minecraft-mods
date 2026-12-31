@@ -9,8 +9,6 @@ import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -104,7 +102,7 @@ public final class Misiones {
             Datos.cambio();
             if (va < m.cantidad) {
                 e.setValue(va);
-                p.displayClientMessage(Component.literal(m.texto + "  " + va + "/" + m.cantidad).withStyle(ChatFormatting.AQUA), true);
+                com.axelismon.Aviso.mandar(p, "mision_" + e.getKey(), com.axelismon.Aviso.Icono.PLUMA, com.axelismon.Aviso.AZUL, "Misión  " + va + "/" + m.cantidad, m.texto, "");
                 continue;
             }
             e.setValue(HECHA);
@@ -112,9 +110,7 @@ public final class Misiones {
                 Banco.depositar(p.getUUID(), m.dinero);
             }
             Datos.jugador(p.getUUID()).girosExtra += m.giros;
-            p.sendSystemMessage(Component.literal("¡Misión cumplida! ").withStyle(ChatFormatting.GREEN, ChatFormatting.BOLD)
-                    .append(Component.literal(m.texto + "  +" + premio(m)).withStyle(st -> st.withColor(ChatFormatting.YELLOW).withBold(false))));
-            p.playNotifySound(SoundEvents.PLAYER_LEVELUP, SoundSource.MASTER, 0.7f, 1.3f);
+            com.axelismon.Aviso.mandar(p, "mision_" + e.getKey(), com.axelismon.Aviso.Icono.PALOMITA, com.axelismon.Aviso.VERDE, "Misión cumplida", m.texto + "  +" + premio(m), "mision");
         }
     }
 

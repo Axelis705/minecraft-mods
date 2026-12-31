@@ -98,13 +98,13 @@ public final class Fondo {
                 Files.createDirectories(archivo().getParent());
                 im.writeToFile(archivo());
                 elegir("imagen");
-                aviso = "¡Listo! Este lugar es ahora el fondo de tu menú. Para quitarlo: /fondomenu pokemon";
+                aviso = "¡Listo! Se quita con /fondomenu pokemon";
             } catch (Exception e) {
                 Axelismon.LOG.warn("[Axelismon] No se pudo guardar el fondo", e);
                 aviso = "No se pudo guardar la foto del fondo.";
             }
             mc.options.hideGui = ocultaAntes;
-            mc.player.displayClientMessage(Component.literal(aviso).withStyle(ChatFormatting.YELLOW), false);
+            Avisos.poner(com.axelismon.Aviso.Icono.LOGO, com.axelismon.Aviso.MORADO, "Fondo del menú", aviso, "aviso");
         }
     }
 

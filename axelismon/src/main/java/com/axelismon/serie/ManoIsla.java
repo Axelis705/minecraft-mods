@@ -7,10 +7,8 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -34,7 +32,6 @@ public final class ManoIsla {
     /** Los mismos números que en herramientas/mano.py. */
     public static final int GOLPE = 158;
     private static final int ADIOS = 185;
-    private static final int[] NO = {72, 87, 102};
 
     private static final class Escena {
         ServerLevel w;
@@ -190,27 +187,13 @@ public final class ManoIsla {
                 }
             }
         }
-        for (int i = 0; i < NO.length; i++) {
-            if (e.t == NO[i]) {
-                di(e, "No" + ", no".repeat(i) + (i == 2 ? "." : ""), ChatFormatting.RED);
-            }
-        }
         if (e.t == GOLPE) {
             romper(e);
         }
         if (e.t == ADIOS) {
-            di(e, "De esta isla nadie se va.", ChatFormatting.GOLD);
             return false;
         }
         return true;
-    }
-
-    private static void di(Escena e, String t, ChatFormatting c) {
-        for (ServerPlayer p : e.w.players()) {
-            if (p.distanceToSqr(e.base) < 48 * 48) {
-                p.displayClientMessage(Component.literal(t).withStyle(c, ChatFormatting.BOLD), true);
-            }
-        }
     }
 
     private static void romper(Escena e) {

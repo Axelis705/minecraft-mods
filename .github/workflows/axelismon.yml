@@ -108,6 +108,7 @@ jobs:
           mkdir -p real11s/mods real11/mods-prueba real11/saves
           cp libs/cobblemon.jar libs/kotlin.jar libs/fabric-api.jar $J real11s/mods/
           cp libs/cobblemon.jar libs/kotlin.jar libs/fabric-api.jar $J real11/mods-prueba/
+          git fetch -q --depth 1 origin jar-celular-fabric-1.21.1 && N=$(git ls-tree -r --name-only --full-tree FETCH_HEAD | grep 'jar$' | head -1) && git show "FETCH_HEAD:$N" > /tmp/celular.jar && ls -l /tmp/celular.jar && cp /tmp/celular.jar real11s/mods/ && cp /tmp/celular.jar real11/mods-prueba/ || echo "[PRUEBA] FALLA: no se encontró el celular"
           prueba/servidor_real.sh real11s arranque prueba11s.log 300
           cp -r real11s/world real11/saves/prueba && rm -rf real11/saves/prueba/session.lock real11/saves/prueba/playerdata
           grep -v guiScale run/options.txt > real11/options.txt; printf "guiScale:3\noverrideWidth:1280\noverrideHeight:720\n" >> real11/options.txt

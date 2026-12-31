@@ -1,6 +1,7 @@
 package com.axelismon.serie;
 
 import com.axelismon.Axelismon;
+import com.axelismon.Cerrada;
 import com.axelismon.Config;
 import com.axelismon.CupulasPayload;
 import com.axelismon.Muro;
@@ -21,8 +22,6 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ColumnPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -43,9 +42,8 @@ public final class Cupulas {
     private Cupulas() {
     }
 
-    private static final Map<UUID, List<Muro>> ENVIADO = new HashMap<>();
+    private static final Map<UUID, List<Cerrada>> ENVIADO = new HashMap<>();
     private static final Map<UUID, Vec3> ULTIMO = new HashMap<>();
-    private static final Map<UUID, Long> SONO = new HashMap<>();
 
     static void registrar() {
         PayloadTypeRegistry.playS2C().register(CupulasPayload.TYPE, CupulasPayload.CODEC);
@@ -53,25 +51,26 @@ public final class Cupulas {
             UUID id = h.getPlayer().getUUID();
             ENVIADO.remove(id);
             ULTIMO.remove(id);
-            SONO.remove(id);
         });
     }
 
-    /** Qué le falta a este jugador para entrar, o null si ya puede. */
-    public static String falta(ServerPlayer p, String nombre, Datos.Cupula c) {
-        String n = Zonas.bonito(nombre);
+    /** Los colores de la imagen guía, por zona. */
+    private static final int[] COLORES = {0x3FA34D, 0xF06AAE, 0xF2B02E, 0x2FB4F2, 0xA98BF5, 0xE04BC0, 0xFF6240, 0xD9A066, 0xFFD23F};
+
+    /** Lo que se lee en la pared: por qué no puede entrar, o null si ya puede. */
+    public static String falta(ServerPlayer p, Datos.Cupula c) {
         if ("abierta".equals(c.forzada) || Serie.dia() == 0) {
             return null;
         }
         if ("cerrada".equals(c.forzada)) {
-            return n + " está cerrada por ahora.";
+            return "Cerrada por ahora";
         }
         if (Serie.dia() < c.dia) {
-            return n + " abre el día " + c.dia + ".";
+            return "Abre el día " + c.dia;
         }
         if (c.medalla > 0 && !p.getTags().contains("medalla_" + c.medalla)) {
             String[] l = Config.actual.medallasNombres;
-            return n + ": primero vence a " + (c.medalla <= l.length ? l[c.medalla - 1] : "el gimnasio " + c.medalla) + ".";
+            return "Primero vence a " + (c.medalla <= l.length ? l[c.medalla - 1] : "el gimnasio " + c.medalla);
         }
         return null;
     }
@@ -81,17 +80,28 @@ public final class Cupulas {
     }
 
     /** Las zonas cerradas para este jugador. */
-    public static Map<Muro, String> cerradas(ServerPlayer p) {
-        Map<Muro, String> l = new java.util.LinkedHashMap<>();
+    public static List<Cerrada> cerradas(ServerPlayer p) {
+        List<Cerrada> l = new ArrayList<>();
         if (!libre(p)) {
             Datos.get().cupulas.forEach((n, c) -> {
-                String f = falta(p, n, c);
+                String f = falta(p, c);
                 if (f != null) {
-                    l.put(new Muro(c.x0, c.z0, c.x1, c.z1), f);
+                    int zona = numero(n);
+                    l.add(new Cerrada(new Muro(c.x0, c.z0, c.x1, c.z1), c.suelo, zona > 0 && zona <= COLORES.length ? COLORES[zona - 1] : 0xB58CF0,
+                            zona > 0 ? "Zona " + zona : nombre(n, c), f));
                 }
             });
         }
         return l;
+    }
+
+    /** "zona4" → 4; las demás, 0. */
+    private static int numero(String clave) {
+        return clave.matches("zona[0-9]{1,2}") ? Integer.parseInt(clave.substring(4)) : 0;
+    }
+
+    private static String nombre(String clave, Datos.Cupula c) {
+        return c.titulo.isEmpty() ? Zonas.bonito(clave) : c.titulo;
     }
 
     static void tick(MinecraftServer s, int reloj) {
@@ -105,19 +115,19 @@ public final class Cupulas {
 
     /** Devuelve true si tuvo que sacarlo de una zona cerrada. */
     public static boolean revisar(ServerPlayer p, int reloj) {
-        Map<Muro, String> l = cerradas(p);
-        List<Muro> muros = new ArrayList<>(l.keySet());
-        if (!muros.equals(ENVIADO.getOrDefault(p.getUUID(), List.of())) && p.connection != null && ServerPlayNetworking.canSend(p, CupulasPayload.TYPE)) {
-            ENVIADO.put(p.getUUID(), muros);
-            ServerPlayNetworking.send(p, new CupulasPayload(muros));
+        List<Cerrada> l = cerradas(p);
+        if (!l.equals(ENVIADO.getOrDefault(p.getUUID(), List.of())) && p.connection != null && ServerPlayNetworking.canSend(p, CupulasPayload.TYPE)) {
+            ENVIADO.put(p.getUUID(), l);
+            ServerPlayNetworking.send(p, new CupulasPayload(l));
         }
-        if (muros.isEmpty() || p.isDeadOrDying()) {
+        if (l.isEmpty() || p.isDeadOrDying()) {
             ULTIMO.remove(p.getUUID());
             return false;
         }
+        List<Muro> muros = l.stream().map(Cerrada::muro).toList();
         Entity e = p.getRootVehicle();
         Muro cerca = null;
-        double menor = 2.2;
+        double menor = 0.5;
         for (Muro m : muros) {
             double d = Math.min(m.distancia(p.getX(), p.getZ()), m.distancia(e.getX(), e.getZ()));
             if (d < menor) {
@@ -129,15 +139,6 @@ public final class Cupulas {
             ULTIMO.put(p.getUUID(), p.position());
             return false;
         }
-        if (reloj % 10 == 0 || menor < 0) {
-            p.displayClientMessage(Component.literal("Zona cerrada: ").withStyle(ChatFormatting.RED)
-                    .append(Component.literal(l.get(cerca)).withStyle(ChatFormatting.YELLOW)), true);
-        }
-        long ahora = System.currentTimeMillis();
-        if (ahora - SONO.getOrDefault(p.getUUID(), 0L) > 4000) {
-            p.playNotifySound(SoundEvents.NOTE_BLOCK_BASS.value(), SoundSource.MASTER, 0.6f, 0.7f);
-        }
-        SONO.put(p.getUUID(), ahora);
         if (menor > -0.2) {
             return false;
         }
@@ -179,7 +180,7 @@ public final class Cupulas {
         List<String> l = new ArrayList<>();
         Datos.get().cupulas.forEach((n, c) -> {
             if (c.dia == dia && c.forzada.isEmpty()) {
-                l.add(Zonas.bonito(n));
+                l.add(nombre(n, c));
             }
         });
         return l;
@@ -189,9 +190,11 @@ public final class Cupulas {
         d.register(Commands.literal("cupula").requires(x -> x.hasPermission(2))
                 .then(Commands.literal("crear").then(Commands.argument("nombre", StringArgumentType.word())
                         .then(Commands.argument("desde", ColumnPosArgument.columnPos()).then(Commands.argument("hasta", ColumnPosArgument.columnPos())
-                                .then(Commands.argument("dia", IntegerArgumentType.integer(1, 365)).executes(c -> crear(c, 0))
+                                .then(Commands.argument("dia", IntegerArgumentType.integer(1, 365)).executes(c -> crear(c, 0, 70))
                                         .then(Commands.argument("medalla", IntegerArgumentType.integer(0, 20))
-                                                .executes(c -> crear(c, IntegerArgumentType.getInteger(c, "medalla")))))))))
+                                                .executes(c -> crear(c, IntegerArgumentType.getInteger(c, "medalla"), 70))
+                                                .then(Commands.argument("suelo", IntegerArgumentType.integer(-64, 320)).executes(c ->
+                                                        crear(c, IntegerArgumentType.getInteger(c, "medalla"), IntegerArgumentType.getInteger(c, "suelo"))))))))))
                 .then(estado("abrir", "abierta", "abierta para todos"))
                 .then(estado("cerrar", "cerrada", "cerrada para todos"))
                 .then(estado("auto", "", "otra vez según el día y la medalla"))
@@ -201,7 +204,7 @@ public final class Cupulas {
                     return Parcelas.di(c.getSource(), habia ? "Cúpula borrada." : "No existe esa cúpula.", habia ? 1 : 0);
                 })))
                 .then(Commands.literal("lista").executes(c -> {
-                    Datos.get().cupulas.forEach((n, x) -> c.getSource().sendSuccess(() -> Component.literal(Zonas.bonito(n) + ": día " + x.dia
+                    Datos.get().cupulas.forEach((n, x) -> c.getSource().sendSuccess(() -> Component.literal(n + (x.titulo.isEmpty() ? "" : " · " + x.titulo) + ": día " + x.dia
                             + (x.medalla > 0 ? ", medalla " + x.medalla : "") + (x.forzada.isEmpty() ? "" : " (" + x.forzada + ")")
                             + "  [" + x.x0 + ", " + x.z0 + " a " + x.x1 + ", " + x.z1 + "]").withStyle(ChatFormatting.YELLOW), false));
                     return Datos.get().cupulas.size();
@@ -225,7 +228,7 @@ public final class Cupulas {
         }));
     }
 
-    private static int crear(com.mojang.brigadier.context.CommandContext<CommandSourceStack> c, int medalla) {
+    private static int crear(com.mojang.brigadier.context.CommandContext<CommandSourceStack> c, int medalla, int suelo) {
         ColumnPos a = ColumnPosArgument.getColumnPos(c, "desde");
         ColumnPos b = ColumnPosArgument.getColumnPos(c, "hasta");
         Datos.Cupula x = new Datos.Cupula();
@@ -235,6 +238,7 @@ public final class Cupulas {
         x.z1 = Math.max(a.z(), b.z()) + 1;
         x.dia = IntegerArgumentType.getInteger(c, "dia");
         x.medalla = medalla;
+        x.suelo = suelo;
         String n = StringArgumentType.getString(c, "nombre");
         Datos.get().cupulas.put(n, x);
         return Parcelas.di(c.getSource(), "Cúpula de " + Zonas.bonito(n) + " lista.", 1);

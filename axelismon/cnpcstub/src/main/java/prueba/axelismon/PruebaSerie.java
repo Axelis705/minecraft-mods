@@ -183,24 +183,24 @@ final class PruebaSerie {
         Method rev = cup.getMethod("revisar", ServerPlayer.class, int.class);
         Method cerradas = cup.getMethod("cerradas", ServerPlayer.class);
         cmd(con, "serie dia 2");
-        igual.accept("día 2: abre el gimnasio de Brock, 9 cerradas", new Object[]{9, ((java.util.Map<?, ?>) cerradas.invoke(null, p)).size()});
+        igual.accept("día 2: abre el gimnasio de Brock, 9 cerradas", new Object[]{9, ((java.util.List<?>) cerradas.invoke(null, p)).size()});
         p.setPos(-674, 80, 400);
         igual.accept("lejos no pasa nada", new Object[]{false, rev.invoke(null, p, 1)});
         p.setPos(-674, 80, 600);
         igual.accept("adentro lo saca", new Object[]{true, rev.invoke(null, p, 1)});
         igual.accept("lo regresa a donde estaba", new Object[]{"-674 400", (int) p.getX() + " " + (int) p.getZ()});
         cmd(con, "serie dia 3");
-        igual.accept("día 3 con medalla: Petalstep abre", new Object[]{8, ((java.util.Map<?, ?>) cerradas.invoke(null, p)).size()});
+        igual.accept("día 3 con medalla: Petalstep abre", new Object[]{8, ((java.util.List<?>) cerradas.invoke(null, p)).size()});
         p.setPos(-674, 80, 600);
         igual.accept("ya puede entrar", new Object[]{false, rev.invoke(null, p, 1)});
         p.removeTag("medalla_1");
-        String falta = ((java.util.Map<?, ?>) cerradas.invoke(null, p)).values().iterator().next().toString();
-        igual.accept("sin medalla dice qué falta", new Object[]{"Petalstep: primero vence a Brock.", falta});
+        String falta = ((java.util.List<?>) cerradas.invoke(null, p)).get(0).toString().replaceAll(".*zona=", "");
+        igual.accept("sin medalla dice qué falta", new Object[]{"Zona 2, motivo=Primero vence a Brock]", falta});
         p.addTag("medalla_1");
         cmd(con, "serie dia 6");
-        igual.accept("día 6 sin la 2: Copper Mesa sigue cerrada", new Object[]{8, ((java.util.Map<?, ?>) cerradas.invoke(null, p)).size()});
-        igual.accept("abrir a mano", new Object[]{1, cmd(con, "cupula abrir Copper_Mesa")});
-        igual.accept("queda abierta", new Object[]{7, ((java.util.Map<?, ?>) cerradas.invoke(null, p)).size()});
+        igual.accept("día 6 sin la 2: Copper Mesa sigue cerrada", new Object[]{8, ((java.util.List<?>) cerradas.invoke(null, p)).size()});
+        igual.accept("abrir a mano", new Object[]{1, cmd(con, "cupula abrir zona3")});
+        igual.accept("queda abierta", new Object[]{7, ((java.util.List<?>) cerradas.invoke(null, p)).size()});
         cmd(con, "serie dia 3");
         String[] lideres = (String[]) Class.forName("com.axelismon.Config").getField("medallasNombres").get(Class.forName("com.axelismon.Config").getField("actual").get(null));
         igual.accept("orden de líderes", new Object[]{"Brock Erika Lt. Surge Misty", String.join(" ", java.util.Arrays.copyOf(lideres, 4))});
@@ -225,6 +225,60 @@ final class PruebaSerie {
         net.minecraft.world.phys.Vec3 dia = (net.minecraft.world.phys.Vec3) frenar.invoke(mu, new net.minecraft.world.phys.Vec3(50, 0, -0.45),
                 new net.minecraft.world.phys.Vec3(1, 0, 1));
         igual.accept("en diagonal resbala", new Object[]{"1.0 0.0", Math.round(dia.x * 1000) / 1000.0 + " " + Math.abs(Math.round(dia.z * 1000) / 1000.0)});
+
+        // recorrer la orilla: cada punto cae en la orilla y "donde" lo vuelve a encontrar
+        Method punto = muro.getMethod("punto", double.class);
+        Method donde = muro.getMethod("donde", double.class, double.class);
+        double largo = (double) muro.getMethod("largo").invoke(mu);
+        double peor = 0;
+        for (double q = 0; q < largo; q += 0.7) {
+            Object pu = punto.invoke(mu, q);
+            double px = (double) pu.getClass().getMethod("x").invoke(pu);
+            double pz = (double) pu.getClass().getMethod("z").invoke(pu);
+            peor = Math.max(peor, Math.abs((double) dist.invoke(mu, px, pz)));
+            double v = (double) donde.invoke(mu, px, pz);
+            double dif = Math.abs(v - q);
+            peor = Math.max(peor, Math.min(dif, largo - dif));
+        }
+        igual.accept("la orilla de la cúpula cuadra", new Object[]{true, peor < 0.05});
+
+        // carteles: se quitan una vez por pedazo, se anotan y se pueden devolver
+        BlockPos car = new BlockPos(300, 100, 300);
+        w.setBlockAndUpdate(car.below(), Blocks.STONE.defaultBlockState());
+        w.setBlockAndUpdate(car, Blocks.OAK_SIGN.defaultBlockState());
+        w.setBlockAndUpdate(car.east(2).below(), Blocks.STONE.defaultBlockState());
+        w.setBlockAndUpdate(car.east(2), Blocks.OAK_SIGN.defaultBlockState());
+        w.setBlockAndUpdate(car.east(4), Blocks.STONE.defaultBlockState());
+        w.setBlockAndUpdate(car.east(5), Blocks.SPRUCE_WALL_SIGN.defaultBlockState().setValue(net.minecraft.world.level.block.WallSignBlock.FACING, net.minecraft.core.Direction.EAST));
+        letrero(w, car, "Tidemark Mall");
+        letrero(w, car.east(2), "HEAL PARTY");
+        Class<?> cart = Class.forName("com.axelismon.serie.Carteles");
+        Method limpiar = cart.getMethod("limpiar", ServerLevel.class, net.minecraft.world.level.chunk.LevelChunk.class);
+        igual.accept("quita los 3 carteles", new Object[]{3, limpiar.invoke(null, w, w.getChunkAt(car))});
+        igual.accept("ya no están", new Object[]{true, w.getBlockState(car).isAir() && w.getBlockState(car.east(5)).isAir()});
+        igual.accept("el de curar deja una máquina", new Object[]{"cobblemon:healing_machine",
+                net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(w.getBlockState(car.east(2)).getBlock()).toString()});
+        w.setBlockAndUpdate(car, Blocks.BIRCH_SIGN.defaultBlockState());
+        igual.accept("los de los jugadores se quedan", new Object[]{0, limpiar.invoke(null, w, w.getChunkAt(car))});
+        w.removeBlock(car, false);
+        igual.accept("devolver", new Object[]{3, cmd(con, "carteles devolver")});
+        cart.getDeclaredMethod("tick", MinecraftServer.class).setAccessible(true);
+        Method ct = cart.getDeclaredMethod("tick", MinecraftServer.class);
+        ct.setAccessible(true);
+        ct.invoke(null, s);
+        igual.accept("vuelve con su texto", new Object[]{"Tidemark Mall", w.getBlockEntity(car) instanceof net.minecraft.world.level.block.entity.SignBlockEntity x
+                ? x.getFrontText().getMessage(0, false).getString() : "nada"});
+
+        // un mundo preparado con la versión anterior se pone al día
+        Class<?> dat = Class.forName("com.axelismon.serie.Datos");
+        Object viejo = new com.google.gson.Gson().fromJson("{\"lugares\":{\"Bellwater\":{\"premio\":300},\"Santuario_del_Sol\":{\"premio\":2000}},"
+                + "\"cupulas\":{\"Petalstep\":{\"dia\":3}},\"jugadores\":{\"x\":{\"descubiertos\":[\"Bellwater\"]}}}", dat);
+        Method alDia = Class.forName("com.axelismon.serie.Isla").getDeclaredMethod("alDia", dat);
+        alDia.setAccessible(true);
+        alDia.invoke(null, viejo);
+        String nuevo = new com.google.gson.Gson().toJson(viejo);
+        igual.accept("nombres nuevos y sin dinero", new Object[]{true, nuevo.contains("Pueblo Raíz") && nuevo.contains("Ciudad Pétalo") && !nuevo.contains("Bellwater")
+                && !nuevo.contains("2000") && nuevo.contains("\"sinCarteles\":true")});
 
         // sin Nether ni End
         for (int x = 0; x < 4; x++) {
@@ -291,6 +345,12 @@ final class PruebaSerie {
         avance.invoke(null, p, "capturar", pal, 1);
         igual.accept("no vuelve a pagar", new Object[]{saldo + 900, cmd(con, "monedas ver PruebaUno")});
         igual.accept("/misiones", new Object[]{1, cmd(cp, "misiones")});
+    }
+
+    private static void letrero(ServerLevel w, BlockPos p, String t) {
+        if (w.getBlockEntity(p) instanceof net.minecraft.world.level.block.entity.SignBlockEntity s) {
+            s.setText(s.getFrontText().setMessage(0, net.minecraft.network.chat.Component.literal(t)), true);
+        }
     }
 
     private static void marco(ServerLevel w, BlockPos p, net.minecraft.core.Direction d, boolean ojo) {

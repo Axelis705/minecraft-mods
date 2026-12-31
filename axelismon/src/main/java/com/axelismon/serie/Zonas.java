@@ -1,5 +1,6 @@
 package com.axelismon.serie;
 
+import com.axelismon.Aviso;
 import com.axelismon.Axelismon;
 import com.axelismon.Banco;
 import com.axelismon.Config;
@@ -12,13 +13,8 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket;
-import net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket;
-import net.minecraft.network.protocol.game.ClientboundSetTitlesAnimationPacket;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -34,6 +30,10 @@ public final class Zonas {
 
     public static String bonito(String nombre) {
         return nombre.replace('_', ' ');
+    }
+
+    static String nombre(String clave, Datos.Lugar l) {
+        return l.titulo.isEmpty() ? bonito(clave) : l.titulo;
     }
 
     static void segundo(MinecraftServer s) {
@@ -56,9 +56,7 @@ public final class Zonas {
             if (e.getKey().equals(DONDE.put(p.getUUID(), e.getKey()))) {
                 return false;
             }
-            Datos.Jugador j = Datos.jugador(p.getUUID());
-            if (!j.descubiertos.add(e.getKey())) {
-                p.displayClientMessage(Component.literal(bonito(e.getKey())).withStyle(ChatFormatting.GOLD), true);
+            if (!Datos.jugador(p.getUUID()).descubiertos.add(e.getKey())) {
                 return false;
             }
             Datos.cambio();
@@ -66,11 +64,8 @@ public final class Zonas {
             if (l.premio > 0) {
                 Banco.depositar(p.getUUID(), l.premio);
             }
-            p.connection.send(new ClientboundSetTitlesAnimationPacket(10, 60, 20));
-            p.connection.send(new ClientboundSetSubtitleTextPacket(Component.literal((l.secreto ? "¡Zona secreta descubierta!" : "Lugar nuevo")
-                    + (l.premio > 0 ? "  +" + Config.formatear(l.premio) : "")).withStyle(ChatFormatting.YELLOW)));
-            p.connection.send(new ClientboundSetTitleTextPacket(Component.literal(bonito(e.getKey())).withStyle(l.secreto ? ChatFormatting.LIGHT_PURPLE : ChatFormatting.GOLD)));
-            p.playNotifySound(l.secreto ? SoundEvents.UI_TOAST_CHALLENGE_COMPLETE : SoundEvents.PLAYER_LEVELUP, SoundSource.MASTER, 0.7f, 1f);
+            Aviso.mandar(p, "lugar", l.secreto ? Aviso.Icono.ESTRELLA : Aviso.Icono.PLUMA, l.secreto ? Aviso.MORADO : Aviso.ORO,
+                    l.secreto ? "Lugar secreto" : "Lugar nuevo", nombre(e.getKey(), l), "zona");
             Axelismon.LOG.info("[Axelismon] {} descubrió {}", p.getGameProfile().getName(), e.getKey());
             Misiones.avance(p, "explorar", e.getKey(), 1);
             return true;
@@ -87,7 +82,7 @@ public final class Zonas {
             for (String n : Datos.get().lugares.keySet()) {
                 if (j.descubiertos.contains(n)) {
                     tiene++;
-                    c.getSource().sendSuccess(() -> Component.literal("★ " + bonito(n)).withStyle(ChatFormatting.GOLD), false);
+                    c.getSource().sendSuccess(() -> Component.literal("★ " + nombre(n, Datos.get().lugares.get(n))).withStyle(ChatFormatting.GOLD), false);
                 }
             }
             int t = tiene;
@@ -114,8 +109,24 @@ public final class Zonas {
                     Datos.get().jugadores.values().forEach(j -> j.descubiertos.remove(n));
                     return Parcelas.di(c.getSource(), "Lugar borrado.", 1);
                 })))
+                .then(Commands.literal("nombre").then(Commands.argument("clave", StringArgumentType.word())
+                        .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(Datos.get().lugares.keySet(), b))
+                        .then(Commands.argument("nombre", StringArgumentType.greedyString()).executes(c -> {
+                            // el lugar y su cúpula se llaman igual
+                            String k = StringArgumentType.getString(c, "clave");
+                            String n = StringArgumentType.getString(c, "nombre");
+                            Datos.Lugar l = Datos.get().lugares.get(k);
+                            Datos.Cupula q = Datos.get().cupulas.get(k);
+                            if (l != null) {
+                                l.titulo = n;
+                            }
+                            if (q != null) {
+                                q.titulo = n;
+                            }
+                            return Parcelas.di(c.getSource(), l == null && q == null ? "No existe ese lugar." : "Ahora se llama " + n + ".", l == null && q == null ? 0 : 1);
+                        }))))
                 .then(Commands.literal("lista").executes(c -> {
-                    Datos.get().lugares.forEach((n, l) -> c.getSource().sendSuccess(() -> Component.literal(n + (l.secreto ? " (secreto)" : "") + ": "
+                    Datos.get().lugares.forEach((n, l) -> c.getSource().sendSuccess(() -> Component.literal(n + (l.titulo.isEmpty() ? "" : " · " + l.titulo) + (l.secreto ? " (secreto)" : "") + ": "
                             + java.util.Arrays.toString(l.min) + " a " + java.util.Arrays.toString(l.max) + ", premio " + Config.formatear(l.premio)), false));
                     return Datos.get().lugares.size();
                 })));

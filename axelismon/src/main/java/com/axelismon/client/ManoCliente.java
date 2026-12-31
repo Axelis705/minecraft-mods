@@ -25,7 +25,6 @@ import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
@@ -188,8 +187,13 @@ public final class ManoCliente {
         WorldRenderEvents.AFTER_ENTITIES.register(ManoCliente::dibujar);
     }
 
-    private static void suena(ClientLevel w, Escena e, SoundEvent s, float vol, float tono) {
-        w.playLocalSound(e.p.x(), e.p.y() + 3, e.p.z(), s, SoundSource.BLOCKS, vol, tono, false);
+    /** Los sonidos son propios (CC0, ver CREDITOS_SONIDOS.txt), no los de Minecraft. */
+    private static void suena(ClientLevel w, Escena e, String s, float vol, float tono) {
+        suena(w, e.p.x(), e.p.y() + 3, e.p.z(), s, vol, tono);
+    }
+
+    private static void suena(ClientLevel w, double x, double y, double z, String s, float vol, float tono) {
+        w.playLocalSound(x, y, z, SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(Axelismon.ID, s)), SoundSource.BLOCKS, vol, tono, false);
     }
 
     private static void polvo(ClientLevel w, Escena e, int n, double radio, double fuerza) {
@@ -209,7 +213,7 @@ public final class ManoCliente {
             polvo(w, e, 3 + t / 2, 1.4, 0.12);
         }
         if (t == 3 || t == 10 || t == 16 || t == 21 || t == 25) {
-            suena(w, e, SoundEvents.ROOTED_DIRT_BREAK, 1.4f, 0.5f + t * 0.008f);
+            suena(w, e, "mano_tierra", 1f, 0.8f + t * 0.012f);
         }
         if (t == 28) {
             polvo(w, e, 140, 1.8, 0.5);
@@ -217,21 +221,20 @@ public final class ManoCliente {
                 w.addParticle(ParticleTypes.CAMPFIRE_COSY_SMOKE, true, p.x() + (e.azar.nextDouble() - 0.5) * 4, p.y() + 0.3, p.z() + (e.azar.nextDouble() - 0.5) * 4,
                         (e.azar.nextDouble() - 0.5) * 0.1, 0.03, (e.azar.nextDouble() - 0.5) * 0.1);
             }
-            suena(w, e, SoundEvents.GENERIC_EXPLODE.value(), 1.2f, 0.6f);
-            suena(w, e, SoundEvents.RAVAGER_STEP, 2f, 0.5f);
+            suena(w, e, "mano_sale", 2f, 1f);
         }
         // no... no... no
         if (t == 71 || t == 86 || t == 101) {
-            suena(w, e, SoundEvents.VILLAGER_NO, 2.2f, 0.5f);
+            suena(w, e, "mano_no", 2f, t == 71 ? 1f : t == 86 ? 0.94f : 0.86f);
         }
         if (t == 116) {
-            suena(w, e, SoundEvents.GRINDSTONE_USE, 0.7f, 0.5f);
+            suena(w, e, "mano_piedra", 1.2f, 0.8f);
         }
         if (t == 132) {
-            suena(w, e, SoundEvents.CROSSBOW_LOADING_MIDDLE.value(), 1.8f, 0.6f);
+            suena(w, e, "mano_tensa", 1.5f, 1f);
         }
         if (t == 144) {
-            suena(w, e, SoundEvents.CROSSBOW_LOADING_END.value(), 1.8f, 0.5f);
+            suena(w, e, "mano_tensa", 1.5f, 1.25f);
         }
         if (t == GOLPE - 8) {
             capturar(e, w);
@@ -245,7 +248,7 @@ public final class ManoCliente {
             }
         }
         if (t == GOLPE + 28) {
-            suena(w, e, SoundEvents.PLAYER_LEVELUP, 1f, 1.3f);
+            suena(w, e, "mano_bien", 1.5f, 1f);
             for (int i = 0; i < 24; i++) {
                 w.addParticle(ParticleTypes.HAPPY_VILLAGER, true, p.x() + (e.azar.nextDouble() - 0.5) * 6 * p.escala(), p.y() + e.azar.nextDouble() * 8 * p.escala(),
                         p.z() + (e.azar.nextDouble() - 0.5) * 6 * p.escala(), 0, 0, 0);
@@ -254,7 +257,7 @@ public final class ManoCliente {
         if (t > GOLPE + 61 && t < GOLPE + 76) {
             polvo(w, e, 10, 1.6, 0.2);
             if (t % 4 == 0) {
-                suena(w, e, SoundEvents.ROOTED_DIRT_BREAK, 1.4f, 0.55f);
+                suena(w, e, "mano_tierra", 1f, 0.8f);
             }
         }
     }
@@ -316,11 +319,7 @@ public final class ManoCliente {
 
     private static void golpe(Escena e, ClientLevel w) {
         ManoPayload p = e.p;
-        suena(w, e, SoundEvents.MACE_SMASH_GROUND_HEAVY, 2f, 0.8f);
-        suena(w, e, SoundEvents.ANVIL_LAND, 0.9f, 0.5f);
-        suena(w, e, SoundEvents.GENERIC_EXPLODE.value(), 1.4f, 0.8f);
-        suena(w, e, SoundEvents.GLASS_BREAK, 2f, 0.55f);
-        suena(w, e, SoundEvents.GLASS_BREAK, 1.6f, 0.9f);
+        suena(w, e, "mano_golpe", 3f, 1f);
         ParticleOptions vidrio = new BlockParticleOption(ParticleTypes.BLOCK, Blocks.PURPLE_STAINED_GLASS.defaultBlockState());
         ParticleOptions roca = new BlockParticleOption(ParticleTypes.BLOCK, Blocks.CRYING_OBSIDIAN.defaultBlockState());
         for (BlockPos b : e.hueco) {
@@ -370,7 +369,7 @@ public final class ManoCliente {
             q.vz *= 0.68;
             q.vel *= q.vy == 0 ? 0 : 0.6f;
             if (q.vy > 0.12) {
-                w.playLocalSound(q.x, q.y, q.z, SoundEvents.DEEPSLATE_BREAK, SoundSource.BLOCKS, 0.35f, 0.7f, false);
+                suena(w, q.x, q.y, q.z, "mano_piedra", 0.5f, 0.9f + w.random.nextFloat() * 0.3f);
             }
         }
         q.x += q.vx;
@@ -425,6 +424,7 @@ public final class ManoCliente {
             hueso(m.raiz, m, t, ps, buf.getBuffer(RenderType.entityCutoutNoCull(PIEL)), luz, false);
             hueso(m.raiz, m, t, ps, buf.getBuffer(RenderType.eyes(BRILLO)), LightTexture.FULL_BRIGHT, true);
             ps.popPose();
+            dice(e, t, ps, buf, c.camera(), cam);
             // la tierra levantada alrededor
             float sale = Mth.clamp((t - 24) / 6, 0, 1) * Mth.clamp((m.fin - t) / 10, 0, 1);
             if (sale > 0) {
@@ -463,6 +463,42 @@ public final class ManoCliente {
                     ps.popPose();
                 }
             }
+        }
+    }
+
+    /** "NO" brota tres veces junto al dedo, de un lado y del otro. */
+    private static void dice(Escena e, float t, PoseStack ps, MultiBufferSource buf, net.minecraft.client.Camera camara, Vec3 cam) {
+        float[] ini = {71, 86, 101};
+        var letra = Pincel.letra();
+        var no = Pincel.negra("No");
+        for (int i = 0; i < 3; i++) {
+            float q = (t - ini[i]) / 22;
+            if (q <= 0 || q >= 1) {
+                continue;
+            }
+            float crece = q < 0.22f ? q / 0.22f : 1;
+            crece = crece < 1 ? crece * (1.7f - 0.7f * crece) : 1 + 0.18f * (float) Math.exp(-(q - 0.22f) * 16);
+            float a = q > 0.7f ? (1 - q) / 0.3f : 1;
+            float lado = i % 2 == 0 ? -1 : 1;
+            float esc = 0.16f * e.p.escala() * crece;
+            ps.pushPose();
+            ps.translate(e.p.x() - cam.x, e.p.y() + (8.6f + 1.4f * q) * e.p.escala() - cam.y, e.p.z() - cam.z);
+            ps.mulPose(camara.rotation());
+            ps.translate(lado * 2.9f * e.p.escala(), 0, 0);
+            ps.mulPose(Axis.ZP.rotationDegrees(lado * -9));
+            ps.scale(esc, -esc, esc);
+            int al = Math.max(8, (int) (255 * a)) << 24;
+            float w = letra.width(no);
+            for (int k = 0; k < 8; k++) {
+                float ox = new float[]{-1, 0, 1, -1, 1, -1, 0, 1}[k];
+                float oy = new float[]{-1, -1, -1, 0, 0, 1, 1, 1}[k];
+                ps.pushPose();
+                ps.translate(0, 0, -0.04f);
+                letra.drawInBatch(no, -w / 2 + ox, oy, al | 0x2A0A10, false, ps.last().pose(), buf, net.minecraft.client.gui.Font.DisplayMode.NORMAL, 0, LightTexture.FULL_BRIGHT);
+                ps.popPose();
+            }
+            letra.drawInBatch(no, -w / 2, 0, al | 0xFF6B52, false, ps.last().pose(), buf, net.minecraft.client.gui.Font.DisplayMode.NORMAL, 0, LightTexture.FULL_BRIGHT);
+            ps.popPose();
         }
     }
 

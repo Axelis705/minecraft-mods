@@ -101,7 +101,7 @@ public final class Comandos {
         ServerPlayer p = s.getServer().getPlayerList().getPlayer(perfil.getId());
         // no se le repite el aviso a quien escribió el comando
         if (p != null && p != s.getEntity()) {
-            p.sendSystemMessage(mensaje);
+            Aviso.mandar(p, "", Aviso.Icono.MONEDA, Aviso.ORO, Config.actual.nombre, mensaje.getString(), "aviso_dinero");
         }
     }
 

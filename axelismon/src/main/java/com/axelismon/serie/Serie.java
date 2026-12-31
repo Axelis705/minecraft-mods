@@ -1,5 +1,6 @@
 package com.axelismon.serie;
 
+import com.axelismon.Aviso;
 import com.axelismon.Axelismon;
 import com.axelismon.Config;
 import com.mojang.brigadier.CommandDispatcher;
@@ -12,8 +13,6 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 
 import java.time.LocalDate;
 import java.time.ZoneId;
@@ -37,6 +36,7 @@ public final class Serie {
         ServerTickEvents.END_SERVER_TICK.register(s -> {
             Ruleta.tick(s);
             Cupulas.tick(s, ++reloj);
+            Carteles.tick(s);
             if (reloj % 20 == 0) {
                 Mina.segundo(s);
                 Tiempo.segundo(s);
@@ -50,6 +50,7 @@ public final class Serie {
         });
         Mina.registrar();
         Cupulas.registrar();
+        Carteles.registrar();
         ManoIsla.registrar();
         Parcelas.registrar();
         Tiempo.registrar();
@@ -102,15 +103,11 @@ public final class Serie {
     private static void revisarDia(MinecraftServer s) {
         int d = dia();
         if (diaAnunciado != -1 && d != diaAnunciado && d > 0) {
-            Component m = Component.literal("¡Empieza el día " + d + "! ").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD)
-                    .append(Component.literal("Los Pokémon salvajes salen del nivel 1 al " + maximoSalvaje() + ".")
-                            .withStyle(st -> st.withColor(ChatFormatting.YELLOW).withBold(false)));
-            s.getPlayerList().broadcastSystemMessage(m, false);
+            Aviso.todos(s, "dia", Aviso.Icono.RELOJ, Aviso.ORO, "Día " + d, "Los salvajes salen del nivel 1 al " + maximoSalvaje(), "dia");
             java.util.List<String> abren = Cupulas.abren(d);
             if (!abren.isEmpty()) {
-                s.getPlayerList().broadcastSystemMessage(Component.literal("Hoy abre: " + String.join(", ", abren) + ".").withStyle(ChatFormatting.AQUA), false);
+                Aviso.todos(s, "abren", Aviso.Icono.ESTRELLA, Aviso.VERDE, "Hoy abre", String.join(", ", abren), "");
             }
-            s.getPlayerList().getPlayers().forEach(p -> p.playNotifySound(SoundEvents.PLAYER_LEVELUP, SoundSource.MASTER, 0.7f, 1f));
         }
         diaAnunciado = d;
     }
@@ -167,6 +164,7 @@ public final class Serie {
         Medallas.comandos(d);
         Zonas.comandos(d);
         Cupulas.comandos(d);
+        Carteles.comandos(d);
         Misiones.comandos(d);
     }
 

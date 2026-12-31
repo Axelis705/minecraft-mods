@@ -1,57 +1,12 @@
 {
- "portal": {
-  "sounds": [
-   "axelismon:portal"
-  ]
- },
- "logo": {
-  "sounds": [
-   "axelismon:logo"
-  ]
- },
- "letra": {
-  "sounds": [
-   "axelismon:letra"
-  ]
- },
- "final": {
-  "sounds": [
-   "axelismon:final"
-  ]
- },
- "encima": {
-  "sounds": [
-   "axelismon:encima"
-  ]
- },
- "clic": {
-  "sounds": [
-   "axelismon:clic"
-  ]
- },
- "jugar": {
-  "sounds": [
-   "axelismon:jugar"
-  ]
- },
  "abre": {
   "sounds": [
    "axelismon:abre"
   ]
  },
- "cierra": {
+ "ataque": {
   "sounds": [
-   "axelismon:cierra"
-  ]
- },
- "estilo": {
-  "sounds": [
-   "axelismon:estilo"
-  ]
- },
- "monedas": {
-  "sounds": [
-   "axelismon:monedas"
+   "axelismon:ataque"
   ]
  },
  "aterriza": {
@@ -59,9 +14,149 @@
    "axelismon:aterriza"
   ]
  },
- "ataque": {
+ "aviso": {
   "sounds": [
-   "axelismon:ataque"
+   "axelismon:aviso"
+  ]
+ },
+ "aviso_dinero": {
+  "sounds": [
+   "axelismon:aviso_dinero"
+  ]
+ },
+ "aviso_no": {
+  "sounds": [
+   "axelismon:aviso_no"
+  ]
+ },
+ "cierra": {
+  "sounds": [
+   "axelismon:cierra"
+  ]
+ },
+ "clic": {
+  "sounds": [
+   "axelismon:clic"
+  ]
+ },
+ "cupula": {
+  "sounds": [
+   "axelismon:cupula"
+  ]
+ },
+ "cupula_choca": {
+  "sounds": [
+   "axelismon:cupula_choca"
+  ]
+ },
+ "curar": {
+  "sounds": [
+   "axelismon:curar"
+  ]
+ },
+ "dia": {
+  "sounds": [
+   "axelismon:dia"
+  ]
+ },
+ "encima": {
+  "sounds": [
+   "axelismon:encima"
+  ]
+ },
+ "estilo": {
+  "sounds": [
+   "axelismon:estilo"
+  ]
+ },
+ "final": {
+  "sounds": [
+   "axelismon:final"
+  ]
+ },
+ "jugar": {
+  "sounds": [
+   "axelismon:jugar"
+  ]
+ },
+ "letra": {
+  "sounds": [
+   "axelismon:letra"
+  ]
+ },
+ "logo": {
+  "sounds": [
+   "axelismon:logo"
+  ]
+ },
+ "mano_bien": {
+  "sounds": [
+   "axelismon:mano_bien"
+  ]
+ },
+ "mano_golpe": {
+  "sounds": [
+   "axelismon:mano_golpe"
+  ]
+ },
+ "mano_no": {
+  "sounds": [
+   "axelismon:mano_no"
+  ]
+ },
+ "mano_piedra": {
+  "sounds": [
+   "axelismon:mano_piedra"
+  ]
+ },
+ "mano_sale": {
+  "sounds": [
+   "axelismon:mano_sale"
+  ]
+ },
+ "mano_tensa": {
+  "sounds": [
+   "axelismon:mano_tensa"
+  ]
+ },
+ "mano_tierra": {
+  "sounds": [
+   "axelismon:mano_tierra"
+  ]
+ },
+ "medalla": {
+  "sounds": [
+   "axelismon:medalla"
+  ]
+ },
+ "mision": {
+  "sounds": [
+   "axelismon:mision"
+  ]
+ },
+ "monedas": {
+  "sounds": [
+   "axelismon:monedas"
+  ]
+ },
+ "portal": {
+  "sounds": [
+   "axelismon:portal"
+  ]
+ },
+ "ruleta_gana": {
+  "sounds": [
+   "axelismon:ruleta_gana"
+  ]
+ },
+ "ruleta_tic": {
+  "sounds": [
+   "axelismon:ruleta_tic"
+  ]
+ },
+ "zona": {
+  "sounds": [
+   "axelismon:zona"
   ]
  }
 }

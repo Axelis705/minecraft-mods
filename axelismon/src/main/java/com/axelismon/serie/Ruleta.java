@@ -1,5 +1,6 @@
 package com.axelismon.serie;
 
+import com.axelismon.Aviso;
 import com.axelismon.Axelismon;
 import com.axelismon.Banco;
 import com.axelismon.Config;
@@ -15,7 +16,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.SimpleMenuProvider;
@@ -68,6 +68,7 @@ public final class Ruleta {
         int espera;
     }
 
+    private static final net.minecraft.sounds.SoundEvent TIC = net.minecraft.sounds.SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(Axelismon.ID, "ruleta_tic"));
     private static final int PASOS = 34;
     private static final Map<UUID, Giro> GIROS = new HashMap<>();
 
@@ -120,7 +121,7 @@ public final class Ruleta {
         } else if (j.girosExtra > 0) {
             j.girosExtra--;
         } else {
-            p.sendSystemMessage(Component.literal("Ya giraste hoy. Vuelve mañana desde las " + Config.actual.horaCambio + ":00.").withStyle(ChatFormatting.RED));
+            Aviso.no(p, "ruleta", "Ruleta", "Ya giraste hoy. Vuelve mañana a las " + Config.actual.horaCambio + ":00");
             return 0;
         }
         Datos.cambio();
@@ -186,17 +187,14 @@ public final class Ruleta {
             if (g.paso < PASOS) {
                 g.paso++;
                 pintar(g);
-                p.playNotifySound(SoundEvents.NOTE_BLOCK_HAT.value(), SoundSource.MASTER, 0.5f, 1f + g.paso / 40f);
+                p.playNotifySound(TIC, SoundSource.MASTER, 1f, 0.8f + g.paso / 50f);
                 // empieza rápido y frena
                 g.espera = g.paso < 18 ? 0 : g.paso < 26 ? 2 : g.paso < 31 ? 5 : 9;
                 continue;
             }
             it.remove();
             entregar(p);
-            p.playNotifySound(SoundEvents.PLAYER_LEVELUP, SoundSource.MASTER, 0.8f, 1.2f);
-            p.sendSystemMessage(Component.literal("¡Ganaste ").withStyle(ChatFormatting.YELLOW)
-                    .append(Component.literal(g.premio.dinero > 0 ? Config.formatear(g.premio.dinero) : g.premio.nombre).withStyle(ChatFormatting.GOLD))
-                    .append(Component.literal(" en la ruleta!").withStyle(ChatFormatting.YELLOW)));
+            Aviso.mandar(p, "ruleta", Aviso.Icono.ESTRELLA, Aviso.ORO, "¡Ruleta!", "Ganaste " + (g.premio.dinero > 0 ? Config.formatear(g.premio.dinero) : g.premio.nombre), "ruleta_gana");
         }
     }
 
@@ -209,7 +207,7 @@ public final class Ruleta {
                                     var l = EntityArgument.getPlayers(c, "jugadores");
                                     for (ServerPlayer p : l) {
                                         Datos.jugador(p.getUUID()).girosExtra += n;
-                                        p.sendSystemMessage(Component.literal("Te regalaron " + n + " giro(s) de ruleta. Usa /ruleta").withStyle(ChatFormatting.GREEN));
+                                        Aviso.mandar(p, "", Aviso.Icono.ESTRELLA, Aviso.VERDE, "Regalo", n + (n == 1 ? " giro" : " giros") + " de ruleta. Usa /ruleta", "aviso");
                                     }
                                     Datos.cambio();
                                     return l.size();

@@ -1,6 +1,6 @@
 package com.axelismon.client;
 
-import com.axelismon.Muro;
+import com.axelismon.Cerrada;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
@@ -12,7 +12,7 @@ public final class Muros {
     private Muros() {
     }
 
-    static List<Muro> cerradas = List.of();
+    static List<Cerrada> cerradas = List.of();
 
     public static Vec3 frenar(Entity e, Vec3 paso) {
         if (cerradas.isEmpty() || !e.level().isClientSide) {
@@ -22,8 +22,8 @@ public final class Muros {
         if (yo == null || e != yo && e != yo.getRootVehicle()) {
             return paso;
         }
-        for (Muro m : cerradas) {
-            paso = m.frenar(e.position(), paso);
+        for (Cerrada m : cerradas) {
+            paso = m.muro().frenar(e.position(), paso);
         }
         return paso;
     }

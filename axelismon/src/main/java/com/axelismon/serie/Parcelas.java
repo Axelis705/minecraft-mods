@@ -81,7 +81,7 @@ public final class Parcelas {
     }
 
     private static void no(Player p) {
-        p.displayClientMessage(Component.literal("Esta zona está protegida.").withStyle(ChatFormatting.RED), true);
+        com.axelismon.Aviso.no(p, "protegida", "Zona protegida", "Aquí no se puede construir ni romper");
     }
 
     static void registrar() {
@@ -146,7 +146,7 @@ public final class Parcelas {
             Map.Entry<String, Datos.Parcela> e = en(p.level(), p.blockPosition());
             String n = e == null ? "" : e.getKey();
             if (!n.equals(DONDE.getOrDefault(p.getUUID(), "")) && e != null) {
-                p.displayClientMessage(Component.literal(describe(e)).withStyle(ChatFormatting.AQUA), true);
+                com.axelismon.Aviso.mandar(p, "parcela", com.axelismon.Aviso.Icono.LOGO, com.axelismon.Aviso.AZUL, "Parcela", describe(e), "aviso");
             }
             DONDE.put(p.getUUID(), n);
         }
@@ -171,7 +171,7 @@ public final class Parcelas {
 
     private static void avisa(ServerPlayer p, String t, ChatFormatting c) {
         if (p != null) {
-            p.sendSystemMessage(Component.literal(t).withStyle(c));
+            com.axelismon.Aviso.mandar(p, "renta", c == ChatFormatting.RED ? com.axelismon.Aviso.Icono.CANDADO : com.axelismon.Aviso.Icono.MONEDA, c == ChatFormatting.RED ? com.axelismon.Aviso.ROJO : com.axelismon.Aviso.VERDE, "Renta", t, "aviso");
         }
     }
 

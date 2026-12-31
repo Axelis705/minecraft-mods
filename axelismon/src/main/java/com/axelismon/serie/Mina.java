@@ -41,7 +41,7 @@ public final class Mina {
             if (p.isCreative() || en(w, pos) == null || esMineral(st)) {
                 return true;
             }
-            p.displayClientMessage(Component.literal("Aquí solo puedes picar minerales.").withStyle(ChatFormatting.RED), true);
+            com.axelismon.Aviso.no(p, "mina", "Mina", "Aquí solo puedes picar minerales");
             return false;
         });
         PlayerBlockBreakEvents.AFTER.register((w, p, pos, st, be) -> {
@@ -182,8 +182,11 @@ public final class Mina {
                 .then(Commands.literal("vender").then(Commands.argument("jugador", EntityArgument.player()).executes(c -> {
                     ServerPlayer p = EntityArgument.getPlayer(c, "jugador");
                     long g = vender(p);
-                    p.sendSystemMessage(Component.literal(g > 0 ? "Vendiste tus minerales por " + Config.formatear(g) + "." : "No traes minerales para vender.")
-                            .withStyle(g > 0 ? ChatFormatting.GREEN : ChatFormatting.RED));
+                    if (g > 0) {
+                        com.axelismon.Aviso.mandar(p, "venta", com.axelismon.Aviso.Icono.MONEDA, com.axelismon.Aviso.ORO, "Venta", "Tus minerales: +" + Config.formatear(g), "aviso_dinero");
+                    } else {
+                        com.axelismon.Aviso.no(p, "venta", "Venta", "No traes minerales para vender");
+                    }
                     return (int) Math.min(Integer.MAX_VALUE, g);
                 }))));
     }

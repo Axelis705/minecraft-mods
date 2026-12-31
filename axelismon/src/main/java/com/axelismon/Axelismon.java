@@ -33,6 +33,7 @@ public final class Axelismon implements ModInitializer {
     public void onInitialize() {
         Config.cargar();
         PayloadTypeRegistry.playS2C().register(SaldoPayload.TYPE, SaldoPayload.CODEC);
+        PayloadTypeRegistry.playS2C().register(AvisoPayload.TYPE, AvisoPayload.CODEC);
 
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
             Comandos.registrar(dispatcher);

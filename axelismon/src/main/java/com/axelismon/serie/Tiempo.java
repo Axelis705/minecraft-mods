@@ -39,7 +39,7 @@ public final class Tiempo {
             if (q <= 0) {
                 s.execute(() -> sacar(p));
             } else {
-                p.sendSystemMessage(Component.literal("Hoy te quedan " + texto(q) + " de juego.").withStyle(ChatFormatting.YELLOW));
+                com.axelismon.Aviso.mandar(p, "tiempo", com.axelismon.Aviso.Icono.RELOJ, com.axelismon.Aviso.AZUL, "Tiempo de hoy", "Te quedan " + texto(q), "aviso");
             }
         });
     }
@@ -100,7 +100,7 @@ public final class Tiempo {
             }
             for (int a : AVISOS) {
                 if (q == a) {
-                    p.sendSystemMessage(Component.literal("Te quedan " + texto(q) + " de juego por hoy.").withStyle(ChatFormatting.GOLD));
+                    com.axelismon.Aviso.mandar(p, "tiempo", com.axelismon.Aviso.Icono.RELOJ, com.axelismon.Aviso.ORO, "Tiempo de hoy", "Te quedan " + texto(q), "aviso");
                 }
             }
         }

@@ -1,5 +1,6 @@
 package com.axelismon.serie;
 
+import com.axelismon.Aviso;
 import com.axelismon.Config;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
@@ -9,8 +10,6 @@ import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 
 /**
  * Medallas: cada una sube el tope de nivel del jugador. Pone las etiquetas "medalla_N" (para diálogos, misiones y puertas) y "cap_NIVEL",
@@ -32,10 +31,12 @@ public final class Medallas {
             return 0;
         }
         p.addTag("cap_" + tope);
-        p.server.getPlayerList().broadcastSystemMessage(Component.literal(p.getGameProfile().getName() + " venció a " + nombre + " y ganó la medalla " + n + "!")
-                .withStyle(ChatFormatting.GOLD), false);
-        p.sendSystemMessage(Component.literal("Tus Pokémon ya pueden subir hasta el nivel " + tope + ".").withStyle(ChatFormatting.GREEN));
-        p.playNotifySound(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.MASTER, 0.8f, 1f);
+        for (ServerPlayer q : p.server.getPlayerList().getPlayers()) {
+            if (q != p) {
+                Aviso.mandar(q, "", Aviso.Icono.ESPADA, Aviso.ORO, "Medalla " + n, p.getGameProfile().getName() + " venció a " + nombre, "aviso");
+            }
+        }
+        Aviso.mandar(p, "", Aviso.Icono.ESTRELLA, Aviso.ORO, "¡Medalla " + n + "!", "Venciste a " + nombre + ": ahora hasta nivel " + tope, "medalla");
         return 1;
     }
 
