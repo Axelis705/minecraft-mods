@@ -149,6 +149,11 @@ final class Estilos {
             abrir(mc, e, "7_pociones", "Pociones", (id, inv, pl) -> new BrewingStandMenu(id, inv, cosas(5), new SimpleContainerData(2)));
         }
         String k = "pokemon";
+        abrir(mc, k, "s_shulker", "Caja de shulker", (id, inv, pl) -> new net.minecraft.world.inventory.ShulkerBoxMenu(id, inv, cosas(27)));
+        paso("est_pokemon_s_shulker2", () -> {
+        });
+        paso("est_pokemon_s_shulker3", () -> {
+        });
         abrir(mc, k, "a_encantar", "Encantar", (id, inv, pl) -> new net.minecraft.world.inventory.EnchantmentMenu(id, inv));
         abrir(mc, k, "b_afilar", "Afiladora", (id, inv, pl) -> new net.minecraft.world.inventory.GrindstoneMenu(id, inv));
         abrir(mc, k, "c_herreria", "Herrería", (id, inv, pl) -> new net.minecraft.world.inventory.SmithingMenu(id, inv));

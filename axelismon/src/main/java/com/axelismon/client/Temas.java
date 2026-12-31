@@ -29,7 +29,7 @@ public final class Temas {
             "crafting_table", "dispenser", "hopper");
     /** El Pokémon de cada ventana. */
     private static final Map<String, String> ELEMENTO = Map.ofEntries(Map.entry("inventory", "bulbasaur"), Map.entry("generic_54", "squirtle"),
-            Map.entry("shulker_box", "espurr"), Map.entry("furnace", "charmander"), Map.entry("blast_furnace", "charmander"),
+            Map.entry("shulker_box", "mimikyu"), Map.entry("furnace", "charmander"), Map.entry("blast_furnace", "charmander"),
             Map.entry("smoker", "charmander"), Map.entry("crafting_table", "pikachu"), Map.entry("dispenser", "geodude"),
             Map.entry("hopper", "geodude"), Map.entry("anvil", "aron"), Map.entry("brewing_stand", "koffing"),
             Map.entry("enchanting_table", "abra"), Map.entry("grindstone", "machop"), Map.entry("smithing", "tinkatink"),
