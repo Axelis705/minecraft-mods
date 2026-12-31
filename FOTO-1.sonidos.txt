@@ -1,0 +1,4 @@
+1	end_update:sounds/dragon/grunido_3.ogg	0.160	0.500	5.00	-59.00	0.00	false	LINEAR	-15.20	-56.76	0.00	-90.0	160.0	neutral
+6	minecraft:sounds/block/campfire/crackle2.ogg	0.550	0.913	-6.00	-59.00	5.00	false	LINEAR	-15.20	-56.61	0.00	-90.0	16.0	block
+15	minecraft:sounds/step/stone2.ogg	0.100	1.742	-8.00	-59.00	0.00	false	LINEAR	-15.20	-56.60	0.00	-90.0	16.0	block
+16	minecraft:sounds/step/stone6.ogg	0.100	1.794	-5.00	-59.00	0.00	false	LINEAR	-15.20	-56.60	0.00	-90.0	16.0	block

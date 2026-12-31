@@ -1,0 +1,1 @@
+17	minecraft:sounds/block/campfire/crackle2.ogg	0.550	0.879	-6.00	-59.00	5.00	false	LINEAR	-3.00	-53.80	-72.00	-90.0	16.0	block
