@@ -313,6 +313,8 @@ final class TomasCajita {
         });
         t.add("reposa", 14000, () -> AxelisCore.LOGGER.info("JUEGO lluvia {}", MC.level.getRainLevel(1)));
         t.shot2("j23_igual");
+        t.add("mas", 45000, () -> AxelisCore.LOGGER.info("JUEGO fps {}", MC.getFps()));
+        t.shot2("j24_despues");
         t.add("fin", 500, () -> AxelisCore.LOGGER.info("AUTOTEST_FIN cajita_juego"));
     }
 
