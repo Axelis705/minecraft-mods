@@ -30,6 +30,8 @@ public final class Datos {
     public Map<String, Parcela> parcelas = new java.util.LinkedHashMap<>();
     public Map<String, Lugar> lugares = new java.util.LinkedHashMap<>();
     public Map<String, Cupula> cupulas = new java.util.LinkedHashMap<>();
+    /** Dónde está parado cada líder o ayudante. */
+    public Map<String, Puesto> lideres = new java.util.LinkedHashMap<>();
     public boolean islaProtegida;
     /** Sin carteles: se quitan de cada pedazo de la isla la primera vez que se carga. */
     public boolean sinCarteles;
@@ -52,6 +54,9 @@ public final class Datos {
         public java.util.Set<String> descubiertos = new java.util.LinkedHashSet<>();
         public String fechaMisiones = "";
         public Map<String, Integer> misiones = new java.util.LinkedHashMap<>();
+        /** Entrenadores vencidos → qué día dieron premio por última vez. */
+        public Map<String, String> vencidos = new java.util.LinkedHashMap<>();
+        public boolean pokeBalls;
     }
 
     public static class Zona {
@@ -90,6 +95,17 @@ public final class Datos {
             });
             return l;
         }
+    }
+
+    public static final class Puesto {
+        public String mundo = "minecraft:overworld";
+        public double x;
+        public double y;
+        public double z;
+        /** Hacia dónde mira: 0 sur, 90 oeste, 180 norte, 270 este. */
+        public float giro;
+        /** El personaje que está ahí ahora. */
+        public String quien = "";
     }
 
     /** Un lugar por descubrir. */

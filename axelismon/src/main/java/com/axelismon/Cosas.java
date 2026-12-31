@@ -1,0 +1,97 @@
+package com.axelismon;
+
+import com.mojang.serialization.MapCodec;
+import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
+
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+/** Los objetos propios: la llave de premios y los trofeos de los líderes. */
+public final class Cosas {
+    private Cosas() {
+    }
+
+    /** De qué líderes ya hay trofeo (los dibuja herramientas/lideres.py con su skin). */
+    private static final String[] DE = {"rafa"};
+    public static final Map<String, Block> TROFEOS = new LinkedHashMap<>();
+    public static Item llave;
+
+    /** Un pedestal con la figura del líder. Se pone como cualquier bloque y mira a quien lo puso. */
+    public static final class Trofeo extends HorizontalDirectionalBlock {
+        private static final MapCodec<Trofeo> CODEC = simpleCodec(Trofeo::new);
+        private static final VoxelShape FORMA = Block.box(2, 0, 2, 14, 16, 14);
+
+        public Trofeo(BlockBehaviour.Properties p) {
+            super(p);
+            registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
+        }
+
+        @Override
+        protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
+            return CODEC;
+        }
+
+        @Override
+        protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
+            b.add(FACING);
+        }
+
+        @Override
+        public BlockState getStateForPlacement(BlockPlaceContext c) {
+            return defaultBlockState().setValue(FACING, c.getHorizontalDirection().getOpposite());
+        }
+
+        @Override
+        protected VoxelShape getShape(BlockState s, BlockGetter w, BlockPos p, CollisionContext c) {
+            return FORMA;
+        }
+    }
+
+    private static ResourceLocation id(String n) {
+        return ResourceLocation.fromNamespaceAndPath(Axelismon.ID, n);
+    }
+
+    static void registrar() {
+        llave = Registry.register(BuiltInRegistries.ITEM, id("llave"), new Item(new Item.Properties().rarity(Rarity.RARE)) {
+            @Override
+            public void appendHoverText(ItemStack s, TooltipContext c, List<Component> l, TooltipFlag f) {
+                l.add(Component.translatable("item.axelismon.llave.que").withStyle(ChatFormatting.GRAY));
+            }
+        });
+        for (String n : DE) {
+            Block b = Registry.register(BuiltInRegistries.BLOCK, id("trofeo_" + n), new Trofeo(BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).strength(0.6f)
+                    .sound(SoundType.METAL).noOcclusion()));
+            Registry.register(BuiltInRegistries.ITEM, id("trofeo_" + n), new BlockItem(b, new Item.Properties().rarity(Rarity.EPIC).stacksTo(1).fireResistant()));
+            TROFEOS.put(n, b);
+        }
+        Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, id("cosas"), FabricItemGroup.builder().title(Component.translatable("itemGroup.axelismon"))
+                .icon(() -> new ItemStack(llave)).displayItems((p, o) -> {
+                    o.accept(llave);
+                    TROFEOS.values().forEach(o::accept);
+                }).build());
+    }
+}

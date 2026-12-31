@@ -30,6 +30,10 @@ public final class PruebaCliente implements ClientModInitializer {
             Estilos.registrar();
             return;
         }
+        if ("lider".equals(fase)) {
+            PruebaLider.registrar();
+            return;
+        }
         if ("mano".equals(fase)) {
             PruebaMano.registrar();
             return;

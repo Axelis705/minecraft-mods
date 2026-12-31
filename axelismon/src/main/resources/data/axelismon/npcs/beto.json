@@ -1,0 +1,34 @@
+{
+ "resourceIdentifier": "cobblemon:standard",
+ "names": [
+  "Beto"
+ ],
+ "hitbox": "player",
+ "canDespawn": false,
+ "isMovable": false,
+ "isInvulnerable": true,
+ "isLeashable": false,
+ "allowProjectileHits": false,
+ "hideNameTag": false,
+ "skill": 1,
+ "autoHealParty": true,
+ "battleConfiguration": {
+  "canChallenge": false
+ },
+ "party": {
+  "type": "simple",
+  "isStatic": false,
+  "pokemon": [
+   "rolycoly level=3"
+  ]
+ },
+ "behaviours": [
+  {
+   "type": "apply_behaviours",
+   "behaviours": [
+    "cobblemon:core",
+    "cobblemon:looks_at_players"
+   ]
+  }
+ ]
+}

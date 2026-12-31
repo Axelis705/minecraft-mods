@@ -125,6 +125,8 @@ public final class CupulaCliente {
         boolean seVa;
     }
 
+    /** Qué tan arriba del suelo empieza, para que no lo tapen los bloques de abajo. */
+    private static final double SUBE = 1.1;
     private static Letrero letrero;
     private static boolean tocaba;
 
@@ -153,7 +155,7 @@ public final class CupulaCliente {
             letrero.antes = letrero.t;
             double l = letrero.de.muro().largo();
             double corrido = cerca == null ? 0 : Math.abs(Mth.positiveModulo(cerca.muro().donde(p.x, p.z) - letrero.s + l / 2, l) - l / 2);
-            if (cerca == null || !cerca.equals(letrero.de) || corrido > 12 || Math.abs(p.y - letrero.y) > 9) {
+            if (cerca == null || !cerca.equals(letrero.de) || corrido > 12 || Math.abs(p.y - letrero.y + SUBE) > 9) {
                 letrero.seVa = true;
             }
             letrero.t += letrero.seVa ? -2.6f : 1;
@@ -168,13 +170,17 @@ public final class CupulaCliente {
             x.s = cerca.muro().donde(p.x, p.z);
             x.y = p.y;
             // apoyado en el suelo que hay junto a la pared, para que ningún renglón quede enterrado
-            Muro.Punto pie = cerca.muro().punto(x.s);
-            int suelo = mc.level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mth.floor(pie.x() + pie.nx()), Mth.floor(pie.z() + pie.nz()));
-            if (suelo > x.y && suelo < x.y + 6) {
-                x.y = suelo;
+            double base = x.y;
+            for (int i = -4; i <= 4; i++) {
+                // lo más alto que haya a lo ancho del letrero (muros, arbustos, escalones)
+                Muro.Punto q = cerca.muro().punto(x.s + i);
+                int suelo = mc.level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, Mth.floor(q.x() + q.nx()), Mth.floor(q.z() + q.nz()));
+                if (suelo > x.y && suelo < base + 4) {
+                    x.y = suelo;
+                }
             }
+            x.y += SUBE;
             RandomSource azar = RandomSource.create();
-            renglon(x.cubos, "Axelis Studio", 0.05f, 7.25f, false, azar);
             renglon(x.cubos, cerca.zona(), 0.085f, 6.35f, true, azar);
             renglon(x.cubos, "Zona no", 0.15f, 5.2f, false, azar);
             renglon(x.cubos, "permitida", 0.15f, 3.45f, false, azar);
@@ -346,7 +352,7 @@ public final class CupulaCliente {
         Muro.Punto w = q.de.muro().punto(q.s);
         double x = w.x() + w.nx() * 0.3 - cam.x;
         double z = w.z() + w.nz() * 0.3 - cam.z;
-        double y = q.y + 8.35 + (1 - k) * 1.5 - cam.y;
+        double y = q.y + 7.55 + (1 - k) * 1.5 - cam.y;
         double h = 0.98 * e;
         double c = Math.cos(giro);
         double s = Math.sin(giro);

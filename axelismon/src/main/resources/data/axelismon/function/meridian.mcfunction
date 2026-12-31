@@ -45,3 +45,7 @@ lugar nombre zona8 Pradera Alta
 lugar nombre zona9 Ciudad Corona
 lugar nombre mercado Centro Comercial
 carteles quitar
+# Rafa y sus ayudantes, cada uno en su piso (se mueven con /lider poner rafa, parado donde lo quieras)
+lider poner beto 0.5 69 862.5 0
+lider poner rocio 0.5 81 832.5 0
+lider poner rafa 0.5 93 813.5 0

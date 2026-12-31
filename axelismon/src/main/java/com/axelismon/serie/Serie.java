@@ -37,11 +37,13 @@ public final class Serie {
             Ruleta.tick(s);
             Cupulas.tick(s, ++reloj);
             Carteles.tick(s);
+            Lideres.tick(s);
             if (reloj % 20 == 0) {
                 Mina.segundo(s);
                 Tiempo.segundo(s);
                 Parcelas.segundo(s);
                 Zonas.segundo(s);
+                Lideres.segundo(s);
                 revisarDia(s);
             }
             if (reloj % 600 == 0) {
@@ -54,10 +56,13 @@ public final class Serie {
         ManoIsla.registrar();
         Parcelas.registrar();
         Tiempo.registrar();
+        Lideres.registrar();
         if (FabricLoader.getInstance().isModLoaded("cobblemon")) {
             try {
                 com.axelismon.compat.CobblemonNiveles.registrar();
                 com.axelismon.compat.CobblemonMisiones.registrar();
+                com.axelismon.compat.CobblemonLideres.registrar();
+                Lideres.hay = true;
             } catch (Throwable t) {
                 Axelismon.LOG.error("[Axelismon] No se pudo conectar con Cobblemon: {}", t.toString());
             }
@@ -104,9 +109,11 @@ public final class Serie {
         int d = dia();
         if (diaAnunciado != -1 && d != diaAnunciado && d > 0) {
             Aviso.todos(s, "dia", Aviso.Icono.RELOJ, Aviso.ORO, "Día " + d, "Salvajes del nivel 1 al " + maximoSalvaje(), "dia");
-            java.util.List<String> abren = Cupulas.abren(d);
-            if (!abren.isEmpty()) {
-                Aviso.todos(s, "abren", Aviso.Icono.ESTRELLA, Aviso.VERDE, "Hoy abre", String.join(", ", abren), "");
+            for (net.minecraft.server.level.ServerPlayer p : s.getPlayerList().getPlayers()) {
+                java.util.List<String> abren = Cupulas.abren(p, d);
+                if (!abren.isEmpty()) {
+                    Aviso.mandar(p, "abren", Aviso.Icono.ESTRELLA, Aviso.VERDE, "Hoy abre", String.join(", ", abren), "");
+                }
             }
         }
         diaAnunciado = d;
@@ -166,6 +173,7 @@ public final class Serie {
         Cupulas.comandos(d);
         Carteles.comandos(d);
         Misiones.comandos(d);
+        Lideres.comandos(d);
     }
 
     private static int listo(CommandSourceStack s) {

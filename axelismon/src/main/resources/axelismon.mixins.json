@@ -12,7 +12,9 @@
     "PantallaAccesor",
     "ContenedorAccesor",
     "MoverMixin",
-    "CamaraMixin"
+    "CamaraMixin",
+    "VistaMixin",
+    "SinBarraMixin"
   ],
   "injectors": {
     "defaultRequire": 0

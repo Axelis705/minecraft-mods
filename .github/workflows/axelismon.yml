@@ -52,7 +52,7 @@ jobs:
           printf "online-mode=false\nlevel-type=minecraft\\:flat\ngenerate-structures=false\nspawn-protection=0\nenable-rcon=true\nrcon.password=prueba\nrcon.port=25575\n" > run/server.properties
 
       - name: "Prueba 8: la serie con Cobblemon de verdad (niveles, mina, ruleta, tiempo)"
-        if: ${{ !contains(github.event.head_commit.message, '[rapido]') || contains(github.event.head_commit.message, '[serie]') }}
+        if: ${{ !contains(github.event.head_commit.message, '[rapido]') || contains(github.event.head_commit.message, '[serie]') || contains(github.event.head_commit.message, '[lider]') }}
         run: |
           rm -rf run/world run/config/axelismon.json
           python3 prueba/bajar.py fabric-api
@@ -75,7 +75,7 @@ jobs:
           grep -q 'Done (' prueba9.log
 
       - name: "Prueba 7: la pantalla de inicio (fotos de la entrada)"
-        if: ${{ !cancelled() && steps.compilar.outcome != 'failure' && !contains(github.event.head_commit.message, '[sondeo]') && !contains(github.event.head_commit.message, '[mano]') }}
+        if: ${{ !cancelled() && steps.compilar.outcome != 'failure' && !contains(github.event.head_commit.message, '[lider]') && !contains(github.event.head_commit.message, '[sondeo]') && !contains(github.event.head_commit.message, '[mano]') }}
         continue-on-error: true
         run: |
           sudo apt-get install -y -qq xvfb libgl1-mesa-dri mesa-utils > /dev/null
@@ -86,7 +86,7 @@ jobs:
           rm -rf run/world run/config/axelismon.json
 
       - name: "Prueba 12: la cúpula y la mano de la isla (juego con fotos)"
-        if: ${{ !cancelled() && steps.compilar.outcome != 'failure' && !contains(github.event.head_commit.message, '[sondeo]') }}
+        if: ${{ !cancelled() && steps.compilar.outcome != 'failure' && !contains(github.event.head_commit.message, '[lider]') && !contains(github.event.head_commit.message, '[sondeo]') }}
         continue-on-error: true
         run: |
           sudo apt-get install -y -qq xvfb libgl1-mesa-dri mesa-utils > /dev/null
@@ -100,7 +100,7 @@ jobs:
           grep -q 'mano terminada' prueba12.log
 
       - name: "Prueba 11: Cobblemon de verdad: Pokémon vivos en el menú y los tres estilos de ventanas"
-        if: ${{ !cancelled() && steps.compilar.outcome != 'failure' && !contains(github.event.head_commit.message, '[sondeo]') && !contains(github.event.head_commit.message, '[mano]') }}
+        if: ${{ !cancelled() && steps.compilar.outcome != 'failure' && !contains(github.event.head_commit.message, '[lider]') && !contains(github.event.head_commit.message, '[sondeo]') && !contains(github.event.head_commit.message, '[mano]') }}
         continue-on-error: true
         run: |
           python3 prueba/bajar.py fabric-api
@@ -116,6 +116,24 @@ jobs:
           mkdir -p run/screenshots && cp real11/screenshots/*.png run/screenshots/ || true
           grep -E 'PRUEBA|Axelismon' prueba11.log | head -60
           grep -q 'estilos terminado' prueba11.log
+
+      - name: "Prueba 13: hablar con Rafa, pelear de verdad contra él y recibir los premios (juego con fotos)"
+        if: ${{ !cancelled() && steps.compilar.outcome != 'failure' && !contains(github.event.head_commit.message, '[sondeo]') && !contains(github.event.head_commit.message, '[mano]') }}
+        continue-on-error: true
+        run: |
+          sudo apt-get install -y -qq xvfb libgl1-mesa-dri mesa-utils > /dev/null
+          python3 prueba/bajar.py fabric-api
+          J="$(ls build/libs/*.jar | grep -v sources) $(ls cnpcstub/build/libs/*.jar | grep -v sources)"
+          mkdir -p real13s/mods real13/mods-prueba real13/saves run/screenshots
+          cp libs/cobblemon.jar libs/kotlin.jar libs/fabric-api.jar $J real13s/mods/
+          cp libs/cobblemon.jar libs/kotlin.jar libs/fabric-api.jar $J real13/mods-prueba/
+          prueba/servidor_real.sh real13s arranque prueba13s.log 300
+          cp -r real13s/world real13/saves/prueba && rm -rf real13/saves/prueba/session.lock real13/saves/prueba/playerdata
+          printf "onboardAccessibility:false\npauseOnLostFocus:false\ntutorialStep:none\nnarrator:0\nsoundCategory_master:0.0\nguiScale:2\nlang:es_mx\njoinedFirstServer:true\nrenderDistance:6\noverrideWidth:1280\noverrideHeight:720\n" > real13/options.txt
+          timeout -k 20 700 xvfb-run -a -s "-screen 0 1280x720x24" gradle --no-daemon clienteReal -Pcarpeta=real13 -Pfase=lider > prueba13.log 2>&1 || true
+          cp real13/screenshots/*.png run/screenshots/ || true
+          grep -E 'PRUEBA|Axelismon' prueba13.log | head -60
+          grep -q 'lider terminado' prueba13.log
 
       - name: "Prueba 10: el juego con todos los mods recomendados (fotos del menú)"
         if: ${{ !cancelled() && steps.compilar.outcome != 'failure' && !contains(github.event.head_commit.message, '[rapido]') }}

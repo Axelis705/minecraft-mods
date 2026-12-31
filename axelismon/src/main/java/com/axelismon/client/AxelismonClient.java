@@ -129,6 +129,8 @@ public final class AxelismonClient implements ClientModInitializer {
         ManoCliente.registrar();
         CupulaCliente.registrar();
         Avisos.registrar();
+        PantallaCharla.registrar();
+        com.axelismon.Cosas.TROFEOS.values().forEach(b -> net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap.INSTANCE.putBlock(b, net.minecraft.client.renderer.RenderType.cutout()));
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> dispatcher.register(
                 ClientCommandManager.literal("hudsaldo")
                         .executes(c -> estado(c.getSource()))

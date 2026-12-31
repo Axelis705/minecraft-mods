@@ -1,0 +1,43 @@
+[
+  {
+    "id": "beto", "nombre": "Beto", "rango": "Ayudante de Rafa", "color": "F2A03D", "gimnasio": 1, "tono": 0.85,
+    "equipo": ["rolycoly level=3"], "habilidad": 1, "puesto": [0.5, 69, 862.5, 0],
+    "textos": {
+      "hola": ["¡Casco obligatorio en esta zona! ¿No traes? Bueno... pelea bajo tu propio riesgo.", "Soy Beto. Yo construí estas escaleras. Por eso no hay elevador."],
+      "otra": ["¿Otra vez? Mira que apenas terminé de levantar el andamio."],
+      "pierde": ["¡Me tiraste el andamio! Pasa, pasa...", "Rocío está en el segundo piso. Sube por las escaleras. Mis escaleras."],
+      "pierde_otra": ["Y otra vez al suelo. Voy a empezar a pelear acostado."],
+      "gana": ["¡Otro ladrillo para mi pared!", "Cura a tus Pokémon y regresa cuando quieras."]
+    },
+    "premio": {"dinero": 150}
+  },
+  {
+    "id": "rocio", "nombre": "Rocío", "rango": "Ayudante de Rafa", "color": "4FC3B0", "gimnasio": 1, "tono": 1.35, "delgado": true,
+    "equipo": ["dwebble level=4"], "habilidad": 1, "puesto": [0.5, 81, 832.5, 0],
+    "textos": {
+      "hola": ["¿Subiste por las escaleras? Qué aburrido. Yo trepo por la pared.", "Si quieres ver a Rafa, primero tienes que pasar por mí."],
+      "otra": ["¿Revancha? Va. Pero esta vez me amarro bien la cuerda."],
+      "pierde": ["Me resbalé. No cuenta... Bueno, sí cuenta.", "Rafa está en el último piso. No le digas que perdí tan rápido."],
+      "pierde_otra": ["Ya, ya entendí. Eres mejor que yo. Pero yo trepo mejor."],
+      "gana": ["¡Cuidado con la caída!", "Cura a tus Pokémon y vuelve a intentarlo."]
+    },
+    "premio": {"dinero": 200, "objetos": {"cobblemon:potion": 2}}
+  },
+  {
+    "id": "rafa", "nombre": "Rafa", "rango": "Líder del gimnasio 1", "color": "D9B36C", "gimnasio": 1, "lider": true, "tono": 0.7,
+    "equipo": ["geodude level=5", "roggenrola level=5", "onix level=6"], "habilidad": 2, "puesto": [0.5, 93, 813.5, 0], "necesita": ["beto", "rocio"],
+    "textos": {
+      "hola": ["¿Subiste tres pisos para perder?", "Hubieras usado el elevador. Ah, cierto... no hay.", "Soy Rafa. Aquí todo es de piedra: el piso, mis Pokémon y mi corazón.", "Si me ganas, te llevas la medalla. Si pierdes, te llevas las escaleras. ¿Te animas?"],
+      "otra": ["¡Tú otra vez! Mis piedras todavía te recuerdan.", "Hoy hay premio si me ganas. Chiquito, pero premio."],
+      "practica": ["Hoy ya te di tu premio, no soy cajero automático.", "Pero si quieres pelear por gusto, adelante."],
+      "falta": ["Alto ahí. Nadie llega conmigo sin pasar por mi equipo.", "Primero gánale a {faltan}. Están abajo. Y no, sigue sin haber elevador."],
+      "cerrado": ["Mi gimnasio abre el día {dia}. Las piedras no tenemos prisa."],
+      "pierde": ["Déjame decir que te dejé ganar, ¿va?", "Está bien, está bien... fue una victoria limpia. Aquí está tu medalla.", "También te llevas un trofeo. Soy yo, pero más guapo.", "Ya puedes entrar a {zona}. Saluda a {siguiente} de mi parte... o mejor no."],
+      "pierde_otra": ["Me volviste a ganar. Voy a empezar a cobrar la entrada."],
+      "pierde_practica": ["Ya, ya, ganaste. Pero por hoy se acabaron los premios, ¿eh?"],
+      "gana": ["No llores, que se me mojan las piedras.", "Cura a tus Pokémon y vuelve cuando quieras. Yo de aquí no me muevo."]
+    },
+    "premio": {"dinero": 1500, "objetos": {"axelismon:llave": 3, "cobblemon:poke_ball": 5, "axelismon:trofeo_rafa": 1}},
+    "diario": {"dinero": 150, "llave": 0.2}
+  }
+]

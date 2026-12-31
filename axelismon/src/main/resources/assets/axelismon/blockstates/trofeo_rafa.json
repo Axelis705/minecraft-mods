@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "axelismon:block/trofeo_rafa"
+  },
+  "facing=east": {
+   "model": "axelismon:block/trofeo_rafa",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "axelismon:block/trofeo_rafa",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "axelismon:block/trofeo_rafa",
+   "y": 270
+  }
+ }
+}

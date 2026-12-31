@@ -7,3 +7,4 @@ Autores de OpenGameArt (https://opengameart.org), del repositorio https://github
 Autores de Freesound (https://freesound.org, colección FSD50K), del mismo repositorio: trumpet-1.
 
 Los gritos de los Pokémon no están aquí: los pone Cobblemon.
+"habla" (cuando habla un personaje) está hecho aquí, con una onda sencilla.

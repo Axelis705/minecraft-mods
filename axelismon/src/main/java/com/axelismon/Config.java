@@ -77,11 +77,13 @@ public final class Config {
 
     // ---- la serie (servidor); nada actúa hasta usar /serie iniciar
     /** Nivel máximo de los salvajes en el día 1, 2, 3...; el mínimo siempre es 1. Después del último se queda ese. */
-    public int[] nivelesSalvajes = {5, 15, 30, 30, 30, 40, 40, 40, 50, 50, 50, 60, 60, 60, 70, 70, 70, 80, 80, 80, 90, 90, 90, 100};
+    public int[] nivelesSalvajes = {5, 15, 30, 40, 50, 60, 70, 80, 90, 100};
     /** Qué tanto más comunes son los niveles bajos (0 = todos igual; 1.5 = el nivel 1 es lo normal y el máximo del día es raro). */
     public double nivelesBajosMasComunes = 1.5;
     /** Nivel del Pokémon inicial (Cobblemon los da a nivel 10, que pasaría el tope del día 1). 0 = no se toca. */
     public int nivelInicial = 5;
+    /** Cuántas Poké Balls se regalan al elegir el inicial (una sola vez). */
+    public int pokeBallsIniciales = 5;
     /** Los legendarios no salen mientras el máximo del día sea menor a esto. */
     public int legendariosDesde = 60;
     /** Hora (0 a 23) en que empieza cada día. */
@@ -185,7 +187,7 @@ public final class Config {
         }
         saldoInicial = Math.max(0, saldoInicial);
         Config base = new Config();
-        nivelesSalvajes = nivelesSalvajes == null ? base.nivelesSalvajes : nivelesSalvajes;
+        nivelesSalvajes = nivelesSalvajes == null || java.util.Arrays.equals(nivelesSalvajes, new int[]{5, 15, 30, 30, 30, 40, 40, 40, 50, 50, 50, 60, 60, 60, 70, 70, 70, 80, 80, 80, 90, 90, 90, 100}) ? base.nivelesSalvajes : nivelesSalvajes;
         zonaHoraria = zonaHoraria == null ? base.zonaHoraria : zonaHoraria;
         minaMinerales = minaMinerales == null ? base.minaMinerales : minaMinerales;
         minaPrecios = minaPrecios == null ? base.minaPrecios : minaPrecios;

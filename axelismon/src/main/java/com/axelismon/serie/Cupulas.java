@@ -69,8 +69,7 @@ public final class Cupulas {
             return "Abre el día " + c.dia;
         }
         if (c.medalla > 0 && !p.getTags().contains("medalla_" + c.medalla)) {
-            String[] l = Config.actual.medallasNombres;
-            return "Primero vence a " + (c.medalla <= l.length ? l[c.medalla - 1] : "el gimnasio " + c.medalla);
+            return "Primero vence a " + Medallas.nombre(p, c.medalla);
         }
         return null;
     }
@@ -181,12 +180,13 @@ public final class Cupulas {
         ULTIMO.put(p.getUUID(), a);
     }
 
-    /** Las que abren justo ese día, para el anuncio. */
-    public static List<String> abren(int dia) {
+    /** Las que abren justo ese día, para el anuncio. Los líderes que ese jugador todavía no conoce salen solo con su número. */
+    public static List<String> abren(ServerPlayer p, int dia) {
         List<String> l = new ArrayList<>();
         Datos.get().cupulas.forEach((n, c) -> {
             if (c.dia == dia && c.medalla == 0 && c.forzada.isEmpty()) {
-                l.add(nombre(n, c));
+                int g = numero(n, "gimnasio");
+                l.add(g > Medallas.siguiente(p) ? "Gimnasio " + g : nombre(n, c));
             }
         });
         return l;
