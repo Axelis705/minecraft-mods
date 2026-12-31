@@ -149,6 +149,8 @@ public final class Cajas {
     private static final int FIN = 122;
     private static final int TIRA = 26;
     private static final int GANA = 22;
+    /** De lo más importante a lo menos. */
+    private static final List<String> ORDEN = List.of("legendario", "epico", "raro", "comun");
 
     private record Abriendo(BlockPos pos, ResourceLocation mundo, java.util.UUID quien, Tipo tipo, Premio premio, int desde, boolean[] dado) {
     }
@@ -232,7 +234,7 @@ public final class Cajas {
         }
         Tipo t = tipos().get(c.tipo);
         double total = t.total();
-        List<String> l = t.premios.stream().sorted(Comparator.comparingDouble((Premio x) -> x.peso)).map(x -> escribir(x, x.peso * 100 / total) + "|" + juntos(x)).toList();
+        List<String> l = t.premios.stream().sorted(Comparator.comparingInt((Premio x) -> ORDEN.indexOf(x.rareza)).thenComparingDouble(x -> x.peso)).map(x -> escribir(x, x.peso * 100 / total) + "|" + juntos(x)).toList();
         int seguro = Config.actual.cajaSegura <= 0 ? 0 : Math.max(1, Config.actual.cajaSegura - Datos.jugador(p.getUUID()).sinSuerte.getOrDefault(c.tipo, 0));
         mandar(p, new CajaPayload(pos, c.tipo, t.nombre, color(t), llaves(p, c.tipo), seguro, -1, 0, "", l));
     }

@@ -119,7 +119,8 @@ public final class PantallaCaja extends Screen {
             Component pc = Pincel.fina(q.porcentaje().isEmpty() ? "" : q.porcentaje() + "%");
             int wp = font.width(pc);
             g.drawString(font, pc, px + cw - 5 - wp, py + 6, Pincel.alfa(q.color(), b), false);
-            String n = q.completo();
+            // en la lista de los brillantes no hace falta repetirlo en cada uno: lo dice el título
+            String n = dentro == null ? q.completo() : q.completo().replace(" brillante", "");
             if (font.width(Pincel.fina(n)) > cw - 34 - wp) {
                 while (n.length() > 3 && font.width(Pincel.fina(n + "...")) > cw - 34 - wp) {
                     n = n.substring(0, n.length() - 1);
