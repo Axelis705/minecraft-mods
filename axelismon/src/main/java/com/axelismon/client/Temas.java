@@ -27,9 +27,42 @@ public final class Temas {
     /** Las que tienen dibujo propio en cada estilo. */
     private static final Set<String> PROPIAS = Set.of("inventory", "generic_54", "shulker_box", "furnace", "blast_furnace", "smoker",
             "crafting_table", "dispenser", "hopper");
-    private static final Map<String, String> ELEMENTO = Map.of("inventory", "bulbasaur", "generic_54", "squirtle", "shulker_box", "espurr",
-            "furnace", "charmander", "blast_furnace", "charmander", "smoker", "charmander", "crafting_table", "pikachu", "dispenser", "geodude",
-            "hopper", "geodude");
+    /** El Pokémon de cada ventana. */
+    private static final Map<String, String> ELEMENTO = Map.ofEntries(Map.entry("inventory", "bulbasaur"), Map.entry("generic_54", "squirtle"),
+            Map.entry("shulker_box", "espurr"), Map.entry("furnace", "charmander"), Map.entry("blast_furnace", "charmander"),
+            Map.entry("smoker", "charmander"), Map.entry("crafting_table", "pikachu"), Map.entry("dispenser", "geodude"),
+            Map.entry("hopper", "geodude"), Map.entry("anvil", "aron"), Map.entry("brewing_stand", "koffing"),
+            Map.entry("enchanting_table", "abra"), Map.entry("grindstone", "machop"), Map.entry("smithing", "tinkatink"),
+            Map.entry("stonecutter", "roggenrola"), Map.entry("cartography_table", "hoothoot"), Map.entry("loom", "wooloo"),
+            Map.entry("beacon", "staryu"), Map.entry("villager", "meowth"), Map.entry("horse", "ponyta"), Map.entry("crafter", "porygon"));
+    /** Donde el botón de la esquina taparía algo de la ventana. */
+    private static final Set<String> SIN_BOTON = Set.of("enchanting_table", "loom", "beacon", "crafter");
+
+    /** Los colores del estilo Pokémon en las ventanas que se pintan solas: panel arriba, panel abajo, casillas, luz y contorno. */
+    private record Paleta(int arriba, int abajo, int casilla, int luz, int borde) {
+    }
+
+    private static final Paleta AZUL = new Paleta(0x4E96D6, 0x2654A0, 0x1C4180, 0xA0C4E8, 0x0C1A3A);
+    private static final Map<String, Paleta> PALETAS = Map.ofEntries(
+            Map.entry("anvil", new Paleta(0x8C9CB0, 0x4E5C74, 0x333E52, 0xDCE6F0, 0x161C28)),
+            Map.entry("brewing_stand", new Paleta(0xA664BE, 0x643080, 0x43205A, 0xE2B4EE, 0x220E30)),
+            Map.entry("enchanting_table", new Paleta(0xE06C98, 0x983666, 0x662048, 0xFFC4D8, 0x340C24)),
+            Map.entry("grindstone", new Paleta(0xCC6E48, 0x843A2A, 0x58241C, 0xF6C09C, 0x2C100C)),
+            Map.entry("smithing", new Paleta(0xEA86AC, 0xA84874, 0x702C50, 0xFFD2E2, 0x38122A)),
+            Map.entry("stonecutter", new Paleta(0xA88C62, 0x6C5236, 0x483624, 0xE8D4AC, 0x241A10)),
+            Map.entry("cartography_table", new Paleta(0xAA8460, 0x6A4A34, 0x483022, 0xEAD0AC, 0x24160E)),
+            Map.entry("loom", new Paleta(0x74B490, 0x3C7460, 0x264E42, 0xCCEED6, 0x10261E)),
+            Map.entry("villager", new Paleta(0xD8A648, 0x966622, 0x644216, 0xFFE8A8, 0x301E08)),
+            Map.entry("horse", new Paleta(0xE67E42, 0xA24226, 0x6C2A1C, 0xFFD09C, 0x34120A)),
+            Map.entry("crafter", new Paleta(0x5CB4C4, 0x2C6C88, 0x1E485E, 0xBEECF2, 0x0C222E)));
+
+    private static int[] rgb(int c) {
+        return new int[]{c >> 16 & 255, c >> 8 & 255, c & 255};
+    }
+
+    private static Paleta paleta() {
+        return ventana == null ? AZUL : PALETAS.getOrDefault(ventana, AZUL);
+    }
     private static final String CARPETA = "textures/gui/container/";
 
     private static final Map<ResourceLocation, ResourceLocation> CAMBIOS = new HashMap<>();
@@ -40,8 +73,13 @@ public final class Temas {
     private static boolean dentro;
 
     public static String actual() {
-        String t = Config.actual.estiloVentanas;
-        return t != null && NOMBRES.contains(t) ? t : "normal";
+        Config c = Config.actual;
+        // la primera vez de cada jugador siempre es la de Pokémon
+        if (!Minecraft.getInstance().getUser().getName().equals(c.estiloDe)) {
+            return "pokemon";
+        }
+        String t = c.estiloVentanas;
+        return t != null && NOMBRES.contains(t) ? t : "pokemon";
     }
 
     public static boolean normal() {
@@ -50,6 +88,7 @@ public final class Temas {
 
     public static void poner(String tema) {
         Config.actual.estiloVentanas = tema;
+        Config.actual.estiloDe = Minecraft.getInstance().getUser().getName();
         Config.guardar();
     }
 
@@ -83,6 +122,16 @@ public final class Temas {
         return ventana != null && PROPIAS.contains(ventana) ? ventana : null;
     }
 
+    /** La ventana que se ve, si lleva el botón para cambiar de estilo. */
+    public static boolean conBoton(String v) {
+        return v != null && ELEMENTO.containsKey(v) && !SIN_BOTON.contains(v);
+    }
+
+    /** El nombre de la ventana si tiene un Pokémon, o null. */
+    public static String conPokemon() {
+        return ventana != null && ELEMENTO.containsKey(ventana) ? ventana : null;
+    }
+
     /** Los colores de la ventana que se ve, para lo que se le pega: fondo (abajo), contorno, luz, sombra y letras. */
     public static int[] colores() {
         String v = ventana();
@@ -93,7 +142,9 @@ public final class Temas {
             return v == null ? new int[]{0xFF3A2266, 0xFF160A2A, 0xFF9670D2, 0xFF160A2A, 0xFFFFFFFF} : new int[]{0xFF3A2266, 0xFF160A2A, 0xFFECBC5C, 0xFFA06A34, 0xFFFFFFFF};
         }
         if (v == null) {
-            return new int[]{0xFF2654A0, 0xFF0C1A3A, 0xFFA0C4E8, 0xFF0C1A3A, 0xFFFFFFFF};
+            Paleta p = paleta();
+            int o = 0xFF000000;
+            return new int[]{o | p.abajo(), o | p.borde(), o | p.luz(), o | p.borde(), 0xFFFFFFFF};
         }
         return switch (v) {
             case "inventory" -> new int[]{0xFF226852, 0xFF0C2622, 0xFFF6FAEC, 0xFFB2CAB0, 0xFFFFFFFF};
@@ -109,9 +160,9 @@ public final class Temas {
     public static int[] coloresArriba() {
         int[] c = colores().clone();
         String v = ventana();
-        c[0] = normal() ? 0xFFD2CFCB : actual().equals("morado") ? 0xFF68449E : "inventory".equals(v) ? 0xFF52A460 : 0xFF4E96D6;
+        c[0] = normal() ? 0xFFD2CFCB : actual().equals("morado") ? 0xFF68449E : "inventory".equals(v) ? 0xFF52A460 : 0xFF000000 | paleta().arriba();
         if (v == null && !normal()) {
-            c[2] = actual().equals("morado") ? 0xFF9670D2 : 0xFFA0C4E8;
+            c[2] = actual().equals("morado") ? 0xFF9670D2 : 0xFF000000 | paleta().luz();
         }
         return c;
     }
@@ -191,12 +242,13 @@ public final class Temas {
             try (InputStream in = res.open()) {
                 NativeImage im = NativeImage.read(in);
                 boolean m = tema.equals("morado");
+                Paleta p = paleta();
                 boolean n0 = tema.equals("normal");
-                int[] panelA = n0 ? new int[]{210, 207, 203} : m ? new int[]{104, 68, 158} : new int[]{78, 150, 214};
-                int[] panelB = n0 ? new int[]{188, 184, 180} : m ? new int[]{58, 34, 102} : new int[]{38, 84, 160};
-                int[] casilla = n0 ? new int[]{139, 135, 146} : m ? new int[]{46, 28, 79} : new int[]{28, 65, 128};
-                int[] luz = n0 ? new int[]{255, 255, 255} : m ? new int[]{150, 112, 210} : new int[]{160, 196, 232};
-                int[] borde = n0 ? new int[]{52, 48, 58} : m ? new int[]{22, 10, 42} : new int[]{12, 26, 58};
+                int[] panelA = n0 ? new int[]{210, 207, 203} : m ? new int[]{104, 68, 158} : rgb(p.arriba());
+                int[] panelB = n0 ? new int[]{188, 184, 180} : m ? new int[]{58, 34, 102} : rgb(p.abajo());
+                int[] casilla = n0 ? new int[]{139, 135, 146} : m ? new int[]{46, 28, 79} : rgb(p.casilla());
+                int[] luz = n0 ? new int[]{255, 255, 255} : m ? new int[]{150, 112, 210} : rgb(p.luz());
+                int[] borde = n0 ? new int[]{52, 48, 58} : m ? new int[]{22, 10, 42} : rgb(p.borde());
                 int alto = Math.max(1, im.getHeight() * 166 / 256);
                 for (int y = 0; y < im.getHeight(); y++) {
                     for (int x = 0; x < im.getWidth(); x++) {

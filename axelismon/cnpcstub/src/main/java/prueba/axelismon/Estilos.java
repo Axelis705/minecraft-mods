@@ -113,6 +113,19 @@ final class Estilos {
     }
 
     private static void preparar(Minecraft mc) {
+        paso("est_primera_vez", () -> {
+            mc.setScreen(new InventoryScreen(mc.player));
+            try {
+                // como si le hubieran pasado la config de otro jugador, que la tenía en normal
+                Class<?> k = Class.forName("com.axelismon.Config");
+                Object c = k.getField("actual").get(null);
+                k.getField("estiloVentanas").set(c, "normal");
+                k.getField("estiloDe").set(c, "OtroJugador");
+                System.out.println("[PRUEBA] estilo la primera vez: " + Class.forName("com.axelismon.client.Temas").getMethod("actual").invoke(null));
+            } catch (Exception x) {
+                System.out.println("[PRUEBA] FALLA estilo: " + x);
+            }
+        });
         for (String e : new String[]{"normal", "morado", "pokemon"}) {
             paso("est_" + e + "_1_inventario", () -> {
                 estilo(e);
@@ -135,6 +148,16 @@ final class Estilos {
             abrir(mc, e, "6_yunque", "Yunque", (id, inv, pl) -> new AnvilMenu(id, inv));
             abrir(mc, e, "7_pociones", "Pociones", (id, inv, pl) -> new BrewingStandMenu(id, inv, cosas(5), new SimpleContainerData(2)));
         }
+        String k = "pokemon";
+        abrir(mc, k, "a_encantar", "Encantar", (id, inv, pl) -> new net.minecraft.world.inventory.EnchantmentMenu(id, inv));
+        abrir(mc, k, "b_afilar", "Afiladora", (id, inv, pl) -> new net.minecraft.world.inventory.GrindstoneMenu(id, inv));
+        abrir(mc, k, "c_herreria", "Herrería", (id, inv, pl) -> new net.minecraft.world.inventory.SmithingMenu(id, inv));
+        abrir(mc, k, "d_piedra", "Cortapiedras", (id, inv, pl) -> new net.minecraft.world.inventory.StonecutterMenu(id, inv));
+        abrir(mc, k, "e_mapas", "Mapas", (id, inv, pl) -> new net.minecraft.world.inventory.CartographyTableMenu(id, inv));
+        abrir(mc, k, "f_telar", "Telar", (id, inv, pl) -> new net.minecraft.world.inventory.LoomMenu(id, inv));
+        abrir(mc, k, "g_faro", "Faro", (id, inv, pl) -> new net.minecraft.world.inventory.BeaconMenu(id, inv));
+        abrir(mc, k, "h_aldeano", "Aldeano", (id, inv, pl) -> new net.minecraft.world.inventory.MerchantMenu(id, inv));
+        abrir(mc, k, "i_fabricador", "Fabricador", (id, inv, pl) -> new net.minecraft.world.inventory.CrafterMenu(id, inv));
         paso("est_pagina", () -> {
             mc.setScreen(new InventoryScreen(mc.player));
             mc.screen.render(new net.minecraft.client.gui.GuiGraphics(mc, mc.renderBuffers().bufferSource()), 0, 0, 0);

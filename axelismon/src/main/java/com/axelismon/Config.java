@@ -57,6 +57,8 @@ public final class Config {
     public String pokemonDelMenu = "charizard";
     /** Estilo de las ventanas: "normal", "morado" o "pokemon". Se cambia con un clic en la esquina de la ventana o con /ventanas. */
     public String estiloVentanas = "pokemon";
+    /** El jugador que eligió ese estilo. Para cualquier otro empieza en "pokemon", aunque le pases tu carpeta config. */
+    public String estiloDe = "";
     /** En el estilo pokemon, uno se para arriba de la ventana. */
     public boolean pokemonEnVentanas = true;
     /** La página que se abre al hacer clic en "Axelis Studio". Vacío = no hace nada. */

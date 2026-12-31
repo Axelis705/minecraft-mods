@@ -150,7 +150,7 @@ public final class Estilo {
     }
 
     public static boolean clicEnEstilo(Screen s, int x, int y, int w, double mx, double my) {
-        if (abierta == null || !propia(s) || !enEsquina(x, y, w, mx, my)) {
+        if (!Temas.conBoton(abierta) || !propia(s) || !enEsquina(x, y, w, mx, my)) {
             return false;
         }
         Temas.siguiente();
@@ -158,10 +158,10 @@ public final class Estilo {
         return true;
     }
 
-    /** El botón de la esquina: en el estilo normal ya está grabado en la ventana; en los otros se dibuja aquí. */
+    /** El botón de la esquina, para cambiar de estilo. */
     private static void esquina(GuiGraphics g, Screen s, Font font, int x, int y, int w, int mx, int my) {
-        abierta = Temas.ventana();
-        if (abierta == null) {
+        abierta = Temas.conPokemon();
+        if (!Temas.conBoton(abierta)) {
             return;
         }
         String tema = Temas.actual();
