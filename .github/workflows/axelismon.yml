@@ -32,7 +32,16 @@ jobs:
       - name: Bajar Cobblemon para compilar y probar
         run: python3 prueba/bajar.py
 
+      - name: Sondeo de clases del juego
+        if: contains(github.event.head_commit.message, '[sondeo]')
+        run: |
+          printf '\ntasks.register("rutas") { doLast { println "RUTAS:" + sourceSets.main.compileClasspath.asPath } }\n' >> build.gradle
+          CP=$(gradle --no-daemon -q :rutas | grep RUTAS: | sed 's/RUTAS://')
+          for c in $(cat prueba/sondeo.txt); do javap -p -cp "$CP" "$c"; done > sondeo.log 2>&1 || true
+          javap -p -c -cp "$CP" net.minecraft.world.level.block.BaseFireBlock net.minecraft.world.item.EnderEyeItem > sondeo2.log 2>&1 || true
+
       - name: Compilar
+        if: ${{ !contains(github.event.head_commit.message, '[sondeo]') }}
         run: gradle --no-daemon --stacktrace clean build
 
       - name: Preparar servidor de prueba
@@ -65,7 +74,7 @@ jobs:
           grep -q 'Done (' prueba9.log
 
       - name: "Prueba 7: la pantalla de inicio (fotos de la entrada)"
-        if: always()
+        if: ${{ always() && !contains(github.event.head_commit.message, '[sondeo]') }}
         continue-on-error: true
         run: |
           sudo apt-get install -y -qq xvfb libgl1-mesa-dri mesa-utils > /dev/null
@@ -76,7 +85,7 @@ jobs:
           rm -rf run/world run/config/axelismon.json
 
       - name: "Prueba 11: Cobblemon de verdad: Pokémon vivos en el menú y los tres estilos de ventanas"
-        if: always()
+        if: ${{ always() && !contains(github.event.head_commit.message, '[sondeo]') }}
         continue-on-error: true
         run: |
           python3 prueba/bajar.py fabric-api
