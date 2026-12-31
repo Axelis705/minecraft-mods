@@ -119,7 +119,13 @@ public final class Estilo {
             return;
         }
         float px = Math.min(34, (y - 4) * 0.95f);
-        PokemonVivo.dibujar(g, "ventana", especie, x + medio, y + 2, px, desde == 0 ? 28 : 12, "STAND", 0, 0);
+        float baja = 2;
+        if (especie.equals("koffing")) {
+            // es grande y flota: así no se sale de la pantalla
+            px *= 0.68f;
+            baja = 8;
+        }
+        PokemonVivo.dibujar(g, "ventana", especie, x + medio, y + baja, px, desde == 0 ? 28 : 12, "STAND", 0, 0);
     }
 
     private static int izquierdaDinero;
