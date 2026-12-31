@@ -1,0 +1,14 @@
+1	minecraft:sounds/liquid/water.ogg	0.160	0.748	-0.57	-60.00	6.55	false	LINEAR	-9.58	-58.01	2.55	-137.5	16.0	block
+13	minecraft:sounds/block/campfire/crackle4.ogg	0.550	1.059	-6.00	-59.00	5.00	false	LINEAR	-9.57	-57.85	2.55	-137.5	16.0	block
+39	minecraft:sounds/block/campfire/crackle6.ogg	0.550	0.984	-6.00	-59.00	5.00	false	LINEAR	-9.55	-57.85	2.56	-137.8	16.0	block
+44	minecraft:sounds/block/decorated_pot/step3.ogg	0.100	1.808	-8.00	-59.00	0.00	false	LINEAR	-9.54	-57.85	2.57	-137.9	16.0	block
+65	minecraft:sounds/block/campfire/crackle1.ogg	0.550	0.801	-6.00	-59.00	5.00	false	LINEAR	-9.47	-57.85	2.62	-138.8	16.0	block
+75	minecraft:sounds/liquid/water.ogg	0.160	0.997	-0.43	-60.00	6.66	false	LINEAR	-9.43	-57.85	2.66	-139.4	16.0	block
+90	minecraft:sounds/step/stone3.ogg	0.100	1.862	-5.00	-59.00	0.00	false	LINEAR	-9.36	-57.85	2.70	-140.3	16.0	block
+91	minecraft:sounds/block/campfire/crackle5.ogg	0.550	1.023	-6.00	-59.00	5.00	false	LINEAR	-9.35	-57.85	2.71	-140.3	16.0	block
+98	minecraft:sounds/step/stone5.ogg	0.100	1.554	-10.00	-59.00	0.00	false	LINEAR	-9.32	-57.85	2.73	-140.7	16.0	block
+117	minecraft:sounds/block/campfire/crackle6.ogg	0.550	1.091	-6.00	-59.00	5.00	false	LINEAR	-9.26	-57.85	2.78	-141.5	16.0	block
+117	minecraft:sounds/step/stone3.ogg	0.100	1.776	-5.00	-59.00	0.00	false	LINEAR	-9.26	-57.85	2.78	-141.5	16.0	block
+130	minecraft:sounds/step/stone3.ogg	0.100	1.672	-10.00	-59.00	0.00	false	LINEAR	-9.23	-57.85	2.79	-141.8	16.0	block
+143	minecraft:sounds/block/campfire/crackle4.ogg	0.550	0.954	-6.00	-59.00	5.00	false	LINEAR	-9.23	-57.85	2.80	-142.0	16.0	block
+149	minecraft:sounds/liquid/water.ogg	0.160	0.716	-0.23	-60.00	6.80	false	LINEAR	-9.23	-57.85	2.80	-142.0	16.0	block

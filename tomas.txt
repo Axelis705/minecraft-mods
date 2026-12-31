@@ -1,0 +1,4 @@
+F-02aB 160 cuadros a 20 fps 21M
+F-02bB 160 cuadros a 20 fps 19M
+F-02cB 160 cuadros a 20 fps 23M
+F-02dB 160 cuadros a 20 fps 21M
