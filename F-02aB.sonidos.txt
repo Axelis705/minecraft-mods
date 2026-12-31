@@ -1,0 +1,17 @@
+46	minecraft:sounds/step/stone2.ogg	0.100	1.887	-6.00	-59.00	0.00	false	LINEAR	-10.22	-57.80	2.95	-137.3	16.0	block
+64	minecraft:sounds/step/stone5.ogg	0.100	1.822	-6.00	-59.00	0.00	false	LINEAR	-10.22	-57.80	2.95	-137.3	16.0	block
+73	minecraft:sounds/block/campfire/crackle2.ogg	0.550	0.978	-6.00	-59.00	5.00	false	LINEAR	-10.22	-57.80	2.95	-137.4	16.0	block
+103	minecraft:sounds/liquid/water.ogg	0.160	0.966	-1.21	-60.00	6.96	false	LINEAR	-10.21	-57.80	2.96	-137.4	16.0	block
+106	minecraft:sounds/step/stone5.ogg	0.100	1.538	-3.00	-59.00	0.00	false	LINEAR	-10.21	-57.80	2.96	-137.4	16.0	block
+151	minecraft:sounds/block/campfire/crackle3.ogg	0.550	0.850	-6.00	-59.00	5.00	false	LINEAR	-10.18	-57.80	2.98	-137.7	16.0	block
+205	minecraft:sounds/step/stone6.ogg	0.100	1.639	-5.00	-59.00	0.00	false	LINEAR	-10.12	-57.80	3.02	-138.1	16.0	block
+214	minecraft:sounds/step/stone5.ogg	0.100	1.690	-10.00	-59.00	0.00	false	LINEAR	-10.11	-57.80	3.03	-138.2	16.0	block
+229	minecraft:sounds/block/campfire/crackle6.ogg	0.550	0.828	-6.00	-59.00	5.00	false	LINEAR	-10.09	-57.80	3.04	-138.4	16.0	block
+268	minecraft:sounds/step/stone3.ogg	0.100	1.862	-5.00	-59.00	0.00	false	LINEAR	-10.04	-57.80	3.07	-138.8	16.0	block
+307	minecraft:sounds/block/campfire/crackle4.ogg	0.550	0.892	-6.00	-59.00	5.00	false	LINEAR	-9.99	-57.80	3.11	-139.2	16.0	block
+325	minecraft:sounds/liquid/water.ogg	0.160	0.784	-0.97	-60.00	7.12	false	LINEAR	-9.97	-57.80	3.12	-139.3	16.0	block
+337	minecraft:sounds/block/decorated_pot/step4.ogg	0.100	1.514	-9.00	-59.00	0.00	false	LINEAR	-9.96	-57.80	3.12	-139.4	16.0	block
+385	minecraft:sounds/block/campfire/crackle2.ogg	0.550	0.996	-6.00	-59.00	5.00	false	LINEAR	-9.93	-57.80	3.14	-139.6	16.0	block
+388	minecraft:sounds/block/decorated_pot/step5.ogg	0.100	1.709	-7.00	-59.00	0.00	false	LINEAR	-9.93	-57.80	3.14	-139.6	16.0	block
+463	minecraft:sounds/block/campfire/crackle2.ogg	0.550	0.929	-6.00	-59.00	5.00	false	LINEAR	-9.93	-57.80	3.15	-139.7	16.0	block
+463	minecraft:sounds/step/stone1.ogg	0.100	1.806	-4.00	-59.00	0.00	false	LINEAR	-9.93	-57.80	3.15	-139.7	16.0	block
