@@ -152,27 +152,33 @@ final class PruebaLider {
                             Cobblemon.INSTANCE.getStorage().getParty(sp).add(PokemonProperties.Companion.parse("squirtle level=40").create(sp));
                         });
                     }
-                    if (desde == 170) {
+                    if (desde == 125) {
+                        orden(mc, "lugar quitar Santuario_de_Prueba", "lugar crear Santuario_Dos -8 90 -8 8 120 8 0 true", "lider ganar rafa @p", "lider olvidar @p", "medalla quitar @p 1", "clear @a");
+                    }
+                    if (desde == 132 || desde == 138 || desde == 146 || desde == 165) {
+                        foto(mc, "lider_0_aviso_" + (1000 + desde));
+                    }
+                    if (desde == 172) {
                         foto(mc, "lider_a_los_tres");
                     }
-                    if (desde == 180) {
+                    if (desde == 200 && charla(mc)) {
+                        mc.setScreen(null);
+                    }
+                    if (desde == 205) {
                         hablar(mc, "Rafa");
                     }
-                    if (desde == 212) {
+                    if (desde == 232) {
                         foto(mc, "lider_b_falta");
                     }
-                    if (desde == 214) {
+                    if (desde == 234) {
                         alFinal(mc);
                     }
-                    if (desde == 225) {
+                    if (desde == 243) {
                         foto(mc, "lider_c_falta_fin");
                         enter(mc);
                     }
-                    if (desde == 240) {
+                    if (desde == 250) {
                         orden(mc, "lider ganar beto @p");
-                    }
-                    if (desde == 246 || desde == 256 || desde == 275) {
-                        foto(mc, "lider_c2_aviso_" + (1000 + desde));
                     }
                     if (desde == 330) {
                         di("Beto felicita: " + charla(mc));
@@ -242,11 +248,11 @@ final class PruebaLider {
                         foto(mc, "lider_l_practica");
                         enter(mc);
                         mc.setScreen(null);
-                        orden(mc, "tp @a 2.5 99.6 1.6 180 8");
+                        orden(mc, "tp @a 2.0 100 1.6 180 28");
                     }
                     if (desde == 190) {
                         foto(mc, "lider_m_trofeo");
-                        orden(mc, "fill 40 99 0 60 99 20 minecraft:polished_andesite", "tp @a 54.5 100 10.5 -90 -12");
+                        orden(mc, "fill 40 99 0 60 99 20 minecraft:polished_andesite", "tp @a 51.5 100 10.5 -90 -18");
                     }
                     if (desde == 270) {
                         foto(mc, "lider_n_cupula_sin_nombre");

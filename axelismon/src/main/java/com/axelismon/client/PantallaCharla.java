@@ -286,7 +286,7 @@ public final class PantallaCharla extends Screen {
         for (String s : de.premios()) {
             String[] q = s.split("\\|", 3);
             ItemStack i = q[0].equals("moneda") ? ItemStack.EMPTY : new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(q[0])));
-            Component c = Pincel.fina(i.isEmpty() ? q[2] : (q[1].equals("1") ? "" : q[1] + " ") + i.getHoverName().getString());
+            Component c = Pincel.fina(i.isEmpty() ? q[2] : i.getHoverName().getString() + (q[1].equals("1") ? "" : "  ×" + q[1]));
             cosas.add(i);
             nombres.add(c);
             total += 28 + font.width(c) + 6;

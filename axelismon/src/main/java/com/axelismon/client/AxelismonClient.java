@@ -180,7 +180,7 @@ public final class AxelismonClient implements ClientModInitializer {
         SaldoPayload p = ultimo;
         Config c = Config.actual;
         Minecraft mc = Minecraft.getInstance();
-        if (p == null || !c.mostrarEnPantalla || mc.options.hideGui || mc.getDebugOverlay().showDebugScreen()) {
+        if (p == null || !c.mostrarEnPantalla || mc.options.hideGui || EnBatalla.si() || mc.getDebugOverlay().showDebugScreen()) {
             return;
         }
         Font font = mc.font;

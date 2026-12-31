@@ -82,6 +82,9 @@ public final class Avisos {
         if (celular > 0) {
             y = Math.max(y, 8 + celular * 40);
         }
+        if (EnBatalla.si()) {
+            y = Math.max(y, 52);
+        }
         int pantalla = g.guiWidth();
         for (Tarjeta x : LISTA) {
             float e = Math.min(1, (t - x.nace) / 420f) - 1;

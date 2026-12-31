@@ -319,8 +319,8 @@ public final class Lideres {
     }
 
     private static void confeti(ServerPlayer p) {
-        p.serverLevel().sendParticles(ParticleTypes.END_ROD, p.getX(), p.getY() + 1.2, p.getZ(), 40, 0.4, 0.6, 0.4, 0.12);
-        p.serverLevel().sendParticles(ParticleTypes.HAPPY_VILLAGER, p.getX(), p.getY() + 1.2, p.getZ(), 24, 1, 0.8, 1, 0);
+        p.serverLevel().sendParticles(ParticleTypes.END_ROD, p.getX(), p.getY() + 0.3, p.getZ(), 14, 1.6, 0.2, 1.6, 0.05);
+        p.serverLevel().sendParticles(ParticleTypes.HAPPY_VILLAGER, p.getX(), p.getY() + 0.8, p.getZ(), 18, 1.6, 0.6, 1.6, 0);
     }
 
     static void tick(MinecraftServer s) {
