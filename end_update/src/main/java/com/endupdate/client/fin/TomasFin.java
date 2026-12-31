@@ -1008,7 +1008,8 @@ public final class TomasFin {
         }
         for (String q : d) {
             var m = Amigos.de(q);
-            if (m != null) {
+            // en el ángulo B del amanecer Pavi223 está pegado a la cámara: dormido taparía el cuadro
+            if (m != null && (todos || !q.equals("Pavi223"))) {
                 m.actor.mirar(v(Lugar.lugarX(m.i), Y + 1.45, 0));
                 Amigos.gesto(m, m.a.nextBoolean() ? "dormir" : "dormir2", 0.9F + 0.2F * m.a.nextFloat());
             }
@@ -1019,7 +1020,7 @@ public final class TomasFin {
     private static Toma amanecer(String n, boolean a) {
         Amigos.sentar(0);
         dormido();
-        dormidos(true);
+        dormidos(a);
         manana(0);
         CUADRO.add(() -> manana(suave(0.8, 8.2, s())));
         Toma t = new Toma(n, 10F, Grabadora.fija(a ? FIN_OJO_A : FIN_OJO_B, a ? FIN_MIRA_A : FIN_MIRA_B)).fov(58);
@@ -1178,7 +1179,7 @@ public final class TomasFin {
 
     /** Las linternas que forman 2027: suben desde la orilla y se acomodan entre los 1 y los 7.6 s. {@code desde}: a qué segundo empieza. */
     private static void formar(boolean cerca, float desde) {
-        double x = 74, casilla = cerca ? 7.9 : 9.9, junto = casilla * 1.21, base = Y + (cerca ? 9.0 : 5.2);
+        double x = 74, casilla = cerca ? 7.7 : 9.1, junto = casilla * 1.21, base = Y + (cerca ? 9.0 : 5.2);
         String num = "2027";
         int[] cuantas = {26, 28, 26, 21};
         Random a = new Random(2027);
