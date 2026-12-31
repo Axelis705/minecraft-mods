@@ -76,7 +76,7 @@ public final class Avisos {
         long t = Util.getMillis();
         LISTA.removeIf(x -> t - x.toca > VIDA);
         // debajo del dinero (que está arriba a la derecha de fábrica)
-        int y = conDinero && "arriba_derecha".equals(Config.actual.posicion) ? Config.actual.margenY + Logo.CHICA + 16 : 8;
+        int y = conDinero && "arriba_derecha".equals(Config.actual.posicion) ? Config.actual.margenY + Logo.CHICA + (AxelismonClient.cambiando() ? 32 : 16) : 8;
         // los del celular salen en la misma esquina: los nuestros se acomodan debajo
         int celular = delCelular();
         if (celular > 0) {

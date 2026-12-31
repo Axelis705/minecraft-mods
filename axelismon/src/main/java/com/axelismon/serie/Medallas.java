@@ -50,7 +50,7 @@ public final class Medallas {
                 Aviso.mandar(q, "", Aviso.Icono.ESPADA, Aviso.ORO, "Medalla " + n, p.getGameProfile().getName() + (n > siguiente(q) ? " ganó su medalla " + n : " venció a " + nombre), "aviso");
             }
         }
-        Aviso.mandar(p, "", Aviso.Icono.ESTRELLA, Aviso.ORO, "¡Medalla " + n + "!", "Venciste a " + nombre + ": ahora hasta nivel " + tope, "medalla");
+        Aviso.mandar(p, "", Aviso.Icono.ESTRELLA, Aviso.ORO, "¡Medalla " + n + "!", "Tus Pokémon ya pueden subir hasta el nivel " + tope, "medalla");
         return 1;
     }
 

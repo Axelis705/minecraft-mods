@@ -45,6 +45,11 @@ public final class AxelismonClient implements ClientModInitializer {
     private static long cambio;
     private static long cambioDesde;
 
+    /** Si abajo del dinero se está viendo cuánto subió o bajó. */
+    static boolean cambiando() {
+        return cambio != 0 && Util.getMillis() - cambioDesde < DURA_CAMBIO;
+    }
+
     @Override
     public void onInitializeClient() {
         ClientPlayNetworking.registerGlobalReceiver(SaldoPayload.TYPE, (payload, context) -> {
