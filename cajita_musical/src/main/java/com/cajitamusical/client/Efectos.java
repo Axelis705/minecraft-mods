@@ -25,7 +25,7 @@ final class Efectos {
 
     static final ResourceLocation BRILLO = CajitaMusical.rl("textures/entity/brillo.png"), PETALO = CajitaMusical.rl("textures/entity/petalo.png"), CORTINA = CajitaMusical.rl("textures/entity/cortina.png"),
             RAYO = CajitaMusical.rl("textures/entity/rayo.png");
-    static final RenderType GLOW = Tipos.suma("brillo", BRILLO), LCORTINA = Tipos.suma("cortina", CORTINA), LRAYO = Tipos.suma("rayo", RAYO), CIELO = Tipos.cielo();
+    static final RenderType GLOW = Tipos.suma("brillo", BRILLO), LCORTINA = Tipos.suma("cortina", CORTINA), LRAYO = Tipos.suma("rayo", RAYO), COPO = Tipos.mezcla("copo", CajitaMusical.rl("textures/entity/copo.png")), CIELO = Tipos.cielo();
 
     private static final class Tipos extends RenderType {
         private Tipos() {
@@ -39,6 +39,13 @@ final class Efectos {
             return RenderType.create("cajita_" + n, DefaultVertexFormat.POSITION_COLOR_TEX, VertexFormat.Mode.QUADS, 1 << 14, false, true,
                     RenderType.CompositeState.builder().setShaderState(POSITION_COLOR_TEX_SHADER).setTextureState(new TextureStateShard(t, true, false))
                             .setTransparencyState(ADDITIVE_TRANSPARENCY).setCullState(NO_CULL).setWriteMaskState(COLOR_WRITE).createCompositeState(false));
+        }
+
+        /** Transparente, normal. */
+        static RenderType mezcla(String n, ResourceLocation t) {
+            return RenderType.create("cajita_" + n, DefaultVertexFormat.POSITION_COLOR_TEX, VertexFormat.Mode.QUADS, 1 << 14, false, true,
+                    RenderType.CompositeState.builder().setShaderState(POSITION_COLOR_TEX_SHADER).setTextureState(new TextureStateShard(t, true, false))
+                            .setTransparencyState(TRANSLUCENT_TRANSPARENCY).setCullState(NO_CULL).setWriteMaskState(COLOR_WRITE).createCompositeState(false));
         }
 
         static RenderType cielo() {
@@ -81,6 +88,19 @@ final class Efectos {
         }
         if (k > 0.004F) {
             anillo(c, ps, buf, R, k, t);
+            // chispas de luz que brotan de la orilla
+            VertexConsumer v = buf.getBuffer(GLOW);
+            int n = Mth.clamp((int) (R * 14), 30, 420);
+            for (int i = 0; i < n; i++) {
+                float[] z = AZAR[i];
+                float u = Mth.frac(t * (0.55F + 0.4F * z[1]) + z[2]);
+                double g = Math.PI * 2 * (i + z[0]) / n, rr = R - 1.6 * u + 0.5 * (z[3] - 0.5);
+                double x = c.centro.x + Math.cos(g) * rr, y = c.centro.z + Math.sin(g) * rr;
+                float f = k * (float) Math.sin(Math.PI * u) * (0.45F + 0.55F * z[4]);
+                double ta = 0.05 + 0.07 * z[5];
+                boolean ro = z[6] < 0.45F;
+                brillo(v, ps, new Vec3(x, c.piso(x, y) + 0.1 + (0.5 + 1.9 * z[7]) * u, y), der, arr, ta, ta, f, (ro ? 0.52F : 0.76F) * f, (ro ? 0.60F : 0.36F) * f);
+            }
         }
         // la luz tibia que sale de la cajita
         float q = c.calor();
@@ -88,9 +108,9 @@ final class Efectos {
             Vec3 o = c.centro.add(0, 0.47, 0);
             float p = q * (1 + 0.04F * Mth.sin(t * 2.3F) + 0.03F * Mth.sin(t * 5.1F));
             VertexConsumer v = buf.getBuffer(GLOW);
-            brillo(v, ps, o.add(0, 0.06, 0), der, arr, 0.62, 0.55, 0.30F * p, 0.185F * p, 0.075F * p);
-            brillo(v, ps, o.add(0, 0.25, 0), der, arr, 2.1, 1.7, 0.115F * p, 0.066F * p, 0.034F * p);
-            piso(v, ps, c.centro.add(0, 0.02, 0), 2.6, 0.16F * p, 0.085F * p, 0.035F * p);
+            brillo(v, ps, o.add(0, 0.06, 0), der, arr, 0.75, 0.62, 0.36F * p, 0.215F * p, 0.085F * p);
+            brillo(v, ps, o.add(0, 0.25, 0), der, arr, 3.0, 2.4, 0.17F * p, 0.095F * p, 0.045F * p);
+            piso(v, ps, c.centro.add(0, 0.02, 0), 4.0, 0.30F * p, 0.165F * p, 0.070F * p);
             // rayos finos que suben, girando muy despacio
             VertexConsumer w = buf.getBuffer(LRAYO);
             for (int i = 0; i < 9; i++) {
@@ -148,12 +168,13 @@ final class Efectos {
             }
             p[i][6] = s / 5;
         }
+        double alza = Math.min(1, 0.35 + R * 0.09);
         for (int i = 0; i < n; i++) {
             double[] a = p[i], b = p[i + 1];
             // una cortina bajita de luz (tres, cada vez más atrás y más tenues)
-            for (int j = 0; j < 3; j++) {
-                double at = j * 0.42, h = 0.62 - j * 0.12;
-                float q = k * (0.30F - 0.085F * j);
+            for (int j = 0; j < 4; j++) {
+                double at = j * 0.5, h = (j == 0 ? 0.42 : 1.55 - j * 0.22) * alza;
+                float q = k * (j == 0 ? 0.80F : 0.42F - 0.09F * j);
                 float[] ca = color(a[4], q * (float) a[5]), cb = color(b[4], q * (float) b[5]);
                 punto(v, ps, a[0] - a[2] * at, a[6] + 0.02, a[1] - a[3] * at, 0, 1, ca[0], ca[1], ca[2]);
                 punto(v, ps, b[0] - b[2] * at, b[6] + 0.02, b[1] - b[3] * at, 1, 1, cb[0], cb[1], cb[2]);
@@ -161,8 +182,8 @@ final class Efectos {
                 punto(v, ps, a[0] - a[2] * at, a[6] + h, a[1] - a[3] * at, 0, 0, ca[0], ca[1], ca[2]);
             }
             // y en el suelo, una estela que se apaga hacia adentro
-            double la = Math.min(3.4, R * 0.5);
-            float[] ca = color(a[4], k * 0.34F * (float) a[5]), cb = color(b[4], k * 0.34F * (float) b[5]);
+            double la = Math.min(6, R * 0.5);
+            float[] ca = color(a[4], k * 0.55F * (float) a[5]), cb = color(b[4], k * 0.55F * (float) b[5]);
             punto(v, ps, a[0] + a[2] * 0.22, a[6] + 0.035, a[1] + a[3] * 0.22, 0, 1, ca[0], ca[1], ca[2]);
             punto(v, ps, b[0] + b[2] * 0.22, b[6] + 0.035, b[1] + b[3] * 0.22, 1, 1, cb[0], cb[1], cb[2]);
             punto(v, ps, b[0] - b[2] * la, b[6] + 0.035, b[1] - b[3] * la, 1, 0, cb[0], cb[1], cb[2]);
@@ -176,7 +197,7 @@ final class Efectos {
 
     // ------------------------------------------------------------------ pétalos
 
-    private static final int N = 1500;
+    private static final int N = 3800;
     private static final float[][] AZAR = new float[N][8];
 
     static {
@@ -229,7 +250,7 @@ final class Efectos {
     }
 
     private static void uno(VertexConsumer v, PoseStack ps, double x, double y, double z, double s, float[] a, float e, Vec3 cam, Cuento c) {
-        float tam = (0.045F + 0.030F * a[7]) * e;
+        float tam = (0.055F + 0.040F * a[7]) * e;
         Quaternionf q = new Quaternionf().rotationXYZ((float) (s * (1.1 + a[1]) + a[4] * 6), (float) (s * 0.9 + a[5] * 6), (float) (s * (0.7 + a[2]) + a[6] * 6));
         org.joml.Vector3f p = new org.joml.Vector3f(), n = q.transform(new org.joml.Vector3f(0, 0, 1));
         // rosa, crema o dorado pálido
@@ -241,6 +262,28 @@ final class Efectos {
             q.transform(p.set(o[0] * tam, o[1] * tam, 0));
             v.vertex(ps.last().pose(), (float) (x + p.x), (float) (y + p.y), (float) (z + p.z)).color(r, g, b, 1F).uv(u0 + (o[0] + 1) / 4, w0 + (o[1] + 1) / 4).overlayCoords(OverlayTexture.NO_OVERLAY)
                     .uv2(luz).normal(ps.last().normal(), n.x * 0.3F, 0.95F, n.z * 0.3F).endVertex();
+        }
+    }
+
+    /** Copos finos que caen despacio alrededor de quien mira (nunca pegados a la cámara). */
+    static void nieve(Cuento c, PoseStack ps, MultiBufferSource buf, Vec3 cam, Vec3 der, Vec3 arr, float q) {
+        VertexConsumer v = buf.getBuffer(COPO);
+        double A = 26, H = 14, t = com.axeliscore.plat.Reloj.nanos() % 3_600_000_000_000L / 1e9;
+        for (int i = 0; i < 2600; i++) {
+            float[] z = AZAR[i];
+            double va = 0.75 + 0.55 * z[3];
+            double dx = Mth.positiveModulo(z[0] * A + t * 0.42 - cam.x, A) - A / 2 + 0.25 * Math.sin(t * 0.8 + z[4] * 6.3), dz = Mth.positiveModulo(z[1] * A + t * 0.16 - cam.z, A) - A / 2 + 0.25 * Math.cos(t * 0.7 + z[5] * 6.3);
+            double dy = Mth.positiveModulo(z[2] * H - t * va - cam.y, H) - H / 2, d = Math.sqrt(dx * dx + dy * dy + dz * dz);
+            float f = q * (float) (Mth.clamp((d - 1.6) / 1.4, 0, 1) * Mth.clamp((A / 2 - Math.max(Math.abs(dx), Math.abs(dz))) / 3, 0, 1) * Mth.clamp((H / 2 - Math.abs(dy)) / 1.5, 0, 1)) * (0.45F + 0.45F * z[6]);
+            if (f > 0.02F && cam.y + dy > c.piso(cam.x + dx, cam.z + dz)) {
+                double a = 0.020 + 0.022 * z[7];
+                Vec3 p = new Vec3(cam.x + dx, cam.y + dy, cam.z + dz);
+                for (int k = 0; k < 4; k++) {
+                    double sx = k == 0 || k == 3 ? -a : a, sy = k < 2 ? -a : a;
+                    v.vertex(ps.last().pose(), (float) (p.x + der.x * sx + arr.x * sy), (float) (p.y + der.y * sx + arr.y * sy), (float) (p.z + der.z * sx + arr.z * sy)).color(0.95F, 0.97F, 1F, f)
+                            .uv(sx > 0 ? 1 : 0, sy > 0 ? 0 : 1).endVertex();
+                }
+            }
         }
     }
 
@@ -281,10 +324,10 @@ final class Efectos {
                 if (y / l < 0.04) {
                     y = 0.04 * l + a.nextDouble() * 0.2;
                 }
-                ESTRELLAS[i] = new float[]{(float) (x / l), (float) (y / l), (float) (z / l), 0.30F + a.nextFloat() * 0.35F, 0.22F + 0.42F * a.nextFloat(), 0.5F + a.nextFloat() * 1.4F, a.nextFloat() * 6.28F};
+                ESTRELLAS[i] = new float[]{(float) (x / l), (float) (y / l), (float) (z / l), 0.30F + a.nextFloat() * 0.35F, 0.34F + 0.5F * a.nextFloat(), 0.5F + a.nextFloat() * 1.4F, a.nextFloat() * 6.28F};
             } else {
-                ESTRELLAS[i] = new float[]{(float) (Math.cos(e) * Math.cos(g)), (float) Math.sin(e), (float) (Math.cos(e) * Math.sin(g)), 0.38F + a.nextFloat() * a.nextFloat() * a.nextFloat() * 1.5F,
-                        0.35F + 0.65F * a.nextFloat(), 0.5F + a.nextFloat() * 1.5F, a.nextFloat() * 6.28F};
+                ESTRELLAS[i] = new float[]{(float) (Math.cos(e) * Math.cos(g)), (float) Math.sin(e), (float) (Math.cos(e) * Math.sin(g)), 0.45F + a.nextFloat() * a.nextFloat() * a.nextFloat() * 1.9F,
+                        0.55F + 0.45F * a.nextFloat(), 0.5F + a.nextFloat() * 1.5F, a.nextFloat() * 6.28F};
             }
         }
     }

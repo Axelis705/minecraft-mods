@@ -147,43 +147,42 @@ final class TomasCajita {
     /** La cajita abierta: la luz tibia, los dos bailando adentro y las primeras flores. */
     private static Toma foto1(String n, boolean a) {
         guion = s -> c.t = 3.95F + s * 0.4F;
-        gente(0).quieto(0.55, -1.05, 122).gesto(-9, 1, 99, 1, TomasCajita::hincada).mira(-9, 1, s -> v(0, 0, 0.55));
-        gente(1).quieto(0.45, 1.08, -118).gesto(-9, 1, 99, 1, TomasCajita::hincado).mira(-9, 1, s -> v(0, 0, 0.55));
-        return new Toma(n, 1.0F, cam(v(-1.75, 0.42, 0.98), v(-1.70, 0.40, 0.97), v(0.2, 0, 0.56), v(0.2, 0, 0.56), 1)).fov(46);
+        gente(0).quieto(0.62, -1.12, 128).gesto(-9, 1, 99, 1, TomasCajita::hincada).mira(-9, 1, s -> v(-0.3, 0, 0.78));
+        gente(1).quieto(0.60, 1.18, -126).gesto(-9, 1, 99, 1, TomasCajita::hincado).mira(-9, 1, s -> v(-0.3, 0, 0.82));
+        return new Toma(n, 1.0F, cam(v(-2.55, 0.42, 1.02), v(-2.50, 0.40, 1.01), v(0.2, 0.02, 0.66), v(0.2, 0.02, 0.66), 1)).fov(42);
     }
 
+    /** De rodillas en la nieve, con las manos hacia la cajita. */
     static void hincada(Postura p) {
-        // en cuclillas, con las manos en las rodillas
-        p.baja = 5.2F;
-        p.pdX = 82;
-        p.rodD = 104;
-        p.piX = 14;
-        p.rodI = 92;
-        p.troncoX = 13;
-        p.bdX = 42;
-        p.codoD = 38;
-        p.biX = 26;
-        p.codoI = 52;
+        p.baja = 5.7F;
+        p.pdX = 7;
+        p.piX = 9;
+        p.rodD = 97;
+        p.rodI = 99;
+        p.pdZ = p.piZ = 3;
+        p.troncoX = 9;
+        p.bdX = 34;
+        p.codoD = 34;
+        p.biX = 30;
+        p.codoI = 30;
+        p.bdZ = p.biZ = -3;
+        p.bdY = p.biY = 0;
     }
 
     static void hincado(Postura p) {
         hincada(p);
-        p.piX = 82;
-        p.rodI = 104;
-        p.pdX = 14;
-        p.rodD = 92;
-        p.bdX = 26;
-        p.codoD = 52;
-        p.biX = 46;
-        p.codoI = 34;
+        p.bdX = 22;
+        p.codoD = 26;
+        p.biX = 26;
+        p.codoI = 40;
     }
 
     /** La ola a la mitad: ellos entre las flores y, al fondo, todavía el invierno. */
     private static Toma foto2(String n, boolean a) {
-        guion = s -> c.t = 5.55F + s * 0.4F;
+        guion = s -> c.t = 5.75F + s * 0.4F;
         gente(0).quieto(-1.7, -0.75, 6).mira(-9, 1, s -> v(14, -8, 3.5));
         gente(1).quieto(-1.8, 0.55, -4).mira(-9, 1, s -> v(16, 2, 3));
-        return new Toma(n, 1.0F, cam(v(-7.6, 1.9, 2.5), v(-7.55, 1.88, 2.49), v(6, -0.6, 1.9), v(6, -0.6, 1.9), 1)).fov(60);
+        return new Toma(n, 1.0F, cam(v(-9.5, 1.2, 6.4), v(-9.45, 1.2, 6.38), v(7, -0.6, 1.2), v(7, -0.6, 1.2), 1)).fov(62);
     }
 
     /** Los nombres en el cielo y en el lago. */
@@ -204,7 +203,7 @@ final class TomasCajita {
         };
         gente(0).quieto(33, -0.42, 3).mira(-9, 1, s -> v(82, 0, 17));
         gente(1).quieto(33, 0.42, -3).mira(-9, 1, s -> v(82, 0, 15));
-        return new Toma(n, 1.0F, cam(v(25.5, 0, 2.2), v(25.6, 0, 2.2), v(60, 0, 8.4), v(60, 0, 8.4), 1)).fov(66);
+        return new Toma(n, 1.0F, cam(v(26.2, 0, 5.0), v(26.3, 0, 5.0), v(60, 0, 8.6), v(60, 0, 8.6), 1)).fov(72);
     }
 
     static float ss(float a, float b, float t) {

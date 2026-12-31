@@ -57,7 +57,7 @@ public final class Cliente {
         // el pasto de la ilusión: un verde tierno que varía un poquito, con manchones más dorados
         e.register((s, l, p, i) -> {
             double n = p == null ? 0 : 0.5 + 0.5 * Math.sin(p.getX() * 0.23 + 1.1) * Math.cos(p.getZ() * 0.21) + 0.12 * Math.sin(p.getX() * 1.7 + p.getZ() * 2.3);
-            int r = (int) (138 + 34 * n), g = (int) (186 + 8 * n), b = (int) (104 - 6 * n);
+            int r = (int) (158 + 40 * n), g = (int) (208 + 10 * n), b = (int) (112 - 4 * n);
             return r << 16 | g << 8 | b;
         }, CajitaMusical.PASTO.get(), CajitaMusical.HIERBA.get());
     }
@@ -157,7 +157,7 @@ public final class Cliente {
     // ------------------------------------------------------------------ la hora y el clima, solo a la vista
 
     private static long horaDe = Long.MIN_VALUE;
-    private static float lluviaDe;
+    private static float lluviaDe, lluvia;
 
     private static void ambiente(Cuento c) {
         if (c == null || c.t < 0) {
@@ -168,14 +168,15 @@ public final class Cliente {
             horaDe = nivel.getDayTime();
             lluviaDe = nivel.getRainLevel(1);
         }
-        long dia = Math.floorDiv(horaDe, 24000L) * 24000L, h = horaDe - dia, tarde = 11900;
+        long dia = Math.floorDiv(horaDe, 24000L) * 24000L, h = horaDe - dia, tarde = 11250;
         if (h > 20000) {
             h -= 24000;
         }
         float k = c.color(), n = c.noche();
         long va = Math.round(Mth.lerp((double) n, Mth.lerp((double) k, h, tarde), 16400));
         nivel.setDayTime(dia + va);
-        nivel.setRainLevel(lluviaDe * (1 - Tiempos.suave(0, 0.8F, k)));
+        lluvia = lluviaDe * (1 - Tiempos.suave(0, 0.8F, k));
+        nivel.setRainLevel(lluvia);
         nivel.setThunderLevel(0);
     }
 
@@ -198,16 +199,37 @@ public final class Cliente {
         }
     }
 
+    private static float guardada = -1;
+
     private static void mundo(RenderLevelStageEvent e) {
         var s = e.getStage();
-        if (nivel == null || s != RenderLevelStageEvent.Stage.AFTER_ENTITIES && s != RenderLevelStageEvent.Stage.AFTER_PARTICLES) {
+        if (nivel == null || s != RenderLevelStageEvent.Stage.AFTER_ENTITIES && s != RenderLevelStageEvent.Stage.AFTER_PARTICLES && (s != RenderLevelStageEvent.Stage.AFTER_WEATHER || guardada < 0)) {
             return;
+        }
+        if (s == RenderLevelStageEvent.Stage.AFTER_WEATHER) {
+            nivel.setRainLevel(guardada);
+            guardada = -1;
+            return;
+        }
+        if (s == RenderLevelStageEvent.Stage.AFTER_PARTICLES) {
+            guardada = nivel.getRainLevel(1);
         }
         MultiBufferSource.BufferSource buf = Minecraft.getInstance().renderBuffers().bufferSource();
         PoseStack ps = e.getPoseStack();
         var ca = e.getCamera();
         Vec3 cam = ca.getPosition(), der = new Vec3(ca.getLeftVector()).scale(-1), arr = new Vec3(ca.getUpVector());
         for (Cuento c : vivos()) {
+            if (s == RenderLevelStageEvent.Stage.AFTER_PARTICLES && guardada > 0) {
+                // la nieve del juego (cruces grandes) se cambia por copos finos mientras dura la cajita
+                float mia = guion != null ? 1 : c.t < 0 ? 0 : Tiempos.suave(0.2F, 2, c.t);
+                if (mia > 0) {
+                    ps.pushPose();
+                    ps.translate(-cam.x, -cam.y, -cam.z);
+                    Efectos.nieve(c, ps, buf, cam, der, arr, mia * guardada);
+                    ps.popPose();
+                    nivel.setRainLevel(guardada * (1 - mia));
+                }
+            }
             if (c.t < 0) {
                 continue;
             }

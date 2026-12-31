@@ -3,7 +3,6 @@
  "itemGroup.cajita_musical": "Cajita musical",
  "cajita_musical.escenario": "Listo: el lugar nevado está armado y la cajita en su sitio",
  "cajita_musical.recargado": "Se volvió a leer regalo.txt",
- "block.cajita_musical.tronco_seco": "Tronco seco",
  "block.cajita_musical.pasto": "Pasto",
  "block.cajita_musical.camino": "Camino",
  "block.cajita_musical.hierba": "Hierba",
@@ -22,5 +21,6 @@
  "subtitles.cajita_musical.melodia": "Cajita musical",
  "subtitles.cajita_musical.perro": "Ladra un perrito",
  "subtitles.cajita_musical.jadeo": "Un perrito contento",
- "subtitles.cajita_musical.viento": "Viento"
+ "subtitles.cajita_musical.viento": "Viento",
+ "block.cajita_musical.rama": "Rama"
 }

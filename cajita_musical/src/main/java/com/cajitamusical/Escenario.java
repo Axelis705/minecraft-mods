@@ -10,7 +10,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SnowLayerBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -28,8 +27,11 @@ public final class Escenario {
     private Escenario() {
     }
 
-    /** Un tronco: dónde y hacia dónde va. */
-    public record Leno(BlockPos p, Direction.Axis eje) {
+    /** Un pedazo de árbol: dónde, hacia qué lados se une y qué tan grueso. */
+    public record Leno(BlockPos p, int lados, int grosor) {
+        public BlockState estado(boolean viva, boolean nieve) {
+            return CajitaMusical.RAMA.get().de(lados, grosor, viva, nieve);
+        }
     }
 
     static void comandos(CommandDispatcher<CommandSourceStack> d) {
@@ -71,7 +73,7 @@ public final class Escenario {
     static int alto(double s, double w) {
         double o = orilla(w), n = 0.5 + 0.5 * ruido(s, w);
         double lados = Tiempos.suave(18, 62, (float) Math.abs(w)) * (4 + 7 * n), atras = Tiempos.suave(16, 60, (float) -s) * (3 + 6 * n);
-        double lejos = Tiempos.suave(124, 146, (float) s) * (5 + 9 * n), playa = Tiempos.suave(0, 9, (float) (o - s));
+        double lejos = Tiempos.suave(124, 146, (float) s) * (2.5 + 2 * n + (3 + 7 * n) * Tiempos.suave(16, 46, (float) Math.abs(w))), playa = Tiempos.suave(0, 9, (float) (o - s));
         double h = Math.max(Math.max(lados * (s > o ? Tiempos.suave(0, 20, (float) (s - 128 + Math.abs(w) * 0.25)) : playa), atras), lejos);
         if (Math.abs(w) > 9 && s < o - 4 && ruido(s * 2.1 + 40, w * 2.1) > 0.42) {
             h += 1;
@@ -101,37 +103,66 @@ public final class Escenario {
         return l;
     }
 
-    /** El esqueleto de un árbol: tronco un poco chueco y ramas que suben. El orden va del pie hacia las puntas. */
+    /** El esqueleto de un árbol: tronco un poco chueco y ramas que suben y se dividen. El orden va del pie hacia las puntas. */
     public static List<Leno> arbol(BlockPos pie, int alto, long semilla) {
-        Map<BlockPos, Direction.Axis> m = new LinkedHashMap<>();
+        Map<BlockPos, int[]> m = new LinkedHashMap<>();       // {lados a los que se une, grosor}
         Random a = new Random(semilla);
-        double x = 0.5, z = 0.5, vx = (a.nextDouble() - 0.5) * 0.24, vz = (a.nextDouble() - 0.5) * 0.24;
-        List<double[]> eje = new ArrayList<>();
+        boolean grande = alto >= 8;
+        double x = 0.5, z = 0.5, vx = (a.nextDouble() - 0.5) * 0.22, vz = (a.nextDouble() - 0.5) * 0.22;
+        List<BlockPos> eje = new ArrayList<>();
+        BlockPos p = pie;
+        m.put(p, new int[]{1 << Direction.DOWN.get3DDataValue(), 2});
         for (int y = 0; y < alto; y++) {
-            m.putIfAbsent(pie.offset(Mth.floor(x), y, Mth.floor(z)), Direction.Axis.Y);
-            if (alto >= 8 && y < alto - 3) {
-                // el grande tiene tronco de dos
-                m.putIfAbsent(pie.offset(Mth.floor(x) + 1, y, Mth.floor(z)), Direction.Axis.Y);
-            }
-            eje.add(new double[]{x, y, z});
+            BlockPos q = pie.offset(Mth.floor(x), y, Mth.floor(z));
+            p = unir(m, p, q, y < alto * (grande ? 0.55 : 0.36) ? 2 : y < alto * 0.8 ? 1 : 0);
+            eje.add(p);
             x += vx;
             z += vz;
         }
-        int n = 4 + alto / 3;
+        int n = 4 + alto / 2;
         double g = a.nextDouble() * 6.28;
         for (int i = 0; i < n; i++) {
-            int y = (int) Math.round(alto * (0.42 + 0.55 * i / n));
-            double[] o = eje.get(Math.min(eje.size() - 1, y));
-            double an = g + i * 2.4 + (a.nextDouble() - 0.5) * 0.5, largo = (alto >= 8 ? 5.4 : 3.6) * (1 - 0.45 * i / n), sube = 0.35 + a.nextDouble() * 0.35;
-            for (double d = 0.8; d <= largo; d += 0.5) {
-                double bx = o[0] + Math.cos(an) * d, bz = o[2] + Math.sin(an) * d, by = y + sube * d;
-                m.putIfAbsent(pie.offset(Mth.floor(bx), Mth.floor(by), Mth.floor(bz)), d > largo - 0.6 || sube > 0.62 ? Direction.Axis.Y
-                        : Math.abs(Math.cos(an)) > 0.7 ? Direction.Axis.X : Direction.Axis.Z);
-            }
+            int y = (int) Math.round(alto * (0.38 + 0.58 * i / n));
+            BlockPos o = eje.get(Math.min(eje.size() - 1, y));
+            double an = g + i * 2.4 + (a.nextDouble() - 0.5) * 0.5, largo = (grande ? 5.8 : 3.9) * (1 - 0.42 * i / n), sube = 0.38 + a.nextDouble() * 0.40;
+            rama(m, a, o, an, largo, sube, i < 3 ? 1 : 0, grande || a.nextFloat() < 0.6F);
         }
         List<Leno> l = new ArrayList<>();
-        m.forEach((p, e) -> l.add(new Leno(p, e)));
+        m.forEach((k, v) -> l.add(new Leno(k, v[0], v[1])));
         return l;
+    }
+
+    private static void rama(Map<BlockPos, int[]> m, Random a, BlockPos o, double an, double largo, double sube, int grueso, boolean divide) {
+        BlockPos p = o;
+        for (double d = 0.4; d <= largo; d += 0.4) {
+            p = unir(m, p, o.offset((int) Math.round(Math.cos(an) * d), (int) Math.round(sube * d * (0.7 + 0.3 * d / largo)), (int) Math.round(Math.sin(an) * d)), d < largo * 0.45 ? grueso : 0);
+            if (divide && d >= largo * 0.5) {
+                divide = false;
+                double lado = a.nextBoolean() ? 0.85 : -0.85;
+                rama(m, a, p, an + lado, largo * 0.5, sube + 0.35, 0, false);
+            }
+        }
+        // la puntita mira hacia arriba
+        if (!m.containsKey(p.above())) {
+            unir(m, p, p.above(), 0);
+        }
+    }
+
+    /** Lleva la rama de un bloque a otro, un lado a la vez, para que siempre quede unida. */
+    private static BlockPos unir(Map<BlockPos, int[]> m, BlockPos p, BlockPos q, int grosor) {
+        while (!p.equals(q)) {
+            int dx = q.getX() - p.getX(), dy = q.getY() - p.getY(), dz = q.getZ() - p.getZ();
+            Direction d = Math.abs(dx) >= Math.abs(dz) && Math.abs(dx) >= Math.abs(dy) ? dx > 0 ? Direction.EAST : Direction.WEST : Math.abs(dz) >= Math.abs(dy) ? dz > 0 ? Direction.SOUTH : Direction.NORTH
+                    : dy > 0 ? Direction.UP : Direction.DOWN;
+            BlockPos r = p.relative(d);
+            boolean ya = m.containsKey(r);
+            if (!ya) {
+                m.get(p)[0] |= 1 << d.get3DDataValue();
+                m.put(r, new int[]{1 << d.getOpposite().get3DDataValue(), grosor});
+            }
+            p = r;
+        }
+        return p;
     }
 
     /** Lo arma todo alrededor de {@code c} (donde queda la cajita), con el lago hacia {@code f}. */
@@ -159,21 +190,14 @@ public final class Escenario {
         for (int[] t : arboles()) {
             BlockPos pie = en(c, f, t[0], t[1], alto(t[0], t[1]));
             for (Leno x : arbol(pie, t[2], 40 + k)) {
-                poner(l, x.p(), CajitaMusical.TRONCO_SECO.get().defaultBlockState().setValue(RotatedPillarBlock.AXIS, x.eje()));
-            }
-            // un poco de nieve encima de las ramas
-            for (Leno x : arbol(pie, t[2], 40 + k)) {
-                BlockPos q = x.p().above();
-                if (l.getBlockState(q).isAir() && a.nextFloat() < 0.7F) {
-                    poner(l, q, Blocks.SNOW.defaultBlockState());
-                }
+                poner(l, x.p(), x.estado(false, a.nextFloat() < 0.8F));
             }
             k++;
         }
         // pinos nevados a lo lejos: dan fondo
         for (int i = 0; i < 260; i++) {
             int s = a.nextInt(Math.min(70, lado) + 145) - Math.min(70, lado), w = a.nextInt(lado * 2 - 8) - lado + 4;
-            if (s * s + w * w < 47 * 47 || lago(s, w) || lago(s - 3, w) || lago(s + 3, w) || lago(s, w - 3) || lago(s, w + 3) || Math.abs(w) < 14 && s < 60) {
+            if (s * s + w * w < 47 * 47 || lago(s, w) || lago(s - 3, w) || lago(s + 3, w) || lago(s, w - 3) || lago(s, w + 3) || Math.abs(w) < (s < 60 ? 14 : 24)) {
                 continue;
             }
             pino(l, en(c, f, s, w, alto(s, w)), 6 + a.nextInt(6), a);

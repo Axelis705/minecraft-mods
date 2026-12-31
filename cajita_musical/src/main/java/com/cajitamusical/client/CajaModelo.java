@@ -117,17 +117,18 @@ final class CajaModelo {
         // por dentro: marco, espejo y la fecha
         m.luz = LightTexture.pack(Math.max(LightTexture.block(luz), Math.round(12 * calor * tapa)), LightTexture.sky(luz));
         m.lleno(TERCIOPELO, -AN + 0.5F, -0.03F, -D + 0.5F, AN - 0.5F, 0.02F, -0.6F);
-        m.cubo(ORO, -3.9F, -0.12F, -D + 1.5F, 3.9F, -0.03F, -2.2F);
-        m.lleno(ESPEJO, -3.7F, -0.15F, -D + 1.7F, 3.7F, -0.12F, -2.4F);
+        m.cubo(ORO, -3.9F, -0.12F, -D + 2.35F, 3.9F, -0.03F, -1.3F);
+        m.lleno(ESPEJO, -3.7F, -0.15F, -D + 2.55F, 3.7F, -0.12F, -1.5F);
         String fecha = Regalo.fecha();
         if (tapa > 0.05F && !fecha.isEmpty()) {
             Font fu = Minecraft.getInstance().font;
             ps.pushPose();
-            ps.translate(0, -0.05F / 16, -1.35F / 16);
+            ps.translate(0, -0.05F / 16, (-D + 1.45F) / 16);
             ps.mulPose(new Quaternionf().rotationX((float) Math.toRadians(-90)));
             float e = Math.min(0.0075F, 0.42F / Math.max(1, fu.width(fecha)));
             ps.scale(-e, -e, e);
             ps.mulPose(new Quaternionf().rotationZ((float) Math.PI));
+            ps.mulPose(new Quaternionf().rotationY((float) Math.PI));
             fu.drawInBatch(fecha, -fu.width(fecha) / 2F, -4, 0xFFE7C176, false, ps.last().pose(), buf, Font.DisplayMode.POLYGON_OFFSET, 0, m.luz);
             ps.popPose();
         }
@@ -161,7 +162,7 @@ final class CajaModelo {
 
     /** Los dos bailando: frente a frente, una mano en la cintura o el hombro y la otra unida a un lado, con un vaivén. */
     static void pareja(PoseStack ps, MultiBufferSource buf, int luz, float t) {
-        float e = 0.150F, v = (float) Math.sin(t * 1.9F);
+        float e = 0.168F, v = (float) Math.sin(t * 1.9F);
         for (int i = 0; i < 2; i++) {
             Postura p = Postura.quieta();
             float s = i == 0 ? 1 : -1;
@@ -191,7 +192,7 @@ final class CajaModelo {
             }
             ps.pushPose();
             ps.mulPose(new Quaternionf().rotationY(i == 0 ? 0 : (float) Math.PI));
-            ps.translate(0, 0, -0.068F);
+            ps.translate(0, 0, -0.074F);
             float a = i == 0 ? e * 0.95F : e;
             ps.scale(a, a, a);
             Imagenes.persona(i).dibujar(ps, buf, p, luz);

@@ -66,12 +66,75 @@ final class Escena {
     }
 
     /** Un bloque suelto, con su textura, su luz y sus sombritas, dibujado igual que el terreno (así no se nota el cambio). */
-    static void bloque(BlockState s, BlockPos p, ClientLevel l, PoseStack ps, MultiBufferSource buf) {
+    static void bloque(BlockState s, BlockPos p, net.minecraft.world.level.BlockAndTintGetter l, PoseStack ps, MultiBufferSource buf) {
         var br = Minecraft.getInstance().getBlockRenderer();
         RandomSource r = RandomSource.create(s.getSeed(p));
         for (RenderType t : br.getBlockModel(s).getRenderTypes(s, r, ModelData.EMPTY)) {
             br.renderBatched(s, p, l, ps, buf.getBuffer(t), false, RandomSource.create(s.getSeed(p)), ModelData.EMPTY, t);
         }
+    }
+
+    /** El mundo visto por un bloque que se levanta: lo de alrededor no le tapa la luz (si no, sus lados se verían negros). */
+    private static final class Suelto implements net.minecraft.world.level.BlockAndTintGetter {
+        ClientLevel l;
+        BlockPos p;
+
+        private boolean tapa(BlockPos q) {
+            return q.getY() <= p.getY() && !q.equals(p);
+        }
+
+        @Override
+        public float getShade(net.minecraft.core.Direction d, boolean s) {
+            return l.getShade(d, s);
+        }
+
+        @Override
+        public net.minecraft.world.level.lighting.LevelLightEngine getLightEngine() {
+            return l.getLightEngine();
+        }
+
+        @Override
+        public int getBrightness(net.minecraft.world.level.LightLayer c, BlockPos q) {
+            return l.getBrightness(c, tapa(q) ? new BlockPos(q.getX(), p.getY() + 1, q.getZ()) : q);
+        }
+
+        @Override
+        public int getBlockTint(BlockPos q, net.minecraft.world.level.ColorResolver r) {
+            return l.getBlockTint(q, r);
+        }
+
+        @Override
+        public net.minecraft.world.level.block.entity.BlockEntity getBlockEntity(BlockPos q) {
+            return null;
+        }
+
+        @Override
+        public BlockState getBlockState(BlockPos q) {
+            return tapa(q) ? Blocks.AIR.defaultBlockState() : l.getBlockState(q);
+        }
+
+        @Override
+        public net.minecraft.world.level.material.FluidState getFluidState(BlockPos q) {
+            return l.getFluidState(q);
+        }
+
+        @Override
+        public int getHeight() {
+            return l.getHeight();
+        }
+
+        @Override
+        public int getMinBuildHeight() {
+            return l.getMinBuildHeight();
+        }
+    }
+
+    private static final Suelto SUELTO = new Suelto();
+
+    static void suelto(BlockState s, BlockPos p, ClientLevel l, PoseStack ps, MultiBufferSource buf) {
+        SUELTO.l = l;
+        SUELTO.p = p;
+        bloque(s, p, SUELTO, ps, buf);
     }
 
     private static final BlockState CAPA = Blocks.SNOW.defaultBlockState().setValue(SnowLayerBlock.LAYERS, 1);
@@ -109,7 +172,7 @@ final class Escena {
                 ps.translate(0.5, alto - nieve + 0.002, 0.5);
                 ps.scale(e, 1, e);
                 ps.translate(-0.5, 0, -0.5);
-                bloque(p.despues, p.pos, c.nivel, ps, buf);
+                suelto(p.despues, p.pos, c.nivel, ps, buf);
                 if (nieve > 0.003F) {
                     ps.translate(0, 1, 0);
                     ps.scale(1, nieve / 0.125F, 1);
@@ -125,7 +188,7 @@ final class Escena {
                 ps.mulPose(new Quaternionf().rotationXYZ((p.azar - 0.5F) * 0.7F * (1 - Tiempos.suave(0, 0.9F, k)), 0, (0.5F - p.azar) * 0.6F * (1 - Tiempos.suave(0, 0.9F, k))));
                 ps.scale(e, 1, e);
                 ps.translate(-0.5, 0, -0.5);
-                bloque(p.despues, p.pos, c.nivel, ps, buf);
+                suelto(p.despues, p.pos, c.nivel, ps, buf);
             }
             case Pieza.BROTE -> {
                 if (p.estado == 1) {
@@ -192,7 +255,7 @@ final class Escena {
                 ps.mulPose(new Quaternionf().rotationXYZ((p.azar - 0.5F) * 6 * q, (0.5F - p.azar) * 5 * q, (p.azar - 0.3F) * 4 * q));
                 ps.scale(tam, tam, tam);
                 ps.translate(-0.5, -0.5, -0.5);
-                bloque(p.despues, p.pos, c.nivel, ps, buf);
+                suelto(p.despues, p.pos, c.nivel, ps, buf);
             }
             default -> {
             }

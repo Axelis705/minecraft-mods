@@ -1,0 +1,568 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "grosor": "0",
+    "viva": "false"
+   },
+   "apply": {
+    "model": "cajita_musical:block/rama_c0"
+   }
+  },
+  {
+   "when": {
+    "grosor": "0",
+    "viva": "false",
+    "down": "true"
+   },
+   "apply": {
+    "model": "cajita_musical:block/rama_down0"
+   }
+  },
+  {
+   "when": {
+    "grosor": "0",
+    "viva": "false",
+    "up": "true"
+   },
+   "apply": {
+    "model": "cajita_musical:block/rama_up0"
+   }
+  },
+  {
+   "when": {
+    "grosor": "0",
+    "viva": "false",
+    "north": "true"
+   },
+   "apply": {
+    "model": "cajita_musical:block/rama_north0"
+   }
+  },
+  {
+   "when": {
+    "grosor": "0",
+    "viva": "false",
+    "south": "true"
+   },
+   "apply": {
+    "model": "cajita_musical:block/rama_south0"
+   }
+  },
+  {
+   "when": {
+    "grosor": "0",
+    "viva": "false",
+    "west": "true"
+   },
+   "apply": {
+    "model": "cajita_musical:block/rama_west0"
+   }
+  },
+  {
+   "when": {
+    "grosor": "0",
+    "viva": "false",
+    "east": "true"
+   },
+   "apply": {
+    "model": "cajita_musical:block/rama_east0"
+   }
+  },
+  {
+   "when": {
+    "grosor": "0",
+    "viva": "true"
+   },
+   "apply": {
+    "model": "cajita_musical:block/rama_c0v"
+   }
+  },
+  {
+   "when": {
+    "grosor": "0",
+    "viva": "true",
+    "down": "true"
+   },
+   "apply": {
+    "model": "cajita_musical:block/rama_down0v"
+   }
+  },
+  {
+   "when": {
+    "grosor": "0",
+    "viva": "true",
+    "up": "true"
+   },
+   "apply": {
+    "model": "cajita_musical:block/rama_up0v"
+   }
+  },
+  {
+   "when": {
+    "grosor": "0",
+    "viva": "true",
+    "north": "true"
+   },
+   "apply": {
+    "model": "cajita_musical:block/rama_north0v"
+   }
+  },
+  {
+   "when": {
+    "grosor": "0",
+    "viva": "true",
+    "south": "true"
+   },
+   "apply": {
+    "model": "cajita_musical:block/rama_south0v"
+   }
+  },
+  {
+   "when": {
+    "grosor": "0",
+    "viva": "true",
+    "west": "true"
+   },
+   "apply": {
+    "model": "cajita_musical:block/rama_west0v"
+   }
+  },
+  {
+   "when": {
+    "grosor": "0",
+    "viva": "true",
+    "east": "true"
+   },
+   "apply": {
+    "model": "cajita_musical:block/rama_east0v"
+   }
+  },
+  {
+   "when": {
+    "grosor": "0",
+    "nieve": "true",
+    "up": "false"
+   },
+   "apply": {
+    "model": "cajita_musical:block/rama_n0"
+   }
+  },
+  {
+   "when": {
+    "grosor": "0",
+    "nieve": "true",
+    "north": "true"
+   },
+   "apply": {
+    "model": "cajita_musical:block/rama_nnorth0"
+   }
+  },
+  {
+   "when": {
+    "grosor": "0",
+    "nieve": "true",
+    "south": "true"
+   },
+   "apply": {
+    "model": "cajita_musical:block/rama_nsouth0"
+   }
+  },
+  {
+   "when": {
+    "grosor": "0",
+    "nieve": "true",
+    "west": "true"
+   },
+   "apply": {
+    "model": "cajita_musical:block/rama_nwest0"
+   }
+  },
+  {
+   "when": {
+    "grosor": "0",
+    "nieve": "true",
+    "east": "true"
+   },
+   "apply": {
+    "model": "cajita_musical:block/rama_neast0"
+   }
+  },
+  {
+   "when": {
+    "grosor": "1",
+    "viva": "false"
+   },
+   "apply": {
+    "model": "cajita_musical:block/rama_c1"
+   }
+  },
+  {
+   "when": {
+    "grosor": "1",
+    "viva": "false",
+    "down": "true"
+   },
+   "apply": {
+    "model": "cajita_musical:block/rama_down1"
+   }
+  },
+  {
+   "when": {
+    "grosor": "1",
+    "viva": "false",
+    "up": "true"
+   },
+   "apply": {
+    "model": "cajita_musical:block/rama_up1"
+   }
+  },
+  {
+   "when": {
+    "grosor": "1",
+    "viva": "false",
+    "north": "true"
+   },
+   "apply": {
+    "model": "cajita_musical:block/rama_north1"
+   }
+  },
+  {
+   "when": {
+    "grosor": "1",
+    "viva": "false",
+    "south": "true"
+   },
+   "apply": {
+    "model": "cajita_musical:block/rama_south1"
+   }
+  },
+  {
+   "when": {
+    "grosor": "1",
+    "viva": "false",
+    "west": "true"
+   },
+   "apply": {
+    "model": "cajita_musical:block/rama_west1"
+   }
+  },
+  {
+   "when": {
+    "grosor": "1",
+    "viva": "false",
+    "east": "true"
+   },
+   "apply": {
+    "model": "cajita_musical:block/rama_east1"
+   }
+  },
+  {
+   "when": {
+    "grosor": "1",
+    "viva": "true"
+   },
+   "apply": {
+    "model": "cajita_musical:block/rama_c1v"
+   }
+  },
+  {
+   "when": {
+    "grosor": "1",
+    "viva": "true",
+    "down": "true"
+   },
+   "apply": {
+    "model": "cajita_musical:block/rama_down1v"
+   }
+  },
+  {
+   "when": {
+    "grosor": "1",
+    "viva": "true",
+    "up": "true"
+   },
+   "apply": {
+    "model": "cajita_musical:block/rama_up1v"
+   }
+  },
+  {
+   "when": {
+    "grosor": "1",
+    "viva": "true",
+    "north": "true"
+   },
+   "apply": {
+    "model": "cajita_musical:block/rama_north1v"
+   }
+  },
+  {
+   "when": {
+    "grosor": "1",
+    "viva": "true",
+    "south": "true"
+   },
+   "apply": {
+    "model": "cajita_musical:block/rama_south1v"
+   }
+  },
+  {
+   "when": {
+    "grosor": "1",
+    "viva": "true",
+    "west": "true"
+   },
+   "apply": {
+    "model": "cajita_musical:block/rama_west1v"
+   }
+  },
+  {
+   "when": {
+    "grosor": "1",
+    "viva": "true",
+    "east": "true"
+   },
+   "apply": {
+    "model": "cajita_musical:block/rama_east1v"
+   }
+  },
+  {
+   "when": {
+    "grosor": "1",
+    "nieve": "true",
+    "up": "false"
+   },
+   "apply": {
+    "model": "cajita_musical:block/rama_n1"
+   }
+  },
+  {
+   "when": {
+    "grosor": "1",
+    "nieve": "true",
+    "north": "true"
+   },
+   "apply": {
+    "model": "cajita_musical:block/rama_nnorth1"
+   }
+  },
+  {
+   "when": {
+    "grosor": "1",
+    "nieve": "true",
+    "south": "true"
+   },
+   "apply": {
+    "model": "cajita_musical:block/rama_nsouth1"
+   }
+  },
+  {
+   "when": {
+    "grosor": "1",
+    "nieve": "true",
+    "west": "true"
+   },
+   "apply": {
+    "model": "cajita_musical:block/rama_nwest1"
+   }
+  },
+  {
+   "when": {
+    "grosor": "1",
+    "nieve": "true",
+    "east": "true"
+   },
+   "apply": {
+    "model": "cajita_musical:block/rama_neast1"
+   }
+  },
+  {
+   "when": {
+    "grosor": "2",
+    "viva": "false"
+   },
+   "apply": {
+    "model": "cajita_musical:block/rama_c2"
+   }
+  },
+  {
+   "when": {
+    "grosor": "2",
+    "viva": "false",
+    "down": "true"
+   },
+   "apply": {
+    "model": "cajita_musical:block/rama_down2"
+   }
+  },
+  {
+   "when": {
+    "grosor": "2",
+    "viva": "false",
+    "up": "true"
+   },
+   "apply": {
+    "model": "cajita_musical:block/rama_up2"
+   }
+  },
+  {
+   "when": {
+    "grosor": "2",
+    "viva": "false",
+    "north": "true"
+   },
+   "apply": {
+    "model": "cajita_musical:block/rama_north2"
+   }
+  },
+  {
+   "when": {
+    "grosor": "2",
+    "viva": "false",
+    "south": "true"
+   },
+   "apply": {
+    "model": "cajita_musical:block/rama_south2"
+   }
+  },
+  {
+   "when": {
+    "grosor": "2",
+    "viva": "false",
+    "west": "true"
+   },
+   "apply": {
+    "model": "cajita_musical:block/rama_west2"
+   }
+  },
+  {
+   "when": {
+    "grosor": "2",
+    "viva": "false",
+    "east": "true"
+   },
+   "apply": {
+    "model": "cajita_musical:block/rama_east2"
+   }
+  },
+  {
+   "when": {
+    "grosor": "2",
+    "viva": "true"
+   },
+   "apply": {
+    "model": "cajita_musical:block/rama_c2v"
+   }
+  },
+  {
+   "when": {
+    "grosor": "2",
+    "viva": "true",
+    "down": "true"
+   },
+   "apply": {
+    "model": "cajita_musical:block/rama_down2v"
+   }
+  },
+  {
+   "when": {
+    "grosor": "2",
+    "viva": "true",
+    "up": "true"
+   },
+   "apply": {
+    "model": "cajita_musical:block/rama_up2v"
+   }
+  },
+  {
+   "when": {
+    "grosor": "2",
+    "viva": "true",
+    "north": "true"
+   },
+   "apply": {
+    "model": "cajita_musical:block/rama_north2v"
+   }
+  },
+  {
+   "when": {
+    "grosor": "2",
+    "viva": "true",
+    "south": "true"
+   },
+   "apply": {
+    "model": "cajita_musical:block/rama_south2v"
+   }
+  },
+  {
+   "when": {
+    "grosor": "2",
+    "viva": "true",
+    "west": "true"
+   },
+   "apply": {
+    "model": "cajita_musical:block/rama_west2v"
+   }
+  },
+  {
+   "when": {
+    "grosor": "2",
+    "viva": "true",
+    "east": "true"
+   },
+   "apply": {
+    "model": "cajita_musical:block/rama_east2v"
+   }
+  },
+  {
+   "when": {
+    "grosor": "2",
+    "nieve": "true",
+    "up": "false"
+   },
+   "apply": {
+    "model": "cajita_musical:block/rama_n2"
+   }
+  },
+  {
+   "when": {
+    "grosor": "2",
+    "nieve": "true",
+    "north": "true"
+   },
+   "apply": {
+    "model": "cajita_musical:block/rama_nnorth2"
+   }
+  },
+  {
+   "when": {
+    "grosor": "2",
+    "nieve": "true",
+    "south": "true"
+   },
+   "apply": {
+    "model": "cajita_musical:block/rama_nsouth2"
+   }
+  },
+  {
+   "when": {
+    "grosor": "2",
+    "nieve": "true",
+    "west": "true"
+   },
+   "apply": {
+    "model": "cajita_musical:block/rama_nwest2"
+   }
+  },
+  {
+   "when": {
+    "grosor": "2",
+    "nieve": "true",
+    "east": "true"
+   },
+   "apply": {
+    "model": "cajita_musical:block/rama_neast2"
+   }
+  }
+ ]
+}

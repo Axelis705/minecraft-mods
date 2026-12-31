@@ -19,7 +19,6 @@ import net.minecraft.nbt.NbtUtils;
 import net.minecraft.nbt.Tag;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Quaternionf;
@@ -89,7 +88,7 @@ final class Recuerdos {
                 List<BlockPos> ps = new ArrayList<>();
                 int n = 0;
                 for (Escenario.Leno x : ls) {
-                    vuela(l, x.p(), Blocks.CHERRY_LOG.defaultBlockState().setValue(RotatedPillarBlock.AXIS, x.eje()), i, 0.2F + n * 0.055F, a);
+                    vuela(l, x.p(), x.estado(true, false), i, 0.2F + n * 0.055F, a);
                     lejos.put(x.p(), n / 3);
                     ps.add(x.p());
                     n++;

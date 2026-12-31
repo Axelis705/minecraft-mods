@@ -1,0 +1,1 @@
+{"textures": {"particle": "cajita_musical:block/tronco_seco", "l": "minecraft:block/cherry_log"}, "elements": [{"from": [5.5, 5.5, 5.5], "to": [10.5, 10.5, 10.5], "faces": {"down": {"texture": "#l"}, "up": {"texture": "#l"}, "north": {"texture": "#l"}, "south": {"texture": "#l"}, "west": {"texture": "#l"}, "east": {"texture": "#l"}}}], "ambientocclusion": true}

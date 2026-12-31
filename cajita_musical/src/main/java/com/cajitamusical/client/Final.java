@@ -51,7 +51,7 @@ final class Final {
 
     private static List<Linterna> linternas = List.of();
     private static String hechas = "";
-    static float celda = 1.12F;
+    static float celda = 1.6F;
 
     private static int columnas(String s) {
         return Math.max(1, s.length() * 6 - 1);
@@ -68,11 +68,11 @@ final class Final {
         Random r = new Random(77);
         int max = Math.max(columnas(a), columnas(b));
         // que quepan completos en un video vertical, por largos que sean
-        celda = Math.min(1.12F, 19.4F / max);
-        float esp = 1.5F, y = 5.2F;
+        celda = Math.min(1.6F, 28F / max);
+        float esp = 1.4F, y = 7.5F;
         renglon(l, b, y, 0, r);
         y += (7 + esp) * celda;
-        float cc = Math.max(celda, 0.62F);
+        float cc = Math.max(celda, 0.9F);
         for (int i = 0; i < 6; i++) {
             for (int j = 0; j < 7; j++) {
                 if (CORAZON[i].charAt(j) == '#') {
@@ -230,7 +230,7 @@ final class Final {
             }
         }
         for (int i = 0; i < 4; i++) {
-            Efectos.punto(v, ps, o[i].x, o[i].y, o[i].z, (float) (q[i][0] + 1) / 2, (float) (q[i][1] + 1) / 2, r * 0.6F, g * 0.6F, az * 0.6F);
+            Efectos.punto(v, ps, o[i].x, o[i].y, o[i].z, (float) (q[i][0] + 1) / 2, (float) (q[i][1] + 1) / 2, r * 0.95F, g * 0.95F, az * 0.95F);
         }
     }
 

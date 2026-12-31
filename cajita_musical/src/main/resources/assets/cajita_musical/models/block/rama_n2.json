@@ -1,0 +1,1 @@
+{"textures": {"particle": "minecraft:block/snow", "n": "minecraft:block/snow"}, "elements": [{"from": [1.15, 14.5, 1.15], "to": [14.85, 16.0, 14.85], "faces": {"down": {"texture": "#n"}, "up": {"texture": "#n"}, "north": {"texture": "#n"}, "south": {"texture": "#n"}, "west": {"texture": "#n"}, "east": {"texture": "#n"}}}], "ambientocclusion": true}

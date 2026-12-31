@@ -93,7 +93,7 @@ h = dibujo(M, tapa, borra=.45); l = luz(h, 2.2); m = np.clip((h - .18) * 5, 0, 1
 T['filigrana'] = rgb(rampa(veta(M, 31) * .55 + .05, NOGAL) * (1 - m) + rampa(.40 + br * .25 + (l - .5) * 1.1 + h * .12, ORO) * m)
 v = ruido(M, 7, 41) * .5 + ruido(M, 24, 42) * .5; dd = np.abs(((x + y) * 4) % 1 - .5) + np.abs(((x - y) * 4) % 1 - .5)
 T['terciopelo'] = rgb(rampa(.30 + v * .32 + dd * .30, [(66, 10, 24), (104, 18, 38), (142, 30, 54), (176, 50, 74)]))
-T['espejo'] = rgb(rampa(.35 + .45 * (x * .6 + (1 - y) * .4) + .12 * np.exp(-((x - y * .7 - .25) * 9) ** 2), [(120, 128, 150), (176, 178, 196), (222, 214, 214), (250, 240, 226)]))
+T['espejo'] = rgb(rampa(.35 + .45 * (x * .6 + (1 - y) * .4) + .12 * np.exp(-((x - y * .7 - .25) * 9) ** 2), [(58, 44, 56), (104, 76, 82), (168, 126, 116), (232, 190, 158)]))
 T['crema'] = rgb(rampa(ruido(M, 6, 51) * .5 + ruido(M, 20, 52) * .3 + .1, [(214, 198, 172), (234, 220, 196), (248, 238, 220), (255, 250, 238)]))
 T['hierro'] = rgb(rampa(ruido(M, 7, 61) * .5 + ruido(M, 26, 62) * .35 + .08, [(34, 32, 36), (52, 48, 52), (72, 67, 70), (96, 90, 92)]))
 T['clara'] = rgb(rampa(veta(M, 71, 7) * .85 + .08, CLARA))
@@ -115,6 +115,7 @@ for n in ('madera', 'tallada', 'oro', 'filigrana'): guarda(T[n].convert('RGB'), 
 def gris(a): a = np.clip(a * 255, 0, 255).astype(np.uint8); return Image.fromarray(np.dstack([a, a, a, np.full_like(a, 255)]), 'RGBA')
 y, x = np.mgrid[0:128, 0:128] / 127 * 2 - 1; r = np.hypot(x, y)
 guarda(gris(np.clip(np.exp(-(r * 2.1) ** 2) * .62 + np.exp(-(r * 6) ** 2) * .5 - .008, 0, 1) * np.clip((1 - r) * 5, 0, 1)), 'entity/brillo.png')
+cx = np.clip((1 - np.hypot(*np.meshgrid(np.linspace(-1, 1, 32), np.linspace(-1, 1, 32)))) * 1.9, 0, 1); guarda(Image.fromarray(np.dstack([np.full((32, 32, 3), 255), cx * 255]).astype(np.uint8), 'RGBA'), 'entity/copo.png')
 u, w = np.meshgrid(np.arange(128) / 128, np.arange(64) / 63)
 hil = np.asarray(Image.fromarray((np.tile(np.random.default_rng(4).random((1, 32)), (1, 3)) * 255).astype(np.uint8)).resize((384, 64), Image.BICUBIC), float)[:, 128:256] / 255
 guarda(gris(w ** 2.6 * (.72 + .28 * hil)), 'entity/cortina.png')
@@ -199,7 +200,7 @@ guarda(rgb(s), 'block/camino_lado.png')
 g = np.random.default_rng(12); s = np.zeros((16, 16, 3))
 for i in range(16):
     b = .80 + .22 * math.sin(i * 1.9) * math.sin(i * .7 + 1); gr = g.random() < .28
-    for j in range(16): s[j, i] = np.array([112, 102, 98]) * (b * (.68 if gr and (j + i * 5) % 16 > 3 else 1) + (g.random() - .5) * .09)
+    for j in range(16): s[j, i] = np.array([158, 143, 134]) * (b * (.68 if gr and (j + i * 5) % 16 > 3 else 1) + (g.random() - .5) * .09)
 guarda(rgb(s), 'block/tronco_seco.png')
 for j in range(16):
     for i in range(16):

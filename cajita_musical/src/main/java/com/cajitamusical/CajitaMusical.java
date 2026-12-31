@@ -9,7 +9,6 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.TallGrassBlock;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -47,8 +46,8 @@ public final class CajitaMusical {
     public static final RegistryObject<Block> CAJITA = BLOQUES.register("cajita", () -> new CajitaBlock(BlockBehaviour.Properties.of()
             .mapColor(MapColor.COLOR_BROWN).strength(0.6F).sound(SoundType.WOOD).noOcclusion().lightLevel(s -> s.getValue(CajitaBlock.LUZ) * 3)
             .pushReaction(PushReaction.BLOCK)));
-    // ---- los de la ilusión: nunca se ponen en el mundo de verdad (salvo el tronco seco, en el escenario)
-    public static final RegistryObject<Block> TRONCO_SECO = BLOQUES.register("tronco_seco", () -> new RotatedPillarBlock(madera()));
+    // ---- los de la ilusión: nunca se ponen en el mundo de verdad (salvo el árbol seco, en el escenario)
+    public static final RegistryObject<RamaBlock> RAMA = BLOQUES.register("rama", () -> new RamaBlock(madera().noOcclusion()));
     public static final RegistryObject<Block> PASTO = BLOQUES.register("pasto", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.GRASS).strength(0.5F).sound(SoundType.GRASS)));
     public static final RegistryObject<Block> CAMINO = BLOQUES.register("camino", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.SAND).strength(0.5F).sound(SoundType.STONE)));
     public static final RegistryObject<Block> HIERBA = BLOQUES.register("hierba", CajitaMusical::planta);

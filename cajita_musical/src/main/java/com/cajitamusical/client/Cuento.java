@@ -131,7 +131,7 @@ final class Cuento {
                 boolean hay = false;
                 for (int n = 0; n < 60 && y > nivel.getMinBuildHeight(); n++, y--) {
                     BlockState s = nivel.getBlockState(q.set(x, y, z));
-                    if (s.is(BlockTags.LOGS) || s.is(CajitaMusical.TRONCO_SECO.get())) {
+                    if (s.is(BlockTags.LOGS) || s.is(CajitaMusical.RAMA.get())) {
                         if (d <= R) {
                             lenos.add(q.immutable());
                         }
@@ -262,14 +262,16 @@ final class Cuento {
     void florecer(List<BlockPos> lenos, Map<BlockPos, Integer> lejos, float t0, int reloj, List<Pieza> l, Random a, boolean corteza) {
         int base = lenos.stream().mapToInt(BlockPos::getY).min().orElse(0), alto = lenos.stream().mapToInt(BlockPos::getY).max().orElse(0) - base + 1;
         int max = lejos.values().stream().mapToInt(i -> i).max().orElse(1);
-        float paso = Math.min(0.30F, 2.6F / Math.max(6, max));
+        float paso = Math.min(0.22F, 1.9F / Math.max(6, max));
         Set<BlockPos> son = new HashSet<>(lenos);
         Map<BlockPos, float[]> hojas = new HashMap<>();
         for (BlockPos p : lenos) {
             int n = lejos.getOrDefault(p, 0);
             if (corteza) {
                 BlockState s = nivel.getBlockState(p), c = Blocks.CHERRY_LOG.defaultBlockState();
-                if (s.hasProperty(RotatedPillarBlock.AXIS)) {
+                if (s.is(CajitaMusical.RAMA.get())) {
+                    c = s.setValue(com.cajitamusical.RamaBlock.VIVA, true).setValue(com.cajitamusical.RamaBlock.NIEVE, false);
+                } else if (s.hasProperty(RotatedPillarBlock.AXIS)) {
                     c = c.setValue(RotatedPillarBlock.AXIS, s.getValue(RotatedPillarBlock.AXIS));
                 }
                 l.add(new Pieza(p, s, c, Pieza.TRONCO, reloj, t0 + n * paso, 0, 0.5F, a.nextFloat()));
@@ -277,7 +279,7 @@ final class Cuento {
             if (p.getY() - base < alto * 0.42) {
                 continue;
             }
-            float rad = alto >= 9 ? 2.75F : 2.35F;
+            float rad = alto >= 9 ? 2.6F : 2.2F;
             for (int x = -3; x <= 3; x++) {
                 for (int y = -2; y <= 2; y++) {
                     for (int z = -3; z <= 3; z++) {
@@ -285,7 +287,7 @@ final class Cuento {
                         if (e > rad) {
                             continue;
                         }
-                        float cuando = n * paso + (float) e * 0.22F;
+                        float cuando = n * paso + (float) e * 0.15F;
                         hojas.merge(p.offset(x, y, z), new float[]{cuando, (float) e / rad}, (u, v) -> new float[]{Math.min(u[0], v[0]), Math.min(u[1], v[1])});
                     }
                 }

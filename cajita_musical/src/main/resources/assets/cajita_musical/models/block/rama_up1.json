@@ -1,0 +1,1 @@
+{"textures": {"particle": "cajita_musical:block/tronco_seco", "l": "cajita_musical:block/tronco_seco"}, "elements": [{"from": [4, 12, 4], "to": [12, 16, 12], "faces": {"north": {"texture": "#l"}, "south": {"texture": "#l"}, "west": {"texture": "#l"}, "east": {"texture": "#l"}}}], "ambientocclusion": true}
