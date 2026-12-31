@@ -1,0 +1,4 @@
+C-05A 200 cuadros a 20 fps 23M
+C-05B 200 cuadros a 20 fps 19M
+C-06A 260 cuadros a 20 fps 52M
+C-06B 260 cuadros a 20 fps 56M
