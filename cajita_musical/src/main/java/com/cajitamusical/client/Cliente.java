@@ -171,7 +171,12 @@ public final class Cliente {
             return;
         }
         if (c == null || c.t < 0) {
-            horaDe = Long.MIN_VALUE;
+            if (horaDe != Long.MIN_VALUE) {
+                // se acabó: la hora y el clima, como estaban
+                nivel.setDayTime(horaDe);
+                nivel.setRainLevel(lluviaDe);
+                horaDe = Long.MIN_VALUE;
+            }
             return;
         }
         if (horaDe == Long.MIN_VALUE) {

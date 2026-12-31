@@ -247,7 +247,8 @@ final class TomasCajita {
         for (BlockPos p : BlockPos.betweenClosed(CAJA.offset(-46, -3, -46), CAJA.offset(46, 24, 46))) {
             var a = MC.level.getBlockState(p);
             var b = sv.getBlockState(p);
-            if (a != b) {
+            // (la nieve que sigue cayendo de verdad no cuenta)
+            if (a != b && !b.is(net.minecraft.world.level.block.Blocks.SNOW)) {
                 n++;
                 String k = a + " <- " + b;
                 pares.merge(k, 1, Integer::sum);
@@ -310,6 +311,7 @@ final class TomasCajita {
             t.check(n == 0, "al cerrar, el mundo queda igual (" + n + " distintos)");
             t.check(MC.level.getDayTime() % 24000 == 8200, "la hora regresa (" + MC.level.getDayTime() % 24000 + ")");
         });
+        t.add("reposa", 14000, () -> AxelisCore.LOGGER.info("JUEGO lluvia {}", MC.level.getRainLevel(1)));
         t.shot2("j23_igual");
         t.add("fin", 500, () -> AxelisCore.LOGGER.info("AUTOTEST_FIN cajita_juego"));
     }
