@@ -42,6 +42,7 @@ final class TomasCajita {
     static void registrar() {
         if (Grabadora.ACTIVA) {
             ClientTest.scenario("cajita", TomasCajita::todas);
+            ClientTest.scenario("cajita_juego", TomasCajita::juego);
         }
     }
 
@@ -238,6 +239,77 @@ final class TomasCajita {
         return new Toma(n, 1.0F, cam(v(26.2, 0, 5.0), v(26.3, 0, 5.0), v(60, 0, 4.2), v(60, 0, 4.2), 1)).fov(77);
     }
 
+    /** Cuántos bloques ve distintos este cliente respecto al mundo de verdad. */
+    private static int distintos() {
+        var sv = MC.getSingleplayerServer().overworld();
+        int n = 0;
+        for (BlockPos p : BlockPos.betweenClosed(CAJA.offset(-46, -3, -46), CAJA.offset(46, 24, 46))) {
+            var a = MC.level.getBlockState(p);
+            var b = sv.getBlockState(p);
+            if (a != b) {
+                n++;
+            }
+        }
+        return n;
+    }
+
+    private static void clic() {
+        MC.gameMode.useItemOn(MC.player, net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.phys.BlockHitResult(Vec3.atCenterOf(CAJA), Direction.UP, CAJA, false));
+    }
+
+    /** Prueba del mod jugando de verdad: abrir con clic, caminar hasta el lago, y cerrar. */
+    private static void juego(ClientTest.Script t) {
+        t.add("shaders", 500, () -> {
+            ShadersCore.calidad(2);
+            ShadersCore.prender(true);
+        });
+        for (String x : new String[]{"gamerule doDaylightCycle false", "gamerule doMobSpawning false", "gamerule sendCommandFeedback false", "difficulty peaceful", "time set 8200", "weather rain 1000000", "gamemode creative @a"}) {
+            t.cmd(x);
+        }
+        t.add("el lugar", 9000, () -> {
+            var sv = MC.getSingleplayerServer();
+            sv.execute(() -> Escenario.construir(sv.overworld(), CAJA, F, 95));
+        });
+        t.cmd("tp @a 2.6 -60 0.5 90 22");
+        t.add("espera", 9000, () -> AxelisCore.LOGGER.info("JUEGO antes: {} distintos", distintos()));
+        t.shot2("j00_cerrada");
+        t.add("abre", 1700, TomasCajita::clic);
+        t.shot2("j01_abriendo");
+        t.add("ola", 2500, () -> {
+        });
+        t.shot2("j02_ola");
+        t.add("ola2", 6000, () -> AxelisCore.LOGGER.info("JUEGO en la ola: {} distintos", distintos()));
+        t.shot2("j03_flores");
+        double[][] ruta = {{3, 0}, {6, 0}, {9, 0}, {12, 0}, {15, 0}, {18, 0}, {21, 0}, {24, 0}, {27, 0}, {30, 0}, {33, 0}};
+        int k = 4;
+        for (double[] r : ruta) {
+            t.cmd(String.format(Locale.ROOT, "tp @a %.1f -60 %.1f 90 5", 0.5 - r[0], 0.5 - Cuento.curva(r[0])));
+            t.add("camina", 2600, () -> {
+            });
+            t.shot2(String.format(Locale.ROOT, "j%02d_s%d", k++, (int) r[0]));
+        }
+        t.cmd("tp @a -32.5 -60 0.5 90 -14");
+        t.add("noche", 14000, () -> {
+        });
+        t.shot2("j20_nombres");
+        t.add("carta", 12000, () -> {
+        });
+        t.shot2("j21_carta");
+        t.cmd("tp @a 2.6 -60 0.5 90 22");
+        t.add("cierra", 1300, TomasCajita::clic);
+        t.shot2("j22_cerrando");
+        t.add("cerrada", 6000, () -> {
+        });
+        t.add("cuenta", 500, () -> {
+            int n = distintos();
+            AxelisCore.LOGGER.info("JUEGO al cerrar: {} distintos", n);
+            t.check(n == 0, "al cerrar, el mundo queda igual (" + n + " distintos)");
+            t.check(MC.level.getDayTime() % 24000 == 8200, "la hora regresa (" + MC.level.getDayTime() % 24000 + ")");
+        });
+        t.shot2("j23_igual");
+        t.add("fin", 500, () -> AxelisCore.LOGGER.info("AUTOTEST_FIN cajita_juego"));
+    }
+
     // ------------------------------------------------------------------ ayudas de las tomas
 
     private static final float[] PASO = new float[2];
@@ -422,11 +494,11 @@ final class TomasCajita {
 
     /** Caminan de espaldas y los faroles se prenden a su paso. */
     private static Toma c07(String n, boolean a) {
-        Persona ella = camina(0, 4.4, 18.4, -1.2F, 11.6F, -0.48), el = camina(1, 4.1, 17.9, -1.0F, 11.9F, 0.50);
+        Persona ella = camina(0, 5.2, 19.0, -1.2F, 11.6F, -0.48), el = camina(1, 4.9, 18.5, -1.0F, 11.9F, 0.50);
         guion = s -> tarde(s, ella.camino.en(s)[0]);
         ella.mira(1.6F, 1.0F, s -> v(8, -4, 2.2)).mira(4.0F, 1.0F, s -> v(ella.camino.en(s)[0] + 5, 0, 1.6)).mira(6.3F, 0.9F, a(1)).mira(9.0F, 1.0F, s -> v(24, 0, 1.8));
         el.mira(2.6F, 1.1F, s -> v(10, 4, 2.2)).mira(5.0F, 1.1F, s -> v(el.camino.en(s)[0] + 6, 0, 1.6)).mira(7.0F, 0.8F, a(0)).mira(9.8F, 1.0F, s -> v(24, 0, 1.8));
-        double x0 = a ? 0.9 : -0.6, x1 = a ? 13.4 : 13.6, y = a ? 1.75 : 3.1;
+        double x0 = a ? 0.8 : -0.6, x1 = a ? 13.4 : 13.6, y = a ? 1.75 : 3.1;
         Camara k = s -> {
             double x = mez(x0, x1, anda(-1.4F, 12.2F, 1.5F, s)), w = Cuento.curva(Math.max(0, x + 2)) * 0.6 + (a ? 0 : 1.1);
             return new Vista(v(x, w, y), v(x + 7, Cuento.curva(x + 6) * 0.7, a ? 1.45 : 0.9));
@@ -436,7 +508,7 @@ final class TomasCajita {
 
     /** Ella se detiene, señala la banca, voltea con él; la banca se arma. */
     private static Toma c08(String n, boolean a) {
-        Persona ella = camina(0, 6.3, 8.7, -0.9F, 2.4F, -0.62), el = camina(1, 4.7, 7.0, -0.7F, 2.9F, 0.62);
+        Persona ella = camina(0, 6.2, 8.6, -0.9F, 2.4F, 0.50), el = camina(1, 4.7, 7.0, -0.7F, 2.9F, -1.25);
         for (Persona p : GENTE) {
             Persona.Camino k = p.camino;
             float t0 = p.quien == 0 ? 2.1F : 3.0F;
@@ -454,9 +526,10 @@ final class TomasCajita {
         ella.mira(1.8F, 0.9F, b).mira(8.0F, 0.9F, a(1)).mira(11.0F, 0.9F, b);
         el.mira(2.9F, 1.0F, b).mira(8.5F, 0.8F, a(0)).mira(11.6F, 0.9F, b);
         ella.gesto(2.7F, 0.8F, 5.6F, 1.0F, TomasCajita::punta);
-        Cuento.DESPEJAR.add(new double[]{a ? 4.0 : 13.0, a ? -1.6 : 4.2, 1.7});
-        return a ? new Toma(n, 13, cam(v(3.0, -1.9, 1.95), v(3.5, -1.6, 1.85), v(9.4, 2.7, 1.35), v(9.6, 3.0, 1.45), 13)).fov(60)
-                : new Toma(n, 13, cam(v(14.0, 4.2, 1.45), v(13.4, 4.1, 1.5), v(8.6, 3.0, 1.15), v(8.6, 3.1, 1.2), 13)).fov(62);
+        Cuento.DESPEJAR.add(new double[]{a ? 3.4 : 13.0, a ? -1.6 : 5.0, 1.7});
+        Cuento.DESPEJAR.add(new double[]{8.4, 3.8, 1.9});
+        return a ? new Toma(n, 13, cam(v(3.0, -1.9, 1.95), v(3.5, -1.6, 1.85), v(9.4, 2.3, 1.35), v(9.6, 2.5, 1.45), 13)).fov(60)
+                : new Toma(n, 13, cam(v(14.3, 5.75, 1.45), v(13.8, 5.5, 1.5), v(9.5, 3.4, 1.15), v(9.5, 3.4, 1.2), 13)).fov(62);
     }
 
     /** El perrito: por dónde anda en cada segundo. */
@@ -529,9 +602,9 @@ final class TomasCajita {
             p.codoD = p.codoI = 26;
         });
         Cuento.DESPEJAR.add(new double[]{16.6, 0, 3.2});
-        Cuento.DESPEJAR.add(new double[]{a ? 21 : 19.6, a ? -0.8 : -3.6, 1.6});
-        return a ? new Toma(n, 14, cam(v(21.4, -0.7, 1.05), v(20.4, -0.8, 1.10), v(16.6, 0, 1.0), v(16.7, 0, 0.92), 14)).fov(52)
-                : new Toma(n, 14, cam(v(19.6, -4.0, 1.5), v(19.3, -3.0, 1.1), v(16.8, 0.1, 0.9), v(16.9, 0.1, 0.85), 14)).fov(54);
+        Cuento.DESPEJAR.add(new double[]{a ? 21 : 16.6, a ? -0.8 : -4.2, 2.2});
+        return a ? new Toma(n, 14, cam(v(21.6, -0.5, 1.05), v(20.8, -0.9, 1.10), v(16.6, -0.2, 1.0), v(16.7, -0.5, 0.88), 14)).fov(52)
+                : new Toma(n, 14, cam(v(17.2, -5.0, 1.45), v(16.1, -4.5, 1.05), v(16.7, -0.1, 0.95), v(16.8, -0.6, 0.80), 14)).fov(54);
     }
 
     /** Desde qué segundo acaricia (0 = nunca). */
@@ -555,9 +628,11 @@ final class TomasCajita {
             c.hito[1] = -1;
             c.hito[2] = s < 0.9F ? -1 : (s - 0.9F) * 0.92F;
         };
-        Cuento.DESPEJAR.add(new double[]{26, -2.5, 2.2});
+        Cuento.DESPEJAR.add(new double[]{26, -2.5, 2.4});
+        Cuento.DESPEJAR.add(new double[]{26, 2.7, 2.2});
+        Cuento.DESPEJAR.add(new double[]{28.6, -2.9, 1.8});
         return a ? new Toma(n, 11, cam(v(26, 2.9, 1.8), v(26, 2.2, 1.75), v(26, -4.6, 1.35), v(26, -4.6, 1.4), 11)).fov(52)
-                : new Toma(n, 11, cam(v(28.4, -1.6, 1.25), v(27.6, -1.5, 1.45), v(26, -4.6, 1.45), v(26, -4.6, 1.52), 11)).fov(52);
+                : new Toma(n, 11, cam(v(28.7, -2.75, 1.15), v(28.2, -2.35, 1.35), v(26, -4.6, 1.42), v(26, -4.6, 1.50), 11)).fov(58);
     }
 
     private static void juntoPerro(float s) {
@@ -599,8 +674,8 @@ final class TomasCajita {
             juntoPerro(s);
             Cliente.cartaEn = new Object[]{v(34.5, 0, 2.58), g, Math.max(0, (s - 0.4F) * 1.08F), 1.0F};
         };
-        gente(0).camino(s -> new double[]{33, mez(-0.62, -0.31, anda(11.4F, 12.8F, 0.6F, s)), mez(3, 6, suave(12, 13, s))});
-        gente(1).camino(s -> new double[]{33, mez(0.62, 0.32, anda(11.6F, 13.0F, 0.6F, s)), mez(-3, -6, suave(12, 13, s))});
+        gente(0).camino(s -> new double[]{33, mez(-0.54, -0.31, anda(11.4F, 12.8F, 0.6F, s)), mez(3, 6, suave(12, 13, s))});
+        gente(1).camino(s -> new double[]{33, mez(0.54, 0.32, anda(11.6F, 13.0F, 0.6F, s)), mez(-3, -6, suave(12, 13, s))});
         Persona.Punto carta = s -> v(34.5, 0, mez(6, 2.58, suave(0.4F, 5.2F, s)));
         GENTE.get(0).mira(-9, 1, carta).mira(12.9F, 1.0F, s -> v(82, 0, 19));
         GENTE.get(1).mira(-9, 1, carta).mira(6.4F, 0.9F, a(0)).mira(9.2F, 0.9F, carta).mira(13.3F, 1.0F, s -> v(82, 0, 18));

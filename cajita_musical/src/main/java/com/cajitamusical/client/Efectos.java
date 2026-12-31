@@ -110,7 +110,7 @@ final class Efectos {
             Vec3 o = c.centro.add(0, 0.47, 0);
             float p = q * (1 + 0.04F * Mth.sin(t * 2.3F) + 0.03F * Mth.sin(t * 5.1F));
             VertexConsumer v = buf.getBuffer(GLOW);
-            brillo(v, ps, o.add(0, 0.06, 0), der, arr, 0.75, 0.62, 0.36F * p, 0.215F * p, 0.085F * p);
+            brillo(v, ps, o.add(0, 0.06, 0), der, arr, 0.75, 0.62, 0.27F * p, 0.165F * p, 0.068F * p);
             brillo(v, ps, o.add(0, 0.25, 0), der, arr, 3.0, 2.4, 0.17F * p, 0.095F * p, 0.045F * p);
             piso(v, ps, c.centro.add(0, 0.02, 0), 3.4, 0.15F * p, 0.070F * p, 0.022F * p);
             // rayos finos que suben, girando muy despacio

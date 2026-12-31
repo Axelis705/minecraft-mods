@@ -94,7 +94,7 @@ final class Persona {
         // lo que queda atrás no se alcanza a ver: la cabeza regresa al frente poco a poco (sin latigazos)
         float a = Math.abs(y), k = Math.min(1, (180 - a) / 70);
         y = Math.signum(y) * Math.min(64, a) * k * k * (3 - 2 * k);
-        return new float[]{y, Mth.clamp(x, -46, 32 - Math.abs(y) * 0.12F) * (0.4F + 0.6F * k)};
+        return new float[]{y, Mth.clamp(x, -44 + Math.abs(y) * 0.28F, 32 - Math.abs(y) * 0.24F) * (0.4F + 0.6F * k)};
     }
 
     Postura postura(float s) {

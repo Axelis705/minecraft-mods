@@ -210,6 +210,10 @@ final class Cuento {
             for (int k = -1; k <= 1; k += 2) {
                 float sl = s + (k > 0 ? 0.9F : 0);
                 int w = (int) Math.round(curva(sl) + k * 3.1);
+                float fs = sl;
+                if (DESPEJAR.stream().anyMatch(o -> Math.hypot(o[0] - fs, o[1] - w) < o[2])) {
+                    continue;
+                }
                 BlockPos b = bloque(Math.round(sl), w, 0);
                 faroles.add(new Farol(new BlockPos(b.getX(), (int) piso(b.getX() + 0.5, b.getZ() + 0.5), b.getZ()), sl, k));
             }
@@ -404,7 +408,7 @@ final class Cuento {
             }
         }
         int lc = Math.round(4 * Tiempos.suave(0.3F, 1.9F, t));
-        if (lc != luzCaja && nivel.getBlockState(caja).is(CajitaMusical.CAJITA.get())) {
+        if (nivel.getBlockState(caja).is(CajitaMusical.CAJITA.get()) && nivel.getBlockState(caja).getValue(CajitaBlock.LUZ) != lc) {
             luzCaja = lc;
             nivel.setBlock(caja, nivel.getBlockState(caja).setValue(CajitaBlock.LUZ, lc), 18);
         }
