@@ -505,7 +505,8 @@ final class Cuento {
     private void vigilar() {
         double R = Tiempos.radio(t) - 1.5;
         BlockPos.MutableBlockPos q = new BlockPos.MutableBlockPos();
-        for (int n = 0; n < 160; n++) {
+        int vueltas = Mth.clamp((int) (suelo.length * (t - antes) / 0.6F), 60, suelo.length);
+        for (int n = 0; n < vueltas; n++) {
             columna = (columna + 1) % suelo.length;
             int dx = columna % 91 - 45, dz = columna / 91 - 45;
             if (dx * dx + dz * dz > R * R || R < 0) {

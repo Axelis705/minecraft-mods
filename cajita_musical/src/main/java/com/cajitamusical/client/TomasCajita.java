@@ -243,13 +243,17 @@ final class TomasCajita {
     private static int distintos() {
         var sv = MC.getSingleplayerServer().overworld();
         int n = 0;
+        java.util.Map<String, Integer> pares = new java.util.HashMap<>();
         for (BlockPos p : BlockPos.betweenClosed(CAJA.offset(-46, -3, -46), CAJA.offset(46, 24, 46))) {
             var a = MC.level.getBlockState(p);
             var b = sv.getBlockState(p);
             if (a != b) {
                 n++;
+                String k = a + " <- " + b;
+                pares.merge(k, 1, Integer::sum);
             }
         }
+        pares.entrySet().stream().sorted((x, y) -> y.getValue() - x.getValue()).limit(6).forEach(e -> AxelisCore.LOGGER.info("JUEGO   {} x{}", e.getKey(), e.getValue()));
         return n;
     }
 
@@ -270,7 +274,7 @@ final class TomasCajita {
             var sv = MC.getSingleplayerServer();
             sv.execute(() -> Escenario.construir(sv.overworld(), CAJA, F, 95));
         });
-        t.cmd("tp @a 2.6 -60 0.5 90 22");
+        t.add("va", 700, () -> t.cmd("tp @a 2.6 -60 0.5 90 22"));
         t.add("espera", 9000, () -> AxelisCore.LOGGER.info("JUEGO antes: {} distintos", distintos()));
         t.shot2("j00_cerrada");
         t.add("abre", 1700, TomasCajita::clic);
@@ -283,19 +287,19 @@ final class TomasCajita {
         double[][] ruta = {{3, 0}, {6, 0}, {9, 0}, {12, 0}, {15, 0}, {18, 0}, {21, 0}, {24, 0}, {27, 0}, {30, 0}, {33, 0}};
         int k = 4;
         for (double[] r : ruta) {
-            t.cmd(String.format(Locale.ROOT, "tp @a %.1f -60 %.1f 90 5", 0.5 - r[0], 0.5 - Cuento.curva(r[0])));
+            t.add("va", 300, () -> t.cmd(String.format(Locale.ROOT, "tp @a %.1f -60 %.1f 90 5", 0.5 - r[0], 0.5 - Cuento.curva(r[0]))));
             t.add("camina", 2600, () -> {
             });
             t.shot2(String.format(Locale.ROOT, "j%02d_s%d", k++, (int) r[0]));
         }
-        t.cmd("tp @a -32.5 -60 0.5 90 -14");
+        t.add("va", 700, () -> t.cmd("tp @a -32.5 -60 0.5 90 -14"));
         t.add("noche", 14000, () -> {
         });
         t.shot2("j20_nombres");
         t.add("carta", 12000, () -> {
         });
         t.shot2("j21_carta");
-        t.cmd("tp @a 2.6 -60 0.5 90 22");
+        t.add("va", 700, () -> t.cmd("tp @a 2.6 -60 0.5 90 22"));
         t.add("cierra", 1300, TomasCajita::clic);
         t.shot2("j22_cerrando");
         t.add("cerrada", 6000, () -> {
@@ -556,7 +560,7 @@ final class TomasCajita {
     /** El perrito llega, da vueltas contento y ella se agacha a acariciarlo. */
     private static Toma c09(String n, boolean a) {
         gente(0).camino(s -> new double[]{16.6, -0.42, mez(2, -52, suave(8.6F, 10.0F, s))});
-        gente(1).quieto(16.5, 0.48, -4);
+        gente(1).quieto(a ? 16.5 : 15.85, a ? 0.48 : 0.15, a ? -4 : -14);
         float[] dist = new float[1700], giro = new float[1700];
         for (int i = 0; i < dist.length; i++) {
             double[] p = corre((i - 1) / 100F), q = corre((i + 1) / 100F);
@@ -612,8 +616,8 @@ final class TomasCajita {
 
     /** El marco se arma y aparece la foto. */
     private static Toma c10(String n, boolean a) {
-        gente(0).quieto(24.85, -1.5, -66).mira(-9, 1, s -> v(26, -4.6, 1.5)).mira(8.6F, 0.9F, a(1));
-        gente(1).quieto(27.15, -1.45, -114).mira(-9, 1, s -> v(26, -4.6, 1.6)).mira(9.2F, 0.8F, a(0));
+        gente(0).quieto(24.85, a ? -1.5 : -1.0, -66).mira(-9, 1, s -> v(26, -4.6, 1.5)).mira(8.6F, 0.9F, a(1));
+        gente(1).quieto(a ? 27.15 : 28.6, -1.45, -114).mira(-9, 1, s -> v(26, -4.6, 1.6)).mira(9.2F, 0.8F, a(0));
         GENTE.get(0).gesto(5.6F, 0.9F, 99, 1, p -> {
             p.bdX = 46;
             p.codoD = 104;
@@ -632,7 +636,7 @@ final class TomasCajita {
         Cuento.DESPEJAR.add(new double[]{26, 2.7, 2.2});
         Cuento.DESPEJAR.add(new double[]{28.6, -2.9, 1.8});
         return a ? new Toma(n, 11, cam(v(26, 2.9, 1.8), v(26, 2.2, 1.75), v(26, -4.6, 1.35), v(26, -4.6, 1.4), 11)).fov(52)
-                : new Toma(n, 11, cam(v(28.7, -2.75, 1.15), v(28.2, -2.35, 1.35), v(26, -4.6, 1.42), v(26, -4.6, 1.50), 11)).fov(58);
+                : new Toma(n, 11, cam(v(27.5, -1.95, 1.05), v(26.9, -1.35, 1.35), v(26, -4.6, 1.45), v(26, -4.6, 1.50), 11)).fov(56);
     }
 
     private static void juntoPerro(float s) {

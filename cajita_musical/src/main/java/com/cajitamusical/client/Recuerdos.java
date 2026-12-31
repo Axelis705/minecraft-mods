@@ -235,6 +235,8 @@ final class Recuerdos {
             Vec3 fr = new Vec3(c.r.getStepX(), 0, c.r.getStepZ()).scale(-Math.signum(lado(i)));
             ps.mulPose(new Quaternionf().rotationY((float) Math.atan2(-fr.x, -fr.z)));
             ps.scale(fuera, fuera, fuera);
+            // un poco de luz propia, para que se aprecien bajo la sombra del árbol
+            luz = LightTexture.pack(Math.max(que[i].equals("foto") ? 11 : 7, LightTexture.block(luz)), LightTexture.sky(luz));
             if (que[i].equals("foto")) {
                 marco(ps, buf, luz, h);
             } else {
