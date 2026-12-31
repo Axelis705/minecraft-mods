@@ -1,0 +1,15 @@
+1	end_update:sounds/dragon/grunido_3.ogg	0.160	0.500	5.00	-59.00	0.00	false	LINEAR	-4.10	-58.38	0.10	-90.0	160.0	neutral
+23	minecraft:sounds/block/campfire/crackle2.ogg	0.550	1.031	-6.00	-59.00	5.00	false	LINEAR	-4.10	-58.22	0.10	-90.0	16.0	block
+29	minecraft:sounds/liquid/water.ogg	0.160	0.761	4.90	-60.00	4.10	false	LINEAR	-4.10	-58.22	0.10	-90.0	16.0	block
+40	minecraft:sounds/fire/ignite.ogg	0.120	0.700	-1.30	-59.00	0.00	false	LINEAR	-4.08	-58.22	0.10	-90.0	16.0	neutral
+49	minecraft:sounds/block/campfire/crackle4.ogg	0.550	0.921	-6.00	-59.00	5.00	false	LINEAR	-4.07	-58.22	0.10	-90.0	16.0	block
+75	minecraft:sounds/block/campfire/crackle5.ogg	0.550	1.080	-6.00	-59.00	5.00	false	LINEAR	-3.98	-58.22	0.10	-90.0	16.0	block
+101	end_update:sounds/dragon/grunido_3.ogg	0.160	0.500	5.00	-59.00	0.00	false	LINEAR	-3.85	-58.22	0.10	-90.0	160.0	neutral
+101	minecraft:sounds/block/campfire/crackle3.ogg	0.550	1.068	-6.00	-59.00	5.00	false	LINEAR	-3.85	-58.22	0.10	-90.0	16.0	block
+103	minecraft:sounds/liquid/water.ogg	0.160	0.756	5.16	-60.00	4.10	false	LINEAR	-3.84	-58.22	0.10	-90.0	16.0	block
+127	minecraft:sounds/block/campfire/crackle1.ogg	0.550	0.968	-6.00	-59.00	5.00	false	LINEAR	-3.72	-58.22	0.10	-90.0	16.0	block
+153	minecraft:sounds/block/campfire/crackle6.ogg	0.550	0.810	-6.00	-59.00	5.00	false	LINEAR	-3.63	-58.22	0.10	-90.0	16.0	block
+177	minecraft:sounds/liquid/water.ogg	0.160	0.893	5.40	-60.00	4.10	false	LINEAR	-3.60	-58.22	0.10	-90.0	16.0	block
+179	minecraft:sounds/block/campfire/crackle4.ogg	0.550	0.805	-6.00	-59.00	5.00	false	LINEAR	-3.60	-58.22	0.10	-90.0	16.0	block
+201	end_update:sounds/dragon/grunido_3.ogg	0.160	0.500	5.00	-59.00	0.00	false	LINEAR	-3.60	-58.22	0.10	-90.0	160.0	neutral
+205	minecraft:sounds/block/campfire/crackle6.ogg	0.550	0.993	-6.00	-59.00	5.00	false	LINEAR	-3.60	-58.22	0.10	-90.0	16.0	block
