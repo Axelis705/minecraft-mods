@@ -87,7 +87,19 @@ final class Cosas {
     static final List<double[]> LLAMAS = new ArrayList<>();
     /** Focos de las tiras: lugar y qué tono. */
     static final List<double[]> FOCOS = new ArrayList<>();
-    static final List<Vec3[]> CABLES = new ArrayList<>();
+    static final List<Vec3[]> CABLES = new ArrayList<>(), CABLES2 = new ArrayList<>();
+    /** Las tiras que cruzan por encima de la mesa (se quitan si taparían al dragón). */
+    static final List<double[]> FOCOS2 = new ArrayList<>();
+    static boolean cruz, cruzadas = true;
+
+    private static <T> List<T> dos(List<T> a, List<T> b) {
+        if (!cruzadas) {
+            return a;
+        }
+        List<T> r = new ArrayList<>(a);
+        r.addAll(b);
+        return r;
+    }
     private static final List<float[]> ESTRELLAS = new ArrayList<>();
     /** Qué tan de noche se ven las estrellas y su reflejo. */
     static float estrellas = 1;
@@ -175,14 +187,14 @@ final class Cosas {
         }
         // los cables de las tiras
         VertexConsumer negro = buf.getBuffer(RenderType.entityCutoutNoCull(BLANCO));
-        for (Vec3[] k : CABLES) {
+        for (Vec3[] k : dos(CABLES, CABLES2)) {
             Vec3 lado = new Vec3(0, 0.012, 0), lado2 = k[1].subtract(k[0]).cross(new Vec3(0, 1, 0)).normalize().scale(0.012);
             for (Vec3 l : new Vec3[]{lado, lado2}) {
                 cara(negro, ps, k[0].subtract(l), k[1].subtract(l), k[1].add(l), k[0].add(l), 0.07F, 0.06F, 0.06F, LightTexture.FULL_BRIGHT);
             }
         }
         VertexConsumer foco = buf.getBuffer(RenderType.entityCutoutNoCull(BLANCO));
-        for (double[] f : FOCOS) {
+        for (double[] f : dos(FOCOS, FOCOS2)) {
             float t = (float) f[3];
             cubo(foco, ps, new Vec3(f[0], f[1], f[2]), 0.05F, 0.07F, 1F, 0.80F + 0.1F * t, 0.42F + 0.2F * t, LightTexture.FULL_BRIGHT);
         }
@@ -274,7 +286,7 @@ final class Cosas {
                 reflejo(v, ps, cam, c, der, arr, r * 1.1, r * 1.9, 0.30F * f, 0.16F * f, 0.05F * f, t, l.fase);
             }
         }
-        for (double[] f : FOCOS) {
+        for (double[] f : dos(FOCOS, FOCOS2)) {
             float k = 0.85F + 0.15F * Mth.sin(t * 1.3F + (float) f[0] * 3 + (float) f[2]);
             plano(v, ps, new Vec3(f[0], f[1], f[2]), der, arr, 0.34, 0.34, 0.52F * k, 0.34F * k, 0.13F * k);
         }

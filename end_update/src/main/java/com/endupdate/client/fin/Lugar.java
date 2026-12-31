@@ -291,7 +291,7 @@ final class Lugar {
                 String g = (lado < 0 ? "n" : "s") + i;
                 silla(x, lado * FILA, lado < 0 ? 0 : 180, false, "silla_" + g);
                 servicio(x, lado * 0.74, lado, a, i + (lado > 0 ? 4 : 0), g);
-                Cosas.Linterna l = new Cosas.Linterna(new Vec3(x + 0.40, MESA, lado * 0.52), 0.30F, 1F, a.nextFloat());
+                Cosas.Linterna l = new Cosas.Linterna(new Vec3(x + (i == 0 && lado > 0 ? -0.42 : 0.40), MESA, lado * 0.52), 0.30F, 1F, a.nextFloat());
                 l.giro = a.nextFloat() * 0.6F;
                 l.grupo = g;
                 Cosas.LINTERNAS.add(l);
@@ -335,8 +335,10 @@ final class Lugar {
             double x0 = xs[k] + 0.5, x1 = xs[k + 1] + 0.5;
             tira(new Vec3(x0, y, -3.5), new Vec3(x1, y, -3.5), 0.55);
             tira(new Vec3(x0, y, 4.5), new Vec3(x1, y, 4.5), 0.55);
+            Cosas.cruz = true;
             tira(new Vec3(x0, y, -3.5), new Vec3(x1, y, 4.5), 0.75);
             tira(new Vec3(x0, y, 4.5), new Vec3(x1, y, -3.5), 0.75);
+            Cosas.cruz = false;
         }
     }
 
@@ -359,9 +361,9 @@ final class Lugar {
         for (int i = 1; i <= n; i++) {
             double k = i / (double) n;
             Vec3 p = a.lerp(b, k).add(0, -4 * cuelga * k * (1 - k), 0);
-            Cosas.CABLES.add(new Vec3[]{antes, p});
+            (Cosas.cruz ? Cosas.CABLES2 : Cosas.CABLES).add(new Vec3[]{antes, p});
             if (i < n) {
-                Cosas.FOCOS.add(new double[]{p.x, p.y - 0.09, p.z, i % 3 / 2.0});
+                (Cosas.cruz ? Cosas.FOCOS2 : Cosas.FOCOS).add(new double[]{p.x, p.y - 0.09, p.z, i % 3 / 2.0});
             }
             antes = p;
         }
