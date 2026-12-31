@@ -1,0 +1,4 @@
+C-03A 200 cuadros a 20 fps 42M
+C-03B 200 cuadros a 20 fps 44M
+C-04A 220 cuadros a 20 fps 62M
+C-04B 220 cuadros a 20 fps 55M
