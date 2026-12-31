@@ -177,6 +177,96 @@ final class PruebaSerie {
         s.getCommands().performPrefixedCommand(con, "function axelismon:meridian");
         igual.accept("la función de la isla puso 14 lugares más", new Object[]{15, cmd(con, "lugar lista")});
 
+        // cúpulas: Petalstep (día 3, medalla 1) y Copper Mesa (día 6, medalla 2)
+        igual.accept("la función puso 10 cúpulas", new Object[]{10, cmd(con, "cupula lista")});
+        Class<?> cup = Class.forName("com.axelismon.serie.Cupulas");
+        Method rev = cup.getMethod("revisar", ServerPlayer.class, int.class);
+        Method cerradas = cup.getMethod("cerradas", ServerPlayer.class);
+        cmd(con, "serie dia 2");
+        igual.accept("día 2: abre el gimnasio de Brock, 9 cerradas", new Object[]{9, ((java.util.Map<?, ?>) cerradas.invoke(null, p)).size()});
+        p.setPos(-674, 80, 400);
+        igual.accept("lejos no pasa nada", new Object[]{false, rev.invoke(null, p, 1)});
+        p.setPos(-674, 80, 600);
+        igual.accept("adentro lo saca", new Object[]{true, rev.invoke(null, p, 1)});
+        igual.accept("lo regresa a donde estaba", new Object[]{"-674 400", (int) p.getX() + " " + (int) p.getZ()});
+        cmd(con, "serie dia 3");
+        igual.accept("día 3 con medalla: Petalstep abre", new Object[]{8, ((java.util.Map<?, ?>) cerradas.invoke(null, p)).size()});
+        p.setPos(-674, 80, 600);
+        igual.accept("ya puede entrar", new Object[]{false, rev.invoke(null, p, 1)});
+        p.removeTag("medalla_1");
+        String falta = ((java.util.Map<?, ?>) cerradas.invoke(null, p)).values().iterator().next().toString();
+        igual.accept("sin medalla dice qué falta", new Object[]{"Petalstep: primero vence a Brock.", falta});
+        p.addTag("medalla_1");
+        cmd(con, "serie dia 6");
+        igual.accept("día 6 sin la 2: Copper Mesa sigue cerrada", new Object[]{8, ((java.util.Map<?, ?>) cerradas.invoke(null, p)).size()});
+        igual.accept("abrir a mano", new Object[]{1, cmd(con, "cupula abrir Copper_Mesa")});
+        igual.accept("queda abierta", new Object[]{7, ((java.util.Map<?, ?>) cerradas.invoke(null, p)).size()});
+        cmd(con, "serie dia 3");
+        String[] med = (String[]) Class.forName("com.axelismon.Config").getField("medallasNombres").get(Class.forName("com.axelismon.Config").getField("actual").get(null));
+        igual.accept("orden de líderes", new Object[]{"Brock Erika Lt. Surge Misty", String.join(" ", java.util.Arrays.copyOf(med, 4))});
+        // el choque: ni corriendo ni volando muy rápido se atraviesa, y en diagonal resbala
+        Class<?> muro = Class.forName("com.axelismon.Muro");
+        Object mu = muro.getConstructors()[0].newInstance(0, 0, 100, 100);
+        Method frenar = muro.getMethod("frenar", net.minecraft.world.phys.Vec3.class, net.minecraft.world.phys.Vec3.class);
+        Method dist = muro.getMethod("distancia", double.class, double.class);
+        boolean nunca = true;
+        java.util.Random az = new java.util.Random(4);
+        for (int i = 0; i < 20000; i++) {
+            net.minecraft.world.phys.Vec3 a = new net.minecraft.world.phys.Vec3(az.nextDouble() * 160 - 30, 0, az.nextDouble() * 160 - 30);
+            if ((double) dist.invoke(mu, a.x, a.z) < 0.45) {
+                continue;
+            }
+            double fuerza = az.nextInt(4) == 0 ? 200 : 6;
+            net.minecraft.world.phys.Vec3 q = (net.minecraft.world.phys.Vec3) frenar.invoke(mu, a,
+                    new net.minecraft.world.phys.Vec3((az.nextDouble() - 0.5) * fuerza, 0, (az.nextDouble() - 0.5) * fuerza));
+            nunca &= (double) dist.invoke(mu, a.x + q.x, a.z + q.z) > 0.2;
+        }
+        igual.accept("nadie atraviesa la cúpula", new Object[]{true, nunca});
+        net.minecraft.world.phys.Vec3 dia = (net.minecraft.world.phys.Vec3) frenar.invoke(mu, new net.minecraft.world.phys.Vec3(50, 0, -0.45),
+                new net.minecraft.world.phys.Vec3(1, 0, 1));
+        igual.accept("en diagonal resbala", new Object[]{"1.0 0.0", dia.x + " " + Math.abs(Math.round(dia.z * 1000) / 1000.0)});
+
+        // sin Nether ni End
+        for (int x = 0; x < 4; x++) {
+            for (int y = 0; y < 5; y++) {
+                if (x == 0 || x == 3 || y == 0 || y == 4) {
+                    w.setBlockAndUpdate(new BlockPos(200 + x, 100 + y, 200), Blocks.OBSIDIAN.defaultBlockState());
+                }
+            }
+        }
+        w.setBlockAndUpdate(new BlockPos(201, 101, 200), Blocks.FIRE.defaultBlockState());
+        igual.accept("el portal se prende", new Object[]{true, w.getBlockState(new BlockPos(201, 102, 200)).is(Blocks.NETHER_PORTAL)});
+        igual.accept("pero no lleva a ningún lado", new Object[]{null, ((net.minecraft.world.level.block.NetherPortalBlock) Blocks.NETHER_PORTAL)
+                .getPortalDestination(w, p, new BlockPos(201, 102, 200))});
+        java.lang.reflect.Field esc = Class.forName("com.axelismon.serie.ManoIsla").getDeclaredField("ESCENAS");
+        esc.setAccessible(true);
+        var una = ((java.util.List<?>) esc.get(null)).get(0);
+        Method paso = Class.forName("com.axelismon.serie.ManoIsla").getDeclaredMethod("paso", una.getClass());
+        paso.setAccessible(true);
+        for (int i = 0; i < 157; i++) {
+            paso.invoke(null, una);
+        }
+        igual.accept("antes del golpe sigue ahí", new Object[]{true, w.getBlockState(new BlockPos(200, 102, 200)).is(Blocks.OBSIDIAN)});
+        paso.invoke(null, una);
+        int quedan = 0;
+        for (BlockPos q : BlockPos.betweenClosed(200, 100, 200, 203, 104, 200)) {
+            quedan += w.getBlockState(q).isAir() ? 0 : 1;
+        }
+        igual.accept("el golpe quita todo el portal", new Object[]{0, quedan});
+        // End: se ponen los 12 marcos y el último ojo
+        BlockPos c0 = new BlockPos(240, 100, 200);
+        for (int i = -1; i <= 1; i++) {
+            marco(w, c0.offset(i, 0, -2), net.minecraft.core.Direction.SOUTH, true);
+            marco(w, c0.offset(i, 0, 2), net.minecraft.core.Direction.NORTH, true);
+            marco(w, c0.offset(-2, 0, i), net.minecraft.core.Direction.EAST, true);
+            marco(w, c0.offset(2, 0, i), net.minecraft.core.Direction.WEST, i != 0);
+        }
+        ItemStack ojo = new ItemStack(Items.ENDER_EYE);
+        p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, ojo);
+        ojo.useOn(new net.minecraft.world.item.context.UseOnContext(p, net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.phys.BlockHitResult(
+                net.minecraft.world.phys.Vec3.atCenterOf(c0.offset(2, 0, 0)), net.minecraft.core.Direction.UP, c0.offset(2, 0, 0), false)));
+        igual.accept("el portal del End también llama a la mano", new Object[]{"true 2", w.getBlockState(c0).is(Blocks.END_PORTAL) + " " + ((java.util.List<?>) esc.get(null)).size()});
+
         // misiones del día
         Class<?> mis = Class.forName("com.axelismon.serie.Misiones");
         @SuppressWarnings("unchecked")
@@ -201,6 +291,11 @@ final class PruebaSerie {
         avance.invoke(null, p, "capturar", pal, 1);
         igual.accept("no vuelve a pagar", new Object[]{saldo + 900, cmd(con, "monedas ver PruebaUno")});
         igual.accept("/misiones", new Object[]{1, cmd(cp, "misiones")});
+    }
+
+    private static void marco(ServerLevel w, BlockPos p, net.minecraft.core.Direction d, boolean ojo) {
+        w.setBlockAndUpdate(p, Blocks.END_PORTAL_FRAME.defaultBlockState().setValue(net.minecraft.world.level.block.EndPortalFrameBlock.FACING, d)
+                .setValue(net.minecraft.world.level.block.EndPortalFrameBlock.HAS_EYE, ojo));
     }
 
     /** Intenta poner tablas encima de ese bloque; devuelve lo que quedó arriba. */

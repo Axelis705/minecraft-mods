@@ -51,7 +51,7 @@ jobs:
           printf "online-mode=false\nlevel-type=minecraft\\:flat\ngenerate-structures=false\nspawn-protection=0\nenable-rcon=true\nrcon.password=prueba\nrcon.port=25575\n" > run/server.properties
 
       - name: "Prueba 8: la serie con Cobblemon de verdad (niveles, mina, ruleta, tiempo)"
-        if: ${{ !contains(github.event.head_commit.message, '[rapido]') }}
+        if: ${{ !contains(github.event.head_commit.message, '[rapido]') || contains(github.event.head_commit.message, '[serie]') }}
         run: |
           rm -rf run/world run/config/axelismon.json
           python3 prueba/bajar.py fabric-api
@@ -74,7 +74,7 @@ jobs:
           grep -q 'Done (' prueba9.log
 
       - name: "Prueba 7: la pantalla de inicio (fotos de la entrada)"
-        if: ${{ always() && !contains(github.event.head_commit.message, '[sondeo]') }}
+        if: ${{ always() && !contains(github.event.head_commit.message, '[sondeo]') && !contains(github.event.head_commit.message, '[mano]') }}
         continue-on-error: true
         run: |
           sudo apt-get install -y -qq xvfb libgl1-mesa-dri mesa-utils > /dev/null
@@ -84,8 +84,22 @@ jobs:
           grep -q 'menú terminado' prueba7.log
           rm -rf run/world run/config/axelismon.json
 
-      - name: "Prueba 11: Cobblemon de verdad: Pokémon vivos en el menú y los tres estilos de ventanas"
+      - name: "Prueba 12: la cúpula y la mano de la isla (juego con fotos)"
         if: ${{ always() && !contains(github.event.head_commit.message, '[sondeo]') }}
+        continue-on-error: true
+        run: |
+          sudo apt-get install -y -qq xvfb libgl1-mesa-dri mesa-utils > /dev/null
+          rm -rf run/world run/config/axelismon.json run/saves
+          (for i in $(seq 1 200); do sleep 1; grep -q 'Done (' prueba12s.log 2>/dev/null && break; done; sleep 3; echo stop; sleep 20) | timeout 260 gradle --no-daemon :runServer -Pfase=0 > prueba12s.log 2>&1 || true
+          mkdir -p run/saves && cp -r run/world run/saves/prueba && rm -rf run/saves/prueba/session.lock run/saves/prueba/playerdata
+          printf "onboardAccessibility:false\npauseOnLostFocus:false\ntutorialStep:none\nnarrator:0\nsoundCategory_master:0.0\nguiScale:2\nlang:es_mx\njoinedFirstServer:true\nrenderDistance:8\nrenderClouds:\"false\"\n" > run/options.txt
+          timeout -k 20 400 xvfb-run -a -s "-screen 0 1280x720x24" gradle --no-daemon :runClient -PconCnpc -Pfase=mano -Pmundo=prueba > prueba12.log 2>&1 || true
+          grep -E 'PRUEBA|Axelismon|Exception' prueba12.log | head -60
+          rm -rf run/world run/saves run/config/axelismon.json
+          grep -q 'mano terminada' prueba12.log
+
+      - name: "Prueba 11: Cobblemon de verdad: Pokémon vivos en el menú y los tres estilos de ventanas"
+        if: ${{ always() && !contains(github.event.head_commit.message, '[sondeo]') && !contains(github.event.head_commit.message, '[mano]') }}
         continue-on-error: true
         run: |
           python3 prueba/bajar.py fabric-api

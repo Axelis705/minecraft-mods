@@ -46,7 +46,7 @@ public final class Prueba implements ModInitializer {
         if (fase.equals("0")) {
             return;
         }
-        if (fase.equals("estilos") || fase.equals("paisajes") || fase.equals("menu")) {
+        if (fase.equals("mano") || fase.equals("estilos") || fase.equals("paisajes") || fase.equals("menu")) {
             return;
         }
         if (fase.equals("cliente") || fase.equals("clientecd")) {

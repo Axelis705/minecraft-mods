@@ -36,7 +36,8 @@ public final class Serie {
         ServerLifecycleEvents.SERVER_STOPPING.register(s -> Datos.guardar(true));
         ServerTickEvents.END_SERVER_TICK.register(s -> {
             Ruleta.tick(s);
-            if (++reloj % 20 == 0) {
+            Cupulas.tick(s, ++reloj);
+            if (reloj % 20 == 0) {
                 Mina.segundo(s);
                 Tiempo.segundo(s);
                 Parcelas.segundo(s);
@@ -48,6 +49,8 @@ public final class Serie {
             }
         });
         Mina.registrar();
+        Cupulas.registrar();
+        ManoIsla.registrar();
         Parcelas.registrar();
         Tiempo.registrar();
         if (FabricLoader.getInstance().isModLoaded("cobblemon")) {
@@ -103,6 +106,10 @@ public final class Serie {
                     .append(Component.literal("Los Pokémon salvajes salen del nivel 1 al " + maximoSalvaje() + ".")
                             .withStyle(st -> st.withColor(ChatFormatting.YELLOW).withBold(false)));
             s.getPlayerList().broadcastSystemMessage(m, false);
+            java.util.List<String> abren = Cupulas.abren(d);
+            if (!abren.isEmpty()) {
+                s.getPlayerList().broadcastSystemMessage(Component.literal("Hoy abre: " + String.join(", ", abren) + ".").withStyle(ChatFormatting.AQUA), false);
+            }
             s.getPlayerList().getPlayers().forEach(p -> p.playNotifySound(SoundEvents.PLAYER_LEVELUP, SoundSource.MASTER, 0.7f, 1f));
         }
         diaAnunciado = d;
@@ -159,6 +166,7 @@ public final class Serie {
         Parcelas.comandos(d);
         Medallas.comandos(d);
         Zonas.comandos(d);
+        Cupulas.comandos(d);
         Misiones.comandos(d);
     }
 

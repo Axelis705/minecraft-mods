@@ -29,6 +29,7 @@ public final class Datos {
     public Map<String, Zona> minas = new HashMap<>();
     public Map<String, Parcela> parcelas = new java.util.LinkedHashMap<>();
     public Map<String, Lugar> lugares = new java.util.LinkedHashMap<>();
+    public Map<String, Cupula> cupulas = new java.util.LinkedHashMap<>();
     public boolean islaProtegida;
 
     public static final class Jugador {
@@ -89,6 +90,18 @@ public final class Datos {
     public static final class Lugar extends Zona {
         public long premio;
         public boolean secreto;
+    }
+
+    /** Una zona donde no se entra hasta su día y con su medalla. */
+    public static final class Cupula {
+        public int x0;
+        public int z0;
+        public int x1;
+        public int z1;
+        public int dia = 1;
+        public int medalla;
+        /** "abierta" o "cerrada" a mano; vacío = según el día y la medalla. */
+        public String forzada = "";
     }
 
     public static final class Parcela extends Zona {

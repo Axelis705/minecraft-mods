@@ -10,7 +10,9 @@
     "LetrasMixin",
     "SpriteMixin",
     "PantallaAccesor",
-    "ContenedorAccesor"
+    "ContenedorAccesor",
+    "MoverMixin",
+    "CamaraMixin"
   ],
   "injectors": {
     "defaultRequire": 0

@@ -124,6 +124,7 @@ public final class AxelismonClient implements ClientModInitializer {
                     })));
         });
         ClientTickEvents.END_CLIENT_TICK.register(Fondo::tic);
+        ManoCliente.registrar();
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> dispatcher.register(
                 ClientCommandManager.literal("hudsaldo")
                         .executes(c -> estado(c.getSource()))
