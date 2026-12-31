@@ -88,8 +88,8 @@ final class Efectos {
         }
         if (k > 0.004F) {
             // al nacer, chiquita, es tenue: nada de fogonazos
-            k *= 0.30F + 0.70F * Tiempos.suave(1, 11, R);
-            anillo(c, ps, buf, R, k, t);
+            float luz = k * (0.25F + 0.75F * Tiempos.suave(1, 11, R));
+            anillo(c, ps, buf, R, luz, Math.min(1, k * (0.75F + 0.25F * Tiempos.suave(1, 8, R))), t);
             // chispas de luz que brotan de la orilla
             VertexConsumer v = buf.getBuffer(GLOW);
             int n = Mth.clamp((int) (R * 14), 30, 420);
@@ -150,7 +150,7 @@ final class Efectos {
         luciernagas(c, ps, buf, cam, der, arr);
     }
 
-    private static void anillo(Cuento c, PoseStack ps, MultiBufferSource buf, float R, float k, float t) {
+    private static void anillo(Cuento c, PoseStack ps, MultiBufferSource buf, float R, float k, float tinte, float t) {
         int n = Mth.clamp((int) (R * 9), 48, 300);
         VertexConsumer v = buf.getBuffer(LCORTINA);
         double[][] p = new double[n + 1][];
@@ -202,7 +202,7 @@ final class Efectos {
                     double[] z = q[0] == 0 ? a : b;
                     boolean lejos = q[1] == 1;
                     double se = o[1] == 0 ? lejos ? o[2] : o[0] : o[0], y = o[1] == 0 ? 0.045 : lejos ? o[1] : 0.02;
-                    float f = Mth.clamp(k * (float) (o[4] * z[5]), 0, 1), m = (float) z[4];
+                    float f = Mth.clamp(tinte * (float) (o[4] * z[5]), 0, 1), m = (float) z[4];
                     v.vertex(ps.last().pose(), (float) (z[0] + z[2] * se), (float) (z[6] + y), (float) (z[1] + z[3] * se)).color(1F, 0.74F - 0.24F * m, 0.42F + 0.30F * m, f).uv((float) q[0], lejos ? 0 : 1).endVertex();
                 }
             }

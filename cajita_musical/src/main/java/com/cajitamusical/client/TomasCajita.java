@@ -179,9 +179,9 @@ final class TomasCajita {
     private static Toma foto1(String n, boolean a) {
         guion = s -> c.t = 4.15F + s * 0.4F;
         Cuento.DESPEJAR.add(new double[]{-1.6, 0.4, 2.6});
-        gente(0).quieto(0.62, -1.12, 128).gesto(-9, 1, 99, 1, TomasCajita::hincada).mira(-9, 1, s -> v(-0.3, 0, 0.78));
-        gente(1).quieto(0.60, 1.18, -126).gesto(-9, 1, 99, 1, TomasCajita::hincado).mira(-9, 1, s -> v(-0.3, 0, 0.82));
-        return new Toma(n, 1.0F, cam(v(-2.55, 0.42, 1.02), v(-2.50, 0.40, 1.01), v(0.2, 0.02, 0.66), v(0.2, 0.02, 0.66), 1)).fov(42);
+        gente(0).quieto(0.66, -0.98, 132).gesto(-9, 1, 99, 1, TomasCajita::hincada).mira(-9, 1, s -> v(-0.3, 0, 0.78));
+        gente(1).quieto(0.68, 1.02, -132).gesto(-9, 1, 99, 1, TomasCajita::hincado).mira(-9, 1, s -> v(-0.3, 0, 0.82));
+        return new Toma(n, 1.0F, cam(v(-3.0, 0.22, 1.12), v(-2.95, 0.21, 1.11), v(0.2, 0.01, 0.70), v(0.2, 0.01, 0.70), 1)).fov(41);
     }
 
     /** De rodillas en la nieve, con las manos hacia la cajita. */
@@ -211,10 +211,10 @@ final class TomasCajita {
 
     /** La ola a la mitad: ellos entre las flores y, al fondo, todavía el invierno. */
     private static Toma foto2(String n, boolean a) {
-        guion = s -> c.t = 5.42F + s * 0.4F;
+        guion = s -> c.t = 6.35F + s * 0.4F;
         gente(0).quieto(-1.7, -0.75, 6).mira(-9, 1, s -> v(14, -8, 3.5));
         gente(1).quieto(-1.8, 0.55, -4).mira(-9, 1, s -> v(16, 2, 3));
-        return new Toma(n, 1.0F, cam(v(-9.5, 1.2, 6.4), v(-9.45, 1.2, 6.38), v(7, -0.6, 1.2), v(7, -0.6, 1.2), 1)).fov(62);
+        return new Toma(n, 1.0F, cam(v(-10.5, 0.8, 7.0), v(-10.45, 0.8, 6.98), v(8, -0.4, 1.9), v(8, -0.4, 1.9), 1)).fov(64);
     }
 
     /** Los nombres en el cielo y en el lago. */
