@@ -453,7 +453,55 @@ def morir():
     return a
 
 
-TODAS = (quieto, caminar, dormido, despertar, tajo, estocada, clavar, campanada, eco, robo, ultima, ultima_2, ultima_3, roto, fase, molinete, pendulo, requiem, horas, engranes, herido, morir)
+# ------------------------------------------------------------------ solo para grabar videos (Tomas.java): lo mismo, con otros tiempos
+
+def toma_despierta():
+    """Despierta igual (un toque, cae, se levanta) pero ahí se queda: de pie, agarrado de su manecilla, viendo a quien tiene enfrente."""
+    a = despertar()
+    a.name, a.length = "toma_despierta", 8.0
+    corte = 4.1
+    for h, ch in a.bones.items():
+        for nom, v in list(ch.items()):
+            if isinstance(v, dict):
+                ch[nom] = {t: q for t, q in v.items() if float(t) <= corte}
+
+    def luego(h, nom, *p):
+        for i in range(0, len(p), 2):
+            a.bones[h][nom][f"{p[i]:.2f}"] = {"vector": [float(x) for x in p[i + 1]], "easing": S}
+    luego("hips", "position", 4.9, [0, -1.6, 4], 6.4, [0, -2.2, 4], 8, [0, -1.6, 4])
+    luego("hips", "rotation", 4.9, [0, 4, 0], 8, [0, 2, 0])
+    luego("torso", "rotation", 4.9, [3, 0, 0], 6.4, [5, 0, 0], 8, [3, 0, 0])
+    luego("chest", "rotation", 4.9, [-2, 0, 0], 8, [-2, 0, 0])
+    luego("campana", "rotation", 4.55, [-10, 0, 3], 5.0, [5, 0, -1], 5.5, [-2, 0, 1], 8, Z)
+    luego("badajo", "rotation", 4.7, [-7, 0, 0], 5.2, [4, 0, 0], 8, Z)
+    luego("arm_l", "rotation", 4.9, [4, 0, -26], 8, [5, 0, -24])
+    luego("arm_l_low", "rotation", 4.9, [-16, 0, 0], 8, [-14, 0, 0])
+    luego("dedos_l", "rotation", 4.9, [14, 0, 0], 8, [18, 0, 0])
+    luego("halo", "rotation", 8, [0, 0, -112])
+    luego("halo", "scale", 4.9, [1.06, 1.06, 1], 8, [1.06, 1.06, 1])
+    a.fija = [(0, 99, EST_P, EST_R)]
+    peso(a, "mano", 0, 0, 2.55, 0, 2.95, 1, 8, 1)
+    for n in ("r", "l"):
+        a.pies[n] = {t: q for t, q in a.pies[n].items() if t <= 3.0}
+    a.timeline = {t: q for t, q in a.timeline.items() if float(t) < corte}
+    return a
+
+
+# segundo del video -> segundo de la muerte de verdad (13 s en 6: cae de rodillas, se le rompe la campana, revienta y su reloj sube)
+COMPAS = [(0, 2.35), (.85, 3.2), (1.15, 3.6), (2.55, 6.75), (2.75, 7.0), (6.0, 12.7)]
+
+
+def toma_muerte():
+    """La muerte, más corta y con el reloj que sube derecho, de cara a la cámara, sin salirse del cuadro."""
+    a = morir()
+    a.suelta["halo"] = (7.0, 1.2, _seis(0, [0, 66, 20, 0, 0, 0], 7.0, ([0, 66, 20, 0, 0, 1080], S), 8.8, ([0, 79, 10, -14, 0, 1290], "linear"), 10.6, ([0, 94, 6, -8, 0, 1440], "linear"), 13.0, ([0, 101, 6, -5, 0, 1560], OUT)))
+    a.scale("halo", k(0, U, 1.5, (U, S), 3.3, ([.82, .82, 1], IN), 4.2, (U, S), 6.9, ([1.3, 1.3, 1], IQ), 9.4, ([1.45, 1.45, 1], S), 13.0, ([1.5, 1.5, 1], S)))
+    a.name = "toma_muerte"
+    a.compas = COMPAS
+    return a
+
+
+TODAS = (quieto, caminar, dormido, despertar, tajo, estocada, clavar, campanada, eco, robo, ultima, ultima_2, ultima_3, roto, fase, molinete, pendulo, requiem, horas, engranes, herido, morir, toma_despierta, toma_muerte)
 
 
 def main():

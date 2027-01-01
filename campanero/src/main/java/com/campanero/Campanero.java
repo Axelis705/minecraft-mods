@@ -326,7 +326,7 @@ public class Campanero extends Jefe {
         return entityData.get(HORA);
     }
 
-    void hora(int h) {
+    public void hora(int h) {
         entityData.set(HORA, Mth.clamp(h, 0, 12));
     }
 
@@ -1113,7 +1113,13 @@ public class Campanero extends Jefe {
 
     @Override
     public void axPose(AnimHost h, Pose pose, float pt) {
-        int ho = hora();
+        int ho = com.campanero.client.Trucos.horas >= 0 ? com.campanero.client.Trucos.horas : hora();
+        if (com.campanero.client.Trucos.manecilla >= 0) {
+            int m = h.geo().bone("horario");
+            if (m >= 0) {
+                pose.setRot(m, 0, 0, com.campanero.client.Trucos.manecilla);
+            }
+        }
         for (int i = 1; i <= 12; i++) {
             ocultar(h, pose, "hora_on_" + i, i > ho);
             ocultar(h, pose, "hora_" + i, i <= ho);

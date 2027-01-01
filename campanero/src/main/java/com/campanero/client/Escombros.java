@@ -156,7 +156,7 @@ public final class Escombros {
             buf.endBatch();
         }
         for (var x : mc.level.entitiesForRendering()) {
-            if (x instanceof Campanero j && j.deathTime >= 140) {
+            if (x instanceof Campanero j && Trucos.muerte(j, e.getPartialTick()) >= 140) {
                 esquirlas(j, e.getPartialTick(), ps, cam, buf);
             }
         }
@@ -191,7 +191,7 @@ public final class Escombros {
         if (fisica == null) {
             leer();
         }
-        float t = (j.deathTime - 140 + pt) / 20F;                                 // segundos desde que revienta
+        float t = (Trucos.muerte(j, pt) - 140) / 20F;                                 // segundos desde que revienta
         float lenta = t < 0.10F ? t : t < 1.0F ? 0.10F + (t - 0.10F) * 0.28F : 0.352F + (t - 1.0F) * 1.05F;   // un instante casi detenido
         float q = Math.min(cuadros - 1.001F, lenta * 30);
         int a = (int) q;

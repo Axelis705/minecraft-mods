@@ -76,7 +76,7 @@ final class Escenario {
         });
     }
 
-    private static void ataque(String id) {
+    static void ataque(String id) {
         sv(j -> {
             Ataque a = j.buscarAtaque(id);
             j.empezar(a, j.level().getNearestPlayer(j, 64));

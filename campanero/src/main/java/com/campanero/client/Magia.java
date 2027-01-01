@@ -256,7 +256,7 @@ public final class Magia {
                 Campanero j = s.jefe();
                 int h = j == null ? 0 : j.hora();
                 float br = j == null ? 0 : j.brillo;
-                float muere = j == null || j.deathTime <= 0 ? 1 : 1 - suave(226, 256, j.deathTime + pt);
+                float muere = j == null || Trucos.muerte(j, pt) <= 0 ? 1 : 1 - suave(226, 256, Trucos.muerte(j, pt));
                 empezar();
                 plano(p.add(0, 0.045, 0), s.a(), false);
                 terminar(CARATULA, t, h, suave(0, 50, e) * muere, h >= 12 ? 1 : 0.28F * (j == null ? 0 : j.fase()), Mth.clamp(br, 0, 1), 0);
@@ -648,11 +648,11 @@ public final class Magia {
             return;
         }
         Vec3 luz = Huesos.posicion(j, "luz", pt), mano = Huesos.posicion(j, "arma", pt), punta = Huesos.posicion(j, "punta", pt);
-        float vive = j.deathTime <= 0 ? 1 : 1 - suave(139, 141, j.deathTime + pt);
+        float muere = Trucos.muerte(j, pt), vive = muere <= 0 ? 1 : 1 - suave(139, 141, muere);
         if (luz != null && vive > 0) {
             float base = j.dormido() ? 0 : 0.20F + 0.05F * Mth.sin(t * 2.3F) + 0.07F * j.fase() + (j.detenido() ? 0.5F + 0.25F * Mth.sin(t * 9) : 0);
             // en su última escena, sin encandilar: lo que importa es verlo a él
-            float f = (base + j.brillo) * vive * (j.deathTime > 0 ? 0.38F : 1);
+            float f = (base + j.brillo) * vive * (muere > 0 ? 0.38F : 1);
             if (f > 0.01F) {
                 RenderSystem.disableDepthTest();                                // el resplandor no se corta con la propia campana
                 boolean tapado = tapado(j, luz);

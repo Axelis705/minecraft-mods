@@ -256,6 +256,15 @@ def adelgaza(T, v, tol):
 
 def a_json(a):
     T, s = hornear(a)
+    compas = getattr(a, "compas", None)
+    if compas:                                                                  # el mismo movimiento contado en otros tiempos
+        V0, V1 = np.array(compas, float).T
+        N = np.round(np.arange(0, V0[-1] + 1e-6, 1 / 60), 4)
+        D = np.interp(N, V0, V1)
+        s = {h: {nom: [np.array([np.interp(d, T, np.array(v)[:, c]) for c in range(np.array(v).shape[1])]) for d in D] for nom, v in ch.items()} for h, ch in s.items()}
+        T = list(N)
+        a.length = float(V0[-1])
+        a.timeline = {f"{np.interp(float(t), V1, V0):.3f}": q for t, q in a.timeline.items() if V1[0] <= float(t) <= V1[-1]}
     b = {}
     for h, ch in s.items():
         for nom, v in ch.items():

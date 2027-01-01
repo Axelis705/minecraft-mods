@@ -96,14 +96,14 @@ public class CampaneroRenderer extends JefeRenderer<Campanero> {
         float t = este.tickCount + pt;
         l.golpe = este.hurtTime > 0 ? Math.max(0, (este.hurtTime - pt) / 10F) * 0.55F : 0;
         l.fuego = este.dormido() ? 0.12F : (0.85F + 0.18F * fase + Math.min(1.6F, este.brillo * Magia.tenue) * 1.3F + (este.detenido() ? 0.5F + 0.3F * Mth.sin(t * 0.45F) : 0)) * este.prende(pt);
-        if (este.deathTime > 0) {
-            float q = este.deathTime + pt;
+        float q = Trucos.muerte(este, pt);
+        if (q > 0) {
             l.fuego = q < 140 ? 1.2F + 0.9F * Math.max(0, Mth.sin(q * 0.5F)) * Mth.clamp((q - 60) / 70, 0, 1) : Math.max(0.25F, 2.4F - (q - 140) / 24F);
-            l.deshecho = Mth.clamp((q - 226) / 32F, 0, 1);
+            l.deshecho = Trucos.deshecho(q);
         }
         new Matrix4f(base).transformDirection(l.arriba.set(0, 1, 0)).normalize();
         int luz = geo.bone("luz");
-        if (luz >= 0 && !oculto[luz] && !este.dormido() && este.deathTime < 140) {
+        if (luz >= 0 && !oculto[luz] && !este.dormido() && q < 140) {
             f.mundo(luz).transformPosition(l.sitioFarol.set(0, 0, 0));
             l.farol = (0.4F + 0.6F * Magia.tenue) * (1.0F + 0.5F * fase + Math.min(2F, este.brillo * Magia.tenue) * 2.2F) * (0.92F + 0.08F * Mth.sin(t * 0.7F)) * este.prende(pt);
         }

@@ -275,6 +275,9 @@ public final class Mundo {
         } else if (rayo > 0.3F && mc.level.random.nextInt(4) == 0) {
             rayo = 1;
         }
+        if (Magia.tenue < 1) {
+            rayo = sacudon = 0;                                                // (grabando) sin relámpagos
+        }
         Ambiente.tick(j, actual, anda);
         if (actual == 3 && anda > 0.5F) {
             // el aire que pasa volando hacia arriba
