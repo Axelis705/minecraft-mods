@@ -1,0 +1,12 @@
+Sonidos y musica de El Campanero: mezclas hechas con grabaciones reales de dominio publico (CC0 1.0). Nada sintetizado.
+
+- Versilian Community Sample Library (VCSL) y VSCO 2: Community Edition, de Versilian Studios LLC. CC0 1.0.
+  https://github.com/sgossner/VCSL  ·  https://github.com/sgossner/VSCO-2-CE
+  (gongs, campanas tubulares, yunque, platillos, bombo, organo de tubos, cuerdas, metales, arpa, metal, vidrio, cadenas)
+- Kenney (kenney.nl), autores de OpenGameArt y de Freesound (FSD50K), reunidos en ChrisWu132/game-sfx. CC0 1.0.
+  https://github.com/ChrisWu132/game-sfx
+  (piedra, truenos, aire, relojes, cuchillos, rugidos)
+
+El tema musical cita el canto gregoriano "Dies irae" (siglo XIII, dominio publico).
+La letra de los relieves es Cinzel, de Natanael Gama (SIL Open Font License 1.1).
+CC0: https://creativecommons.org/publicdomain/zero/1.0/

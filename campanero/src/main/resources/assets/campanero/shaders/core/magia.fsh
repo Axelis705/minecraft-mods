@@ -249,10 +249,107 @@ vec4 mota() {
     return vec4(mix(tinte.rgb, BLANCO, clamp(k - 0.6, 0.0, 1.0)) * k, clamp(k * 0.25, 0.0, 0.5));
 }
 
+/** El carril por donde va a pasar algo enorme: uv.x = 0..1 a lo largo, uv.y = -1..1; A.x = largo / medio ancho, A.y = fuerza, A.z = 0..1 qué tan cerca está. */
+vec4 carril() {
+    float x = uv.x * A.x, y = uv.y;
+    vec3 col = mix(ORO, vec3(1.0, 0.26, 0.10), A.z);
+    float bor = trazo(abs(y) - 0.90, 0.035) + 0.5 * trazo(abs(y) - 0.78, 0.012) + halo(abs(y) - 0.90, 0.12) * 0.45;
+    float fl = abs(fract((x - abs(y) * 0.9) * 0.28 - Tiempo * (0.8 + 2.2 * A.z)) - 0.5);
+    float flecha = (1.0 - smoothstep(0.05, 0.10, fl)) * smoothstep(0.74, 0.60, abs(y));
+    vec3 c = col * bor * 1.2 + mix(col, BLANCO, 0.35) * flecha * (0.45 + 0.9 * A.z);
+    c += col * (0.10 + 0.22 * A.z) * smoothstep(0.9, 0.0, abs(y));
+    float f = A.y * smoothstep(0.0, 0.04, uv.x) * smoothstep(1.0, 0.96, uv.x);
+    return vec4(c * f, (0.20 + 0.25 * bor) * f);
+}
+
+/** La sombra de la Gran Campana: A.x = 0..1 lo que falta, A.y = fuerza, A.z = 1 ya cayó. */
+vec4 diana() {
+    float r = length(uv), ang = atan(uv.x, uv.y), v = fract(ang / TAU + 1.0);
+    if (r > 1.0) discard;
+    vec3 col = mix(ORO, vec3(1.0, 0.24, 0.08), A.x * (1.0 - A.z));
+    float m = (fract(v * 24.0 + Tiempo * 0.15) - 0.5) / 24.0 * TAU * r;
+    vec3 c = col * (trazo(r - 0.94, 0.012) + trazo(r - 0.84, 0.006) + halo(r - 0.94, 0.05) * 0.7);
+    c += col * trazo(m, 0.012) * step(0.85, r) * step(r, 0.93);
+    float cae = mix(1.0, 0.0, A.x * A.x);
+    c += BLANCO * trazo(r - cae * 0.84, 0.012) * (1.0 - A.z) * 1.4 + col * halo(r - cae * 0.84, 0.06) * (1.0 - A.z);
+    float s = floor(v * 12.0 + 0.5);
+    float al = ang - s / 12.0 * TAU;
+    vec2 q = vec2(sin(al) * r, cos(al) * r - 0.70) / vec2(0.055, 0.075);
+    c += col * trazo(romano(q, int(mod(s, 12.0))), 0.13) * 0.9;
+    for (int i = 0; i < 3; i++) {
+        float a = mod(ang + Tiempo * 0.25 + float(i) * 0.35, TAU / 3.0) - TAU / 6.0;
+        c += mix(col, AZUL, 0.3) * trazo(r * cos(a) - 0.29, 0.005) * step(r, 0.6) * 0.8;
+    }
+    float oscuro = smoothstep(0.98, 0.3, r) * (0.30 + 0.45 * A.x) * (1.0 - 0.7 * A.z);
+    return vec4(c * A.y, clamp(oscuro, 0.0, 0.8) * A.y);
+}
+
+/** Una hora del piso: uv.x = -1..1 a lo ancho, uv.y = 0..1 del centro a la orilla; A.x = aviso 0..1, A.y = estallido, A.z = fuerza del aviso. */
+vec4 sector() {
+    float y = uv.y, x = uv.x, w = y * 4.66;                    // medio ancho del pedazo, en unidades parecidas a su largo
+    float orilla = min((1.0 - abs(x)) * w * 0.5, 0.985 * 4.66 - w) ;
+    vec3 col = mix(ORO, vec3(1.0, 0.22, 0.06), A.x);
+    float llena = step(y, A.x);
+    vec3 c = col * (exp(-max(orilla, 0.0) * 9.0) * 0.9 + trazo(orilla - 0.10, 0.035) * 1.3) * A.z;
+    c += col * llena * (0.20 + 0.16 * sin(y * 60.0 - Tiempo * 12.0)) * A.z + BLANCO * exp(-abs(y - A.x) * 60.0) * 1.2 * A.z;
+    float n = nubes(vec2(x * 3.0 + y * 7.0, y * 9.0 - Tiempo * 3.0));
+    c += (BLANCO * 1.6 + ORO) * A.y * smoothstep(0.0, 0.4, n + A.y * 0.7 - 0.35) * smoothstep(0.0, 0.25, orilla);
+    float gr = abs(ruido(vec2(x * 4.0, y * 16.0)) - 0.5);
+    c += vec3(1.0, 0.42, 0.08) * exp(-gr * 26.0) * min(1.0, A.y * 2.2) * 1.3;
+    float f = smoothstep(0.03, 0.10, y);
+    return vec4(c * f, clamp((0.24 * A.z + 0.25 * llena * A.z + A.y * 0.6) * f, 0.0, 0.85));
+}
+
+/** El cielo responde a la campana: ondas que se abren en la bóveda. A.x = 0..1 su vida, A.y = fuerza, A.z = semilla, A.w = 0 campanada, 1 despierta, 2 muere. */
+vec4 ola() {
+    float r = length(uv), ang = atan(uv.y, uv.x);
+    if (r > 1.0) discard;
+    vec3 c = vec3(0);
+    float frente = pow(A.x, 0.72) * 1.35;
+    for (int i = 0; i < 6; i++) {
+        float ri = frente - float(i) * (0.070 + 0.02 * A.x);
+        if (ri <= 0.0) continue;
+        float d = r - ri + (nubes(vec2(ang * 3.0 + float(i), ri * 4.0 + A.z)) - 0.5) * 0.045;
+        vec3 k = mix(mix(BLANCO, ORO, min(1.0, float(i) * 0.5)), AZUL, smoothstep(1.0, 5.0, float(i)) * (A.w > 1.5 ? 0.2 : 0.9));
+        c += k * (exp(-abs(d) * 120.0) * 1.5 + exp(-abs(d) * 26.0) * 0.40) * (1.0 - float(i) * 0.13);
+    }
+    // detrás del frente queda un velo que ondula, como aurora
+    float atras = smoothstep(0.0, 0.5, frente - r) * step(r, frente);
+    float velo = pow(nubes(vec2(ang * 6.0 + sin(r * 9.0 - Tiempo) * 0.6, r * 5.0 - Tiempo * 0.5 + A.z)), 2.6);
+    c += mix(AZUL, ORO, A.w > 0.5 ? 0.75 : nubes(uv * 3.0 + A.z)) * velo * atras * 0.85;
+    float rayos = pow(ruido(vec2(ang * 38.0, A.z)), 5.0);
+    c += mix(ORO, BLANCO, 0.5) * rayos * exp(-abs(r - frente * 0.8) * 5.0) * 0.9;
+    vec2 g = floor(uv * 90.0);
+    float es = step(0.985, azar(g + A.z)) * exp(-length(fract(uv * 90.0) - 0.5) * 9.0);
+    c += BLANCO * es * 2.4 * smoothstep(0.12, 0.0, abs(r - frente + 0.06));
+    float f = A.y * (1.0 - A.x) * (1.0 - A.x * 0.4) * smoothstep(1.0, 0.72, r) * smoothstep(0.0, 0.06, A.x);
+    return vec4(c * f, 0.0);
+}
+
+/** Cráter encendido: grietas que salen de un golpe. A.x = hasta dónde llegó, A.y = fuerza, A.z = semilla. */
+vec4 crater() {
+    float r = length(uv), ang = atan(uv.y, uv.x);
+    if (r > 1.0) discard;
+    float e = 9.0;
+    for (int i = 0; i < 9; i++) {
+        float a0 = (float(i) + azar(vec2(float(i), A.z)) * 0.7) / 9.0 * TAU, l = 0.55 + 0.45 * azar(vec2(A.z, float(i) + 3.0));
+        float da = mod(ang - a0 + PI, TAU) - PI + (ruido(vec2(r * 9.0, float(i) + A.z)) - 0.5) * 0.55;
+        float w = 0.030 * (1.0 - r / l) + 0.004;
+        if (r < l) e = min(e, abs(da) * r - w);
+    }
+    e = min(e, abs(r - 0.20 - 0.05 * ruido(vec2(ang * 3.0, A.z))) - 0.008);
+    float va = smoothstep(A.x + 0.05, A.x, r);
+    vec3 c = BLANCO * (1.0 - smoothstep(-0.004, 0.010, e)) * 1.5 + ORO * exp(-max(e, 0.0) * 46.0) + vec3(1.0, 0.3, 0.05) * exp(-max(e, 0.0) * 14.0) * 0.5;
+    c += ORO * exp(-r * 5.0) * 0.7;
+    float f = A.y * va * smoothstep(1.0, 0.8, r);
+    return vec4(c * f, clamp((1.0 - smoothstep(0.0, 0.03, e)) * 0.7 + 0.30 * exp(-r * 4.0), 0.0, 1.0) * f);
+}
+
 void main() {
     int m = int(Modo + 0.5);
     vec4 c = m == 0 ? caratula() : m == 1 ? onda() : m == 2 ? manecilla() : m == 3 ? cortina() : m == 4 ? marca() : m == 5 ? tajo()
-           : m == 6 ? destello() : m == 7 ? columna() : m == 8 ? lanza() : m == 9 ? grieta() : mota();
+           : m == 6 ? destello() : m == 7 ? columna() : m == 8 ? lanza() : m == 9 ? grieta() : m == 10 ? mota() : m == 11 ? carril() : m == 12 ? diana()
+           : m == 13 ? sector() : m == 14 ? ola() : crater();
     if (m != 6 && m != 10) c *= vec4(tinte.rgb, 1.0) * tinte.a;
     fragColor = c * ColorModulator;
 }

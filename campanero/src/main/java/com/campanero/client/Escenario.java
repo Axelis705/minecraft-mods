@@ -214,8 +214,12 @@ final class Escenario {
         t.add("kit otra vez", 800, () -> t.cmd("execute as @p run kit"));
         t.add("sin duplicar", 300, () -> t.check(cuantos(net.minecraft.world.item.Items.DIAMOND_SWORD) == 1 && cuantos(net.minecraft.world.item.Items.GOLDEN_APPLE) == 8
                 && cuantos(net.minecraft.world.item.Items.ELYTRA) == 1, "pedir el kit otra vez no lo duplica"));
-        t.add("acercarse", 9000, () -> t.cmd("execute as @p at @s run tp @s ~ ~ ~-7"));
+        t.add("acercarse", 4500, () -> t.cmd("execute as @p at @s run tp @s ~ ~ ~-7"));
         t.add("despierta", 300, () -> t.check(!jefe().dormido(), "despierta al acercarse"));
+        t.shot2("entrada");
+        t.add("que termine de entrar", 9500, () -> {
+        });
+        t.shot2("barra");
         float[] v = {0};
         t.add("pegarle", 500, () -> mundo().getServer().execute(() -> {
             v[0] = jefe().getHealth();
@@ -253,18 +257,18 @@ final class Escenario {
                 j.empezar(j.buscarAtaque("ultima"), yo());
             }));
             t.shot2(modo + "_doce");
-            t.add("romper " + modo, 2500, () -> mundo().getServer().execute(() -> jefe().hurt(mundo().damageSources().playerAttack(yo()), 400)));
+            t.add("romper " + modo, 2500, () -> mundo().getServer().execute(() -> jefe().hurt(mundo().damageSources().playerAttack(yo()), 160)));
         }
         t.add("apagar shaders", 1500, () -> com.axeliscore.shaders.client.ShadersCore.prender(false));
         t.add("otra vez", 6000, () -> t.cmd("execute as @p at @s run campanero probar"));
         t.add("empezar de nuevo", 300, () -> {
             t.check(cuantosHay == 1 && jefe().dormido() && jefe().getHealth() == jefe().getMaxHealth(), "otra vez el comando = un solo jefe, dormido y con la vida llena");
         });
-        t.add("despertarlo", 7000, () -> mundo().getServer().execute(() -> jefe().despertarAhora()));
+        t.add("despertarlo", 12000, () -> mundo().getServer().execute(() -> jefe().despertarAhora()));
         t.add("matarlo", 2000, () -> mundo().getServer().execute(() -> {
             jefe().hurt(mundo().damageSources().fellOutOfWorld(), 99999);
         }));
-        t.waitFor("muere", 30000, () -> cuantosHay == 0);
+        t.waitFor("muere", 60000, () -> cuantosHay == 0);
         t.add("fin", 2500, () -> t.log("listo"));
     }
 
@@ -369,10 +373,61 @@ final class Escenario {
         });
         t.shot2("ultima");
         t.add("detenido", 200, () -> t.check(jefe() != null && jefe().detenido(), "a las doce se detiene el tiempo"));
-        t.add("golpes", 1500, () -> sv(j -> j.hurt(j.level().damageSources().playerAttack(yo()), 400)));
+        t.add("golpes", 1500, () -> sv(j -> j.hurt(j.level().damageSources().playerAttack(yo()), 160)));
         t.add("roto", 200, () -> t.check(jefe() != null && !jefe().detenido() && jefe().hora() == 0, "pegarle rompe la última campanada y el reloj vuelve a cero"));
         t.shot2("roto");
         t.add("lejos", 1000, () -> t.cmd("gamemode creative @a"));
+        // un golpe enorme no se come la fase que sigue: se detiene justo donde empieza, y mientras entra no recibe nada
+        nuevo(t, "fases", false, 0, 0, 2500);
+        for (int k = 0; k < 12; k++) {
+            t.add("golpe de fase " + k, 120, () -> sv(j -> {
+                j.invulnerableTime = 0;
+                j.hurt(j.level().damageSources().playerAttack(yo()), 900);
+            }));
+        }
+        t.add("fase completa", 300, () -> t.check(jefe() != null && jefe().fase() == 1 && Math.abs(jefe().getHealth() - jefe().getMaxHealth() * 0.66F) < 0.5F && jefe().vidaDeFase() > 0.999F,
+                "entra a la fase 2 con esa vida completa (" + jefe().getHealth() + ", fase " + (jefe().fase() + 1) + ")"));
+        // lo que marca en el piso es por donde sale, aunque te quites
+        nuevo(t, "rumbo", false, 0, 0, 2500);
+        float[] rumbo = new float[1];
+        Vec3[] de = new Vec3[1];
+        t.add("estocada apuntada", 450, () -> {
+            t.cmd("tp @a 0.5 -60 13.5 180 0");
+            ataque("estocada");
+        });
+        t.add("quitarse", 1900, () -> {
+            rumbo[0] = jefe().getYRot();
+            de[0] = jefe().position();
+            t.cmd("tp @a 14.5 -60 0.5 90 0");
+        });
+        t.add("sale derecho", 300, () -> {
+            Vec3 d = jefe().position().subtract(de[0]);
+            float g = com.axeliscore.combat.Combate.giro(de[0], jefe().position());
+            t.check(d.horizontalDistance() > 3 && Math.abs(net.minecraft.util.Mth.wrapDegrees(g - rumbo[0])) < 4, "la estocada sale por donde se marcó (marcó " + rumbo[0] + ", salió " + g + ", " + d.horizontalDistance() + " bloques)");
+        });
+        // cada ataque enorme: se ve y pega
+        String[][] enormes = {{"pendulo", "2600", "1300", "900", "800"}, {"requiem", "1900", "1700", "600", "1900"}, {"horas", "2300", "900", "1000", "1200"}, {"engranes", "2300", "1100", "1200", "1300"}, {"molinete", "900", "350", "350", "500"}};
+        for (String[] a : enormes) {
+            nuevo(t, a[0], false, 2, 7, 5500);
+            t.add("modo " + a[0], 900, () -> {
+                t.cmd("gamemode survival @a");
+                t.cmd("effect clear @a");
+                t.cmd("effect give @a minecraft:instant_health 1 10 true");
+                t.cmd("tp @a 0.5 -60 " + (a[0].equals("molinete") ? "5.5" : "13.5") + " 180 -12");
+            });
+            t.add(a[0], Integer.parseInt(a[1]), () -> {
+                antes[0] = yo().getHealth();
+                ataque(a[0]);
+            });
+            t.shot2(a[0]);
+            for (int k = 2; k < a.length; k++) {
+                t.add("seguir " + a[0] + k, Integer.parseInt(a[k]), () -> {
+                });
+                t.shot2(a[0] + "_" + k);
+            }
+            t.add("pega " + a[0], 300, () -> t.check(yo().getHealth() < antes[0] || yo().deathTime > 0 || yo().tickCount < 200, a[0] + " le pega a quien se queda quieto (" + antes[0] + " → " + yo().getHealth() + ")"));
+            t.add("curar " + a[0], 1500, () -> t.cmd("gamemode creative @a"));
+        }
         for (String a : new String[] {"tajo", "estocada", "clavar", "eco", "robo", "lluvia"}) {
             nuevo(t, a, false, 2, 5, 4500);
             t.add("modo", 300, () -> {
@@ -387,6 +442,13 @@ final class Escenario {
             t.shot2(a + "_2");
         }
         t.add("matar", 2000, () -> sv(j -> j.hurt(j.level().damageSources().fellOutOfWorld(), 99999)));
-        t.waitFor("desaparece al terminar de morir", 30000, () -> cuantosHay == 0);
+        t.shot2("muerte_1");
+        t.add("sigue muriendo", 5200, () -> {
+        });
+        t.shot2("muerte_2");
+        t.add("sigue muriendo 2", 2500, () -> {
+        });
+        t.shot2("muerte_3");
+        t.waitFor("desaparece al terminar de morir", 60000, () -> cuantosHay == 0);
     }
 }

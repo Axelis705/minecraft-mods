@@ -125,7 +125,21 @@ public final class Chispas {
                     anillo(p, i * 2, 40, 0.3, 0.5, 34, 0.17F, 0xFFC25A);
                 }
             }
-            case "deshace" -> soltar(p.add(0, 3, 0), 420, 1.3, 0.34, 0.5, -0.012F, 90, 0.2F, 0xFFD890);
+            case "estalla" -> {
+                soltar(p.add(0, 4.5, 0), 460, 0.5, 1.0, 0.25, 0.008F, 70, 0.2F, 0xFFD890);
+                soltar(p.add(0, 3, 0), 200, 1.3, 0.2, 0.45, -0.010F, 110, 0.18F, 0xFFC25A);
+                anillo(p, 2, 120, 0.9, 0.25, 50, 0.17F, 0xFFE6B0);
+            }
+            case "cruje", "golpe", "sector" -> soltar(c, 90, 0.35, 0.5, 0.1, 0.014F, 34, 0.15F, 0xFFC25A);
+            case "abre" -> soltar(c, 40, 0.2, 0.12, 0.02, -0.002F, 60, 0.11F, 0xFFC25A);
+            case "respira" -> soltar(c, 60, 0.3, 0.05, 0.10, -0.004F, 70, 0.10F, 0xFFB43A);
+            case "arranca", "pisa", "arranca_piso" -> {
+                Vec3 q = p.add(Combate.adelante(j.yBodyRot).scale(4)).add(0, 0.2, 0);
+                soltar(q, 110, 0.5, 0.34, 0.7, 0.035F, 34, 0.14F, 0xFFB43A);
+                anillo(q, 0.6, 60, 0.4, 0.14, 26, 0.13F, 0xFFE0A0);
+            }
+            case "jala", "llama" -> soltar(hueso(j, "dedos_l", c), 90, 0.25, 0.3, 0.5, -0.004F, 40, 0.14F, 0xFFD27A);
+            case "desploma" -> anillo(p, 1.2, 60, 0.18, 0.08, 40, 0.15F, 0xFFD890);
             default -> {
             }
         }

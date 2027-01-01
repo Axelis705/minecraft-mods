@@ -27,7 +27,7 @@ import java.util.function.Consumer;
  * {@code hora <0-12>} y {@code fase <1-3>} para el jefe más cercano; {@code quitar}.
  */
 public final class Comandos {
-    private static final String[] ATAQUES = {"tajo", "estocada", "clavar", "campanada", "eco", "robo", "lluvia", "ultima", "roto"};
+    private static final String[] ATAQUES = {"tajo", "estocada", "clavar", "campanada", "eco", "robo", "lluvia", "ultima", "roto", "molinete", "pendulo", "requiem", "horas", "engranes"};
 
     private Comandos() {
     }

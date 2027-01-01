@@ -41,7 +41,7 @@ import java.util.WeakHashMap;
  * shader pinta lo demás. También la estela de la manecilla (sale de donde de verdad pasa la hoja), las chispas y el tiempo detenido.
  */
 public final class Magia {
-    private static final int CARATULA = 0, ONDA = 1, MANECILLA = 2, CORTINA = 3, MARCA = 4, TAJO = 5, DESTELLO = 6, COLUMNA = 7, LANZA = 8, GRIETA = 9, MOTA = 10;
+    private static final int CARATULA = 0, ONDA = 1, MANECILLA = 2, CORTINA = 3, MARCA = 4, TAJO = 5, DESTELLO = 6, COLUMNA = 7, LANZA = 8, GRIETA = 9, MOTA = 10, CARRIL = 11, DIANA = 12, SECTOR = 13, OLA = 14, CRATER = 15;
     private static ShaderInstance magia, congelado;
     private static RenderTarget copia;
     private static final Matrix4f INVERSA = new Matrix4f();
@@ -217,7 +217,7 @@ public final class Magia {
                 Campanero j = s.jefe();
                 int h = j == null ? 0 : j.hora();
                 float br = j == null ? 0 : j.brillo;
-                float muere = j == null || j.deathTime <= 0 ? 1 : 1 - suave(118, 150, j.deathTime + pt);
+                float muere = j == null || j.deathTime <= 0 ? 1 : 1 - suave(226, 256, j.deathTime + pt);
                 empezar();
                 plano(p.add(0, 0.045, 0), s.a(), false);
                 terminar(CARATULA, t, h, suave(0, 50, e) * muere, h >= 12 ? 1 : 0.28F * (j == null ? 0 : j.fase()), Mth.clamp(br, 0, 1), 0);
@@ -305,12 +305,171 @@ public final class Magia {
                 }
             }
             case Suceso.GRIETA -> {
+                if (s.estadoVisto == 0) {
+                    s.estadoVisto = -1;
+                    Escombros.linea(p, Combate.adelante(s.giro()), s.a());
+                }
                 empezar();
                 tira(p.add(0, 0.06, 0), Combate.adelante(s.giro()), s.a(), 1.7);
                 terminar(GRIETA, t, suave(0, 5, e) * 1.02F, 1.2F * (1 - suave(0.45F, 1, k)), s.a() / 1.7F, 0, s.b());
             }
             case Suceso.CIELO -> cielo(s, p, e, pt, t);
+            case Suceso.PENDULO -> pendulo(s, p, e, dura, t, dt);
+            case Suceso.GRAN_CAMPANA -> {
+                float cae = Mth.clamp(e / Suceso.CAMPANA_CAE, 0, 1), fuera = 1 - suave(dura - 26, dura, e);
+                empezar();
+                plano(p.add(0, 0.07, 0), Suceso.CAMPANA_RADIO * 1.12, false);
+                terminar(DIANA, t, cae, suave(0, 8, e) * fuera, e > Suceso.CAMPANA_CAE ? 1 : 0, 0, 0);
+                empezar();
+                plano(p.add(0, 33, 0), 19, true);
+                terminar(CARATULA, t, 12, suave(0, 18, e) * (1 - suave(56, 84, e)), 1, 0.5F, 1);
+                if (e < Suceso.CAMPANA_CAE) {
+                    empezar();
+                    parado(p, 2.6, 34);
+                    terminar(COLUMNA, t, 13, 0.30F * suave(6, 20, e), 0.10F, 0, 0);
+                }
+            }
+            case Suceso.SECTORES -> sectores(s, p, e, dura, t, dt);
+            case Suceso.ENGRANE -> {
+                float aviso = suave(0, 6, e) * (1 - suave(Suceso.ENGRANE_SALE + 46, Suceso.ENGRANE_SALE + 58, e));
+                Vec3 f = Combate.adelante(s.giro());
+                empezar();
+                tira(p.add(0, 0.065, 0), f, 34, 1.5);
+                terminar(CARRIL, t, 34 / 1.5F, 0.9F * aviso, suave(6, Suceso.ENGRANE_SALE + 4, e), 0, 0);
+                Vec3 c = p.add(f.scale(Suceso.rodado(e)));
+                if (e < Suceso.ENGRANE_SALE + 2) {
+                    empezar();
+                    plano(c.add(0, 0.08, 0), 4.2, false);
+                    terminar(CRATER, t, suave(0, 12, e), 1.1F * suave(0, 4, e) * (1 - suave(Suceso.ENGRANE_SALE - 2, Suceso.ENGRANE_SALE + 2, e)), s.getId() % 13, 0, 0);
+                } else if (dt > 0 && e < dura - 10) {
+                    Chispas.soltar(c.add(0, 0.15, 0), R.nextFloat() < dt * 4 ? 5 : 0, 0.25, 0.26, 0.42, 0.035F, 18, 0.12F, 0xFFC25A);
+                }
+            }
+            case Suceso.OLA_CIELO -> {
+                double alto = s.b() > 1.5F ? 44 : 33;
+                empezar();
+                plano(p.add(0, alto, 0), 92, true);
+                terminar(OLA, t, k, s.a() * (s.b() > 0.5F ? 1.25F : 0.95F), s.getId() % 17 + 0.3F, s.b(), 0);
+            }
+            case Suceso.GOLPE -> {
+                empezar();
+                plano(p.add(0, 0.075, 0), s.a(), false);
+                terminar(CRATER, t, suave(0, 5, e) * 1.1F, 1.25F * (1 - suave(0.4F, 1, k)), s.getId() % 23 + 0.4F, 0, 0);
+                if (s.estadoVisto == 0) {
+                    s.estadoVisto = -1;
+                    Escombros.circulo(p, s.a());
+                    Chispas.soltar(p.add(0, 0.2, 0), (int) (14 * s.a()), s.a() * 0.15, 0.4, 0.5, 0.03F, 26, 0.13F, 0xFFB43A);
+                    Chispas.anillo(p, s.a() * 0.4, (int) (12 * s.a()), 0.42, 0.1, 26, 0.13F, 0xFFE0A0);
+                }
+            }
             default -> {
+            }
+        }
+    }
+
+    /** El péndulo: el reloj de donde cuelga, el carril que va a cortar y la estela de su hoja (la pieza la dibuja SucesoRenderer). */
+    private static void pendulo(Suceso s, Vec3 p, float e, float dura, float t, float dt) {
+        float fin = Suceso.PENDULO_BAJA + Suceso.PENDULO_PASO * Suceso.PENDULO_PASES, f = suave(0, 16, e) * (1 - suave(fin + 2, dura, e));
+        empezar();
+        plano(p.add(0, Suceso.EJE + 1.5, 0), 21, true);
+        terminar(CARATULA, t, 12, f, 1, 0.4F, 1);
+        int n = Suceso.pasePendulo(e);
+        float k = (e - Suceso.PENDULO_BAJA) / Suceso.PENDULO_PASO - n;
+        for (int q = n; q <= n + 1 && q < Suceso.PENDULO_PASES; q++) {
+            // el corte de ahora, y desde que pasa la hoja, el que sigue
+            float a = q == n ? (q == 0 ? suave(4, 14, e) : 1) * (1 - suave(0.56F, 0.70F, k)) : suave(0.58F, 0.72F, k);
+            if (a <= 0.01F) {
+                continue;
+            }
+            Vec3 d = Combate.adelante(s.planoPendulo(q));
+            empezar();
+            tira(p.add(d.scale(17.5)).add(0, 0.065, 0), d.scale(-1), 35, 1.45);
+            terminar(CARRIL, t, 35 / 1.45F, 0.95F * a * f, q == n ? suave(-0.7F, 0.40F, k) : 0, 0, 0);
+        }
+        if (k > 0.02F && e < fin) {
+            empezar();
+            int m = 22;
+            for (int i = 0; i < m; i++) {
+                float ta = e - i * 0.42F, tb = e - (i + 1) * 0.42F;
+                if (tb < Suceso.PENDULO_BAJA) {
+                    break;
+                }
+                float xa = 1 - i / (float) m, xb = 1 - (i + 1) / (float) m;
+                float va = Math.min(1, Math.abs(Mth.sin(Mth.clamp((ta - Suceso.PENDULO_BAJA) / Suceso.PENDULO_PASO - Suceso.pasePendulo(ta), 0, 1) * Mth.PI)) * 1.25F);
+                v(hoja(s, p, ta, Suceso.BRAZO - 9), xa, 0, 1, 1, 1, va);
+                v(hoja(s, p, ta, Suceso.BRAZO + 0.1), xa, 1, 1, 1, 1, va);
+                v(hoja(s, p, tb, Suceso.BRAZO + 0.1), xb, 1, 1, 1, 1, va);
+                v(hoja(s, p, tb, Suceso.BRAZO - 9), xb, 0, 1, 1, 1, va);
+            }
+            terminar(TAJO, t, 1, 1.5F, 0, 0, 0);
+            if (dt > 0 && Math.abs(Suceso.anguloPendulo(e)) < 17) {
+                Chispas.soltar(hoja(s, p, e, Suceso.BRAZO), 7, 0.5, 0.35, 0.5, 0.03F, 24, 0.14F, 0xFFC25A);
+            }
+        }
+    }
+
+    private static Vec3 hoja(Suceso s, Vec3 p, float t, double largo) {
+        double a = Math.toRadians(Suceso.anguloPendulo(t));
+        Vec3 f = Combate.adelante(s.planoPendulo(t));
+        return p.add(f.x * Math.sin(a) * largo, Suceso.EJE - Math.cos(a) * largo, f.z * Math.sin(a) * largo);
+    }
+
+    /** Las horas del piso: cada rebanada avisa, se llena y revienta. */
+    private static void sectores(Suceso s, Vec3 p, float e, float dura, float t, float dt) {
+        float f = suave(0, 10, e) * (1 - suave(dura - 16, dura, e));
+        empezar();
+        plano(p.add(0, 25, 0), 30, true);
+        terminar(CARATULA, t, 12, f, 1, 0.5F, 1);
+        for (int k = 0; k < Suceso.SECTOR_EN.length; k++) {
+            float en = Suceso.SECTOR_EN[k], a = Mth.clamp((e - en + Suceso.SECTOR_AVISO) / Suceso.SECTOR_AVISO, 0, 1), q = e - en;
+            if (a <= 0 || q > 22) {
+                continue;
+            }
+            float es = q < 0 ? 0 : 1 - suave(2, 20, q), av = q < 0 ? suave(0, 0.15F, a) : 1 - suave(0, 6, q);
+            for (int h = 0; h < 12; h++) {
+                if (!s.sector(k, h)) {
+                    continue;
+                }
+                empezar();
+                double r = Suceso.RADIO;
+                int n = 5;
+                for (int i = 0; i < n; i++) {
+                    float u = -1 + 2F * i / n, w = -1 + 2F * (i + 1) / n;
+                    double b = Math.toRadians(h * 30 + 15 * u), c = Math.toRadians(h * 30 + 15 * w);
+                    Vec3 y = p.add(Math.sin(b) * 0.5, 0.07, -Math.cos(b) * 0.5), z = p.add(Math.sin(c) * 0.5, 0.07, -Math.cos(c) * 0.5);
+                    v(y, u, 0.028F);
+                    v(z, w, 0.028F);
+                    v(p.add(Math.sin(c) * r, 0.07, -Math.cos(c) * r), w, 1);
+                    v(p.add(Math.sin(b) * r, 0.07, -Math.cos(b) * r), u, 1);
+                }
+                terminar(SECTOR, t, a, es, av, 0, 0);
+                if (q >= 0) {
+                    double m = Math.toRadians(h * 30);
+                    for (int i = 0; i < 3; i++) {
+                        double rr = 4.5 + i * 5.4;
+                        float g = 1 - suave(3 + i * 1.5F, 15 + i * 1.5F, q);
+                        if (g <= 0.01F || q < i * 1.2F) {
+                            continue;
+                        }
+                        empezar();
+                        parado(p.add(Math.sin(m) * rr, 0, -Math.cos(m) * rr), 1.3 + i * 0.55, 9 + 3 * i);
+                        terminar(COLUMNA, t + i, 5.5F, 1.15F * g, 0.34F * g, 0, 0);
+                    }
+                    if (q < 1.5F && dt > 0) {
+                        for (int i = 0; i < 3; i++) {
+                            Chispas.soltar(p.add(Math.sin(m) * (4 + i * 5), 0.3, -Math.cos(m) * (4 + i * 5)), 12, 1.0, 0.2, 0.8, 0.03F, 30, 0.15F, 0xFFC25A);
+                        }
+                        if (s.estadoVisto != -10 - k) {
+                            s.estadoVisto = -10 - k;
+                            for (int z = 0; z < 12; z++) {
+                                if (s.sector(k, z)) {
+                                    double y = Math.toRadians(z * 30);
+                                    Escombros.linea(p.add(Math.sin(y) * 3, 0, -Math.cos(y) * 3), new Vec3(Math.sin(y), 0, -Math.cos(y)), 13);
+                                }
+                            }
+                        }
+                    }
+                }
             }
         }
     }
@@ -370,7 +529,7 @@ public final class Magia {
             return;
         }
         Vec3 luz = Huesos.posicion(j, "luz", pt), mano = Huesos.posicion(j, "arma", pt), punta = Huesos.posicion(j, "punta", pt);
-        float vive = j.deathTime <= 0 ? 1 : 1 - suave(112, 126, j.deathTime + pt);
+        float vive = j.deathTime <= 0 ? 1 : 1 - suave(139, 141, j.deathTime + pt);
         if (luz != null && vive > 0) {
             float base = j.dormido() ? 0 : 0.20F + 0.05F * Mth.sin(t * 2.3F) + 0.07F * j.fase() + (j.detenido() ? 0.5F + 0.25F * Mth.sin(t * 9) : 0);
             float f = (base + j.brillo) * vive;

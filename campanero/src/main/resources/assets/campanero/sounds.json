@@ -3,17 +3,16 @@
   "subtitle": "campanero.sub.campanada",
   "sounds": [
    {
-    "name": "campanero:campanada",
-    "attenuation_distance": 64
-   }
-  ]
- },
- "ultima": {
-  "subtitle": "campanero.sub.ultima",
-  "sounds": [
+    "name": "campanero:campanada_1",
+    "attenuation_distance": 96
+   },
    {
-    "name": "campanero:ultima",
-    "attenuation_distance": 64
+    "name": "campanero:campanada_2",
+    "attenuation_distance": 96
+   },
+   {
+    "name": "campanero:campanada_3",
+    "attenuation_distance": 96
    }
   ]
  },
@@ -26,12 +25,21 @@
    }
   ]
  },
+ "ultima": {
+  "subtitle": "campanero.sub.ultima",
+  "sounds": [
+   {
+    "name": "campanero:ultima",
+    "attenuation_distance": 96
+   }
+  ]
+ },
  "congelar": {
   "subtitle": "campanero.sub.congelar",
   "sounds": [
    {
     "name": "campanero:congelar",
-    "attenuation_distance": 64
+    "attenuation_distance": 96
    }
   ]
  },
@@ -39,8 +47,12 @@
   "subtitle": "campanero.sub.romper",
   "sounds": [
    {
-    "name": "campanero:romper",
-    "attenuation_distance": 64
+    "name": "campanero:romper_1",
+    "attenuation_distance": 96
+   },
+   {
+    "name": "campanero:romper_2",
+    "attenuation_distance": 96
    }
   ]
  },
@@ -48,8 +60,20 @@
   "subtitle": "campanero.sub.tajo",
   "sounds": [
    {
-    "name": "campanero:tajo",
-    "attenuation_distance": 32
+    "name": "campanero:tajo_1",
+    "attenuation_distance": 40
+   },
+   {
+    "name": "campanero:tajo_2",
+    "attenuation_distance": 40
+   },
+   {
+    "name": "campanero:tajo_3",
+    "attenuation_distance": 40
+   },
+   {
+    "name": "campanero:tajo_4",
+    "attenuation_distance": 40
    }
   ]
  },
@@ -57,8 +81,16 @@
   "subtitle": "campanero.sub.mandoble",
   "sounds": [
    {
-    "name": "campanero:mandoble",
-    "attenuation_distance": 32
+    "name": "campanero:mandoble_1",
+    "attenuation_distance": 56
+   },
+   {
+    "name": "campanero:mandoble_2",
+    "attenuation_distance": 56
+   },
+   {
+    "name": "campanero:mandoble_3",
+    "attenuation_distance": 56
    }
   ]
  },
@@ -66,8 +98,12 @@
   "subtitle": "campanero.sub.estocada",
   "sounds": [
    {
-    "name": "campanero:estocada",
-    "attenuation_distance": 32
+    "name": "campanero:estocada_1",
+    "attenuation_distance": 56
+   },
+   {
+    "name": "campanero:estocada_2",
+    "attenuation_distance": 56
    }
   ]
  },
@@ -75,8 +111,12 @@
   "subtitle": "campanero.sub.cargar",
   "sounds": [
    {
-    "name": "campanero:cargar",
-    "attenuation_distance": 32
+    "name": "campanero:cargar_1",
+    "attenuation_distance": 40
+   },
+   {
+    "name": "campanero:cargar_2",
+    "attenuation_distance": 40
    }
   ]
  },
@@ -94,7 +134,7 @@
   "sounds": [
    {
     "name": "campanero:tic",
-    "attenuation_distance": 32
+    "attenuation_distance": 48
    }
   ]
  },
@@ -103,7 +143,7 @@
   "sounds": [
    {
     "name": "campanero:tac",
-    "attenuation_distance": 32
+    "attenuation_distance": 48
    }
   ]
  },
@@ -112,7 +152,7 @@
   "sounds": [
    {
     "name": "campanero:eco",
-    "attenuation_distance": 32
+    "attenuation_distance": 48
    }
   ]
  },
@@ -121,7 +161,7 @@
   "sounds": [
    {
     "name": "campanero:robo",
-    "attenuation_distance": 32
+    "attenuation_distance": 48
    }
   ]
  },
@@ -130,7 +170,7 @@
   "sounds": [
    {
     "name": "campanero:regreso",
-    "attenuation_distance": 32
+    "attenuation_distance": 40
    }
   ]
  },
@@ -138,7 +178,19 @@
   "subtitle": "campanero.sub.paso",
   "sounds": [
    {
-    "name": "campanero:paso",
+    "name": "campanero:paso_1",
+    "attenuation_distance": 32
+   },
+   {
+    "name": "campanero:paso_2",
+    "attenuation_distance": 32
+   },
+   {
+    "name": "campanero:paso_3",
+    "attenuation_distance": 32
+   },
+   {
+    "name": "campanero:paso_4",
     "attenuation_distance": 32
    }
   ]
@@ -147,8 +199,20 @@
   "subtitle": "campanero.sub.herido",
   "sounds": [
    {
-    "name": "campanero:herido",
-    "attenuation_distance": 32
+    "name": "campanero:herido_1",
+    "attenuation_distance": 40
+   },
+   {
+    "name": "campanero:herido_2",
+    "attenuation_distance": 40
+   },
+   {
+    "name": "campanero:herido_3",
+    "attenuation_distance": 40
+   },
+   {
+    "name": "campanero:herido_4",
+    "attenuation_distance": 40
    }
   ]
  },
@@ -157,7 +221,152 @@
   "sounds": [
    {
     "name": "campanero:fase",
+    "attenuation_distance": 96
+   }
+  ]
+ },
+ "molinete": {
+  "subtitle": "campanero.sub.molinete",
+  "sounds": [
+   {
+    "name": "campanero:molinete_1",
+    "attenuation_distance": 48
+   },
+   {
+    "name": "campanero:molinete_2",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "pendulo_baja": {
+  "subtitle": "campanero.sub.pendulo_baja",
+  "sounds": [
+   {
+    "name": "campanero:pendulo_baja",
+    "attenuation_distance": 96
+   }
+  ]
+ },
+ "pendulo": {
+  "subtitle": "campanero.sub.pendulo",
+  "sounds": [
+   {
+    "name": "campanero:pendulo_1",
+    "attenuation_distance": 80
+   },
+   {
+    "name": "campanero:pendulo_2",
+    "attenuation_distance": 80
+   },
+   {
+    "name": "campanero:pendulo_3",
+    "attenuation_distance": 80
+   }
+  ]
+ },
+ "gran_campana_baja": {
+  "subtitle": "campanero.sub.gran_campana_baja",
+  "sounds": [
+   {
+    "name": "campanero:gran_campana_baja",
+    "attenuation_distance": 96
+   }
+  ]
+ },
+ "gran_campana": {
+  "subtitle": "campanero.sub.gran_campana",
+  "sounds": [
+   {
+    "name": "campanero:gran_campana",
+    "attenuation_distance": 128
+   }
+  ]
+ },
+ "gran_toque": {
+  "subtitle": "campanero.sub.gran_toque",
+  "sounds": [
+   {
+    "name": "campanero:gran_toque_1",
+    "attenuation_distance": 128
+   },
+   {
+    "name": "campanero:gran_toque_2",
+    "attenuation_distance": 128
+   }
+  ]
+ },
+ "sector": {
+  "subtitle": "campanero.sub.sector",
+  "sounds": [
+   {
+    "name": "campanero:sector_1",
+    "attenuation_distance": 72
+   },
+   {
+    "name": "campanero:sector_2",
+    "attenuation_distance": 72
+   },
+   {
+    "name": "campanero:sector_3",
+    "attenuation_distance": 72
+   }
+  ]
+ },
+ "marca_sector": {
+  "subtitle": "campanero.sub.marca_sector",
+  "sounds": [
+   {
+    "name": "campanero:marca_sector",
     "attenuation_distance": 64
+   }
+  ]
+ },
+ "engranes": {
+  "subtitle": "campanero.sub.engranes",
+  "sounds": [
+   {
+    "name": "campanero:engranes_1",
+    "attenuation_distance": 80
+   },
+   {
+    "name": "campanero:engranes_2",
+    "attenuation_distance": 80
+   }
+  ]
+ },
+ "engrane_sale": {
+  "subtitle": "campanero.sub.engrane_sale",
+  "sounds": [
+   {
+    "name": "campanero:engrane_sale",
+    "attenuation_distance": 80
+   }
+  ]
+ },
+ "despertar": {
+  "subtitle": "campanero.sub.despertar",
+  "sounds": [
+   {
+    "name": "campanero:despertar",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "cae": {
+  "subtitle": "campanero.sub.cae",
+  "sounds": [
+   {
+    "name": "campanero:cae",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "ultimo_golpe": {
+  "subtitle": "campanero.sub.ultimo_golpe",
+  "sounds": [
+   {
+    "name": "campanero:ultimo_golpe",
+    "attenuation_distance": 96
    }
   ]
  },
@@ -166,7 +375,16 @@
   "sounds": [
    {
     "name": "campanero:muerte",
-    "attenuation_distance": 64
+    "attenuation_distance": 96
+   }
+  ]
+ },
+ "final": {
+  "subtitle": "campanero.sub.final",
+  "sounds": [
+   {
+    "name": "campanero:final",
+    "attenuation_distance": 96
    }
   ]
  },

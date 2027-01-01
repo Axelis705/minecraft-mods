@@ -25,7 +25,7 @@ import java.util.UUID;
  * robada... Una sola entidad con un tipo; el dibujo está en {@code client/Magia}. No se guarda con el mundo.
  */
 public class Suceso extends Entity {
-    public static final int CARATULA = 0, ONDA = 1, MANECILLAS = 2, MARCA = 3, DESTELLO = 4, COLUMNA = 5, LANZA = 6, GRIETA = 7, CIELO = 8;
+    public static final int CARATULA = 0, ONDA = 1, MANECILLAS = 2, MARCA = 3, DESTELLO = 4, COLUMNA = 5, LANZA = 6, GRIETA = 7, CIELO = 8, PENDULO = 9, GRAN_CAMPANA = 10, SECTORES = 11, ENGRANE = 12, OLA_CIELO = 13, GOLPE = 14;
     /** Lo que mide la carátula (y la arena). */
     public static final float RADIO = 18F;
     /** Cuánto avanza la onda en cada tick, y cuánto hay que saltar para librarla. */
@@ -35,6 +35,19 @@ public class Suceso extends Entity {
     public static final int AVISO_MANECILLAS = 16;
     /** Estados del CIELO (las manecillas colgadas de la última campanada). */
     public static final int CUELGAN = 0, CAEN = 1, ROTAS = 2;
+
+    /** El péndulo: a qué altura está su eje, cuánto mide, cuánto abre (grados), cuándo empieza a caer y cada cuánto pasa por el centro. */
+    public static final float EJE = 34F, BRAZO = 33.4F, ABRE = 64F, HOJA = 6.3F;
+    public static final int PENDULO_BAJA = 34, PENDULO_PASO = 38, PENDULO_PASES = 5;
+    /** La Gran Campana: cuándo fija el sitio, cuándo cae y cada cuánto repica ya en el piso. */
+    public static final int CAMPANA_FIJA = 24, CAMPANA_CAE = 40, CAMPANA_TOCA = 32, CAMPANA_TOQUES = 3;
+    public static final float CAMPANA_RADIO = 5.9F, CAMPANA_ESCALA = 9F;
+    /** Las horas del piso: cuándo revienta cada tanda y con cuánto aviso. */
+    public static final int[] SECTOR_EN = {26, 50, 74};
+    public static final int SECTOR_AVISO = 24;
+    /** Los engranes: cuánto tardan en salir del piso, a qué velocidad ruedan, su radio y medio grueso. */
+    public static final int ENGRANE_SALE = 22;
+    public static final float ENGRANE_VEL = 0.62F, ENGRANE_RADIO = 4.7F;
 
     private static final EntityDataAccessor<Integer> TIPO = SynchedEntityData.defineId(Suceso.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> DURA = SynchedEntityData.defineId(Suceso.class, EntityDataSerializers.INT);
@@ -113,8 +126,10 @@ public class Suceso extends Entity {
     public void tick() {
         super.tick();
         if (level().isClientSide()) {
-            desdeEstado = estadoVisto == estado() ? desdeEstado + 1 : 0;
-            estadoVisto = estado();
+            if (tipo() == CIELO) {
+                desdeEstado = estadoVisto == estado() ? desdeEstado + 1 : 0;
+                estadoVisto = estado();
+            }
             return;
         }
         int t = tipo();
@@ -140,6 +155,14 @@ public class Suceso extends Entity {
             onda();
         } else if (t == MANECILLAS && tickCount > AVISO_MANECILLAS) {
             manecillas();
+        } else if (t == PENDULO) {
+            pendulo();
+        } else if (t == GRAN_CAMPANA) {
+            granCampana();
+        } else if (t == SECTORES) {
+            sectores();
+        } else if (t == ENGRANE) {
+            engrane();
         }
     }
 
@@ -162,6 +185,207 @@ public class Suceso extends Entity {
                     Combate.empujarDesde(p, position(), 0.9, 0.45);
                     Fx.shake(p, 0.5F, 12);
                 }
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ el péndulo
+
+    /** Por dónde corta en el pase {@code n}: cada vez por otra hora (va y viene: por eso la media vuelta). */
+    public float planoPendulo(int n) {
+        return giro() + n * 216F;
+    }
+
+    /** Como {@link #planoPendulo(int)}, pero en ese momento: en las orillas, arriba, va girando hacia el corte que sigue. */
+    public float planoPendulo(float t) {
+        int n = pasePendulo(t);
+        float k = Mth.clamp((t - PENDULO_BAJA) / PENDULO_PASO - n, 0, 1), e = 0;
+        if (k > 0.72F && n < PENDULO_PASES - 1) {
+            float u = (k - 0.72F) / 0.28F;
+            e = 18F * u * u;
+        } else if (k < 0.28F && n > 0) {
+            float u = 1 - k / 0.28F;
+            e = -18F * u * u;
+        }
+        return planoPendulo(n) + e;
+    }
+
+    /** En qué pase va (0..). Cambia cuando está arriba, en la orilla. */
+    public static int pasePendulo(float t) {
+        return Mth.clamp((int) Math.floor((t - PENDULO_BAJA) / PENDULO_PASO), 0, PENDULO_PASES - 1);
+    }
+
+    /** El ángulo del brazo (grados; 0 = derecho hacia abajo). Empieza abierto, pasa por el centro a la mitad de cada pase. */
+    public static float anguloPendulo(float t) {
+        float u = (t - PENDULO_BAJA) / PENDULO_PASO;
+        if (u <= 0) {
+            return ABRE;
+        }
+        int n = pasePendulo(t);
+        float k = Mth.clamp(u - n, 0, 1);
+        return ABRE * Mth.cos(k * Mth.PI);
+    }
+
+    private void pendulo() {
+        float t = tickCount;
+        int n = pasePendulo(t);
+        if (t < PENDULO_BAJA || t > PENDULO_BAJA + PENDULO_PASO * PENDULO_PASES) {
+            return;
+        }
+        int k = (int) (t - PENDULO_BAJA) % PENDULO_PASO;
+        Vec3 f = Combate.adelante(planoPendulo(n));
+        if (k == PENDULO_PASO / 2 - 18) {
+            Combate.sonido(level(), position(), "campanero:pendulo", 5F, 0.96F + n * 0.02F);
+        }
+        if (k == PENDULO_PASO / 2) {
+            Fx.shakeNear(this, 30, 0.7F, 12);
+            poner(level(), GRIETA, position().add(f.scale(8)), planoPendulo(n) + 180F, 46, 16F, random.nextFloat() * 50, 0);
+        }
+        // la hoja, entre el tick de antes y este
+        for (int q = 0; q < 4; q++) {
+            double a = Math.toRadians(anguloPendulo(t - 1 + (q + 1) / 4F));
+            double largo = BRAZO - HOJA, lado = Math.sin(a) * largo, alto = EJE - Math.cos(a) * largo;
+            for (ServerPlayer p : level().getEntitiesOfClass(ServerPlayer.class, getBoundingBox().inflate(34, 30, 34))) {
+                Vec3 d = p.position().subtract(position());
+                double x = d.x * f.x + d.z * f.z, z = Math.abs(d.x * f.z - d.z * f.x), y = d.y + 0.9;
+                if (z > 1.15 || Mth.square(x - lado) + Mth.square(y - alto) > HOJA * HOJA || !puede(p, 12)) {
+                    continue;
+                }
+                tocados.put(p.getUUID(), tickCount);
+                if (pegar(p, dano, "pendulo")) {
+                    Combate.empujarDesde(p, p.position().add(f.scale(1)), 1.7, 0.65);
+                    Fx.shake(p, 0.9F, 14);
+                    Combate.sonido(level(), p.position(), "campanero:estocada", 1.4F, 0.8F);
+                }
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ la Gran Campana
+
+    private void granCampana() {
+        int t = tickCount;
+        if (t <= CAMPANA_FIJA && jefe != null) {
+            // persigue a alguien hasta que se decide
+            ServerPlayer p = null;
+            for (ServerPlayer q : jefe.rivales(40)) {
+                p = p == null || q.distanceTo(this) < p.distanceTo(this) ? q : p;
+            }
+            if (p != null) {
+                Vec3 c = jefe.centro(), d = p.position().subtract(c);
+                double l = Math.sqrt(d.x * d.x + d.z * d.z);
+                if (l > 14) {
+                    d = d.scale(14 / l);
+                }
+                Vec3 v = new Vec3(c.x + d.x - getX(), 0, c.z + d.z - getZ()).scale(0.3);
+                setPos(getX() + v.x, c.y, getZ() + v.z);
+            }
+        }
+        if (t == CAMPANA_CAE) {
+            Combate.sonido(level(), position(), "campanero:gran_campana", 8F, 1F);
+            Fx.shakeNear(this, 64, 1.7F, 34);
+            poner(level(), DESTELLO, position().add(0, 2, 0), 0, 22, 15F, 0, 0);
+            poner(level(), GOLPE, position(), 0, 40, CAMPANA_RADIO + 2.5F, 0, 0);
+            poner(level(), OLA_CIELO, position(), 0, 90, 1F, 0, 0);
+            for (ServerPlayer p : level().getEntitiesOfClass(ServerPlayer.class, getBoundingBox().inflate(CAMPANA_RADIO + 1, 10, CAMPANA_RADIO + 1))) {
+                double d = Math.sqrt(Mth.square(p.getX() - getX()) + Mth.square(p.getZ() - getZ()));
+                if (d < CAMPANA_RADIO + 0.3 && puede(p, 0) && pegar(p, dano, "gran_campana")) {
+                    Combate.empujarDesde(p, position(), 2.0, 0.8);
+                    Fx.flash(p, 0xB0FFE0A0, 14);
+                }
+            }
+            poner(level(), ONDA, position(), 0, 44, 1F, 0, dano * 0.42F).de(jefe);
+        }
+        if (t > CAMPANA_CAE) {
+            // ahí dentro no se puede estar: empuja hacia afuera
+            for (ServerPlayer p : level().getEntitiesOfClass(ServerPlayer.class, getBoundingBox().inflate(CAMPANA_RADIO, 3, CAMPANA_RADIO))) {
+                double dx = p.getX() - getX(), dz = p.getZ() - getZ(), d = Math.sqrt(dx * dx + dz * dz);
+                if (d < CAMPANA_RADIO && !p.isSpectator() && !p.isCreative()) {
+                    d = Math.max(d, 0.01);
+                    p.setDeltaMovement(dx / d * 0.5, p.getDeltaMovement().y, dz / d * 0.5);
+                    p.hurtMarked = true;
+                }
+            }
+            int k = t - CAMPANA_CAE;
+            if (k % CAMPANA_TOCA == 0 && k / CAMPANA_TOCA <= CAMPANA_TOQUES) {
+                Combate.sonido(level(), position(), "campanero:gran_toque", 6F, 1F);
+                Fx.shakeNear(this, 50, 0.8F, 16);
+                poner(level(), ONDA, position(), 0, 44, 1F, 0, dano * 0.42F).de(jefe);
+                poner(level(), OLA_CIELO, position(), 0, 80, 1F, 0, 0);
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ las horas del piso
+
+    /** ¿Revienta la hora {@code h} (0..11) en la tanda {@code k}? La última deja solo un hueco de tres horas. */
+    public boolean sector(int k, int h) {
+        int s = (int) b();
+        return k == 0 ? (h + s) % 2 == 0 : k == 1 ? (h + s) % 2 == 1 : Mth.positiveModulo(h - s, 12) >= 3;
+    }
+
+    /** La hora en la que está parado alguien. */
+    public int horaDe(Vec3 p) {
+        double a = Math.toDegrees(Math.atan2(p.x - getX(), -(p.z - getZ())));
+        return Mth.positiveModulo((int) Math.floor((a + 15) / 30), 12);
+    }
+
+    private void sectores() {
+        for (int k = 0; k < SECTOR_EN.length; k++) {
+            if (tickCount == SECTOR_EN[k] - SECTOR_AVISO + 1) {
+                Combate.sonido(level(), position(), "campanero:marca_sector", 2.5F, 0.9F + 0.12F * k);
+            }
+            if (tickCount != SECTOR_EN[k]) {
+                continue;
+            }
+            Combate.sonido(level(), position(), "campanero:sector", 5F, 1F - 0.05F * k);
+            Fx.shakeNear(this, 48, 1.1F, 18);
+            poner(level(), OLA_CIELO, position(), 0, 70, 1F, 0, 0);
+            for (ServerPlayer p : level().getEntitiesOfClass(ServerPlayer.class, getBoundingBox().inflate(RADIO + 2, 6, RADIO + 2))) {
+                double d = Math.sqrt(Mth.square(p.getX() - getX()) + Mth.square(p.getZ() - getZ()));
+                if (d > RADIO + 1 || !sector(k, horaDe(p.position())) || jefe != null && !Combate.blanco(jefe, p)) {
+                    continue;
+                }
+                if (pegar(p, dano, "sector")) {
+                    Combate.empujarDesde(p, p.position().add(0, -1, 0), 0.2, 0.9);
+                    Fx.shake(p, 0.8F, 14);
+                }
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ los engranes
+
+    /** Cuánto ha rodado. */
+    public static float rodado(float t) {
+        float u = Math.max(0, t - ENGRANE_SALE);
+        return u < 12 ? u * u / 24F * ENGRANE_VEL : (u - 6) * ENGRANE_VEL;
+    }
+
+    private void engrane() {
+        if (tickCount == 1) {
+            Combate.sonido(level(), position(), "campanero:engrane_sale", 4F, 0.95F + random.nextFloat() * 0.1F);
+        } else if (tickCount == ENGRANE_SALE) {
+            Combate.sonido(level(), position().add(Combate.adelante(giro()).scale(14)), "campanero:engranes", 4F, 0.95F + random.nextFloat() * 0.1F);
+        }
+        if (tickCount < 8) {
+            return;
+        }
+        Vec3 f = Combate.adelante(giro()), c = position().add(f.scale(rodado(tickCount)));
+        if (tickCount > ENGRANE_SALE && tickCount % 7 == 0) {
+            Fx.shakeNear(this, 40, 0.28F, 8);
+        }
+        for (ServerPlayer p : level().getEntitiesOfClass(ServerPlayer.class, getBoundingBox().inflate(44, 12, 44))) {
+            Vec3 d = p.position().subtract(c);
+            double x = d.x * f.x + d.z * f.z, z = d.x * f.z - d.z * f.x, y = d.y + 0.9 - ENGRANE_RADIO;
+            if (Math.abs(z) > 1.25 || x * x + y * y > Mth.square(ENGRANE_RADIO + 0.2) || !puede(p, 20)) {
+                continue;
+            }
+            tocados.put(p.getUUID(), tickCount);
+            if (pegar(p, dano, "engrane")) {
+                Vec3 lado = new Vec3(f.z, 0, -f.x).scale(z >= 0 ? 1 : -1);
+                Combate.empujarDesde(p, p.position().subtract(lado), 1.3, 0.6);
+                Fx.shake(p, 0.8F, 14);
             }
         }
     }
