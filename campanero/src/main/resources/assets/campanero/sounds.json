@@ -1,0 +1,197 @@
+{
+ "campanada": {
+  "subtitle": "campanero.sub.campanada",
+  "sounds": [
+   {
+    "name": "campanero:campanada",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "ultima": {
+  "subtitle": "campanero.sub.ultima",
+  "sounds": [
+   {
+    "name": "campanero:ultima",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "lejana": {
+  "subtitle": "campanero.sub.lejana",
+  "sounds": [
+   {
+    "name": "campanero:lejana",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "congelar": {
+  "subtitle": "campanero.sub.congelar",
+  "sounds": [
+   {
+    "name": "campanero:congelar",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "romper": {
+  "subtitle": "campanero.sub.romper",
+  "sounds": [
+   {
+    "name": "campanero:romper",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "tajo": {
+  "subtitle": "campanero.sub.tajo",
+  "sounds": [
+   {
+    "name": "campanero:tajo",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "mandoble": {
+  "subtitle": "campanero.sub.mandoble",
+  "sounds": [
+   {
+    "name": "campanero:mandoble",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "estocada": {
+  "subtitle": "campanero.sub.estocada",
+  "sounds": [
+   {
+    "name": "campanero:estocada",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "cargar": {
+  "subtitle": "campanero.sub.cargar",
+  "sounds": [
+   {
+    "name": "campanero:cargar",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "clavar": {
+  "subtitle": "campanero.sub.clavar",
+  "sounds": [
+   {
+    "name": "campanero:clavar",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "tic": {
+  "subtitle": "campanero.sub.tic",
+  "sounds": [
+   {
+    "name": "campanero:tic",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "tac": {
+  "subtitle": "campanero.sub.tac",
+  "sounds": [
+   {
+    "name": "campanero:tac",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "eco": {
+  "subtitle": "campanero.sub.eco",
+  "sounds": [
+   {
+    "name": "campanero:eco",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "robo": {
+  "subtitle": "campanero.sub.robo",
+  "sounds": [
+   {
+    "name": "campanero:robo",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "regreso": {
+  "subtitle": "campanero.sub.regreso",
+  "sounds": [
+   {
+    "name": "campanero:regreso",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "paso": {
+  "subtitle": "campanero.sub.paso",
+  "sounds": [
+   {
+    "name": "campanero:paso",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "herido": {
+  "subtitle": "campanero.sub.herido",
+  "sounds": [
+   {
+    "name": "campanero:herido",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "fase": {
+  "subtitle": "campanero.sub.fase",
+  "sounds": [
+   {
+    "name": "campanero:fase",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "muerte": {
+  "subtitle": "campanero.sub.muerte",
+  "sounds": [
+   {
+    "name": "campanero:muerte",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "musica.1": {
+  "sounds": [
+   {
+    "name": "campanero:musica/campanero_1",
+    "stream": true
+   }
+  ]
+ },
+ "musica.2": {
+  "sounds": [
+   {
+    "name": "campanero:musica/campanero_2",
+    "stream": true
+   }
+  ]
+ },
+ "musica.3": {
+  "sounds": [
+   {
+    "name": "campanero:musica/campanero_3",
+    "stream": true
+   }
+  ]
+ }
+}

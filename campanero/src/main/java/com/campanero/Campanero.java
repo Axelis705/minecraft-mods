@@ -1,0 +1,606 @@
+package com.campanero;
+
+import com.axeliscore.anim.AnimHost;
+import com.axeliscore.anim.Clip;
+import com.axeliscore.anim.Pose;
+import com.axeliscore.combat.Ataque;
+import com.axeliscore.combat.Aviso;
+import com.axeliscore.combat.Combate;
+import com.axeliscore.combat.Despertar;
+import com.axeliscore.combat.Fase;
+import com.axeliscore.combat.Jefe;
+import com.axeliscore.combat.Proporcional;
+import com.axeliscore.fx.Fx;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Mth;
+import net.minecraft.world.BossEvent;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MoverType;
+import net.minecraft.world.entity.PathfinderMob;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
+
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+
+/**
+ * El Campanero de la Última Hora. La regla de la pelea es su reloj: cada tanto toca su campana (una onda que se salta) y se enciende una
+ * hora, en el piso y en la carátula de su espalda. A las doce detiene el tiempo: o le rompen la campanada, o cae todo.
+ * <ol>
+ *     <li><b>Las horas</b>: tajos, estocada, campanadas y las manecillas de luz que barren la arena.</li>
+ *     <li><b>La grieta</b> (66 %): tu eco repite tus pasos de hace cinco segundos y la hora robada te regresa a donde estabas.</li>
+ *     <li><b>La última hora</b> (33 %): campanadas triples y manecillas que llueven.</li>
+ * </ol>
+ * Los tiempos de cada golpe son los de {@code herramientas/animar.py} (GOLPES).
+ */
+public class Campanero extends Jefe {
+    private static final EntityDataAccessor<Integer> HORA = SynchedEntityData.defineId(Campanero.class, EntityDataSerializers.INT);
+    /** ¿Está detenido el tiempo? */
+    private static final EntityDataAccessor<Boolean> DETENIDO = SynchedEntityData.defineId(Campanero.class, EntityDataSerializers.BOOLEAN);
+
+    static final int ORO = 0xFFFFB43A, AZUL = 0xFF6C93FF, ROJO = 0xFFFF5A2E;
+    /** Cuántos ticks atrás camina el eco. */
+    static final int ATRAS = 100;
+    /** La parte de su vida que hay que quitarle para romper la última campanada. */
+    static final float PARA_ROMPER = 0.055F;
+    private static final int CONGELA_EN = 40, CAE_EN = 220;
+
+    private static Campanero c(Jefe j) {
+        return (Campanero) j;
+    }
+
+    // ------------------------------------------------------------------ sus ataques
+
+    private static final Ataque TAJO = new Ataque("tajo").clip("tajo").dura(68).golpe(49).distancia(0, 7.5F).peso(4).espera(50).despues(14).marca(true)
+            .mientras((j, o, t) -> {
+                if (t == 2 || t == 17) {
+                    c(j).encarar(o, 50);
+                    Aviso.cono(j.level(), j.position(), j.getYRot(), 8F, 150, t == 2 ? 13 : 12).color(ORO).dano(j, j.dano(9)).empuje(0.7, 0.25)
+                            .sonido("", 0, 0).particulas("").lanzar();
+                } else if (t == 14 || t == 28) {
+                    Combate.sonido(j.level(), j.position(), "campanero:tajo", 1.6F, t == 14 ? 1F : 0.88F);
+                    c(j).avanzar(0.55);
+                } else if (t == 31) {
+                    c(j).encarar(o, 70);
+                    Aviso.linea(j.level(), j.position(), j.getYRot(), 15F, 3.6F, 18).color(ROJO).dano(j, j.dano(14)).empuje(0.5, 0.6)
+                            .sonido("", 0, 0).particulas("").lanzar();
+                    Combate.sonido(j.level(), j.position(), "campanero:cargar", 1.2F, 0.9F);
+                } else if (t == 49) {
+                    Combate.sonido(j.level(), j.position(), "campanero:mandoble", 2F, 1F);
+                    Suceso.poner(j.level(), Suceso.GRIETA, j.position().add(Combate.adelante(j.getYRot()).scale(3)), j.getYRot(), 50, 13F, j.getRandom().nextFloat() * 50, 0);
+                    Fx.shakeNear(j, 24, 0.8F, 14);
+                }
+            });
+    private static final Ataque ESTOCADA = new Ataque("estocada").clip("estocada").dura(44).golpe(23).distancia(7F, 22F).peso(4).espera(90).despues(16)
+            .marca(true).alEmpezar((j, o) -> {
+                Aviso.linea(j.level(), j.position(), j.getYRot(), 17F, 3.2F, 23).color(ROJO).dano(j, j.dano(12)).empuje(0.9, 0.45).sonido("", 0, 0)
+                        .particulas("").lanzar();
+                Combate.sonido(j.level(), j.position(), "campanero:cargar", 1.6F, 0.75F);
+            }).alGolpe((j, o) -> {
+                Vec3 antes = j.position();
+                j.move(MoverType.SELF, Combate.adelante(j.getYRot()).scale(12));
+                Combate.sonido(j.level(), antes, "campanero:estocada", 2F, 1F);
+                Suceso.poner(j.level(), Suceso.GRIETA, antes, j.getYRot(), 34, 15F, j.getRandom().nextFloat() * 50, 0);
+                Suceso.poner(j.level(), Suceso.DESTELLO, j.position().add(Combate.adelante(j.getYRot()).scale(5)).add(0, 2.4, 0), 0, 10, 5F, 0, 0);
+                Fx.shakeNear(j, 22, 0.6F, 10);
+            });
+    private static final Ataque CLAVAR = new Ataque("clavar").clip("clavar").dura(176).golpe(20).distancia(0, 15F).peso(3).espera(560).despues(20).marca(true)
+            .alEmpezar((j, o) -> Aviso.circulo(j.level(), j.position(), 5F, 20).color(ORO).dano(j, j.dano(10)).empuje(1.1, 0.5).sonido("", 0, 0)
+                    .particulas("").lanzar())
+            .alGolpe((j, o) -> {
+                Combate.sonido(j.level(), j.position(), "campanero:clavar", 2.4F, 1F);
+                Fx.shakeNear(j, 28, 0.9F, 18);
+                float hacia = o == null ? j.getYRot() : Combate.giro(j.position(), o.position());
+                float sentido = j.getRandom().nextBoolean() ? 1 : -1;
+                Suceso.poner(j.level(), Suceso.MANECILLAS, j.position(), hacia - 100 * sentido, 142, 1F, sentido, j.dano(9)).de(c(j));
+            }).mientras((j, o, t) -> {
+                if (t > 36 && t < 160 && (t - 36) % 11 == 0) {
+                    Combate.sonido(j.level(), j.position(), (t - 36) / 11 % 2 == 0 ? "campanero:tic" : "campanero:tac", 2.2F, 0.8F);
+                }
+            });
+    /** No sale en la lista de ataques: la pide el reloj ({@link #elegir}). */
+    private static final Ataque CAMPANADA = new Ataque("campanada").clip("campanada").dura(52).golpe(22).distancia(0, 64).espera(0).despues(12)
+            .alGolpe((j, o) -> c(j).sonar(j.fase() + 1)).mientras((j, o, t) -> {
+                int n = (t - 22) / 11;
+                if (t > 22 && (t - 22) % 11 == 0 && n <= j.fase()) {
+                    Suceso.poner(j.level(), Suceso.ONDA, j.position(), 0, 36, 1F, 0, j.dano(7)).de(c(j));
+                }
+            });
+    private static final Ataque ECO = new Ataque("eco").clip("eco").dura(46).golpe(20).distancia(0, 30F).peso(3).espera(440).despues(12).alGolpe((j, o) -> {
+        Combate.sonido(j.level(), j.position(), "campanero:eco", 2F, 1F);
+        for (ServerPlayer p : c(j).rivales(34)) {
+            Eco.soltar(c(j), p);
+        }
+    });
+    private static final Ataque ROBO = new Ataque("robo").clip("robo").dura(42).golpe(22).distancia(0, 30F).peso(3).espera(300).despues(10).alGolpe((j, o) -> {
+        Combate.sonido(j.level(), j.position(), "campanero:robo", 2F, 1F);
+        for (ServerPlayer p : c(j).rivales(34)) {
+            Vec3 q = Combate.alSuelo(j.level(), p.position());
+            c(j).regresos.add(new Regreso(p.getUUID(), q, j.tickCount + 50));
+            Suceso.poner(j.level(), Suceso.MARCA, q, 0, 50, 1.7F, 0, 0).de(c(j));
+        }
+    });
+    private static final Ataque LLUVIA = new Ataque("lluvia").clip("eco").dura(74).golpe(20).distancia(0, 34F).peso(4).espera(260).despues(14).marca(true)
+            .mientras((j, o, t) -> {
+                if (t < 18 || t > 62 || t % 5 != 0) {
+                    return;
+                }
+                for (ServerPlayer p : c(j).rivales(36)) {
+                    Vec3 v = p.getDeltaMovement();
+                    double r = j.getRandom().nextDouble() * 3.2, a = j.getRandom().nextDouble() * Math.PI * 2;
+                    Vec3 q = Combate.alSuelo(j.level(), p.position().add(v.x * 9 + Math.cos(a) * r, 0.5, v.z * 9 + Math.sin(a) * r));
+                    Aviso.circulo(j.level(), q, 1.8F, 20).color(ORO).dano(j, j.dano(7)).empuje(0.4, 0.3).sonido("campanero:tajo", 0.8F, 1.4F).particulas("").lanzar();
+                    Suceso.poner(j.level(), Suceso.LANZA, q, j.getRandom().nextFloat() * 360, 34, 20F, 0, 0).de(c(j));
+                }
+            });
+    /** Las doce. Se congela todo en el tick 40; si no le quitan {@link #PARA_ROMPER} de su vida, en el 220 cae. */
+    private static final Ataque ULTIMA = new Ataque("ultima").clip("ultima").dura(280).golpe(CONGELA_EN).distancia(0, 64).espera(0).despues(20)
+            .alEmpezar((j, o) -> Combate.sonido(j.level(), j.position(), "campanero:congelar", 4F, 1.48F))
+            .alGolpe((j, o) -> c(j).detener()).mientras((j, o, t) -> c(j).durante(t));
+    private static final Ataque ROTO = new Ataque("roto").clip("roto").dura(140).golpe(10).distancia(0, 64).espera(0).despues(20).alGolpe((j, o) -> {
+        Combate.sonido(j.level(), j.position(), "campanero:mandoble", 2F, 0.7F);
+        Fx.shakeNear(j, 24, 0.7F, 14);
+    });
+    private static final List<Ataque> SUELTOS = List.of(CAMPANADA, ULTIMA, ROTO);
+
+    private static final List<Fase> FASES = List.of(
+            new Fase(1F).color(BossEvent.BossBarColor.YELLOW).nombre(Component.translatable("campanero.fase1")).musica("campanero:musica.1").caminar(1F)
+                    .ataque(TAJO).ataque(ESTOCADA).ataque(CLAVAR),
+            new Fase(0.66F).color(BossEvent.BossBarColor.YELLOW).nombre(Component.translatable("campanero.fase2"))
+                    .titulo(Component.translatable("campanero.fase2.titulo"), 0xFFB43A).subtitulo(Component.translatable("campanero.fase2.sub"))
+                    .entrada("phase", 72).sonidoEntrada("campanero:fase").dano(1.15F).rapidez(1.25F).caminar(1.1F).aspecto(1).musica("campanero:musica.2")
+                    .alEntrar(j -> c(j).estallar()).ataque(TAJO).ataque(ESTOCADA).ataque(CLAVAR).ataque(ECO).ataque(ROBO),
+            new Fase(0.33F).color(BossEvent.BossBarColor.RED).nombre(Component.translatable("campanero.fase3"))
+                    .titulo(Component.translatable("campanero.fase3.titulo"), 0xFF6A2E).subtitulo(Component.translatable("campanero.fase3.sub"))
+                    .entrada("phase", 72).sonidoEntrada("campanero:fase").dano(1.3F).rapidez(1.5F).caminar(1.25F).aspecto(2).musica("campanero:musica.3")
+                    .alEntrar(j -> c(j).estallar()).ataque(TAJO).ataque(ESTOCADA).ataque(CLAVAR).ataque(ECO).ataque(ROBO).ataque(LLUVIA));
+
+    private static final Despertar DESPERTAR = new Despertar("sleep", "awaken", 108).distancia(12F)
+            .titulo(Component.translatable("entity.campanero.campanero"), Component.translatable("campanero.lema"), 0xFFB43A);
+    private static final Proporcional PROPORCIONAL = new Proporcional();
+
+    private record Regreso(UUID de, Vec3 a, int cuando) {
+    }
+
+    private final Map<UUID, ArrayDeque<double[]>> pasos = new HashMap<>();
+    private final List<Regreso> regresos = new ArrayList<>();
+    private int paraSonar = 90, desdeDespertar = -1, fogonazo = -1;
+    private float quitado;
+    private Suceso caratula, cielo;
+
+    /** (Cliente) fuerza del fogonazo de la campana (baja solo) y el filo de la manecilla. */
+    public float brillo;
+    public int desdeDetenido = -1, desdeSuelto = 999;
+    public Vec3 centroDetenido = Vec3.ZERO;
+
+    public Campanero(EntityType<? extends PathfinderMob> t, Level l) {
+        super(t, l);
+        xpReward = 500;
+        setMaxUpStep(1.1F);
+    }
+
+    public static AttributeSupplier.Builder atributos() {
+        return Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 500).add(Attributes.ARMOR, 8).add(Attributes.KNOCKBACK_RESISTANCE, 1)
+                .add(Attributes.MOVEMENT_SPEED, 0.25).add(Attributes.ATTACK_DAMAGE, 12).add(Attributes.FOLLOW_RANGE, 48);
+    }
+
+    /** Lo pone en el mundo (dormido: despierta al acercarse). */
+    public static Campanero invocar(ServerLevel l, Vec3 p, float giro, boolean dormido) {
+        Campanero j = new Campanero(CampaneroMod.CAMPANERO.get(), l);
+        j.moveTo(p.x, p.y, p.z, giro, 0);
+        j.yBodyRot = j.yHeadRot = giro;
+        j.dormir(dormido);
+        l.addFreshEntity(j);
+        return j;
+    }
+
+    // ------------------------------------------------------------------ lo que se pregunta
+
+    public int hora() {
+        return entityData.get(HORA);
+    }
+
+    void hora(int h) {
+        entityData.set(HORA, Mth.clamp(h, 0, 12));
+    }
+
+    public boolean detenido() {
+        return entityData.get(DETENIDO);
+    }
+
+    @Override
+    protected List<Fase> fases() {
+        return FASES;
+    }
+
+    @Override
+    public boolean barraAxelis() {
+        return true;
+    }
+
+    @Override
+    protected Despertar despertar() {
+        return DESPERTAR;
+    }
+
+    @Override
+    public Proporcional proporcional() {
+        return PROPORCIONAL;
+    }
+
+    @Override
+    protected int ticksMuerte() {
+        return 160;
+    }
+
+    @Override
+    protected double alcanceCaminar() {
+        return 4.5;
+    }
+
+    @Override
+    public boolean fireImmune() {
+        return true;
+    }
+
+    @Override
+    public boolean causeFallDamage(float d, float m, DamageSource s) {
+        return false;
+    }
+
+    @Override
+    public Ataque buscarAtaque(String id) {
+        for (Ataque a : SUELTOS) {
+            if (a.id.equals(id)) {
+                return a;
+            }
+        }
+        return super.buscarAtaque(id);
+    }
+
+    /** Los jugadores con los que pelea. */
+    List<ServerPlayer> rivales(double lejos) {
+        List<ServerPlayer> l = new ArrayList<>();
+        for (Player p : level().players()) {
+            if (p instanceof ServerPlayer sp && sp.distanceTo(this) < lejos && Combate.blanco(this, sp)) {
+                l.add(sp);
+            }
+        }
+        return l;
+    }
+
+    /** Dónde estaba ese jugador hace cinco segundos: {x, y, z, giro}. */
+    double[] pasado(UUID u) {
+        ArrayDeque<double[]> d = u == null ? null : pasos.get(u);
+        return d == null ? null : d.peekFirst();
+    }
+
+    // ------------------------------------------------------------------ el reloj
+
+    @Override
+    protected Ataque elegir(double d) {
+        if (hora() >= 12) {
+            return ULTIMA;
+        }
+        if (paraSonar <= 0) {
+            paraSonar = new int[] {120, 95, 70}[Math.min(2, fase())];
+            return CAMPANADA;
+        }
+        return super.elegir(d);
+    }
+
+    /** Una campanada: se enciende la hora que sigue y sale la primera onda. */
+    private void sonar(int ondas) {
+        hora(hora() + 1);
+        Combate.sonido(level(), position(), "campanero:campanada", 4F, 0.84F + hora() * 0.022F);
+        Suceso.poner(level(), Suceso.ONDA, position(), 0, 36, 1F, 0, dano(7)).de(this);
+        Fx.shakeNear(this, 40, 0.7F, 16);
+        ponerCaratula();
+        if (level() instanceof ServerLevel l) {
+            Fx.rayosCerca(l, campana(), 48, 0x90FFC060, 24);
+        }
+    }
+
+    /** Más o menos dónde está su campana (en el servidor no hay huesos). */
+    Vec3 campana() {
+        return position().add(Combate.adelante(yBodyRot).scale(1.9)).add(0, 4.9, 0);
+    }
+
+    private void ponerCaratula() {
+        if (caratula == null || caratula.isRemoved()) {
+            caratula = Suceso.poner(level(), Suceso.CARATULA, position(), 180F, 0, Suceso.RADIO, 0, 0).de(this);
+        }
+    }
+
+    private void estallar() {
+        fogonazo = 44;
+        if (cielo != null) {
+            cielo.estado(Suceso.ROTAS);
+        }
+        entityData.set(DETENIDO, false);
+    }
+
+    /** Las doce en punto. */
+    private void detener() {
+        quitado = 0;
+        entityData.set(DETENIDO, true);
+        Combate.sonido(level(), position(), "campanero:ultima", 5F, 1F);
+        Fx.shakeNear(this, 64, 1.2F, 30);
+        cielo = Suceso.poner(level(), Suceso.CIELO, position(), 0, 0, Suceso.RADIO, getRandom().nextFloat() * 100, 0).de(this);
+        for (ServerPlayer p : rivales(64)) {
+            Fx.titleAxelis(p, Component.translatable("campanero.ultima.titulo"), Component.translatable("campanero.ultima.sub"), 0xFFD27A);
+        }
+    }
+
+    private void durante(int t) {
+        if (t > CONGELA_EN && t < CAE_EN && t % 20 == 0) {
+            Combate.sonido(level(), position(), t / 20 % 2 == 0 ? "campanero:tic" : "campanero:tac", 3F, 0.55F + (t - CONGELA_EN) / 300F);
+        }
+        if (t == CAE_EN && detenido()) {
+            entityData.set(DETENIDO, false);
+            if (cielo != null) {
+                cielo.estado(Suceso.CAEN);
+            }
+            Combate.sonido(level(), position(), "campanero:ultima", 5F, 0.8F);
+            Fx.shakeNear(this, 64, 1.5F, 40);
+            for (ServerPlayer p : rivales(40)) {
+                Fx.flash(p, 0xC0FFE6B0, 20);
+                Combate.danar(p, Combate.fuente(level(), this), 17);
+                Combate.empujarDesde(p, position(), 1.2, 0.6);
+            }
+            hora(0);
+        }
+    }
+
+    private void romper() {
+        entityData.set(DETENIDO, false);
+        if (cielo != null) {
+            cielo.estado(Suceso.ROTAS);
+        }
+        hora(0);
+        Combate.sonido(level(), position(), "campanero:romper", 4F, 1F);
+        Suceso.poner(level(), Suceso.DESTELLO, campana(), 0, 26, 13F, 0, 0);
+        Suceso.poner(level(), Suceso.ONDA, position(), 0, 36, 1F, 0, 0).de(this);
+        Fx.shakeNear(this, 48, 1.1F, 22);
+        for (ServerPlayer p : rivales(48)) {
+            Fx.flash(p, 0xA0FFF2D0, 14);
+        }
+        empezar(ROTO, getTarget());
+    }
+
+    @Override
+    public float alRecibirDano(DamageSource s, float n) {
+        n = super.alRecibirDano(s, n);
+        Ataque a = ataqueActual();
+        if (n > 0 && a == ROTO) {
+            return n * 1.5F;
+        }
+        if (n > 0 && a == ULTIMA && detenido()) {
+            quitado += n;
+        }
+        return n;
+    }
+
+    // ------------------------------------------------------------------ cada tick
+
+    @Override
+    public void despertarAhora() {
+        boolean d = dormido();
+        super.despertarAhora();
+        if (d && !level().isClientSide()) {
+            desdeDespertar = 0;
+        }
+    }
+
+    @Override
+    public void aiStep() {
+        super.aiStep();
+        if (level().isClientSide()) {
+            enCliente();
+            return;
+        }
+        if (isDeadOrDying()) {
+            return;
+        }
+        if (desdeDespertar >= 0) {
+            desdeDespertar++;
+            if (desdeDespertar == 19) {
+                Combate.sonido(level(), position(), "campanero:lejana", 3F, 1F);
+            } else if (desdeDespertar == 72) {
+                Combate.sonido(level(), position(), "campanero:campanada", 4F, 0.8F);
+                Suceso.poner(level(), Suceso.ONDA, position(), 0, 36, 1F, 0, 0).de(this);
+                Fx.shakeNear(this, 40, 1F, 24);
+                ponerCaratula();
+                desdeDespertar = -1;
+            }
+        }
+        if (fogonazo >= 0 && --fogonazo == 0) {
+            Suceso.poner(level(), Suceso.DESTELLO, campana(), 0, 22, 11F, 0, 0);
+            Suceso.poner(level(), Suceso.COLUMNA, position(), 0, 40, 26F, 2.4F, 0);
+            Suceso.poner(level(), Suceso.ONDA, position(), 0, 36, 1F, 0, 0).de(this);
+            Fx.shakeNear(this, 48, 1.1F, 26);
+            fogonazo = -1;
+        }
+        if (!dormido() && getTarget() != null) {
+            paraSonar--;
+        }
+        for (Player p : level().players()) {
+            if (p.distanceTo(this) < 56) {
+                ArrayDeque<double[]> d = pasos.computeIfAbsent(p.getUUID(), k -> new ArrayDeque<>());
+                d.addLast(new double[] {p.getX(), p.getY(), p.getZ(), p.getYRot()});
+                while (d.size() > ATRAS) {
+                    d.removeFirst();
+                }
+            }
+        }
+        regresos.removeIf(r -> {
+            if (tickCount < r.cuando) {
+                return false;
+            }
+            if (level().getPlayerByUUID(r.de) instanceof ServerPlayer p && Combate.blanco(this, p)) {
+                Suceso.poner(level(), Suceso.DESTELLO, p.position().add(0, 1, 0), 0, 12, 2.5F, 0, 0);
+                p.teleportTo(r.a.x, r.a.y, r.a.z);
+                p.setDeltaMovement(Vec3.ZERO);
+                p.hurtMarked = true;
+                Combate.sonido(level(), r.a, "campanero:regreso", 1.5F, 1F);
+                Fx.flash(p, 0x707EA0FF, 10);
+                Suceso.poner(level(), Suceso.DESTELLO, r.a.add(0, 1, 0), 0, 14, 3F, 0, 0);
+                Aviso.circulo(level(), r.a, 3.2F, 20).color(AZUL).dano(this, dano(11)).empuje(0.5, 0.5).sonido("campanero:mandoble", 1.2F, 1.3F).particulas("").lanzar();
+                Suceso.poner(level(), Suceso.LANZA, r.a, 0, 34, 20F, 1F, 0).de(this);
+            }
+            return true;
+        });
+        if (ataqueActual() == ULTIMA && detenido() && quitado >= getMaxHealth() * PARA_ROMPER) {
+            romper();
+        }
+    }
+
+    /** Gira hacia su objetivo, como mucho {@code max} grados. */
+    private void encarar(LivingEntity o, float max) {
+        if (o == null) {
+            return;
+        }
+        float y = Mth.approachDegrees(getYRot(), Combate.giro(position(), o.position()), max);
+        setYRot(y);
+        yBodyRot = yHeadRot = y;
+    }
+
+    private void avanzar(double f) {
+        Vec3 v = Combate.adelante(getYRot()).scale(f);
+        setDeltaMovement(getDeltaMovement().add(v.x, 0, v.z));
+    }
+
+    @Override
+    public void die(DamageSource s) {
+        super.die(s);
+        if (!level().isClientSide()) {
+            entityData.set(DETENIDO, false);
+            hora(12);
+            Combate.sonido(level(), position(), "campanero:muerte", 4F, 1F);
+            if (cielo != null) {
+                cielo.estado(Suceso.ROTAS);
+            }
+        }
+    }
+
+    @Override
+    protected void tickDeath() {
+        super.tickDeath();
+        if (level().isClientSide()) {
+            return;
+        }
+        // las horas corren al revés mientras sostiene su campana
+        if (deathTime >= 52 && deathTime <= 112) {
+            hora(12 - (deathTime - 52) / 5);
+        }
+        if (deathTime == 112) {
+            Suceso.poner(level(), Suceso.DESTELLO, position().add(0, 4.5, 0), 0, 34, 18F, 0, 0);
+            Suceso.poner(level(), Suceso.COLUMNA, position(), 0, 46, 40F, 3.4F, 0);
+            Suceso.poner(level(), Suceso.ONDA, position(), 0, 36, 1F, 0, 0);
+            Fx.shakeNear(this, 64, 1.4F, 40);
+        }
+    }
+
+    // ------------------------------------------------------------------ cliente
+
+    private void enCliente() {
+        brillo *= 0.86F;
+        if (detenido()) {
+            if (desdeDetenido < 0) {
+                centroDetenido = position().add(0, 4.5, 0);
+            }
+            desdeDetenido++;
+            desdeSuelto = 0;
+        } else {
+            desdeSuelto++;
+            if (desdeSuelto > 30) {
+                desdeDetenido = -1;
+            }
+        }
+    }
+
+    @Override
+    public void axAnimate(AnimHost h, float pt) {
+        if (axDeath(h, "action")) {
+            return;
+        }
+        if (dormido()) {
+            Clip q = h.clip("sleep");
+            if (q != null) {
+                h.animator().play("action", q, 0F, 1F, false);
+            }
+            h.data.put("dormia", true);
+            return;
+        }
+        if (h.data.remove("dormia") != null) {
+            h.animator().stop("action", 0.4F);
+        }
+        axActions(h, n -> "action");
+        axHurt(h, "action");
+        axMove(h, 0.35F, 99F, 2.3F, 1F);
+    }
+
+    @Override
+    public void axPose(AnimHost h, Pose pose, float pt) {
+        for (int i = 1; i <= 3; i++) {
+            ocultar(h, pose, "grieta_" + i, i > fase() + 1);
+        }
+        int ho = hora();
+        for (int i = 1; i <= 12; i++) {
+            ocultar(h, pose, "hora_on_" + i, i > ho);
+            ocultar(h, pose, "hora_" + i, i <= ho);
+        }
+        var act = h.animator().get("action");
+        if (deathTime <= 0 && !dormido() && (act == null || !act.playing())) {
+            axLook(h, pose, pt, "campana", "torso", 0.35F);
+        }
+    }
+
+    private static void ocultar(AnimHost h, Pose p, String hueso, boolean si) {
+        int b = h.geo().bone(hueso);
+        if (b >= 0) {
+            p.hide(b, si);
+        }
+    }
+
+    @Override
+    public void axEvent(AnimHost h, String layer, Clip clip, Clip.Event e) {
+        super.axEvent(h, layer, clip, e);
+        if (!"timeline".equals(e.kind)) {
+            return;
+        }
+        switch (e.value) {
+            case "campanada", "congela", "fase", "deshace" -> brillo = 1.6F;
+            case "toque" -> brillo = 0.5F;
+            case "apunta", "eco", "robo" -> brillo = 0.7F;
+            case "paso" -> level().playLocalSound(getX(), getY(), getZ(), net.minecraft.sounds.SoundEvent.createVariableRangeEvent(
+                    new net.minecraft.resources.ResourceLocation(CampaneroMod.MODID, "paso")), net.minecraft.sounds.SoundSource.HOSTILE, 0.9F,
+                    0.9F + getRandom().nextFloat() * 0.2F, false);
+            default -> {
+            }
+        }
+        com.campanero.client.Chispas.evento(this, e.value);
+    }
+
+    @Override
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        entityData.define(HORA, 0);
+        entityData.define(DETENIDO, false);
+    }
+}

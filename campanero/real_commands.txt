@@ -1,0 +1,13 @@
+forceload add -32 -32 32 32
+#pausa 5
+execute positioned 0 -60 0 run campanero arena
+#expect CAMPANERO arena
+execute positioned 0 -59 0 run campanero invocar
+execute positioned 0 -59 0 run campanero hora 5
+#expect CAMPANERO hora=5
+execute positioned 0 -59 0 run campanero ataque campanada
+#pausa 3
+execute positioned 0 -59 0 run campanero ataque ultima
+#pausa 4
+execute positioned 0 -59 0 run campanero fase 3
+#expect fase=3

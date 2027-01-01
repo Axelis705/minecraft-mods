@@ -1,0 +1,200 @@
+package com.campanero.client;
+
+import com.axeliscore.combat.Ataque;
+import com.axeliscore.test.ClientTest;
+import com.axeliscore.video.client.Grabadora;
+import com.campanero.Arena;
+import com.campanero.Campanero;
+import net.minecraft.client.Minecraft;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+
+import java.util.function.Consumer;
+
+/**
+ * (Pruebas, CI) "campanero_video": cada momento de la pelea como una toma (con {@code grabar.yml}); "campanero": comprueba las mecánicas
+ * con un jugador de verdad (la onda pega en el piso y no en el aire, el reloj llega a las doce, la campanada se rompe, muere).
+ */
+final class Escenario {
+    private static final Vec3 CENTRO = new Vec3(0.5, -60, 0.5);
+
+    private Escenario() {
+    }
+
+    static void registrar() {
+        ClientTest.scenario("campanero_video", Escenario::video);
+        ClientTest.scenario("campanero", Escenario::pelea);
+    }
+
+    private static ServerLevel mundo() {
+        return Minecraft.getInstance().getSingleplayerServer().overworld();
+    }
+
+    private static Campanero jefe() {
+        for (Campanero j : mundo().getEntitiesOfClass(Campanero.class, new AABB(BlockPos.containing(CENTRO)).inflate(90))) {
+            if (j.isAlive()) {
+                return j;
+            }
+        }
+        return null;
+    }
+
+    private static void sv(Consumer<Campanero> c) {
+        Minecraft.getInstance().getSingleplayerServer().execute(() -> {
+            Campanero j = jefe();
+            if (j != null) {
+                c.accept(j);
+            }
+        });
+    }
+
+    private static void ataque(String id) {
+        sv(j -> {
+            Ataque a = j.buscarAtaque(id);
+            j.empezar(a, j.level().getNearestPlayer(j, 64));
+        });
+    }
+
+    private static void nuevo(ClientTest.Script t, String nombre, boolean dormido, int fase, int hora, int ms) {
+        t.add("jefe " + nombre, ms, () -> Minecraft.getInstance().getSingleplayerServer().execute(() -> {
+            ServerLevel l = mundo();
+            l.getEntitiesOfClass(Campanero.class, new AABB(BlockPos.containing(CENTRO)).inflate(90)).forEach(net.minecraft.world.entity.Entity::discard);
+            Campanero j = Campanero.invocar(l, CENTRO, 0, dormido);
+            j.goalSelector.removeAllGoals(g -> true);
+            j.targetSelector.removeAllGoals(g -> true);
+            if (fase > 0) {
+                j.forzarFase(fase);
+            }
+            if (hora > 0) {
+                l.getServer().getCommands().performPrefixedCommand(l.getServer().createCommandSourceStack(), "execute positioned 0 -59 0 run campanero hora " + hora);
+            }
+        }));
+    }
+
+    private static void preparar(ClientTest.Script t) {
+        t.add("preparar", 2000, () -> {
+            t.cmd("gamerule doDaylightCycle false");
+            t.cmd("gamerule doWeatherCycle false");
+            t.cmd("gamerule doMobSpawning false");
+            t.cmd("gamerule sendCommandFeedback false");
+            t.cmd("gamerule doImmediateRespawn true");
+            t.cmd("weather clear");
+            t.cmd("time set 18000");
+            t.cmd("gamemode creative @a");
+            t.cmd("kill @e[type=!player]");
+            t.cmd("tp @a 0.5 -60 34 180 0");
+        });
+        t.add("arena", 4000, () -> mundo().getServer().execute(() -> Arena.construir(mundo(), BlockPos.containing(CENTRO).below())));
+        t.add("hud", 500, () -> t.hud(false));
+    }
+
+    /** Cámara que va de un punto a otro (suave) mirando de un punto a otro. */
+    private static Grabadora.Camara viaje(Vec3 a, Vec3 b, Vec3 ma, Vec3 mb, float seg) {
+        return s -> {
+            double k = Math.min(1, Math.max(0, s / seg));
+            k = k * k * (3 - 2 * k);
+            return new Grabadora.Vista(CENTRO.add(a.lerp(b, k)), CENTRO.add(ma.lerp(mb, k)));
+        };
+    }
+
+    private static Grabadora.Camara orbita(double r, double alto, double desde, double hasta, Vec3 mira, float seg) {
+        return s -> {
+            double k = Math.min(1, s / seg), a = Math.toRadians(desde + (hasta - desde) * (k * k * (3 - 2 * k)));
+            return new Grabadora.Vista(CENTRO.add(Math.sin(a) * r, alto, Math.cos(a) * r), CENTRO.add(mira));
+        };
+    }
+
+    private static Vec3 p(double x, double y, double z) {
+        return new Vec3(x, y, z);
+    }
+
+    private static void toma(ClientTest.Script t, Grabadora.Toma x) {
+        Grabadora.grabar(t, x);
+        t.add("soltar", 300, Grabadora::soltar);
+    }
+
+    static void video(ClientTest.Script t) {
+        preparar(t);
+        nuevo(t, "dormido", true, 0, 0, 2500);
+        toma(t, new Grabadora.Toma("C-01", 7.5F, viaje(p(5.5, 1.6, 9), p(-4.5, 2.2, 12.5), p(0, 2.6, 0), p(0, 4.2, 0), 7F)).fov(60).sinAvisos()
+                .en(0.4F, () -> sv(Campanero::despertarAhora)));
+        nuevo(t, "tajo", false, 0, 3, 2500);
+        toma(t, new Grabadora.Toma("C-02", 4.2F, viaje(p(9, 2.2, 10), p(11, 3, 8), p(0, 3.2, 2.5), p(0, 3, 3.5), 4F)).fov(64).en(0.3F, () -> ataque("tajo")));
+        nuevo(t, "estocada", false, 0, 3, 2500);
+        toma(t, new Grabadora.Toma("C-03", 3.2F, viaje(p(12, 3, 11), p(12, 2.4, 13), p(0, 3, 4), p(0, 3, 10), 2.5F)).fov(64).en(0.3F, () -> ataque("estocada")));
+        nuevo(t, "campanada", false, 2, 6, 5500);
+        toma(t, new Grabadora.Toma("C-04", 4.5F, viaje(p(-10, 7, 17), p(-7, 9, 19), p(0, 2, 0), p(0, 1.5, 0), 4.5F)).fov(66).en(0.4F, () -> ataque("campanada")));
+        nuevo(t, "clavar", false, 0, 7, 2500);
+        toma(t, new Grabadora.Toma("C-05", 7.5F, orbita(21, 12, 20, 75, p(0, 1, 0), 7.5F)).fov(66).en(0.3F, () -> ataque("clavar")));
+        nuevo(t, "ultima", false, 1, 12, 5500);
+        toma(t, new Grabadora.Toma("C-06", 14F, viaje(p(0, 1.7, 15), p(3.5, 2.4, 12), p(0, 6.5, 0), p(0, 5.6, 0), 9F)).fov(74)
+                .en(0.3F, () -> ataque("ultima")).en(9.2F, () -> sv(j -> j.hurt(j.level().damageSources().playerAttack(yo()), 400))));
+        nuevo(t, "ultima cae", false, 2, 12, 5500);
+        toma(t, new Grabadora.Toma("C-07", 13.5F, orbita(20, 7, -35, 25, p(0, 6.5, 0), 13F)).fov(74).en(0.3F, () -> ataque("ultima")));
+        nuevo(t, "muerte", false, 2, 12, 5500);
+        toma(t, new Grabadora.Toma("C-08", 8.6F, viaje(p(6, 2, 10), p(0, 3, 14), p(0, 3, 0), p(0, 5.5, 0), 7F)).fov(64)
+                .en(0.3F, () -> sv(j -> j.hurt(j.level().damageSources().fellOutOfWorld(), 99999))));
+        t.add("fin", 500, () -> t.log("tomas listas"));
+    }
+
+    private static ServerPlayer yo() {
+        return Minecraft.getInstance().getSingleplayerServer().getPlayerList().getPlayers().get(0);
+    }
+
+    static void pelea(ClientTest.Script t) {
+        preparar(t);
+        nuevo(t, "onda", false, 0, 0, 1500);
+        t.add("supervivencia", 800, () -> {
+            t.cmd("gamemode survival @a");
+            t.cmd("effect clear @a");
+            t.cmd("tp @a 0.5 -60 9.5 180 0");
+        });
+        float[] antes = {0};
+        t.add("campanada en el piso", 3200, () -> {
+            antes[0] = yo().getHealth();
+            ataque("campanada");
+        });
+        t.add("la onda pega", 300, () -> t.check(yo().getHealth() < antes[0], "la onda le pega a quien está en el piso (" + antes[0] + " → " + yo().getHealth() + ")"));
+        t.add("la hora", 300, () -> t.check(jefe() != null && jefe().hora() == 1, "se encendió la primera hora"));
+        t.add("curar y subir", 800, () -> {
+            t.cmd("effect give @a minecraft:instant_health 1 10 true");
+            t.cmd("setblock 0 -58 9 minecraft:stone");
+            t.cmd("tp @a 0.5 -57 9.5 180 0");
+        });
+        t.add("campanada en alto", 3200, () -> {
+            antes[0] = yo().getHealth();
+            ataque("campanada");
+        });
+        t.add("la onda no pega arriba", 300, () -> t.check(yo().getHealth() >= antes[0], "la onda no le pega a quien está arriba de ella"));
+        t.add("quitar bloque", 500, () -> t.cmd("setblock 0 -58 9 minecraft:air"));
+        nuevo(t, "romper", false, 0, 12, 1500);
+        t.add("las doce", 4500, () -> {
+            t.cmd("effect give @a minecraft:instant_health 1 10 true");
+            ataque("ultima");
+        });
+        t.shot2("ultima");
+        t.add("detenido", 200, () -> t.check(jefe() != null && jefe().detenido(), "a las doce se detiene el tiempo"));
+        t.add("golpes", 1500, () -> sv(j -> j.hurt(j.level().damageSources().playerAttack(yo()), 400)));
+        t.add("roto", 200, () -> t.check(jefe() != null && !jefe().detenido() && jefe().hora() == 0, "pegarle rompe la última campanada y el reloj vuelve a cero"));
+        t.shot2("roto");
+        t.add("lejos", 1000, () -> t.cmd("gamemode creative @a"));
+        for (String a : new String[] {"tajo", "estocada", "clavar", "eco", "robo", "lluvia"}) {
+            nuevo(t, a, false, 2, 5, 4500);
+            t.add("modo", 300, () -> {
+                t.cmd("gamemode survival @a");
+                t.cmd("effect give @a minecraft:resistance 60 4 true");
+                t.cmd("tp @a 0.5 -60 10.5 180 -5");
+            });
+            t.add(a, 1700, () -> ataque(a));
+            t.shot2(a);
+            t.add("seguir " + a, 1800, () -> {
+            });
+            t.shot2(a + "_2");
+        }
+        t.add("matar", 2000, () -> sv(j -> j.hurt(j.level().damageSources().fellOutOfWorld(), 99999)));
+        t.waitFor("desaparece al terminar de morir", 30000, () -> mundo().getEntitiesOfClass(Campanero.class, new AABB(BlockPos.containing(CENTRO)).inflate(90)).isEmpty());
+    }
+}

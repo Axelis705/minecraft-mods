@@ -1,0 +1,527 @@
+package com.campanero.client;
+
+import com.axeliscore.anim.client.Huesos;
+import com.axeliscore.combat.Combate;
+import com.campanero.Campanero;
+import com.campanero.CampaneroMod;
+import com.campanero.Eco;
+import com.campanero.Suceso;
+import com.mojang.blaze3d.pipeline.RenderTarget;
+import com.mojang.blaze3d.pipeline.TextureTarget;
+import com.mojang.blaze3d.platform.GlStateManager;
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.vertex.BufferBuilder;
+import com.mojang.blaze3d.vertex.BufferUploader;
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.Tesselator;
+import com.mojang.blaze3d.vertex.VertexFormat;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.ShaderInstance;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.client.event.RegisterShadersEvent;
+import net.minecraftforge.client.event.RenderLevelStageEvent;
+import org.joml.Matrix4f;
+import org.joml.Vector3f;
+import org.lwjgl.opengl.GL11;
+import org.lwjgl.opengl.GL30;
+
+import java.io.IOException;
+import java.util.ArrayDeque;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.WeakHashMap;
+
+/**
+ * Dibuja todos los efectos con un solo shader ({@code shaders/core/magia}): cada {@link Suceso} es uno o varios cuadros en el mundo y el
+ * shader pinta lo demás. También la estela de la manecilla (sale de donde de verdad pasa la hoja), las chispas y el tiempo detenido.
+ */
+public final class Magia {
+    private static final int CARATULA = 0, ONDA = 1, MANECILLA = 2, CORTINA = 3, MARCA = 4, TAJO = 5, DESTELLO = 6, COLUMNA = 7, LANZA = 8, GRIETA = 9, MOTA = 10;
+    private static ShaderInstance magia, congelado;
+    private static RenderTarget copia;
+    private static final Matrix4f INVERSA = new Matrix4f();
+    private static BufferBuilder bb;
+    private static Vec3 cam = Vec3.ZERO;
+    private static Vec3 derecha = new Vec3(1, 0, 0), arriba = new Vec3(0, 1, 0);
+    private static double antes = -1;
+    private static final RandomSource R = RandomSource.create();
+
+    private record Filo(Vec3 mano, Vec3 punta, double t, float fuerza) {
+    }
+
+    private static final Map<Campanero, ArrayDeque<Filo>> ESTELAS = new WeakHashMap<>();
+
+    private Magia() {
+    }
+
+    static void registrar(RegisterShadersEvent e) throws IOException {
+        e.registerShader(new ShaderInstance(e.getResourceProvider(), new ResourceLocation(CampaneroMod.MODID, "magia"), DefaultVertexFormat.POSITION_TEX_COLOR),
+                s -> magia = s);
+        e.registerShader(new ShaderInstance(e.getResourceProvider(), new ResourceLocation(CampaneroMod.MODID, "congelado"), DefaultVertexFormat.POSITION),
+                s -> congelado = s);
+    }
+
+    // ------------------------------------------------------------------ pinceles
+
+    private static void empezar() {
+        bb = Tesselator.getInstance().getBuilder();
+        bb.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
+    }
+
+    private static void v(Vec3 p, float u, float w, float r, float g, float b, float a) {
+        bb.vertex(p.x - cam.x, p.y - cam.y, p.z - cam.z).uv(u, w).color(Mth.clamp(r, 0, 1), Mth.clamp(g, 0, 1), Mth.clamp(b, 0, 1), Mth.clamp(a, 0, 1)).endVertex();
+    }
+
+    private static void v(Vec3 p, float u, float w) {
+        v(p, u, w, 1, 1, 1, 1);
+    }
+
+    private static void terminar(int modo, float t, float a, float b, float c, float d, float e) {
+        magia.safeGetUniform("Modo").set((float) modo);
+        magia.safeGetUniform("Tiempo").set(t);
+        magia.safeGetUniform("A").set(a, b, c, d);
+        magia.safeGetUniform("B").set(e, 0F, 0F, 0F);
+        RenderSystem.enableBlend();
+        RenderSystem.blendFuncSeparate(GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA, GlStateManager.SourceFactor.ZERO,
+                GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA);
+        RenderSystem.setShader(() -> magia);
+        BufferUploader.drawWithShader(bb.end());
+    }
+
+    /** Un cuadro acostado (uv de -1 a 1; el norte arriba). {@code volteado}: para verlo bien desde abajo. */
+    private static void plano(Vec3 c, double r, boolean volteado) {
+        float s = volteado ? -1 : 1;
+        v(c.add(-r, 0, r), -s, -1);
+        v(c.add(r, 0, r), s, -1);
+        v(c.add(r, 0, -r), s, 1);
+        v(c.add(-r, 0, -r), -s, 1);
+    }
+
+    /** Un cuadro que mira a la cámara. */
+    private static void frente(Vec3 c, double r) {
+        Vec3 x = derecha.scale(r), y = arriba.scale(r);
+        v(c.subtract(x).subtract(y), -1, -1);
+        v(c.add(x).subtract(y), 1, -1);
+        v(c.add(x).add(y), 1, 1);
+        v(c.subtract(x).add(y), -1, 1);
+    }
+
+    /** Un cuadro parado que gira sobre sí mismo para dar la cara (uv.x de -1 a 1, uv.y de 0 abajo a 1). */
+    private static void parado(Vec3 pie, double ancho, double alto) {
+        Vec3 n = new Vec3(cam.x - pie.x, 0, cam.z - pie.z);
+        n = n.lengthSqr() < 1.0E-6 ? new Vec3(0, 0, 1) : n.normalize();
+        Vec3 x = new Vec3(n.z, 0, -n.x).scale(ancho);
+        v(pie.subtract(x), -1, 0);
+        v(pie.add(x), 1, 0);
+        v(pie.add(x).add(0, alto, 0), 1, 1);
+        v(pie.subtract(x).add(0, alto, 0), -1, 1);
+    }
+
+    /** Una tira acostada en el piso desde {@code o} hacia {@code f}. */
+    private static void tira(Vec3 o, Vec3 f, double largo, double ancho) {
+        Vec3 s = new Vec3(-f.z, 0, f.x).scale(ancho), p = o.add(f.scale(largo));
+        v(o.subtract(s), 0, -1);
+        v(o.add(s), 0, 1);
+        v(p.add(s), 1, 1);
+        v(p.subtract(s), 1, -1);
+    }
+
+    /** Una cortina de luz en círculo. */
+    private static void rueda(Vec3 c, double r, double alto) {
+        int n = 56;
+        for (int i = 0; i < n; i++) {
+            double a = Math.PI * 2 * i / n, b = Math.PI * 2 * (i + 1) / n;
+            // ida y vuelta de la textura, para que no se vea dónde cierra
+            float u = 0.1F + 0.8F * Math.abs(1 - 2F * i / n), w = 0.1F + 0.8F * Math.abs(1 - 2F * (i + 1) / n);
+            Vec3 p = c.add(Math.cos(a) * r, 0, Math.sin(a) * r), q = c.add(Math.cos(b) * r, 0, Math.sin(b) * r);
+            v(p, u, 0);
+            v(q, w, 0);
+            v(q.add(0, alto, 0), w, 1);
+            v(p.add(0, alto, 0), u, 1);
+        }
+    }
+
+    // ------------------------------------------------------------------ cada cuadro
+
+    static void dibujar(RenderLevelStageEvent e) {
+        Minecraft mc = Minecraft.getInstance();
+        if (e.getStage() != RenderLevelStageEvent.Stage.AFTER_WEATHER || magia == null || mc.level == null) {
+            return;
+        }
+        float pt = e.getPartialTick();
+        double ahora = mc.level.getGameTime() + (double) pt;
+        float dt = antes < 0 ? 0 : (float) Mth.clamp(ahora - antes, 0, 3);
+        antes = ahora;
+        cam = e.getCamera().getPosition();
+        Vector3f iz = e.getCamera().getLeftVector(), ar = e.getCamera().getUpVector();
+        derecha = new Vec3(-iz.x(), -iz.y(), -iz.z());
+        arriba = new Vec3(ar.x(), ar.y(), ar.z());
+        Matrix4f vista = new Matrix4f(e.getPoseStack().last().pose());
+        INVERSA.set(e.getProjectionMatrix()).mul(vista).invert();
+
+        // siempre en la imagen principal (con gráficos "fabulosos" aquí está puesta la de la lluvia, que tira lo que no tapa)
+        int lienzo = GL11.glGetInteger(GL30.GL_DRAW_FRAMEBUFFER_BINDING);
+        mc.getMainRenderTarget().bindWrite(false);
+        PoseStack mv = RenderSystem.getModelViewStack();
+        mv.pushPose();
+        mv.setIdentity();
+        mv.mulPoseMatrix(vista);
+        RenderSystem.applyModelViewMatrix();
+        RenderSystem.enableDepthTest();
+        RenderSystem.depthFunc(GL11.GL_LEQUAL);
+        RenderSystem.depthMask(false);
+        RenderSystem.disableCull();
+        RenderSystem.enablePolygonOffset();
+        RenderSystem.polygonOffset(-1F, -4F);
+        float t = (float) (ahora % 72000) / 20F;
+        try {
+            for (Entity x : mc.level.entitiesForRendering()) {
+                if (x instanceof Suceso s) {
+                    suceso(s, pt, t, dt);
+                } else if (x instanceof Campanero j) {
+                    jefe(j, pt, ahora, t, dt);
+                } else if (x instanceof Eco c && dt > 0 && R.nextFloat() < dt) {
+                    Chispas.soltar(c.position().add(0, 0.9, 0), 1, 0.3, 0.01, 0.03, -0.002F, 22, 0.1F, 0xFFB43A);
+                }
+            }
+            Chispas.mover(dt);
+            chispas(t);
+        } finally {
+            RenderSystem.polygonOffset(0F, 0F);
+            RenderSystem.disablePolygonOffset();
+            RenderSystem.depthMask(true);
+            RenderSystem.enableCull();
+            RenderSystem.defaultBlendFunc();
+            RenderSystem.disableBlend();
+            mv.popPose();
+            RenderSystem.applyModelViewMatrix();
+            GlStateManager._glBindFramebuffer(GL30.GL_FRAMEBUFFER, lienzo);
+        }
+    }
+
+    private static float suave(float a, float b, float x) {
+        float k = Mth.clamp((x - a) / (b - a), 0, 1);
+        return k * k * (3 - 2 * k);
+    }
+
+    private static void suceso(Suceso s, float pt, float t, float dt) {
+        float e = s.tickCount + pt, dura = Math.max(1, s.dura()), k = Mth.clamp(e / dura, 0, 1);
+        Vec3 p = s.getPosition(pt);
+        switch (s.tipo()) {
+            case Suceso.CARATULA -> {
+                Campanero j = s.jefe();
+                int h = j == null ? 0 : j.hora();
+                float br = j == null ? 0 : j.brillo;
+                float muere = j == null || j.deathTime <= 0 ? 1 : 1 - suave(118, 150, j.deathTime + pt);
+                empezar();
+                plano(p.add(0, 0.045, 0), s.a(), false);
+                terminar(CARATULA, t, h, suave(0, 50, e) * muere, h >= 12 ? 1 : 0.28F * (j == null ? 0 : j.fase()), Mth.clamp(br, 0, 1), 0);
+            }
+            case Suceso.ONDA -> {
+                double r = Suceso.radioOnda(e), max = Suceso.radioOnda(dura) + 2;
+                float f = 1 - suave(0.7F, 1, k);
+                empezar();
+                plano(p.add(0, 0.06, 0), max, false);
+                terminar(ONDA, t, (float) (r / max), (float) (1.5 / max), 1.15F * f, 0, 0);
+                empezar();
+                rueda(p.add(0, 0.02, 0), r, 1.0);
+                terminar(CORTINA, t, (float) (r * 1.6), 0.95F * f, 0, 0, 0);
+                if (dt > 0 && R.nextFloat() < dt * 1.4F) {
+                    Chispas.anillo(p, r, 5, 0.12, 0.16, 16, 0.11F, 0xFFD890);
+                }
+            }
+            case Suceso.MANECILLAS -> {
+                float f = suave(0, Suceso.AVISO_MANECILLAS, e) * (1 - suave(dura - 10, dura, e));
+                for (int m = 0; m < 2; m++) {
+                    boolean h = m == 1;
+                    double largo = h ? Suceso.LARGO_HORA : Suceso.LARGO_MIN, ancho = h ? 2.3 : 1.8;
+                    float crece = h ? 1 : 1;
+                    for (int c = 3; c >= 0; c--) {
+                        Vec3 d = Combate.adelante(s.angulo(h, e - c * 0.9F));
+                        float q = f * (c == 0 ? 1 : 0.24F / c) * crece;
+                        empezar();
+                        tira(p.add(0, 0.07 + 0.01 * c, 0), d, largo, ancho);
+                        terminar(MANECILLA, t, (float) (largo / ancho), q, m, 0, 0);
+                        empezar();
+                        Vec3 o = p.add(d.scale(0.8)), fin = p.add(d.scale(largo));
+                        double alto = h ? Suceso.ALTO_HORA : Suceso.ALTO_MIN;
+                        v(o, 0, 0);
+                        v(fin, 1, 0);
+                        v(fin.add(0, alto, 0), 1, 1);
+                        v(o.add(0, alto, 0), 0, 1);
+                        terminar(CORTINA, t, (float) largo, q * 1.15F, m, 0, 0);
+                    }
+                    if (dt > 0 && e > Suceso.AVISO_MANECILLAS) {
+                        Vec3 d = Combate.adelante(s.angulo(h, e));
+                        for (int i = 0; i < 2; i++) {
+                            Chispas.soltar(p.add(d.scale(2 + R.nextDouble() * (largo - 2))).add(0, 0.2, 0), R.nextFloat() < dt ? 1 : 0, 0.1, 0.03, 0.12, 0.004F, 20, 0.11F,
+                                    h ? 0x9DB4FF : 0xFFC25A);
+                        }
+                    }
+                }
+                empezar();
+                frente(p.add(0, 0.8, 0), 3.2);
+                terminar(DESTELLO, t, 0.45F * f, t * 0.4F, 0, 0, 0);
+            }
+            case Suceso.MARCA -> {
+                empezar();
+                plano(p.add(0, 0.08, 0), s.a(), false);
+                terminar(MARCA, t, k, suave(0, 6, e) * (1 - suave(0.96F, 1, k)), 0, 0, 0);
+                empezar();
+                parado(p, 0.55, 3.2);
+                terminar(COLUMNA, t, 6, 0.28F * suave(0, 6, e), 0.12F, 0, 0);
+            }
+            case Suceso.DESTELLO -> {
+                float f = (1 - k) * (1 - k) * 1.5F;
+                empezar();
+                frente(p, s.a() * (0.55 + 0.45 * Math.sqrt(k)));
+                terminar(DESTELLO, t, f, s.getId() * 0.7F + t * 0.3F, 0, 0, 0);
+            }
+            case Suceso.COLUMNA -> {
+                float f = suave(0, 3, e) * (1 - suave(0.55F, 1, k));
+                empezar();
+                parado(p, s.b(), s.a());
+                terminar(COLUMNA, t, s.a() / s.b(), 1.3F * f, 0.36F * (1 - 0.7F * suave(0.3F, 1, k)), 0, 0);
+            }
+            case Suceso.LANZA -> {
+                float baja = Mth.clamp((e - 13) / 6F, 0, 1), y = (1 - baja * baja) * 11;
+                float f = suave(0, 6, e) * (1 - suave(24, dura, e));
+                empezar();
+                parado(p.add(0, y - 0.3, 0), 0.62, 4.8);
+                terminar(LANZA, t, 7.7F, f, 0, s.getId() % 7, 0);
+                if (baja >= 1 && e < 30) {
+                    empezar();
+                    frente(p.add(0, 0.3, 0), 2.6);
+                    terminar(DESTELLO, t, 1 - (e - 19) / 11F, s.getId(), 0, 0, 0);
+                    if (s.estadoVisto == 0) {
+                        s.estadoVisto = -1;
+                        Chispas.soltar(p.add(0, 0.2, 0), 26, 0.1, 0.28, 0.4, 0.03F, 20, 0.12F, 0xFFC25A);
+                    }
+                }
+            }
+            case Suceso.GRIETA -> {
+                empezar();
+                tira(p.add(0, 0.06, 0), Combate.adelante(s.giro()), s.a(), 1.7);
+                terminar(GRIETA, t, suave(0, 5, e) * 1.02F, 1.2F * (1 - suave(0.45F, 1, k)), s.a() / 1.7F, 0, s.b());
+            }
+            case Suceso.CIELO -> cielo(s, p, e, pt, t);
+            default -> {
+            }
+        }
+    }
+
+    /** La última campanada: un reloj enorme en el cielo y las manecillas colgadas sobre la arena. */
+    private static void cielo(Suceso s, Vec3 p, float e, float pt, float t) {
+        int est = s.estado();
+        float u = est == Suceso.CUELGAN ? 0 : s.desdeEstado + pt;
+        float f = est == Suceso.CUELGAN ? 1 : 1 - suave(est == Suceso.CAEN ? 14 : 4, 34, u);
+        Vec3 c = p.add(0, 30, 0);
+        empezar();
+        plano(c, 46, true);
+        terminar(CARATULA, t, 12, suave(0, 40, e) * f, 1, 0.5F + 0.5F * Mth.sin(t * 3), 0);
+        float falta = Mth.clamp(e / 180F, 0, 1);
+        for (int m = 0; m < 2; m++) {
+            // las dos manecillas del cielo llegan juntas a las doce
+            float a = (1 - falta) * (m == 0 ? -330 : -60) + 180;
+            empezar();
+            tira(c.add(0, -0.4 - 0.2 * m, 0), Combate.adelante(a), m == 0 ? 36 : 25, m == 0 ? 3.6 : 4.2);
+            terminar(MANECILLA, t, m == 0 ? 10 : 6, 0.95F * suave(10, 40, e) * f, m, 0, 0);
+        }
+        int n = 44;
+        for (int i = 0; i < n; i++) {
+            float sale = suave(4 + i * 0.7F, 16 + i * 0.7F, e);
+            if (sale <= 0) {
+                continue;
+            }
+            double a = i * 2.39996 + s.b(), r = 2.5 + 16 * Math.sqrt((i + 0.5) / n), az = Mth.frac(Math.sin(i * 12.9898) * 43758.5453);
+            double y = 7.5 + az * 5 + Math.sin(t * 0.8 + i) * 0.12 + (1 - sale) * 6;
+            float fu = sale, rojo = suave(0.55F, 1, falta) * (0.6F + 0.4F * Mth.sin(t * 14 + i));
+            if (est == Suceso.CAEN) {
+                float q = Mth.clamp((u - (float) az * 2.5F) / 4F, 0, 1);
+                y = y * (1 - q * q) - 0.3 * q;
+                fu = 1 - suave(12, 34, u);
+            } else if (est == Suceso.ROTAS) {
+                y += u * u * 0.012;
+                fu = 1 - suave(2 + (float) az * 10, 14 + (float) az * 14, u);
+                rojo = 0;
+            }
+            if (fu <= 0.01F) {
+                continue;
+            }
+            Vec3 q = p.add(Math.cos(a) * r, y, Math.sin(a) * r);
+            empezar();
+            parado(q, 0.62, 4.8);
+            terminar(LANZA, t, 7.7F, fu, rojo, i % 7, 0);
+            if (est == Suceso.CAEN && u > 4 && u < 18) {
+                empezar();
+                frente(new Vec3(q.x, p.y + 0.4, q.z), 3.4);
+                terminar(DESTELLO, t, 1.2F * (1 - (u - 4) / 14F), i, 0, 0, 0);
+            }
+        }
+    }
+
+    private static void jefe(Campanero j, float pt, double ahora, float t, float dt) {
+        if (j.isInvisible()) {
+            return;
+        }
+        Vec3 luz = Huesos.posicion(j, "luz", pt), mano = Huesos.posicion(j, "arma", pt), punta = Huesos.posicion(j, "punta", pt);
+        float vive = j.deathTime <= 0 ? 1 : 1 - suave(112, 126, j.deathTime + pt);
+        if (luz != null && vive > 0) {
+            float base = j.dormido() ? 0 : 0.20F + 0.05F * Mth.sin(t * 2.3F) + 0.07F * j.fase() + (j.detenido() ? 0.5F + 0.25F * Mth.sin(t * 9) : 0);
+            float f = (base + j.brillo) * vive;
+            if (f > 0.01F) {
+                RenderSystem.disableDepthTest();                                // el resplandor no se corta con la propia campana
+                boolean tapado = tapado(j, luz);
+                if (tapado) {
+                    RenderSystem.enableDepthTest();
+                }
+                empezar();
+                frente(luz, 2.6 + 3.4 * Math.min(1.6, j.brillo) + (j.detenido() ? 1.6 : 0));
+                terminar(DESTELLO, t, f, t * 0.25F, 0, 0, 0);
+                RenderSystem.enableDepthTest();
+            }
+            if (!j.dormido() && dt > 0 && R.nextFloat() < dt * (0.45F + 0.35F * j.fase() + (j.detenido() ? 2 : 0))) {
+                Chispas.soltar(luz, 1, 0.25, 0.025, 0.05, j.detenido() ? -0.001F : -0.0025F, 46, 0.11F, 0xFFB43A);
+            }
+        }
+        if (mano == null || punta == null) {
+            return;
+        }
+        ArrayDeque<Filo> d = ESTELAS.computeIfAbsent(j, k -> new ArrayDeque<>());
+        Filo u = d.peekLast();
+        if (u == null || ahora - u.t > 0.05) {
+            double v = u == null ? 0 : punta.distanceTo(u.punta) / Math.max(0.05, ahora - u.t) * 20;
+            // solo deja estela cuando corta de verdad (se mide la velocidad de la punta)
+            float fu = u == null || punta.distanceTo(u.punta) > 9 ? 0 : (float) Mth.clamp((v - 16) / 34, 0, 1);
+            d.addLast(new Filo(mano, punta, ahora, u == null ? fu : Math.max(fu, u.fuerza * 0.55F)));
+        }
+        while (!d.isEmpty() && ahora - d.peekFirst().t > 7) {
+            d.removeFirst();
+        }
+        float mas = 0;
+        for (Filo f : d) {
+            mas = Math.max(mas, f.fuerza);
+        }
+        if (d.size() < 3 || mas < 0.02F || vive <= 0) {
+            return;
+        }
+        empezar();
+        Filo a = null;
+        for (Iterator<Filo> it = d.iterator(); it.hasNext();) {
+            Filo b = it.next();
+            if (a != null) {
+                // entre dos cuadros, cuatro pasos girando: aunque vaya a pocos FPS la estela sale redonda
+                for (int i = 0; i < 4; i++) {
+                    Filo p = medio(a, b, i / 4F), q = medio(a, b, (i + 1) / 4F);
+                    float x = (float) (1 - (ahora - p.t) / 7), y = (float) (1 - (ahora - q.t) / 7);
+                    v(p.mano, x, 0, 1, 1, 1, p.fuerza);
+                    v(p.punta, x, 1, 1, 1, 1, p.fuerza);
+                    v(q.punta, y, 1, 1, 1, 1, q.fuerza);
+                    v(q.mano, y, 0, 1, 1, 1, q.fuerza);
+                }
+            }
+            a = b;
+        }
+        terminar(TAJO, t, 1, 1.25F, 0, 0, 0);
+    }
+
+    private static Filo medio(Filo a, Filo b, float k) {
+        Vec3 m = a.mano.lerp(b.mano, k), da = a.punta.subtract(a.mano), db = b.punta.subtract(b.mano), d = da.lerp(db, k);
+        double l = Mth.lerp(k, da.length(), db.length());
+        return new Filo(m, m.add(d.lengthSqr() < 1.0E-6 ? da : d.normalize().scale(l)), Mth.lerp(k, a.t, b.t), Mth.lerp(k, a.fuerza, b.fuerza));
+    }
+
+    /** ¿Hay pared entre la cámara y ese punto? */
+    private static boolean tapado(Entity e, Vec3 p) {
+        return e.level().clip(new net.minecraft.world.level.ClipContext(cam, p, net.minecraft.world.level.ClipContext.Block.VISUAL,
+                net.minecraft.world.level.ClipContext.Fluid.NONE, e)).getType() != net.minecraft.world.phys.HitResult.Type.MISS;
+    }
+
+    private static void chispas(float t) {
+        if (Chispas.VIVAS.isEmpty()) {
+            return;
+        }
+        empezar();
+        for (Chispas.Una u : Chispas.VIVAS) {
+            float k = u.edad / u.vida, a = Math.min(1, k * 8) * (1 - k * k);
+            Vec3 c = new Vec3(u.x, u.y, u.z), m = new Vec3(u.vx, u.vy, u.vz);
+            // se estiran hacia donde van
+            double largo = Math.min(5, 1 + m.length() * 9);
+            Vec3 y = arriba;
+            if (m.lengthSqr() > 1.0E-4) {
+                Vec3 q = derecha.scale(m.dot(derecha)).add(arriba.scale(m.dot(arriba)));
+                y = q.lengthSqr() < 1.0E-6 ? arriba : q.normalize();
+            }
+            Vec3 x = y.cross(c.subtract(cam)).normalize().scale(u.tam * 2), z = y.scale(u.tam * 2 * largo);
+            v(c.subtract(x).subtract(z), -1, -1, u.r, u.g, u.b, a);
+            v(c.add(x).subtract(z), 1, -1, u.r, u.g, u.b, a);
+            v(c.add(x).add(z), 1, 1, u.r, u.g, u.b, a);
+            v(c.subtract(x).add(z), -1, 1, u.r, u.g, u.b, a);
+        }
+        terminar(MOTA, t, 0, 0, 0, 0, 0);
+    }
+
+    // ------------------------------------------------------------------ el tiempo detenido
+
+    static void congelar(RenderLevelStageEvent e) {
+        Minecraft mc = Minecraft.getInstance();
+        if (e.getStage() != RenderLevelStageEvent.Stage.AFTER_LEVEL || congelado == null || mc.level == null) {
+            return;
+        }
+        Campanero j = null;
+        for (Entity x : mc.level.entitiesForRendering()) {
+            if (x instanceof Campanero c && c.desdeDetenido >= 0) {
+                j = c;
+            }
+        }
+        if (j == null) {
+            return;
+        }
+        float pt = e.getPartialTick(), q = j.desdeDetenido + pt;
+        float radio = q > 40 ? 600 : (float) (2 + 1.1 * Math.pow(q, 1.9) * 0.35 + q * 1.2);
+        float fuerza = j.detenido() ? suave(0, 2, q) : 1 - suave(0, 12, j.desdeSuelto + pt);
+        if (fuerza <= 0.001F) {
+            return;
+        }
+        RenderTarget m = mc.getMainRenderTarget();
+        if (copia == null || copia.width != m.width || copia.height != m.height) {
+            if (copia != null) {
+                copia.destroyBuffers();
+            }
+            copia = new TextureTarget(m.width, m.height, true, Minecraft.ON_OSX);
+        }
+        copia.copyDepthFrom(m);
+        GlStateManager._glBindFramebuffer(GL30.GL_READ_FRAMEBUFFER, m.frameBufferId);
+        GlStateManager._glBindFramebuffer(GL30.GL_DRAW_FRAMEBUFFER, copia.frameBufferId);
+        GlStateManager._glBlitFrameBuffer(0, 0, m.width, m.height, 0, 0, copia.width, copia.height, GL11.GL_COLOR_BUFFER_BIT, GL11.GL_NEAREST);
+        m.bindWrite(false);
+        Vec3 c = j.centroDetenido.subtract(e.getCamera().getPosition());
+        congelado.setSampler("Escena", copia.getColorTextureId());
+        congelado.setSampler("Profundo", copia.getDepthTextureId());
+        congelado.safeGetUniform("Inversa").set(INVERSA);
+        congelado.safeGetUniform("Centro").set((float) c.x, (float) c.y, (float) c.z);
+        congelado.safeGetUniform("Radio").set(radio);
+        congelado.safeGetUniform("Fuerza").set(fuerza);
+        congelado.safeGetUniform("Tiempo").set(q / 20F);
+        RenderSystem.disableDepthTest();
+        RenderSystem.depthMask(false);
+        RenderSystem.disableCull();
+        RenderSystem.disableBlend();
+        RenderSystem.setShader(() -> congelado);
+        BufferBuilder b = Tesselator.getInstance().getBuilder();
+        b.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION);
+        b.vertex(0, 0, 0).endVertex();
+        b.vertex(1, 0, 0).endVertex();
+        b.vertex(1, 1, 0).endVertex();
+        b.vertex(0, 1, 0).endVertex();
+        BufferUploader.drawWithShader(b.end());
+        RenderSystem.depthMask(true);
+        RenderSystem.enableDepthTest();
+        RenderSystem.enableCull();
+    }
+}

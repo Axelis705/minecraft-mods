@@ -1,0 +1,14 @@
+{
+    "blend": {"func": "add", "srcrgb": "one", "dstrgb": "zero"},
+    "vertex": "campanero:congelado",
+    "fragment": "campanero:congelado",
+    "attributes": ["Position"],
+    "samplers": [{"name": "Escena"}, {"name": "Profundo"}],
+    "uniforms": [
+        {"name": "Inversa", "type": "matrix4x4", "count": 16, "values": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]},
+        {"name": "Centro", "type": "float", "count": 3, "values": [0, 0, 0]},
+        {"name": "Radio", "type": "float", "count": 1, "values": [0]},
+        {"name": "Fuerza", "type": "float", "count": 1, "values": [0]},
+        {"name": "Tiempo", "type": "float", "count": 1, "values": [0]}
+    ]
+}
