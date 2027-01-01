@@ -131,7 +131,7 @@ public class Campanero extends Jefe {
                 }
                 if (t > 12 && t < 34 && o != null) {
                     Vec3 d = o.position().subtract(j.position()).multiply(1, 0, 1);
-                    if (d.lengthSqr() > 4 && (c(j).centro == null || j.position().add(d.normalize()).distanceTo(c(j).centro) < LIMITE)) {
+                    if (d.lengthSqr() > 4 && (c(j).centro == null || j.position().add(d.normalize()).distanceTo(c(j).centro) < Campanero.LIMITE)) {
                         Vec3 v = d.normalize().scale(0.30);
                         j.move(MoverType.SELF, v);
                     }
