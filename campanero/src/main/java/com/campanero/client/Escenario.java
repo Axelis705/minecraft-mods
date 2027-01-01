@@ -143,13 +143,18 @@ final class Escenario {
         t.add("al frente", 1200, () -> {
             t.cmd("gamemode survival @a");
             t.cmd("effect give @a minecraft:resistance 600 4 true");
-            Protagonista.get().ponerEn(p(0.5, -60, 10.5), 180F).mirarAdelante();
+            t.cmd("tp @a 0.5 -60 10.5 180 0");
         });
+        t.add("listo", 800, () -> Protagonista.get().mirarAdelante());
         toma(t, new Grabadora.Toma("C-09", 4F, viaje(p(5.5, 1.5, 14.5), p(4.5, 1.2, 14), p(-0.5, 2.6, 3), p(-0.5, 2.4, 3), 3.5F)).conJugador().fov(66).sinAvisos()
                 .en(0.3F, () -> ataque("campanada")).en(1.98F, () -> Protagonista.get().saltar()));
         nuevo(t, "eco", false, 1, 6, 5500);
-        t.add("a correr", 1200, () -> Protagonista.get().cortar().ponerEn(p(-9.5, -60, 9.5), -90F).mirarAdelante());
-        toma(t, new Grabadora.Toma("C-10", 9.5F, viaje(p(0, 6.5, 19), p(0, 4.8, 17.5), p(0, 0.8, 4), p(0, 0.8, 5), 9F)).conJugador().fov(66).sinAvisos()
+        t.add("a correr", 1500, () -> {
+            Protagonista.get().cortar();
+            t.cmd("tp @a -9.5 -60 9.5 -90 0");
+        });
+        t.add("listo 2", 800, () -> Protagonista.get().mirarAdelante());
+        toma(t, new Grabadora.Toma("C-10", 9.5F, viaje(p(5, 6.5, 16.5), p(3, 5, 16), p(0, 0.8, 5), p(0, 0.9, 6), 9F)).conJugador().fov(66).sinAvisos()
                 .en(0.1F, () -> Protagonista.get().correr(p(9.5, -60, 9.5))).en(3.4F, () -> ataque("eco"))
                 .en(4.2F, () -> Protagonista.get().correr(p(-3.5, -60, 12.5))).en(7.4F, () -> Protagonista.get().correr(p(6.5, -60, 7.5))));
         t.add("fin", 500, () -> t.log("tomas listas"));

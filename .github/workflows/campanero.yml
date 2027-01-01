@@ -1,0 +1,44 @@
+name: El Campanero (jar)
+
+# Solo para la rama wip-campanero: compila el Core (sin cambiarlo) y el mod en 1.20.1, mete el Core dentro, lo prueba en un servidor
+# Forge de verdad y deja el jar en la rama jar-campanero-1.20.1.
+on:
+  push:
+    branches: [wip-campanero]
+    paths: ['campanero/**', '.github/workflows/campanero.yml']
+
+jobs:
+  jar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: zulu
+          java-version: 8
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - run: mkdir -p ~/.gradle && echo "org.gradle.java.installations.fromEnv=JAVA_HOME_8_X64" >> ~/.gradle/gradle.properties
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Compilar el Core
+        working-directory: axelis_core
+        run: ./gradlew build --no-daemon
+      - name: Compilar El Campanero
+        working-directory: campanero
+        run: ./gradlew build --no-daemon
+      - name: Revisar textos y meter el Core dentro
+        run: |
+          python3 tools/check_jar.py campanero/build/libs
+          M=$(ls campanero/build/libs/campanero-*.jar | grep -vE -- '-(dev|sources|slim)\.jar$' | head -1)
+          C=$(ls axelis_core/build/libs/axelis_core-*.jar | grep -vE -- '-(dev|sources|slim)\.jar$' | head -1)
+          python3 tools/jarjar.py "$M" "$C"
+          echo "M=$M" >> "$GITHUB_ENV"
+      - name: Servidor Forge de verdad
+        run: bash tools/real_server.sh 1.20.1 47.4.10 srv-real campanero/real_commands.txt "$M"
+      - name: Guardar el jar
+        run: bash tools/push_jar.sh campanero 1.20.1 campanero/build/libs ${{ secrets.GITHUB_TOKEN }} ${{ github.repository }} ${{ github.sha }}
