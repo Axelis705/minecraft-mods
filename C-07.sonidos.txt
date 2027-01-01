@@ -1,0 +1,11 @@
+18	campanero:sounds/congelar.ogg	4.000	1.480	0.50	-60.00	0.50	false	LINEAR	-7.23	-56.80	13.93	-150.1	256.0	hostile
+137	campanero:sounds/ultima.ogg	5.000	1.000	0.50	-60.00	0.50	false	LINEAR	-6.21	-56.80	14.47	-154.4	320.0	hostile
+197	campanero:sounds/tac.ogg	3.000	0.617	0.50	-60.00	0.50	false	LINEAR	-5.18	-56.80	14.92	-158.4	96.0	hostile
+257	campanero:sounds/tic.ogg	3.000	0.683	0.50	-60.00	0.50	false	LINEAR	-3.87	-56.80	15.37	-163.6	96.0	hostile
+317	campanero:sounds/tac.ogg	3.000	0.750	0.50	-60.00	0.50	false	LINEAR	-2.35	-56.80	15.74	-169.4	96.0	hostile
+377	campanero:sounds/tic.ogg	3.000	0.817	0.50	-60.00	0.50	false	LINEAR	-0.70	-56.80	15.95	-175.5	96.0	hostile
+437	campanero:sounds/tac.ogg	3.000	0.883	0.50	-60.00	0.50	false	LINEAR	0.97	-56.80	15.99	178.2	96.0	hostile
+497	campanero:sounds/tic.ogg	3.000	0.950	0.50	-60.00	0.50	false	LINEAR	2.59	-56.80	15.86	172.3	96.0	hostile
+557	campanero:sounds/tac.ogg	3.000	1.017	0.50	-60.00	0.50	false	LINEAR	4.04	-56.80	15.59	166.8	96.0	hostile
+617	campanero:sounds/tic.ogg	3.000	1.083	0.50	-60.00	0.50	false	LINEAR	5.25	-56.80	15.25	162.2	96.0	hostile
+677	campanero:sounds/ultima.ogg	5.000	0.800	0.50	-60.00	0.50	false	LINEAR	6.15	-56.80	14.93	158.6	320.0	hostile
