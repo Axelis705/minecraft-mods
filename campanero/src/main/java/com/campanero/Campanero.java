@@ -924,9 +924,9 @@ public class Campanero extends Jefe {
                 entityData.set(CENTRO, centro.toVector3f());
                 entityData.set(RUMBO, yBodyRot);
             }
+            borde();                                                           // aunque ya no lo vea: nadie se va a media pelea
             if (getTarget() != null) {
                 paraSonar--;
-                borde();
                 if (ataqueActual() == null && position().distanceTo(centro) > LIMITE + 4) {
                     alCentro();
                 }
