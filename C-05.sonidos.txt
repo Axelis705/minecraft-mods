@@ -1,0 +1,10 @@
+26	campanero:sounds/clavar.ogg	2.400	1.000	0.50	-60.00	0.50	false	LINEAR	6.91	-50.50	14.61	155.6	153.6	hostile
+53	campanero:sounds/tac.ogg	2.200	0.800	0.50	-60.00	0.50	false	LINEAR	9.75	-50.50	12.94	143.4	70.4	hostile
+64	campanero:sounds/tic.ogg	2.200	0.800	0.50	-60.00	0.50	false	LINEAR	11.04	-50.50	11.86	137.1	70.4	hostile
+75	campanero:sounds/tac.ogg	2.200	0.800	0.50	-60.00	0.50	false	LINEAR	12.27	-50.50	10.59	130.6	70.4	hostile
+86	campanero:sounds/tic.ogg	2.200	0.800	0.50	-60.00	0.50	false	LINEAR	13.34	-50.50	9.18	124.0	70.4	hostile
+97	campanero:sounds/tac.ogg	2.200	0.800	0.50	-60.00	0.50	false	LINEAR	14.22	-50.50	7.71	117.7	70.4	hostile
+108	campanero:sounds/tic.ogg	2.200	0.800	0.50	-60.00	0.50	false	LINEAR	14.87	-50.50	6.30	112.0	70.4	hostile
+119	campanero:sounds/tac.ogg	2.200	0.800	0.50	-60.00	0.50	false	LINEAR	15.32	-50.50	5.04	107.0	70.4	hostile
+130	campanero:sounds/tic.ogg	2.200	0.800	0.50	-60.00	0.50	false	LINEAR	15.59	-50.50	4.04	103.2	70.4	hostile
+141	campanero:sounds/tac.ogg	2.200	0.800	0.50	-60.00	0.50	false	LINEAR	15.73	-50.50	3.39	100.8	70.4	hostile

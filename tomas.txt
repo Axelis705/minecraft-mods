@@ -1,0 +1,2 @@
+C-05 150 cuadros a 20 fps 26M
+C-07 270 cuadros a 20 fps 36M
