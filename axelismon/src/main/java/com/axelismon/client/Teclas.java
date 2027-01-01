@@ -25,12 +25,12 @@ final class Teclas {
             "key.inventory", "key.drop", "key.swapOffhand", "key.chat", "key.command", "key.playerlist", "key.pickItem", "key.togglePerspective", "key.screenshot",
             "key.fullscreen", "key.hotbar.1", "key.hotbar.2", "key.hotbar.3", "key.hotbar.4", "key.hotbar.5", "key.hotbar.6", "key.hotbar.7", "key.hotbar.8",
             "key.hotbar.9", "key.cobblemon.throwpartypokemon", "key.cobblemon.upshiftparty", "key.cobblemon.downshiftparty", "key.cobblemon.ridingfreelook",
-            "key.celular.open", "key.celular.answer", "key.celular.hangup", "gui.xaero_open_map", "key.cobblemon.summary", "Quest Log");
+            "key.celular.open", "key.celular.answer", "key.celular.hangup", "key.axelismon.mapa", "key.cobblemon.summary", "Quest Log");
 
     /** Las que sí cambian de tecla: la M es del mapa, así que el resumen del Pokémon va en la P. */
     private static final Map<String, String> MUEVE = Map.of("key.cobblemon.summary", "key.keyboard.p");
 
-    /** Las que nadie usa: se quedan sin tecla. De Xaero solo queda abrir el mapa. */
+    /** Las que nadie usa: se quedan sin tecla. De Xaero no queda ninguna: la M abre el mapa de la isla. */
     private static final Set<String> QUITA = Set.of("key.socialInteractions", "key.advancements", "key.saveToolbarActivator", "key.loadToolbarActivator", "key.smoothCamera",
             "key.spectatorOutlines", "key.cobblemon.hideparty", "Scene1 start/pause", "Scene2 start/pause", "Scene3 start/pause", "Scene reset");
 
@@ -53,6 +53,16 @@ final class Teclas {
             }
         }
         int cambios = 0;
+        // antes la M era del mapa de Xaero; quien ya lo tenía así, pasa al de la isla
+        if (!vistas.contains("key.axelismon.mapa")) {
+            for (KeyMapping k : l) {
+                if (k.getName().equals("gui.xaero_open_map") && !k.isUnbound()) {
+                    ocupadas.remove(k.saveString());
+                    k.setKey(InputConstants.UNKNOWN);
+                    cambios++;
+                }
+            }
+        }
         for (KeyMapping k : l) {
             String n = k.getName();
             if (vistas.contains(n)) {
@@ -66,7 +76,7 @@ final class Teclas {
                 k.setKey(InputConstants.getKey(MUEVE.get(n)));
                 cambios++;
             }
-            boolean sobra = QUITA.contains(n) || n.startsWith("gui.xaero_") && !n.equals("gui.xaero_open_map");
+            boolean sobra = QUITA.contains(n) || n.startsWith("gui.xaero_");
             if (sobra || !ocupadas.add(k.saveString())) {
                 Axelismon.LOG.info("[Axelismon] Tecla quitada: {} ({})", n, k.saveString());
                 k.setKey(InputConstants.UNKNOWN);

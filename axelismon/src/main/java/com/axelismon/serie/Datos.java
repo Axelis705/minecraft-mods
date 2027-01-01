@@ -43,6 +43,8 @@ public final class Datos {
     public java.util.Set<Long> arreglados = new java.util.HashSet<>();
     /** Qué pedazos del centro comercial ya tienen el diseño nuevo. */
     public java.util.Set<Long> mercado = new java.util.HashSet<>();
+    /** Qué pedazos ya tienen su torre. */
+    public java.util.Set<Long> torres = new java.util.HashSet<>();
     /** Sube cuando cambian los nombres o las reglas de la isla, para poner al día los mundos ya preparados. */
     public int version;
 
@@ -63,6 +65,8 @@ public final class Datos {
         /** Entrenadores vencidos → qué día dieron premio por última vez. */
         public Map<String, String> vencidos = new java.util.LinkedHashMap<>();
         public boolean pokeBalls;
+        /** De qué zonas ya tiene el mapa. */
+        public java.util.Set<Integer> mapas = new java.util.TreeSet<>();
         /** Premios de cajas ya ganados que faltan entregar (la caja todavía se está abriendo, o se desconectó). */
         public java.util.List<Cajas.Premio> porEntregar = new java.util.ArrayList<>();
         /** Cuántas cajas de cada tipo lleva sin un premio épico o mejor. */

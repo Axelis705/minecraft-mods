@@ -1,0 +1,36 @@
+{
+ "resourceIdentifier": "cobblemon:standard",
+ "names": [
+  "Simón"
+ ],
+ "hitbox": "player",
+ "canDespawn": false,
+ "isMovable": false,
+ "isInvulnerable": true,
+ "isLeashable": false,
+ "allowProjectileHits": false,
+ "hideNameTag": false,
+ "skill": 3,
+ "autoHealParty": true,
+ "battleConfiguration": {
+  "canChallenge": false
+ },
+ "party": {
+  "type": "simple",
+  "isStatic": false,
+  "pokemon": [
+   "jumpluff level=76",
+   "altaria level=76",
+   "ampharos level=77"
+  ]
+ },
+ "behaviours": [
+  {
+   "type": "apply_behaviours",
+   "behaviours": [
+    "cobblemon:core",
+    "cobblemon:looks_at_players"
+   ]
+  }
+ ]
+}

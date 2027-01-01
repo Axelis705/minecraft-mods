@@ -41,6 +41,7 @@ public final class Serie {
             Cajas.tick(s);
             Arreglos.tick(s);
             Mercado.tick(s);
+            Torres.tick(s);
             Luz.tick(s);
             if (reloj % 20 == 0) {
                 Mina.segundo(s);
@@ -65,6 +66,7 @@ public final class Serie {
         Lideres.registrar();
         Arreglos.registrar();
         Mercado.registrar();
+        Torres.registrar();
         Luz.registrar();
         if (FabricLoader.getInstance().isModLoaded("cobblemon")) {
             try {
@@ -184,6 +186,7 @@ public final class Serie {
         Misiones.comandos(d);
         Lideres.comandos(d);
         Cajas.comandos(d);
+        Torres.comandos(d);
     }
 
     private static int listo(CommandSourceStack s) {

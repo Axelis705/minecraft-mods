@@ -138,6 +138,75 @@ def rocio():
     return s.im
 
 
+# los 9 vigías de las torres: la misma ropa de explorador (capa, mochila, binoculares) con cara, pelo y color propios
+#         piel      pelo     ojos     color    oscuro   ropa     estilo
+VIGIAS = {'nico': ('E6B58C', '8A5A2B', '3E6B3A', '6FBF5A', '3E7A35', 'E9DFC4', 'gorra'),
+          'abril': ('F2C9A8', '3A2418', '7A3B5E', 'F58FB9', 'B8557F', 'FFF3F6', 'largo'),
+          'chuy': ('B97B4E', 'D9D6CF', '4A3222', 'D9824A', '8E4A22', 'F0DFC0', 'sombrero'),
+          'coral': ('9A5F3C', '1E1A2A', '2B7FA8', '3FA9E0', '1E6A99', 'F4FAFF', 'largo'),
+          'nieves': ('F6DCCB', 'E8EEF6', '5B9BD0', 'CDEBF7', '7FAFCB', '5C6F8C', 'capucha'),
+          'bruno': ('D8A582', '241C30', '8A5BD0', '7A6AC9', '43387E', '2E2A3A', 'capucha'),
+          'lola': ('C98B62', 'B03A20', '5A2A14', 'E8502E', '8F2412', '3A2A28', 'lentes'),
+          'simon': ('E9BD94', 'E3B04A', '4B7A2E', 'A6D94A', '5F8F22', 'FBF4DC', 'sombrero'),
+          'aurora': ('E2AE86', '5B2F6E', 'B8862A', 'F2C230', 'A97A10', 'FDFBF4', 'corona')}
+
+
+def vigia(n):
+    piel, pelo, ojo, col, osc, ropa, est = VIGIAS[n]
+    s = Skin(sum(map(ord, n)))
+    s.caja(0, 0, 8, 8, 8, piel, 0.05)
+    s.rect(8, 0, 8, 8, pelo)
+    s.rect(24, 8, 8, 7, pelo, sombra=0.25)
+    for x in (0, 16):
+        s.rect(x, 8, 8, 3, pelo)
+        s.rect(x + (0 if x == 0 else 5), 8, 3, 7 if est == 'largo' else 5, pelo, sombra=0.2)
+    barba = n in ('chuy', 'simon')
+    s.dibujo(8, 8, ['hhhhhhhh', 'hhh..hhh', 'h......h', '.bb..bb.', '.wo..ow.', '...nn...', 'BBBBBBBB' if n == 'chuy' else '..BBBB..' if barba else '........', 'BBmmmmBB' if n == 'chuy' else '..mmmm..' if barba else '...mm...'],
+             {'h': pelo, 'b': osc if n == 'aurora' else pelo, 'w': 'FFFFFF', 'o': ojo, 'n': mezcla(piel, '000000', .12), 'm': 'A85548', 'B': pelo})
+    # lo que lleva en la cabeza (capa de afuera)
+    if est in ('gorra', 'sombrero'):
+        s.rect(40, 0, 8, 8, col); s.rect(32, 8, 32, 2, col); s.rect(32, 10, 32, 1, osc)
+        if est == 'sombrero':
+            s.rect(32, 9, 32, 1, 'F2E3B8'); s.rect(40, 0, 8, 1, osc); s.rect(40, 7, 8, 1, osc)
+        else:
+            s.rect(41, 11, 6, 1, osc); s.p(43, 8, 'FFFFFF'); s.p(44, 8, 'FFFFFF'); s.p(43, 9, 'FFFFFF'); s.p(44, 9, 'FFFFFF')
+    elif est == 'capucha':
+        s.rect(40, 0, 8, 8, col); s.rect(56, 8, 8, 8, col, sombra=0.25)
+        for x in (32, 48):
+            s.rect(x, 8, 8, 8, col, sombra=0.2)
+        s.rect(40, 8, 8, 1, osc); s.rect(40, 9, 1, 7, osc); s.rect(47, 9, 1, 7, osc)
+    elif est == 'lentes':
+        s.rect(32, 9, 32, 1, '2A2420'); s.dibujo(40, 8, ['........', 'kkkkkkkk', 'kvvkkvvk', '.kk..kk.'], {'k': '2A2420', 'v': 'FFB347'}); s.rect(56, 8, 8, 8, pelo, sombra=0.2); s.rect(40, 0, 8, 8, pelo)
+    elif est == 'corona':
+        s.dibujo(40, 8, ['.y..y..y', 'yyyyyyyy'], {'y': 'F6D04A'}); s.rect(32, 9, 8, 1, 'F6D04A'); s.rect(48, 9, 16, 1, 'F6D04A'); s.rect(56, 10, 8, 6, pelo, sombra=0.3)
+    else:
+        s.rect(56, 8, 8, 8, pelo, sombra=0.2); s.rect(32, 8, 3, 8, pelo, sombra=0.2); s.rect(53, 8, 3, 8, pelo, sombra=0.2)
+        s.dibujo(40, 8, ['ff....ff', 'f......f'], {'f': col})
+    # cuerpo: camisa, pañuelo, cinturón, correa de los binoculares
+    s.caja(16, 16, 8, 12, 4, ropa)
+    s.rect(16, 29, 24, 3, '5B4632'); s.rect(16, 28, 24, 1, '3A2A1C'); s.p(23, 28, 'E8C658'); s.p(24, 28, 'E8C658')
+    for i in range(7):
+        s.p(20 + i, 21 + i, '6B4527')
+    s.rect(20, 20, 8, 1, col); s.rect(21, 21, 6, 1, col); s.rect(23, 22, 2, 1, osc)
+    s.dibujo(21, 24, ['kkkkkk', 'kvkkvk'], {'k': '23262E', 'v': '8FD3FF'})
+    # capa corta con orilla, por fuera (espalda y hombros), y mochila
+    s.rect(32, 36, 8, 11, col, sombra=0.2); s.rect(32, 46, 8, 1, osc)
+    s.rect(16, 36, 4, 6, col, sombra=0.1); s.rect(28, 36, 4, 6, col, sombra=0.1); s.rect(20, 32, 8, 4, col)
+    s.rect(33, 38, 6, 6, '8A6238'); s.rect(33, 40, 6, 1, '5B3D20'); s.p(36, 41, 'E8C658')
+    for x, y, yy in ((40, 16, 32), (32, 48, None)):
+        s.caja(x, y, 4, 12, 4, ropa)
+        s.rect(x, y + 11, 16, 2, '6B4527'); s.rect(x, y + 13, 16, 3, piel); s.rect(x + 8, y, 4, 4, piel); s.rect(x + 4, y, 4, 4, col); s.rect(x, y + 4, 16, 2, col)
+    for x, y in ((0, 16), (16, 48)):
+        s.caja(x, y, 4, 12, 4, '6E5A42')
+        s.rect(x, y + 11, 16, 5, osc, sombra=0.25); s.rect(x, y + 11, 16, 1, col); s.rect(x + 8, y, 4, 4, '2A2018')
+    return s.im
+
+
+def mezcla(a, b, k):
+    a, b = hexa(a), hexa(b)
+    return '%02X%02X%02X' % tuple(int(a[i] + (b[i] - a[i]) * k) for i in range(3))
+
+
 # ---------------------------------------------------------------- trofeos: un pedestal con la figura de la skin, brazo arriba
 E = 0.39  # cuánto mide un píxel de la skin en el modelo (16 = un bloque)
 
@@ -224,7 +293,7 @@ def entrenadores():
                 'battleConfiguration': {'canChallenge': False}, 'party': {'type': 'simple', 'isStatic': False, 'pokemon': e['equipo']},
                 'behaviours': [{'type': 'apply_behaviours', 'behaviours': ['cobblemon:core', 'cobblemon:looks_at_players']}]}, D, 'npcs', e['id'] + '.json')
         hecha = os.path.join(AQUI, 'lideres', e['id'] + '.png')
-        im = Image.open(hecha).convert('RGBA') if os.path.exists(hecha) else {'beto': beto, 'rocio': rocio}[e['id']]()
+        im = Image.open(hecha).convert('RGBA') if os.path.exists(hecha) else (vigia(e['id']) if e['id'] in VIGIAS else {'beto': beto, 'rocio': rocio}[e['id']]())
         im.save(ruta(A, 'lideres', e['id'] + '.png'))
 
 

@@ -103,7 +103,9 @@ public final class Config {
     public boolean limitarTiempo = true;
     public double horasDiarias = 5;
     public boolean adminsSinLimite = true;
-    public int parcelasPorJugador = 2;
+    public int parcelasPorJugador = 1;
+    /** Ya se bajó de 2 a 1 en las configuraciones de antes. */
+    public boolean unaParcela;
     /** Lo que cuesta cada local del centro comercial (se compra una vez). */
     public long precioLocal = 2500;
     /** A qué nivel pueden llegar los Pokémon con cada medalla (CobbleLvlCap lee la etiqueta cap_NIVEL). */
@@ -205,6 +207,10 @@ public final class Config {
         minaMinerales = minaMinerales == null ? base.minaMinerales : minaMinerales;
         minaPrecios = minaPrecios == null ? base.minaPrecios : minaPrecios;
         ruletaPremios = ruletaPremios == null ? base.ruletaPremios : ruletaPremios;
+        if (!unaParcela) {
+            unaParcela = true;
+            parcelasPorJugador = parcelasPorJugador == 2 ? 1 : parcelasPorJugador;
+        }
         medallasTope = medallasTope == null || java.util.Arrays.equals(medallasTope, new int[]{15, 30, 40, 50, 60, 70, 80, 100}) ? base.medallasTope : medallasTope;
         medallasNombres = medallasNombres == null || medallasNombres.length == 8 && "Giovanni".equals(medallasNombres[7]) ? base.medallasNombres : medallasNombres;
         misiones = misiones == null ? base.misiones : misiones;

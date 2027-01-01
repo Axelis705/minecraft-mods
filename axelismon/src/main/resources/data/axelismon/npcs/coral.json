@@ -1,0 +1,36 @@
+{
+ "resourceIdentifier": "cobblemon:standard",
+ "names": [
+  "Coral"
+ ],
+ "hitbox": "player",
+ "canDespawn": false,
+ "isMovable": false,
+ "isInvulnerable": true,
+ "isLeashable": false,
+ "allowProjectileHits": false,
+ "hideNameTag": false,
+ "skill": 2,
+ "autoHealParty": true,
+ "battleConfiguration": {
+  "canChallenge": false
+ },
+ "party": {
+  "type": "simple",
+  "isStatic": false,
+  "pokemon": [
+   "wingull level=36",
+   "mantyke level=36",
+   "pelipper level=37"
+  ]
+ },
+ "behaviours": [
+  {
+   "type": "apply_behaviours",
+   "behaviours": [
+    "cobblemon:core",
+    "cobblemon:looks_at_players"
+   ]
+  }
+ ]
+}

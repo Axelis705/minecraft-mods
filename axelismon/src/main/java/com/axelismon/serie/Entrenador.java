@@ -21,6 +21,8 @@ public final class Entrenador {
     /** El líder da la medalla; los ayudantes no. */
     public boolean lider;
     public boolean delgado;
+    /** Es el vigía de la torre de su zona: al vencerlo se descubre esa parte del mapa. */
+    public boolean torre;
     public float tono = 1;
     /** A quiénes hay que vencer antes. */
     public List<String> necesita = List.of();

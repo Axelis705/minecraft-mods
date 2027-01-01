@@ -1,0 +1,139 @@
+package com.axelismon.serie;
+
+import com.axelismon.Aviso;
+import com.axelismon.Axelismon;
+import com.axelismon.MapaIsla;
+import com.axelismon.MapaPayload;
+import com.mojang.brigadier.CommandDispatcher;
+import com.mojang.brigadier.arguments.IntegerArgumentType;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerChunkEvents;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.EntityArgument;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.chunk.LevelChunk;
+
+import java.util.ArrayDeque;
+import java.util.Deque;
+import java.util.stream.Collectors;
+
+/** Las 9 torres, una por zona: se sube, se vence al vigía y esa parte de la isla aparece en el mapa (tecla M). */
+public final class Torres {
+    private Torres() {
+    }
+
+    static final Diseno DISENO = new Diseno("torres.bin", false);
+    private static final Deque<Long> COLA = new ArrayDeque<>();
+    private static final long VIGIAS = Long.MIN_VALUE;
+    private static final int TROZO = 200_000;
+
+    /** ¿Es la isla de Meridian Vale? */
+    static boolean es() {
+        return Datos.get().cupulas.containsKey("zona2") && Datos.get().cupulas.containsKey("gimnasio1");
+    }
+
+    static void registrar() {
+        ServerChunkEvents.CHUNK_LOAD.register((w, c) -> {
+            if (w.dimension() == Level.OVERWORLD && es() && DISENO.cambios().containsKey(c.getPos().toLong()) && !Datos.get().torres.contains(c.getPos().toLong())) {
+                synchronized (COLA) {
+                    COLA.add(c.getPos().toLong());
+                }
+            }
+        });
+        ServerPlayConnectionEvents.JOIN.register((h, s, server) -> server.execute(() -> estado(h.getPlayer(), 0)));
+    }
+
+    static void tick(MinecraftServer s) {
+        Datos d = Datos.get();
+        if (es() && d.torres.add(VIGIAS)) {
+            Lideres.colocar(d);
+            Datos.cambio();
+        }
+        Long k;
+        synchronized (COLA) {
+            k = COLA.poll();
+        }
+        if (k == null) {
+            return;
+        }
+        LevelChunk c = s.overworld().getChunkSource().getChunkNow(ChunkPos.getX(k), ChunkPos.getZ(k));
+        if (c != null && d.torres.add(k)) {
+            Datos.cambio();
+            Axelismon.LOG.info("[Axelismon] Torre: {} bloques en el pedazo {}", DISENO.poner(s.overworld(), c.getPos(), false), c.getPos());
+        }
+    }
+
+    // ------------------------------------------------------------------ el mapa de cada quien
+
+    private static boolean abierta(ServerPlayer p, int zona) {
+        Datos.Cupula c = Datos.get().cupulas.get("zona" + zona);
+        return c == null || Cupulas.falta(p, c) == null;
+    }
+
+    static void estado(ServerPlayer p, int nueva) {
+        if (!es() || p.connection == null || !ServerPlayNetworking.canSend(p, MapaPayload.TYPE)) {
+            return;
+        }
+        String si = Datos.jugador(p.getUUID()).mapas.stream().map(String::valueOf).collect(Collectors.joining(","));
+        String abre = java.util.stream.IntStream.rangeClosed(1, 9).filter(i -> abierta(p, i)).mapToObj(String::valueOf).collect(Collectors.joining(","));
+        ServerPlayNetworking.send(p, new MapaPayload(0, si + "|" + abre + "|" + nueva, 0, 0, new byte[0]));
+    }
+
+    /** Venció al vigía de esa zona. */
+    public static void descubrir(ServerPlayer p, int zona) {
+        if (Datos.jugador(p.getUUID()).mapas.add(zona)) {
+            Datos.cambio();
+            Cartografo.pedir(p.server, zona); // que vaya quedando listo mientras platica
+            Aviso.mandar(p, "", Aviso.Icono.ESTRELLA, Aviso.ORO, "¡Mapa descubierto!", MapaIsla.NOMBRE[zona] + " ya está en tu mapa (M)", "zona");
+            estado(p, zona);
+        }
+    }
+
+    /** El cliente pide cómo va ("estado") o el dibujo de una zona que ya descubrió. */
+    static void pide(ServerPlayer p, String que) {
+        if (!es() || !que.matches("estado|[1-9]")) {
+            return;
+        }
+        if (que.equals("estado")) {
+            estado(p, 0);
+            return;
+        }
+        int z = Integer.parseInt(que);
+        if (!Datos.jugador(p.getUUID()).mapas.contains(z) || !ServerPlayNetworking.canSend(p, MapaPayload.TYPE)) {
+            return;
+        }
+        byte[] b = Cartografo.pedir(p.server, z);
+        if (b == null) {
+            ServerPlayNetworking.send(p, new MapaPayload(z, "", 0, 0, new byte[0]));
+            return;
+        }
+        int n = (b.length + TROZO - 1) / TROZO;
+        for (int i = 0; i < n; i++) {
+            ServerPlayNetworking.send(p, new MapaPayload(z, "", i, n, java.util.Arrays.copyOfRange(b, i * TROZO, Math.min(b.length, (i + 1) * TROZO))));
+        }
+    }
+
+    static void comandos(CommandDispatcher<CommandSourceStack> d) {
+        d.register(Commands.literal("mapa").requires(x -> x.hasPermission(2))
+                .then(Commands.literal("dar").then(Commands.argument("jugador", EntityArgument.player()).then(Commands.argument("zona", IntegerArgumentType.integer(1, 9)).executes(c -> {
+                    descubrir(EntityArgument.getPlayer(c, "jugador"), IntegerArgumentType.getInteger(c, "zona"));
+                    return Parcelas.di(c.getSource(), "Listo.", 1);
+                }))))
+                .then(Commands.literal("quitar").then(Commands.argument("jugador", EntityArgument.player()).executes(c -> {
+                    ServerPlayer p = EntityArgument.getPlayer(c, "jugador");
+                    Datos.jugador(p.getUUID()).mapas.clear();
+                    Datos.jugador(p.getUUID()).vencidos.keySet().removeIf(k -> Entrenador.todos().containsKey(k) && Entrenador.todos().get(k).torre);
+                    estado(p, 0);
+                    return Parcelas.di(c.getSource(), "Su mapa quedó en blanco.", 1);
+                })))
+                .then(Commands.literal("redibujar").executes(c -> {
+                    Cartografo.olvidar();
+                    return Parcelas.di(c.getSource(), "El mapa se vuelve a dibujar cuando alguien lo abra.", 1);
+                })));
+    }
+}

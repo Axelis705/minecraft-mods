@@ -5,7 +5,6 @@ import com.axelismon.Config;
 import com.google.gson.Gson;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerChunkEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
-import net.minecraft.commands.arguments.blocks.BlockStateParser;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.MinecraftServer;
@@ -13,20 +12,12 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 
-import java.io.DataInputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayDeque;
-import java.util.ArrayList;
 import java.util.Deque;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.zip.GZIPInputStream;
 
 /**
  * El centro comercial: la plaza de las cajas, 16 locales para las tiendas de los jugadores, los jardines y los adornos. El diseño
@@ -41,11 +32,9 @@ public final class Mercado {
     private static final int Z0 = 402;
     private static final int X1 = -56;
     private static final int Z1 = 618;
-    private static final int BANDERAS = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE | Block.UPDATE_SUPPRESS_DROPS;
     private static final long LOCALES = Long.MIN_VALUE;
 
-    private record Cambio(BlockPos p, BlockState nuevo, BlockState antes) {
-    }
+    static final Diseno DISENO = new Diseno("mercado.bin", true);
 
     private static final class Local {
         String nombre = "";
@@ -54,7 +43,6 @@ public final class Mercado {
     }
 
     private static final Deque<Long> COLA = new ArrayDeque<>();
-    private static Map<Long, List<Cambio>> cambios;
 
     /** ¿Es la isla de Meridian Vale, con su centro comercial en el lugar de siempre? */
     private static boolean es(Datos d) {
@@ -114,6 +102,13 @@ public final class Mercado {
                 return;
             }
             LevelChunk c = s.overworld().getChunkSource().getChunkNow(ChunkPos.getX(k), ChunkPos.getZ(k));
+            if (c != null && !d.arreglados.contains(k)) {
+                // primero lo que flotaba (Arreglos), para que el mapa esté como cuando se hizo el diseño
+                synchronized (COLA) {
+                    COLA.add(k);
+                }
+                return;
+            }
             if (c != null && d.mercado.add(k)) {
                 Datos.cambio();
                 int n = poner(s.overworld(), c.getPos(), false);
@@ -126,36 +121,7 @@ public final class Mercado {
 
     /** Pone el diseño en ese pedazo; "todo" no revisa lo que había antes. Devuelve cuántos bloques cambió. */
     public static int poner(ServerLevel w, ChunkPos c, boolean todo) {
-        int n = 0;
-        for (Cambio q : cambios().getOrDefault(c.toLong(), List.of())) {
-            if (todo || w.getBlockState(q.p) == q.antes) {
-                w.setBlock(q.p, q.nuevo, BANDERAS);
-                n++;
-            }
-        }
-        return n;
-    }
-
-    static Map<Long, List<Cambio>> cambios() {
-        if (cambios == null) {
-            cambios = new HashMap<>();
-            try (DataInputStream r = new DataInputStream(new GZIPInputStream(Mercado.class.getResourceAsStream("/data/axelismon/mercado.bin")))) {
-                BlockState[] b = new BlockState[r.readUnsignedShort()];
-                for (int i = 0; i < b.length; i++) {
-                    String t = r.readUTF();
-                    b[i] = BlockStateParser.parseForBlock(BuiltInRegistries.BLOCK.asLookup(), t, false).blockState();
-                }
-                for (int n = r.readInt(); n > 0; n--) {
-                    BlockPos p = new BlockPos(r.readShort(), r.readShort(), r.readShort());
-                    Cambio q = new Cambio(p, b[r.readUnsignedShort()], b[r.readUnsignedShort()]);
-                    cambios.computeIfAbsent(ChunkPos.asLong(p), k -> new ArrayList<>()).add(q);
-                }
-            } catch (Exception e) {
-                Axelismon.LOG.error("[Axelismon] No se pudo leer el diseño del centro comercial", e);
-                cambios = new HashMap<>();
-            }
-        }
-        return cambios;
+        return DISENO.poner(w, c, todo);
     }
 
     private static void locales(Datos d) {

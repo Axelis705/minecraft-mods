@@ -130,6 +130,7 @@ public final class AxelismonClient implements ClientModInitializer {
         CupulaCliente.registrar();
         Avisos.registrar();
         PantallaCharla.registrar();
+        MapaCliente.registrar();
         Teclas.registrar();
         CajaCliente.registrar();
         com.axelismon.Cosas.TROFEOS.values().forEach(b -> net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap.INSTANCE.putBlock(b, net.minecraft.client.renderer.RenderType.cutout()));

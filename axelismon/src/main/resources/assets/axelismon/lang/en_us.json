@@ -15,5 +15,7 @@
  "item.axelismon.llave_evento.que": "Abre una Caja de Evento",
  "block.axelismon.caja_legendaria": "Caja Legendaria",
  "item.axelismon.llave_legendaria": "Llave Legendaria",
- "item.axelismon.llave_legendaria.que": "Abre una Caja Legendaria"
+ "item.axelismon.llave_legendaria.que": "Abre una Caja Legendaria",
+ "key.axelismon.mapa": "Mapa de la isla",
+ "key.categories.axelismon": "Axelismon"
 }

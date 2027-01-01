@@ -80,6 +80,8 @@ public final class Lideres {
         ServerPlayNetworking.registerGlobalReceiver(RespuestaPayload.TYPE, (r, c) -> {
             if (hay && "pelear".equals(r.opcion())) {
                 pelear(c.player(), r.id());
+            } else if (r.id().equals("mapa")) {
+                Torres.pide(c.player(), r.opcion());
             } else if ("abrir".equals(r.opcion()) && r.id().startsWith("caja:")) {
                 try {
                     Cajas.abrir(c.player(), BlockPos.of(Long.parseLong(r.id().substring(5))));
@@ -187,7 +189,7 @@ public final class Lideres {
 
     /** Qué le diría ahora: la clave de sus textos. Las que permiten pelear son hola, otra y practica. */
     public static String estado(ServerPlayer p, Entrenador t) {
-        if (Serie.empezo() && Serie.dia() < t.gimnasio && !p.isCreative()) {
+        if (!t.torre && Serie.empezo() && Serie.dia() < t.gimnasio && !p.isCreative()) {
             return "cerrado";
         }
         Map<String, String> v = Datos.jugador(p.getUUID()).vencidos;
@@ -272,6 +274,9 @@ public final class Lideres {
             }
             dar(p, t.premio, dados);
             confeti(p);
+            if (t.torre) {
+                Torres.descubrir(p, t.gimnasio);
+            }
         } else if (t.diario != null && !hoy.equals(antes)) {
             que = "pierde_otra";
             j.vencidos.put(id, hoy);
