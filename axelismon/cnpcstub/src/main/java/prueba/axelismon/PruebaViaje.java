@@ -283,7 +283,7 @@ final class PruebaViaje {
                 int v = u - 7 * 260;
                 int[] ay = lugar(26);
                 if (v == 0) {
-                    orden(mc, "gamemode survival @a", "monedas fijar @p 12000", "vuelo parada @p quitar", "tp @a " + (ay[0] + 0.5) + " " + ay[1] + " " + (ay[2] + 2.5) + " 180 4");
+                    orden(mc, "gamemode survival @a", "monedas fijar @p 12000", "vuelo parada @p quitar", "tp @a " + (ay[0] + 0.5) + " " + ay[1] + " " + (ay[2] - 0.6) + " 180 4");
                 }
                 if (v == 50) {
                     foto(mc, "viaje_m_lupe");
@@ -295,6 +295,8 @@ final class PruebaViaje {
                 }
                 if (v == 90) {
                     foto(mc, "viaje_n_platica");
+                    System.out.println("[PRUEBA] " + (mc.screen == null ? "FALLA: doña Lupe no habló" : "doña Lupe habla: " + mc.screen.getClass().getSimpleName()));
+                    mc.setScreen(null);
                     net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.send(permisos());
                 }
                 if (v == 120) {
@@ -304,9 +306,9 @@ final class PruebaViaje {
                     } else {
                         // dos clics al de tierra
                         int w = mc.screen.width;
-                        int y = (mc.screen.height - 192) / 2 + 38 + 38 - 8;
-                        mc.screen.mouseClicked(w / 2.0 + 60, y, 0);
-                        mc.screen.mouseClicked(w / 2.0 + 60, y, 0);
+                        int y = (mc.screen.height - 189) / 2 + 38 + 18;
+                        mc.screen.mouseClicked(w / 2.0 + 95, y, 0);
+                        mc.screen.mouseClicked(w / 2.0 + 95, y, 0);
                     }
                 }
                 if (v == 145) {

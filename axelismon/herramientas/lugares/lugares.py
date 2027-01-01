@@ -144,7 +144,7 @@ def ruina(i, n, x, z):
 
 def ayuntamiento(x, z):
     """El ayuntamiento de Pueblo Raíz, en la calle principal: pórtico con columnas, torre del reloj y la ventanilla de los permisos adentro. Mira al sur."""
-    o = Obra(x, z, (0, 1), 2, 1, 5); P = 'stone_bricks'; B = 'white_terracotta'; Q = 'smooth_quartz'; MA = 'stripped_spruce_log[axis=y]'; losa = lambda b, k='bottom': t.losa(b, k)
+    o = Obra(x, z, (0, 1), 2, 1, 5); P = 'stone_bricks'; B = 'calcite'; Q = 'smooth_quartz'; MA = 'stripped_spruce_log[axis=y]'; losa = lambda b, k='bottom': t.losa(b, k)
     for f in range(-8, 12):
         for l in range(0, 10):
             for h in range(1, 27):
@@ -221,7 +221,7 @@ def ayuntamiento(x, z):
     o.dos(10, 0, 5, P); o.dos(10, 1, 5, 'stone_brick_wall[east=none,north=none,south=none,up=true,waterlogged=false,west=none]'); o.dos(10, 2, 5, 'lantern[hanging=false,waterlogged=false]')
     for f in (6, 7, 8): o.dos(f, 1, 8, 'flowering_azalea')
     for f in (6, 7, 8): o.dos(f, 0, 8, 'grass_block[snowy=false]')
-    a, b = o.lugar(-4, 0); return o, [a + .5, o.Y + 2, b + .5, 0]
+    a, b = o.lugar(-3, 0); return o, [a + .5, o.Y + 2, b + .5, 0]
 
 
 if __name__ == '__main__':

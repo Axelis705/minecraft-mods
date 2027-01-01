@@ -16,8 +16,8 @@ final class PantallaPermisos extends Screen {
     private static final ItemStack[] ICONOS = {new ItemStack(Items.SADDLE), new ItemStack(Items.NAUTILUS_SHELL), new ItemStack(Items.FEATHER)};
     private static final int[] COLORES = {0xFFD79A5B, 0xFF4FB4FF, 0xFFF2C14E};
     private static final String[] PARA = {"Para montar Pokémon que corren", "Para montar Pokémon que nadan", "Para montar Pokémon que vuelan"};
-    private static final int ANCHO = 236;
-    private static final int CARTA = 38;
+    private static final int ANCHO = 306;
+    private static final int CARTA = 37;
 
     private final long nace = Util.getMillis();
     private final int[][] boton = new int[3][4];
@@ -59,14 +59,14 @@ final class PantallaPermisos extends Screen {
             boolean tiene = (d.permisos() & p.bit()) != 0;
             g.fill(x + 10, cy, x + ANCHO - 10, cy + CARTA, Pincel.alfa(Pincel.BLANCO, 0.07f * a));
             g.fill(x + 10, cy, x + 12, cy + CARTA, Pincel.alfa(COLORES[i], a));
-            g.renderItem(ICONOS[i], x + 18, cy + 3);
-            g.drawString(font, Pincel.negra(p.nombre), x + 40, cy + 3, Pincel.alfa(COLORES[i], a), false);
-            g.drawString(font, Pincel.fina(PARA[i]), x + 40, cy + 14, Pincel.alfa(Pincel.BLANCO, 0.7f * a), false);
+            g.renderItem(ICONOS[i], x + 18, cy + 10);
+            g.drawString(font, Pincel.negra(p.nombre), x + 40, cy + 4, Pincel.alfa(COLORES[i], a), false);
+            g.drawString(font, Pincel.fina(PARA[i]), x + 40, cy + 15, Pincel.alfa(Pincel.BLANCO, 0.7f * a), false);
             boton[i] = new int[4];
             if (tiene || (d.pide() & p.bit()) == 0) {
                 g.drawString(font, Pincel.fina(tiene ? "Ya lo tienes" : "Aquí no hace falta"), x + 40, cy + 26, Pincel.alfa(tiene ? 0xFF7BD66A : Pincel.BLANCO, a), false);
             } else {
-                boton[i] = new int[]{x + ANCHO - 122, cy + CARTA - 15, 108, 14};
+                boton[i] = new int[]{x + ANCHO - 104, cy + (CARTA - 17) / 2, 88, 17};
                 boolean si = PanelViaje.alcanza(d.precios()[i]);
                 PanelViaje.boton(g, font, boton[i], seguro == i ? "¿Comprarlo?" : PanelViaje.dinero(d.precios()[i]), si, COLORES[i], mx, my);
                 if (!si) {
