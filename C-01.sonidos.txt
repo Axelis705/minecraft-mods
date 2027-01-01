@@ -1,0 +1,4 @@
+14	campanero:sounds/despertar.ogg	4.000	1.000	0.50	-60.00	0.50	false	LINEAR	5.93	-58.40	9.53	148.2	256.0	hostile
+43	campanero:sounds/lejana.ogg	3.000	1.000	0.50	-60.00	0.50	false	LINEAR	5.35	-58.36	9.79	152.5	192.0	hostile
+233	campanero:sounds/ultima.ogg	6.000	1.000	0.50	-60.00	0.50	false	LINEAR	-3.46	-57.83	13.76	-163.4	576.0	hostile
+233	minecraft:sounds/block/bell/bell_use02.ogg	48.000	0.485	0.50	-60.00	0.50	false	LINEAR	-3.46	-57.83	13.76	-163.4	768.0	hostile
