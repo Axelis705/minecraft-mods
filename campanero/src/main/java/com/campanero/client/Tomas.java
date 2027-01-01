@@ -80,6 +80,10 @@ final class Tomas {
             j.goalSelector.removeAllGoals(g -> true);
             j.targetSelector.removeAllGoals(g -> true);
             j.conIA = false;
+            j.setNoAi(dormido);                                                 // que no despierte por tenerlo cerca
+            if (!dormido) {
+                j.ponerCaratula();
+            }
             if (fase > 0) {
                 j.forzarFase(fase);
             }
@@ -98,7 +102,7 @@ final class Tomas {
 
     /** La cámara de los dos cambios de época: la misma, para que peguen uno con otro. */
     private static Grabadora.Camara cambio() {
-        return riel(p(0, 3.1, 19.2), p(0, 2.9, 17.4), p(0, 4.7, 0), p(0, 4.7, 0), 1.2F, 7.6F);
+        return riel(p(0, 4.7, 17), p(0, 4.4, 15.4), p(0, 4.5, 0), p(0, 4.5, 0), 1.2F, 7.6F);
     }
 
     static void vertical(ClientTest.Script t) {
@@ -117,19 +121,19 @@ final class Tomas {
 
         // C-01: de espaldas, chiquito, frente al gigante quieto
         jefe(t, true, 0, 3000);
-        jugador(t, 7.5, 5.5);
+        jugador(t, 7, 5.5);
         for (String[] h : new String[][] {{"C-01", "18000"}, {"P-01a", "13100"}, {"P-01b", "12700"}, {"P-01c", "23300"}}) {
             if (Grabadora.quiere(h[0])) {
                 t.add("hora " + h[0], 1500, () -> t.cmd("time set " + h[1]));
-                toma(t, new Grabadora.Toma(h[0], h[0].startsWith("P") ? 0.4F : 5F, riel(p(0, 1.9, 19), p(0, 1.6, 15.6), p(0, 5.1, 0), p(0, 5.3, 0), 0, 5)).conJugador().fov(52).sinAvisos().sinDestellos());
+                toma(t, new Grabadora.Toma(h[0], h[0].startsWith("P") ? 0.2F : 5F, riel(p(0, 2.8, 16.2), p(0, 2.5, 13.8), p(0, 4.7, 0), p(0, 4.9, 0), 0, 5)).conJugador().fov(60).sinAvisos().sinDestellos());
             }
         }
         t.add("noche", 800, () -> t.cmd("time set 18000"));
         // C-02: de la catedral al futuro (se recorta a 5 s: el golpe que lo provoca va antes)
         if (Grabadora.quiere("C-02")) {
             jefe(t, false, 0, 9000);
-            jugador(t, 7.5, 5.5);
-            toma(t, new Grabadora.Toma("C-02", 8F, cambio()).conJugador().fov(60).sinAvisos().sinDestellos().en(0.3F, () -> Escenario.sv(Escenario::aLaQueSigue)));
+            jugador(t, 7, 5.5);
+            toma(t, new Grabadora.Toma("C-02", 8F, cambio()).conJugador().fov(62).sinAvisos().sinDestellos().en(0.3F, () -> Escenario.sv(Escenario::aLaQueSigue)));
         }
         // C-06: los corazones
         if (Grabadora.quiere("C-06")) {

@@ -92,7 +92,7 @@ public final class Magia {
         RenderSystem.blendFuncSeparate(GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA, GlStateManager.SourceFactor.ZERO,
                 GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA);
         RenderSystem.setShader(() -> magia);
-        float q = tenue >= 1 ? 1 : modo == DESTELLO || modo == COLUMNA ? tenue : modo == OLA || modo == ONDA || modo == CORTINA ? 0.4F + 0.6F * tenue : 1;
+        float q = tenue >= 1 ? 1 : modo == DESTELLO ? tenue : modo == COLUMNA ? tenue * 0.55F : modo == OLA || modo == ONDA || modo == CORTINA ? 0.4F + 0.6F * tenue : 1;
         float[] k = RenderSystem.getShaderColor().clone();
         if (q < 1) {
             RenderSystem.setShaderColor(k[0] * q, k[1] * q, k[2] * q, k[3] * q);

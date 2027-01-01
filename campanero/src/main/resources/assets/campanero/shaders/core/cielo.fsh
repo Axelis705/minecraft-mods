@@ -7,6 +7,7 @@ uniform mat4 Inversa;
 uniform vec4 Camara;    // la cámara respecto al centro de la arena; w = radio de la arena
 uniform vec4 Epoca;     // x = la de ahora, y = la de antes, z = qué tanto ya cambió (0..1), w = reloj (se para con el tiempo)
 uniform vec4 Sol;       // hacia dónde está el sol; w = qué tan oscuro está el mundo de verdad (0..1)
+uniform float Borde;    // qué tanto brilla la orilla del cambio
 uniform vec4 Hacia;     // hacia dónde está el jefe (de ahí sale el cambio); w = relámpago
 
 in vec2 uv;
@@ -212,7 +213,7 @@ void main() {
         } else if (fi < 0.01) {
             discard;
         }
-        c += vec3(1.0, 0.70, 0.30) * fi * 1.6;
+        c += vec3(1.0, 0.70, 0.30) * fi * Borde;
     } else {
         vec3 n = normalize(cross(dFdx(p), dFdy(p)));
         if (dot(n, p) > 0.0) n = -n;

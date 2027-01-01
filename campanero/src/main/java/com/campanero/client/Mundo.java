@@ -442,6 +442,7 @@ public final class Mundo {
         cielo.safeGetUniform("Epoca").set((float) actual, (float) anterior, llego(pt), (float) (reloj % 4000));
         cielo.safeGetUniform("Sol").set((float) sol.x, (float) sol.y, (float) sol.z, com.axeliscore.fx.client.Brillos.oscuridad(mc.level, BlockPos.containing(centro).above(3)));
         cielo.safeGetUniform("Hacia").set((float) h.x, (float) h.y, (float) h.z, rayo);
+        cielo.safeGetUniform("Borde").set(1.6F * Magia.tenue);
         BufferUploader.reset();
         RenderSystem.enableDepthTest();
         RenderSystem.depthFunc(GL11.GL_ALWAYS);
