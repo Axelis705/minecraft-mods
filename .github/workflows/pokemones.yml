@@ -9,7 +9,7 @@ jobs:
   juntos:
     runs-on: ubuntu-latest
     env:
-      MODS: cobblemon fabric-api fabric-language-kotlin cobblemon-mega-showdown allthemons-x-mega-showdown-legacy cobblemon-alatias-fakemon-pack lively-mons toons-mons fakemon-iron-and-gold silents-minemons craftemon fais-mythical-monstrosities cobblemon-trunkified extra-eeveelutions lasers-fakemon-pack cobblemon-horizon-mons starlightfusion
+      MODS: cobblemon fabric-api fabric-language-kotlin architectury-api cobbledollars xaeros-minimap xaeros-world-map cobblemon-mega-showdown allthemons-x-mega-showdown-legacy cobblemon-alatias-fakemon-pack lively-mons toons-mons fakemon-iron-and-gold silents-minemons craftemon fais-mythical-monstrosities cobblemon-trunkified extra-eeveelutions lasers-fakemon-pack cobblemon-horizon-mons starlightfusion spaceworldmons cobblemon-mixed-dimensions cobblemania kislevemon cobblemon-greninja-dimension craftemon-redux-cobblemon cobblemon-rlm cobblemon-battle-extras catch-rate-display catch-indicator cobblemon-party-extras cobblemon-pokenav cobblemon-spawn-notification cobbledex-rei-emi-jei more-cobblemon-tweaks jei jade appleskin modmenu mouse-tweaks shulkerboxtooltip sodium lithium ferrite-core modernfix krypton clumps immediatelyfast entityculling dynamic-fps iris lambdynamiclights not-enough-animations 3dskinlayers chat-heads fallingleaves ambientsounds continuity zoomify
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -27,6 +27,12 @@ jobs:
           printf "onboardAccessibility:false\npauseOnLostFocus:false\ntutorialStep:none\nnarrator:0\nsoundCategory_master:0.0\nguiScale:2\nlang:es_mx\njoinedFirstServer:true\nrenderDistance:5\noverrideWidth:1280\noverrideHeight:720\n" > c/options.txt
           timeout -k 20 1500 xvfb-run -a -s "-screen 0 1280x720x24" gradle --no-daemon clienteReal -Pcarpeta=c -Pfase=pokes > ../cliente.log 2>&1 || true
           grep -E 'PRUEBA' ../cliente.log | cut -c1-600
+          for F in viaje mercado mapa; do
+            mkdir -p c/screenshots && mkdir -p d/$F/saves && ln -s $PWD/c/mods-prueba d/$F/mods-prueba && cp c/options.txt d/$F/ && cp -r j/world d/$F/saves/prueba && rm -rf d/$F/saves/prueba/session.lock d/$F/saves/prueba/playerdata
+            timeout -k 20 900 xvfb-run -a -s "-screen 0 1280x720x24" gradle --no-daemon clienteReal -Pcarpeta=d/$F -Pfase=$F > ../cliente_$F.log 2>&1 || true
+            cp d/$F/screenshots/*.png c/screenshots/ || true; cp -r d/$F/crash-reports c/ || true
+            grep -E 'PRUEBA' ../cliente_$F.log | cut -c1-300 | tail -15
+          done
       - if: always()
         run: |
           mkdir s && cp lista.txt *.log s/ || true; cp axelismon/c/screenshots/*.png s/ || true; cp -r axelismon/c/crash-reports s/ || true

@@ -15,4 +15,6 @@ def baja(s, por=''):
     open(os.path.join(d, a['filename']), 'wb').write(pide(a['url'])); print('MOD' if f else 'DATAPACK', p['slug'], v['version_number'], a['filename'], a['size'], por, flush=True)
     for q in v['dependencies']:
         if q['dependency_type'] == 'required' and q['project_id']: baja(q['project_id'], 'lo pide ' + p['slug'])
-for s in sys.argv[3:]: baja(s)
+for s in sys.argv[3:]:
+    try: baja(s)
+    except Exception as e: print('NO SE PUDO', s, repr(e)[:120], flush=True)
