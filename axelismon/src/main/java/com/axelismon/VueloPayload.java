@@ -7,9 +7,9 @@ import net.minecraft.resources.ResourceLocation;
 
 /**
  * Servidor → cliente, el viaje rápido: en qué parada está (0 = ninguna; si no, se abre la ventana), cuáles ya reclamó (un bit por parada), cuánto cuesta
- * y si ya tiene el permiso para volar en sus propios Pokémon.
+ * y los permisos para montar (tierra, agua, vuelo; un bit por cada uno): cuáles tiene, cuáles se piden y qué cuestan.
  */
-public record VueloPayload(int aqui, int reclamadas, long precio, long precioPermiso, boolean permiso, boolean pidePermiso) implements CustomPacketPayload {
+public record VueloPayload(int aqui, int reclamadas, long precio, int permisos, int pide, long[] precios) implements CustomPacketPayload {
     public static final Type<VueloPayload> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(Axelismon.ID, "vuelo"));
 
     public static final StreamCodec<FriendlyByteBuf, VueloPayload> CODEC = StreamCodec.of(
@@ -17,11 +17,11 @@ public record VueloPayload(int aqui, int reclamadas, long precio, long precioPer
                 b.writeVarInt(p.aqui);
                 b.writeVarInt(p.reclamadas);
                 b.writeVarLong(p.precio);
-                b.writeVarLong(p.precioPermiso);
-                b.writeBoolean(p.permiso);
-                b.writeBoolean(p.pidePermiso);
+                b.writeVarInt(p.permisos);
+                b.writeVarInt(p.pide);
+                b.writeLongArray(p.precios);
             },
-            b -> new VueloPayload(b.readVarInt(), b.readVarInt(), b.readVarLong(), b.readVarLong(), b.readBoolean(), b.readBoolean()));
+            b -> new VueloPayload(b.readVarInt(), b.readVarInt(), b.readVarLong(), b.readVarInt(), b.readVarInt(), b.readLongArray()));
 
     @Override
     public Type<? extends CustomPacketPayload> type() {

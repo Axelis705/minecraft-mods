@@ -154,7 +154,7 @@ final class PruebaViaje {
                     // la fila de la zona 2
                     int w = mc.screen.width;
                     int h = mc.screen.height;
-                    int y = Math.max(4, (h - (42 + 9 * 16 + 56)) / 2);
+                    int y = Math.max(4, (h - (42 + 9 * 16 + 30)) / 2);
                     mc.screen.mouseClicked(w - 90, y + 42 + 16 + 6, 0);
                 }
             }
@@ -162,7 +162,7 @@ final class PruebaViaje {
                 foto(mc, "viaje_c_ventana");
                 int w = mc.screen.width;
                 int h = mc.screen.height;
-                int y = Math.max(4, (h - (42 + 9 * 16 + 56)) / 2);
+                int y = Math.max(4, (h - (42 + 9 * 16 + 30)) / 2);
                 mc.screen.mouseClicked(w - 90, y + 42 + 9 * 16 + 4 + 8, 0);
                 vuela = ticks;
                 mc.options.hideGui = false;
@@ -188,10 +188,15 @@ final class PruebaViaje {
                     foto(mc, "viaje_f_de_regreso");
                     // la pestaña de los lugares
                     int h = mc.screen.height;
-                    mc.screen.mouseClicked(mc.screen.width - 50, Math.max(4, (h - (42 + 9 * 16 + 56)) / 2) + 22 + 6, 0);
+                    mc.screen.mouseClicked(mc.screen.width - 112, Math.max(4, (h - (42 + 9 * 16 + 30)) / 2) + 22 + 6, 0);
                 }
                 if (t == 386) {
                     foto(mc, "viaje_f_lugares");
+                    int h = mc.screen.height;
+                    mc.screen.mouseClicked(mc.screen.width - 50, Math.max(4, (h - (42 + 9 * 16 + 30)) / 2) + 22 + 6, 0);
+                }
+                if (t == 389) {
+                    foto(mc, "viaje_f_permisos");
                     orden(mc, "mapa dar @p 2", "mapa dar @p 3", "medalla quitar @p 1");
                 }
                 if (t > 390 && t < 560 && t % 20 == 0) {

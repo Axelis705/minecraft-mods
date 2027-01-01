@@ -30,7 +30,6 @@ import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
@@ -45,7 +44,7 @@ import java.util.UUID;
 
 /**
  * El viaje rápido: en cada ciudad hay una parada, y también en los volcanes, los santuarios y otros lugares. Se reclama yendo a ella, y desde entonces se puede volar, pagando poco, entre todas las reclamadas.
- * También el permiso (caro) para volar en los Pokémon propios.
+ * Ahí mismo se compran los permisos para montar (ver Permisos).
  */
 public final class Vuelos {
     private Vuelos() {
@@ -56,8 +55,6 @@ public final class Vuelos {
     static final Diseno V1 = new Diseno("paradas_v1.bin", false);
     private static final Deque<Long> COLA = new ArrayDeque<>();
     private static final Map<UUID, Integer> CERCA = new HashMap<>();
-    /** En el cliente: si al jugador de esta computadora le falta el permiso (lo dice el servidor). */
-    public static volatile boolean clienteSinPermiso;
 
     static void registrar() {
         ServerChunkEvents.CHUNK_LOAD.register((w, c) -> {
@@ -163,7 +160,7 @@ public final class Vuelos {
         for (int z : j.paradas) {
             r |= 1 << z;
         }
-        ServerPlayNetworking.send(p, new VueloPayload(aqui, r, Config.actual.precioVuelo, Config.actual.precioPermisoVuelo, j.permisoVuelo, Config.actual.pedirPermisoVuelo));
+        ServerPlayNetworking.send(p, new VueloPayload(aqui, r, Config.actual.precioVuelo, Permisos.comprados(j), Permisos.pedidos(), Permisos.precios()));
     }
 
     /** Clic en el poste: la primera vez se reclama; después, se elige a dónde ir. Devuelve en qué parada está. */
@@ -188,33 +185,15 @@ public final class Vuelos {
         return 0;
     }
 
-    /** Lo que elige en la ventana: "ir:7" o "permiso". El servidor revisa todo otra vez. */
+    /** Lo que elige en la ventana: "ir:7" o "permiso:agua". El servidor revisa todo otra vez. */
     public static boolean pide(ServerPlayer p, String que) {
         if (!Torres.es()) {
             return false;
         }
-        if (que.equals("permiso")) {
-            return permiso(p);
+        if (que.startsWith("permiso:")) {
+            return Permisos.comprar(p, Permisos.de(que.substring(8)));
         }
         return que.matches("ir:\\d{1,2}") && Paradas.de(Integer.parseInt(que.substring(3))) != null && volar(p, Integer.parseInt(que.substring(3)));
-    }
-
-    private static boolean permiso(ServerPlayer p) {
-        Datos.Jugador j = Datos.jugador(p.getUUID());
-        if (j.permisoVuelo) {
-            return false;
-        }
-        long c = Config.actual.precioPermisoVuelo;
-        if (!Banco.retirar(p.getUUID(), c)) {
-            Aviso.no(p, "vuelo", "No te alcanza", "El permiso cuesta " + Config.formatear(c));
-            return false;
-        }
-        j.permisoVuelo = true;
-        Datos.cambio();
-        Datos.guardar(true);
-        Aviso.mandar(p, "", Aviso.Icono.PLUMA, Aviso.ORO, "¡Permiso de vuelo!", "Ya puedes volar en tus propios Pokémon", "medalla");
-        mandar(p, 0);
-        return true;
     }
 
     private static boolean no(ServerPlayer p, String t) {
@@ -300,24 +279,11 @@ public final class Vuelos {
         }
     }
 
-    // ------------------------------------------------------------------ volar en los propios
-
-    /** ¿Puede despegar en su Pokémon? Lo preguntan el servidor y el cliente de quien maneja. */
-    public static boolean puedeVolar(LivingEntity e) {
-        if (!(e instanceof Player p) || p.isCreative() || p.isSpectator()) {
-            return true;
-        }
-        if (p.level().isClientSide) {
-            return !(clienteSinPermiso && p.isLocalPlayer());
-        }
-        return !Config.actual.pedirPermisoVuelo || !Torres.es() || Datos.jugador(p.getUUID()).permisoVuelo;
-    }
-
     static void comandos(CommandDispatcher<CommandSourceStack> d) {
         d.register(Commands.literal("vuelo").requires(x -> x.hasPermission(2))
                 .then(Commands.literal("permiso").then(Commands.argument("jugador", EntityArgument.player())
-                        .then(Commands.literal("dar").executes(c -> permiso(c.getSource(), EntityArgument.getPlayer(c, "jugador"), true)))
-                        .then(Commands.literal("quitar").executes(c -> permiso(c.getSource(), EntityArgument.getPlayer(c, "jugador"), false)))))
+                        .then(Commands.literal("dar").executes(c -> Permisos.cambiar(c, true, Permisos.VUELO)))
+                        .then(Commands.literal("quitar").executes(c -> Permisos.cambiar(c, false, Permisos.VUELO)))))
                 .then(Commands.literal("parada").then(Commands.argument("jugador", EntityArgument.player())
                         .then(Commands.literal("dar").then(Commands.argument("numero", IntegerArgumentType.integer(1, Paradas.CUANTAS)).executes(c -> {
                             ServerPlayer p = EntityArgument.getPlayer(c, "jugador");
@@ -333,12 +299,5 @@ public final class Vuelos {
                             mandar(p, 0);
                             return Parcelas.di(c.getSource(), "Ya no tiene ninguna parada.", 1);
                         })))));
-    }
-
-    private static int permiso(CommandSourceStack s, ServerPlayer p, boolean si) {
-        Datos.jugador(p.getUUID()).permisoVuelo = si;
-        Datos.cambio();
-        mandar(p, 0);
-        return Parcelas.di(s, p.getGameProfile().getName() + (si ? " ya tiene" : " ya no tiene") + " permiso para volar.", 1);
     }
 }

@@ -50,6 +50,9 @@ public final class Serie {
                 Tiempo.segundo(s);
                 Tiendas.segundo(s);
                 Vuelos.segundo(s);
+                if (Lideres.hay) {
+                    com.axelismon.compat.CobblemonVuelo.segundo(s);
+                }
                 Parcelas.segundo(s);
                 Zonas.segundo(s);
                 Lideres.segundo(s);
@@ -200,6 +203,7 @@ public final class Serie {
         Cajas.comandos(d);
         Torres.comandos(d);
         Vuelos.comandos(d);
+        Permisos.comandos(d);
     }
 
     private static int listo(CommandSourceStack s) {

@@ -86,6 +86,8 @@ public final class Datos {
         public java.util.Set<Integer> paradas = new java.util.TreeSet<>();
         /** Ya compró el permiso para volar en sus propios Pokémon. */
         public boolean permisoVuelo;
+        public boolean permisoTierra;
+        public boolean permisoAgua;
         /** De qué zonas ya tiene el mapa. */
         public java.util.Set<Integer> mapas = new java.util.TreeSet<>();
         /** Premios de cajas ya ganados que faltan entregar (la caja todavía se está abriendo, o se desconectó). */

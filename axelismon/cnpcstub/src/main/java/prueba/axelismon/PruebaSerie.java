@@ -825,7 +825,15 @@ final class PruebaSerie {
         Method usar = k.getMethod("usar", ServerPlayer.class, BlockPos.class);
         Method volar = k.getMethod("volar", ServerPlayer.class, int.class);
         Method pide = k.getMethod("pide", ServerPlayer.class, String.class);
-        Method puede = k.getMethod("puedeVolar", net.minecraft.world.entity.LivingEntity.class);
+        Class<?> pe = Class.forName("com.axelismon.serie.Permisos");
+        Object[] per = pe.getEnumConstants();
+        Method tiene = pe.getMethod("tiene", net.minecraft.world.entity.LivingEntity.class);
+        Class<?> cv = Class.forName("com.axelismon.compat.CobblemonVuelo");
+        Method falta = cv.getMethod("falta", net.minecraft.world.entity.LivingEntity.class, java.util.Set.class);
+        Method sigue = cv.getMethod("falta", net.minecraft.world.entity.LivingEntity.class, java.util.Set.class, com.cobblemon.mod.common.api.riding.RidingStyle.class, int.class);
+        var T = com.cobblemon.mod.common.api.riding.RidingStyle.LAND;
+        var A = com.cobblemon.mod.common.api.riding.RidingStyle.LIQUID;
+        var V = com.cobblemon.mod.common.api.riding.RidingStyle.AIR;
         BlockPos[] poste = new BlockPos[10];
         int[][] centro = new int[10][];
         for (int i = 1; i <= 9; i++) {
@@ -860,13 +868,27 @@ final class PruebaSerie {
             p.getVehicle().discard();
         }
         p.stopRiding();
-        igual.accept("sin permiso no despega en su Pokémon", new Object[]{false, puede.invoke(null, p)});
-        igual.accept("no le alcanza para el permiso", new Object[]{false, pide.invoke(null, p, "permiso")});
-        cmd(con, "monedas fijar PruebaVuelo 20500");
-        igual.accept("compra el permiso", new Object[]{true, pide.invoke(null, p, "permiso")});
-        igual.accept("cobró 20,000", new Object[]{500, cmd(con, "monedas ver PruebaVuelo")});
-        igual.accept("no se cobra dos veces", new Object[]{false, pide.invoke(null, p, "permiso")});
-        igual.accept("ya puede despegar", new Object[]{true, puede.invoke(null, p)});
+        igual.accept("sin permisos no monta nada", new Object[]{"TIERRA AGUA VUELO VUELO TIERRA", falta.invoke(null, p, java.util.Set.of(T)) + " " + falta.invoke(null, p, java.util.Set.of(A)) + " " + falta.invoke(null, p, java.util.Set.of(V))
+                + " " + falta.invoke(null, p, java.util.Set.of(V, T)) + " " + falta.invoke(null, p, java.util.Set.of(T, A))});
+        igual.accept("no le alcanza para el permiso", new Object[]{false, pide.invoke(null, p, "permiso:vuelo")});
+        cmd(con, "monedas fijar PruebaVuelo 31500");
+        igual.accept("compra el de tierra", new Object[]{true, pide.invoke(null, p, "permiso:tierra")});
+        igual.accept("cobró 3,000", new Object[]{28500, cmd(con, "monedas ver PruebaVuelo")});
+        igual.accept("con el de tierra, solo los que corren", new Object[]{"null AGUA VUELO VUELO null", falta.invoke(null, p, java.util.Set.of(T)) + " " + falta.invoke(null, p, java.util.Set.of(A)) + " " + falta.invoke(null, p, java.util.Set.of(V))
+                + " " + falta.invoke(null, p, java.util.Set.of(V, T)) + " " + falta.invoke(null, p, java.util.Set.of(T, A))});
+        igual.accept("y si entra al agua, se baja", new Object[]{"null AGUA", sigue.invoke(null, p, java.util.Set.of(T, A), T, 99) + " " + sigue.invoke(null, p, java.util.Set.of(T, A), A, 0)});
+        igual.accept("no se cobra dos veces", new Object[]{false, pide.invoke(null, p, "permiso:tierra")});
+        igual.accept("compra el de vuelo", new Object[]{true, pide.invoke(null, p, "permiso:vuelo")});
+        igual.accept("cobró 20,000", new Object[]{8500, cmd(con, "monedas ver PruebaVuelo")});
+        igual.accept("ya puede con los que vuelan", new Object[]{"null null", falta.invoke(null, p, java.util.Set.of(V, T)) + " " + sigue.invoke(null, p, java.util.Set.of(V), V, 0)});
+        igual.accept("compra el de agua", new Object[]{true, pide.invoke(null, p, "permiso:agua")});
+        igual.accept("cobró 8,000", new Object[]{500, cmd(con, "monedas ver PruebaVuelo")});
+        igual.accept("uno que no existe", new Object[]{false, pide.invoke(null, p, "permiso:lava")});
+        Object dj = Class.forName("com.axelismon.serie.Datos").getMethod("jugador", java.util.UUID.class).invoke(null, p.getUUID());
+        dj.getClass().getField("permisoTierra").set(dj, false);
+        igual.accept("solo con el de agua: camina un poco hasta el agua", new Object[]{"null null TIERRA", sigue.invoke(null, p, java.util.Set.of(T, A), A, 0) + " " + sigue.invoke(null, p, java.util.Set.of(T, A), T, 5)
+                + " " + sigue.invoke(null, p, java.util.Set.of(T, A), T, 30)});
+        igual.accept("tiene el de vuelo", new Object[]{true, tiene.invoke(per[2], p)});
         var mx = com.cobblemon.mod.common.api.riding.behaviour.RidingController.class.getDeclaredMethods();
         igual.accept("el permiso está puesto en las monturas de Cobblemon", new Object[]{true, java.util.Arrays.stream(mx).anyMatch(m -> m.getName().contains("axelismon$permiso"))});
         var solo = PokemonProperties.Companion.parse("pidgeot level=30").createEntity(w);

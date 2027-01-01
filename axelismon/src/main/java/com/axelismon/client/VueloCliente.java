@@ -2,7 +2,7 @@ package com.axelismon.client;
 
 import com.axelismon.Vuelo;
 import com.axelismon.VueloPayload;
-import com.axelismon.serie.Vuelos;
+import com.axelismon.serie.Permisos;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
@@ -37,7 +37,7 @@ final class VueloCliente {
         EntityRendererRegistry.register(Vuelo.tipo, VueloRender::new);
         ClientPlayNetworking.registerGlobalReceiver(VueloPayload.TYPE, (p, c) -> {
             dato = p;
-            Vuelos.clienteSinPermiso = p.pidePermiso() && !p.permiso();
+            Permisos.clienteFaltan = p.pide() & ~p.permisos();
             if (p.aqui() > 0) {
                 Minecraft.getInstance().setScreen(new PantallaMapa(p.aqui()));
             }
@@ -46,7 +46,7 @@ final class VueloCliente {
             dato = null;
             nubes = antes = 0;
             volando = false;
-            Vuelos.clienteSinPermiso = false;
+            Permisos.clienteFaltan = 0;
         });
         ClientTickEvents.END_CLIENT_TICK.register(VueloCliente::tick);
         HudRenderCallback.EVENT.register((g, dt) -> dibujar(g, dt.getGameTimeDeltaPartialTick(false)));

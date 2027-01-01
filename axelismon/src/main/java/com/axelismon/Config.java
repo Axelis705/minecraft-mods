@@ -109,6 +109,11 @@ public final class Config {
     /** El permiso para volar en los Pokémon propios. */
     public long precioPermisoVuelo = 20000;
     public boolean pedirPermisoVuelo = true;
+    /** Lo mismo para montarse en los que corren y en los que nadan. */
+    public long precioPermisoTierra = 3000;
+    public boolean pedirPermisoTierra = true;
+    public long precioPermisoAgua = 8000;
+    public boolean pedirPermisoAgua = true;
     /** Ya se bajó de 2 a 1 en las configuraciones de antes. */
     public boolean unaParcela;
     /** Lo que cuesta cada local del centro comercial (se compra una vez). */
