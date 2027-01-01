@@ -1,0 +1,3 @@
+FOTO-1 60 cuadros a 60 fps 3.3M
+FOTO-3 60 cuadros a 60 fps 3.4M
+MINI-2 60 cuadros a 60 fps 3.9M

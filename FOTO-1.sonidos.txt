@@ -1,0 +1,5 @@
+0	cajita_musical:sounds/viento.ogg	0.220	1.000	3.50	-58.88	0.28	false	LINEAR	3.50	-58.88	0.28	86.2	24.0	block
+5	cajita_musical:sounds/brote1.ogg	0.160	1.183	7.41	-59.70	2.60	false	LINEAR	3.50	-58.88	0.28	86.3	16.0	block
+19	cajita_musical:sounds/brote3.ogg	0.160	1.227	7.66	-59.70	3.81	false	LINEAR	3.49	-58.88	0.28	86.3	16.0	block
+33	cajita_musical:sounds/brote2.ogg	0.160	1.265	9.05	-59.70	1.13	false	LINEAR	3.47	-58.89	0.29	86.3	16.0	block
+46	cajita_musical:sounds/brote1.ogg	0.160	0.976	7.90	-59.70	-5.02	false	LINEAR	3.46	-58.89	0.29	86.3	16.0	block
