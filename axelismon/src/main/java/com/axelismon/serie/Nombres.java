@@ -48,6 +48,7 @@ final class Nombres {
     /** "eevee level=5" → Eevee. */
     static String pokemon(String que) {
         String e = que.split(" ")[0];
+        e = e.substring(e.indexOf(':') + 1);
         String s = de("cobblemon").getOrDefault("cobblemon.species." + e + ".name", Character.toUpperCase(e.charAt(0)) + e.substring(1));
         return que.contains("shiny=yes") ? s + " brillante" : s;
     }

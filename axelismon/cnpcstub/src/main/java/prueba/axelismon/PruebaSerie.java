@@ -683,6 +683,15 @@ final class PruebaSerie {
             }
         }
         igual.accept("9 vigías con Pokémon que existen", new Object[]{"9 ", vig + " " + mal});
+        // como si estos vinieran en un mod: cada uno cae en su caja
+        java.util.Set<String> base = new java.util.HashSet<>();
+        com.cobblemon.mod.common.api.pokemon.PokemonSpecies.INSTANCE.getImplemented().forEach(x -> base.add(x.getResourceIdentifier().getPath()));
+        var cn = Class.forName("com.axelismon.compat.CobblemonNuevos");
+        igual.accept("sin mods nuevos, las listas no cambian", new Object[]{"[]", cn.getMethod("de", String.class).invoke(null, "pokemon_legendaria").toString()});
+        base.removeAll(java.util.List.of("mewtwo", "pidgey", "lapras", "tyranitar", "kadabra"));
+        var g = (java.util.Map<String, java.util.List<String>>) cn.getMethod("acomodar", java.util.Set.class).invoke(null, base);
+        igual.accept("los Pokémon de otros mods se acomodan solos", new Object[]{"[pokemon:mewtwo] [pokemon:pidgey] [pokemon:lapras] [pokemon:kadabra, pokemon:tyranitar] [pokemon:tyranitar]",
+                g.get("pokemon_legendaria") + " " + g.get("pokemon_comun") + " " + g.get("pokemon_rara") + " " + g.get("pokemon_epica") + " " + g.get("pokemon_evento")});
         var puestos = (java.util.Map<String, ?>) d.getClass().getField("lideres").get(d);
         Method tt = Class.forName("com.axelismon.serie.Torres").getDeclaredMethod("tick", MinecraftServer.class);
         tt.setAccessible(true);

@@ -359,6 +359,9 @@ public final class PantallaMapa extends Screen {
             // el nombre, o el candado de las que siguen
             double x = sx(MapaIsla.CENTRO[i][0]);
             double y = sz(MapaIsla.CENTRO[i][1]);
+            if (abre > 0 && i == abre && abriendo > 1.2f) {
+                continue; // ya está su nombre en grande
+            }
             if (abierta || si) {
                 letrero(g, Pincel.negra(MapaIsla.NOMBRE[i]), x, y - 26, 0xFF000000 | CajaCliente.ZONAS[i], a);
                 if (MapaCliente.DESCUBIERTAS.contains(i) && !MapaCliente.LAMINAS.containsKey(i)) {
@@ -401,7 +404,7 @@ public final class PantallaMapa extends Screen {
         if (abre > 0 && abriendo > 1.3f) {
             float q = suave((abriendo - 1.3f) / 0.5f) * (1 - suave((abriendo - 4f) / 0.6f));
             titulo(g, Pincel.negra(MapaIsla.NOMBRE[abre]), height * 0.24f, 2.4f, 0xFF000000 | CajaCliente.ZONAS[abre], q);
-            titulo(g, Pincel.fina("Zona descubierta"), height * 0.24f + 26, 1.2f, Pincel.BLANCO, q);
+            titulo(g, Pincel.fina("Zona descubierta"), height * 0.24f + 32, 1.2f, Pincel.BLANCO, q);
         }
         if (dice != null) {
             Component c = Pincel.fina(dice);

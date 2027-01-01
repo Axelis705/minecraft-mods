@@ -90,6 +90,14 @@ public final class Cajas {
         /** Todos los que pueden tocar, ya con todos sus datos (sin grupo: él mismo). */
         public List<Premio> opciones() {
             List<String> g = grupo.isEmpty() ? null : lista().grupos.get(grupo);
+            if (g != null && Lideres.hay && grupo.startsWith("pokemon_")) {
+                g = new ArrayList<>(g);
+                for (String s : com.axelismon.compat.CobblemonNuevos.de(grupo)) {
+                    if (!g.contains(s)) {
+                        g.add(s);
+                    }
+                }
+            }
             if (g == null || g.isEmpty()) {
                 return List.of(this);
             }
@@ -197,6 +205,11 @@ public final class Cajas {
     // ------------------------------------------------------------------ clic en la caja
 
     static void registrar() {
+        net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTED.register(s -> {
+            if (Lideres.hay) {
+                com.axelismon.compat.CobblemonNuevos.olvidar();
+            }
+        });
         // con su llave en la mano se abre; sin ella (o con el clic izquierdo) enseña lo que trae
         UseBlockCallback.EVENT.register((p, w, mano, hit) -> {
             if (p.isSpectator() || !(w.getBlockState(hit.getBlockPos()).getBlock() instanceof Cosas.Caja c)) {

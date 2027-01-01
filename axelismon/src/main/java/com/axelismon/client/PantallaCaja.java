@@ -87,8 +87,16 @@ public final class PantallaCaja extends Screen {
                 Pincel.alfa(Pincel.BLANCO, 0.75f * a), false);
         if (p.seguro() > 0 && dentro == null) {
             Component s = Pincel.fina(p.seguro() == 1 ? "¡La siguiente trae épico!" : "Épico seguro en " + p.seguro());
-            g.drawString(font, s, x + w - 12 - font.width(s), y + 14, Pincel.alfa(0xFFB05CFF, a), false);
+            g.drawString(font, s, x + w - 48 - font.width(s), y + 14, Pincel.alfa(0xFFB05CFF, a), false);
         }
+        // el logo, girando como moneda, a un costado
+        g.pose().pushPose();
+        g.pose().translate(x + w - 26, y + 20, 0);
+        float vuelta = Mth.cos((Util.getMillis() % 1000000L) / 1100f);
+        float k2 = 0.62f * a;
+        g.pose().scale(k2 * (Math.abs(vuelta) < 0.06f ? 0.06f : Math.abs(vuelta)), k2, 1);
+        Logo.grande(g);
+        g.pose().popPose();
         int ty = y + 38;
         int tope = Math.max(0, filas() * FILA - alto());
         corre = Mth.clamp(corre, 0, tope);

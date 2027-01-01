@@ -38,7 +38,7 @@ public final class Cartografo {
     private static final Map<Integer, CompletableFuture<byte[]>> EN_ESO = new ConcurrentHashMap<>();
     private static Path carpeta;
     /** Para mezclar poco trabajo a la vez: cuántos pedazos se piden juntos. */
-    private static final int TANDA = 64;
+    private static final int TANDA = 24;
 
     static void olvidar() {
         LISTOS.clear();
@@ -132,7 +132,14 @@ public final class Cartografo {
         for (int i = 0; i < l.size(); i += TANDA) {
             List<CompletableFuture<java.util.Optional<CompoundTag>>> f = new ArrayList<>();
             List<ChunkPos> t = l.subList(i, Math.min(l.size(), i + TANDA));
-            t.forEach(c -> f.add(w.getChunkSource().chunkMap.read(c)));
+            // los que están cargados se leen como están ahora (tal vez no se han guardado); los demás, del disco
+            List<CompoundTag> vivos = w.getServer().submit(() -> t.stream().map(c -> {
+                var q = w.getChunkSource().getChunkNow(c.x, c.z);
+                return q == null ? null : net.minecraft.world.level.chunk.storage.ChunkSerializer.write(w, q);
+            }).toList()).join();
+            for (int j = 0; j < t.size(); j++) {
+                f.add(vivos.get(j) != null ? CompletableFuture.completedFuture(java.util.Optional.of(vivos.get(j))) : w.getChunkSource().chunkMap.read(t.get(j)));
+            }
             for (int j = 0; j < t.size(); j++) {
                 try {
                     var n = f.get(j).join();
