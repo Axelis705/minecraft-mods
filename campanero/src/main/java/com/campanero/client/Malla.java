@@ -227,9 +227,20 @@ public final class Malla {
         GL20.glUniform4fv(u, HUESOS);
     }
 
+    /**
+     * Minecraft recuerda la mezcla del último shader y solo la cambia si la del siguiente es otra: si un shader nuestro deja una distinta, el
+     * resplandor que se dibuje después (faroles, luces del piso) sale como un cuadro negro. Aquí se le deja la que traen los suyos.
+     */
+    static void mezclaDeSiempre() {
+        new com.mojang.blaze3d.shaders.BlendMode(770, 771, 32774).apply();
+        RenderSystem.defaultBlendFunc();
+        RenderSystem.disableBlend();
+    }
+
     private static void terminar() {
         GlStateManager._glBindVertexArray(0);
         bronce.clear();
+        mezclaDeSiempre();
         RenderSystem.enableCull();
         Minecraft.getInstance().gameRenderer.lightTexture().turnOffLightLayer();
     }

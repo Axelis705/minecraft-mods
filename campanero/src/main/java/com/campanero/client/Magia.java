@@ -196,8 +196,7 @@ public final class Magia {
             RenderSystem.disablePolygonOffset();
             RenderSystem.depthMask(true);
             RenderSystem.enableCull();
-            RenderSystem.defaultBlendFunc();
-            RenderSystem.disableBlend();
+            Malla.mezclaDeSiempre();
             mv.popPose();
             RenderSystem.applyModelViewMatrix();
             GlStateManager._glBindFramebuffer(GL30.GL_FRAMEBUFFER, lienzo);
@@ -680,6 +679,7 @@ public final class Magia {
         b.vertex(1, 1, 0).endVertex();
         b.vertex(0, 1, 0).endVertex();
         BufferUploader.drawWithShader(b.end());
+        Malla.mezclaDeSiempre();
         RenderSystem.depthMask(true);
         RenderSystem.enableDepthTest();
         RenderSystem.enableCull();

@@ -43,6 +43,8 @@ final class Escenario {
     private static volatile Campanero visto;
     private static volatile int cuantosHay;
 
+    private static final float LIMITE_NEGROS = 2F;
+
     private static void mirar(net.minecraftforge.event.TickEvent.ServerTickEvent e) {
         if (e.phase != net.minecraftforge.event.TickEvent.Phase.END) {
             return;
@@ -199,6 +201,23 @@ final class Escenario {
         return yo().getInventory().countItem(i);
     }
 
+    /** Los resplandores de las luces se suman: si algo deja mal la mezcla, salen como cuadros negros. Parte de la pantalla casi negra, en mil. */
+    private static void sinCuadrosNegros(ClientTest.Script t, String donde) {
+        t.add("sin cuadros negros " + donde, 300, () -> {
+            int negros = 0, todos = 0;
+            try (com.mojang.blaze3d.platform.NativeImage im = net.minecraft.client.Screenshot.takeScreenshot(Minecraft.getInstance().getMainRenderTarget())) {
+                for (int y = 0; y < im.getHeight(); y += 2) {
+                    for (int x = 0; x < im.getWidth(); x += 2) {
+                        int c = im.getPixelRGBA(x, y);
+                        negros += (c & 255) + (c >> 8 & 255) + (c >> 16 & 255) < 9 ? 1 : 0;
+                        todos++;
+                    }
+                }
+            }
+            t.check(negros * 1000F / todos < LIMITE_NEGROS, "las luces brillan, sin cuadros negros (" + donde + ": " + negros * 1000F / todos + " de mil)");
+        });
+    }
+
     /** Lo que va a hacer Axelis: un solo comando, y a pelear. También con gráficos fabulosos y con los shaders Ultra del Core. */
     static void probar(ClientTest.Script t) {
         var mc = Minecraft.getInstance();
@@ -220,6 +239,7 @@ final class Escenario {
             t.check(p.getArmorValue() == 20 && p.getMainHandItem().is(net.minecraft.world.item.Items.DIAMOND_SWORD), "con el kit de diamante puesto (armadura " + p.getArmorValue() + ")");
             t.check(cuantos(net.minecraft.world.item.Items.ELYTRA) == 1 && cuantos(net.minecraft.world.item.Items.SPYGLASS) == 1, "lo que traía sigue en el inventario");
         });
+        sinCuadrosNegros(t, "dormido");
         t.shot2("listo");
         t.add("kit otra vez", 800, () -> t.cmd("execute as @p run kit"));
         t.add("sin duplicar", 300, () -> t.check(cuantos(net.minecraft.world.item.Items.DIAMOND_SWORD) == 1 && cuantos(net.minecraft.world.item.Items.GOLDEN_APPLE) == 8
@@ -230,6 +250,7 @@ final class Escenario {
         t.add("que termine de entrar", 9500, () -> {
         });
         t.shot2("barra");
+        sinCuadrosNegros(t, "peleando");
         float[] v = {0};
         t.add("pegarle", 500, () -> mundo().getServer().execute(() -> {
             v[0] = jefe().getHealth();
