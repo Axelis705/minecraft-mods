@@ -396,10 +396,10 @@ final class PruebaSerie {
         Object jug = Class.forName("com.axelismon.serie.Datos").getMethod("jugador", java.util.UUID.class).invoke(null, p.getUUID());
         java.util.Map<String, String> venc = (java.util.Map<String, String>) jug.getClass().getField("vencidos").get(jug);
         venc.clear();
-        igual.accept("sin vencer a nadie, Rafa no pelea", new Object[]{"falta hola hola", estado.invoke(null, p, todos.get("rafa")) + " " + estado.invoke(null, p, todos.get("beto")) + " " + estado.invoke(null, p, todos.get("rocio"))});
+        igual.accept("sin vencer a nadie, Rafa no pelea", new Object[]{"falta hola falta", estado.invoke(null, p, todos.get("rafa")) + " " + estado.invoke(null, p, todos.get("beto")) + " " + estado.invoke(null, p, todos.get("rocio"))});
         int sal = cmd(con, "monedas ver PruebaUno");
         termino.invoke(null, p, "beto", true);
-        igual.accept("falta Rocío", new Object[]{"falta", estado.invoke(null, p, todos.get("rafa"))});
+        igual.accept("sigue Rocío, y Rafa todavía no", new Object[]{"falta hola", estado.invoke(null, p, todos.get("rafa")) + " " + estado.invoke(null, p, todos.get("rocio"))});
         termino.invoke(null, p, "rocio", true);
         igual.accept("ya puede con Rafa", new Object[]{"hola", estado.invoke(null, p, todos.get("rafa"))});
         igual.accept("los ayudantes pagan 350 entre los dos", new Object[]{sal + 350, cmd(con, "monedas ver PruebaUno")});
@@ -648,6 +648,9 @@ final class PruebaSerie {
         Object d = Class.forName("com.axelismon.serie.Datos").getMethod("get").invoke(null);
         var cup = ((java.util.Map<String, ?>) d.getClass().getField("cupulas").get(d)).get("mercado");
         igual.accept("se entra sin medalla", new Object[]{0, cup.getClass().getField("medalla").get(cup)});
+        Method tm = k.getDeclaredMethod("tick", MinecraftServer.class);
+        tm.setAccessible(true);
+        tm.invoke(null, s);
         long loc = ((java.util.Map<String, ?>) d.getClass().getField("parcelas").get(d)).keySet().stream().filter(x -> x.startsWith("Local_")).count();
         igual.accept("16 locales en venta", new Object[]{16L, loc});
         Method seg = Class.forName("com.axelismon.serie.Cajas").getDeclaredMethod("segundo", MinecraftServer.class);

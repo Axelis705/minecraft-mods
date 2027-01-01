@@ -165,6 +165,17 @@ final class PruebaLider {
                         mc.setScreen(null);
                     }
                     if (desde == 205) {
+                        // a la fuerza, sin pasar por la plática: no debe empezar, y Rafa contesta que falta Beto
+                        mc.getSingleplayerServer().execute(() -> {
+                            var sp = mc.getSingleplayerServer().getPlayerList().getPlayers().get(0);
+                            for (var e : sp.serverLevel().getEntitiesOfClass(com.cobblemon.mod.common.entity.npc.NPCEntity.class, sp.getBoundingBox().inflate(12))) {
+                                if (e.getName().getString().equals("Rafa")) {
+                                    var r = com.cobblemon.mod.common.battles.BattleBuilder.INSTANCE.pvn(sp, e, null, com.cobblemon.mod.common.battles.BattleFormat.Companion.getGEN_9_SINGLES(), false, false);
+                                    boolean pelea = com.cobblemon.mod.common.battles.BattleRegistry.getBattleByParticipatingPlayer(sp) != null;
+                                    di((pelea ? "FALLA: " : "") + "reto a la fuerza a Rafa: " + r.getClass().getSimpleName() + ", en pelea " + pelea);
+                                }
+                            }
+                        });
                         hablar(mc, "Rafa");
                     }
                     if (desde == 232) {

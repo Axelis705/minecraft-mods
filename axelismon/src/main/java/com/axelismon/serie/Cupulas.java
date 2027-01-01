@@ -184,7 +184,7 @@ public final class Cupulas {
     public static List<String> abren(ServerPlayer p, int dia) {
         List<String> l = new ArrayList<>();
         Datos.get().cupulas.forEach((n, c) -> {
-            if (c.dia == dia && c.medalla == 0 && c.forzada.isEmpty()) {
+            if (c.dia == dia && c.medalla == 0 && c.forzada.isEmpty() && !n.equals("mercado")) {
                 int g = numero(n, "gimnasio");
                 l.add(g > Medallas.siguiente(p) ? "Gimnasio " + g : nombre(n, c));
             }
