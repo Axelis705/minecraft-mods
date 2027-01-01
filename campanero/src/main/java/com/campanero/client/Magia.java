@@ -415,9 +415,9 @@ public final class Magia {
         for (Iterator<Filo> it = d.iterator(); it.hasNext();) {
             Filo b = it.next();
             if (a != null) {
-                // entre dos cuadros, cuatro pasos girando: aunque vaya a pocos FPS la estela sale redonda
-                for (int i = 0; i < 4; i++) {
-                    Filo p = medio(a, b, i / 4F), q = medio(a, b, (i + 1) / 4F);
+                // entre dos cuadros, ocho pasos girando: aunque vaya a pocos FPS la estela sale redonda
+                for (int i = 0; i < 8; i++) {
+                    Filo p = medio(a, b, i / 8F), q = medio(a, b, (i + 1) / 8F);
                     float x = (float) (1 - (ahora - p.t) / 7), y = (float) (1 - (ahora - q.t) / 7);
                     v(p.mano, x, 0, 1, 1, 1, p.fuerza);
                     v(p.punta, x, 1, 1, 1, 1, p.fuerza);
@@ -431,9 +431,11 @@ public final class Magia {
     }
 
     private static Filo medio(Filo a, Filo b, float k) {
-        Vec3 m = a.mano.lerp(b.mano, k), da = a.punta.subtract(a.mano), db = b.punta.subtract(b.mano), d = da.lerp(db, k);
-        double l = Mth.lerp(k, da.length(), db.length());
-        return new Filo(m, m.add(d.lengthSqr() < 1.0E-6 ? da : d.normalize().scale(l)), Mth.lerp(k, a.t, b.t), Mth.lerp(k, a.fuerza, b.fuerza));
+        Vec3 m = a.mano.lerp(b.mano, k), da = a.punta.subtract(a.mano), db = b.punta.subtract(b.mano), u = da.normalize(), w = db.normalize();
+        // gira la hoja por el camino más corto (un arco de verdad, no una recta entre las dos puntas)
+        double l = Mth.lerp(k, da.length(), db.length()), g = Math.acos(Mth.clamp(u.dot(w), -1, 1)), s = Math.sin(g);
+        Vec3 d = s < 1.0E-3 ? w : u.scale(Math.sin((1 - k) * g) / s).add(w.scale(Math.sin(k * g) / s));
+        return new Filo(m, m.add(d.scale(l)), Mth.lerp(k, a.t, b.t), Mth.lerp(k, a.fuerza, b.fuerza));
     }
 
     /** ¿Hay pared entre la cámara y ese punto? */

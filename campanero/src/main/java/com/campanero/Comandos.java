@@ -34,7 +34,10 @@ public final class Comandos {
                 .then(Commands.literal("ataque").then(Commands.argument("cual", StringArgumentType.word())
                         .suggests((c, b) -> SharedSuggestionProvider.suggest(ATAQUES, b)).executes(c -> ataque(c.getSource(), StringArgumentType.getString(c, "cual")))))
                 .then(Commands.literal("hora").then(Commands.argument("n", IntegerArgumentType.integer(0, 12))
-                        .executes(c -> con(c.getSource(), j -> j.hora(IntegerArgumentType.getInteger(c, "n"))))))
+                        .executes(c -> con(c.getSource(), j -> {
+                            j.hora(IntegerArgumentType.getInteger(c, "n"));
+                            j.ponerCaratula();
+                        }))))
                 .then(Commands.literal("fase").then(Commands.argument("n", IntegerArgumentType.integer(1, 3))
                         .executes(c -> con(c.getSource(), j -> j.forzarFase(IntegerArgumentType.getInteger(c, "n") - 1)))))
                 .then(Commands.literal("despertar").executes(c -> con(c.getSource(), Campanero::despertarAhora)))

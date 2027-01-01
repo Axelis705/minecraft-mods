@@ -104,6 +104,9 @@ public final class Chispas {
             }
             case "mandoble", "clavar", "cae", "rodillas" -> {
                 Vec3 q = que.equals("mandoble") || que.equals("clavar") ? hueso(j, "punta", p) : p;
+                if (que.equals("mandoble") || q.distanceTo(p) > 9) {
+                    q = p.add(Combate.adelante(j.yBodyRot).scale(6));              // el hueso todavía trae el cuadro anterior
+                }
                 q = new Vec3(q.x, p.y + 0.1, q.z);
                 soltar(q, 70, 0.3, 0.42, 0.5, 0.035F, 26, 0.13F, 0xFFB43A);
                 anillo(q, 0.8, 50, 0.38, 0.1, 22, 0.12F, 0xFFE0A0);

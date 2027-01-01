@@ -3,6 +3,7 @@ package com.campanero.client;
 import com.axeliscore.combat.Ataque;
 import com.axeliscore.test.ClientTest;
 import com.axeliscore.video.client.Grabadora;
+import com.axeliscore.video.client.Protagonista;
 import com.campanero.Arena;
 import com.campanero.Campanero;
 import net.minecraft.client.Minecraft;
@@ -128,15 +129,29 @@ final class Escenario {
         nuevo(t, "campanada", false, 2, 6, 5500);
         toma(t, new Grabadora.Toma("C-04", 4.5F, viaje(p(-7, 4, 13), p(-9, 7, 16), p(0, 3, 0), p(0, 2, 0), 4.5F)).fov(66).en(0.4F, () -> ataque("campanada")));
         nuevo(t, "clavar", false, 0, 7, 2500);
-        toma(t, new Grabadora.Toma("C-05", 7.5F, orbita(21, 12, 20, 75, p(0, 1, 0), 7.5F)).fov(66).en(0.3F, () -> ataque("clavar")));
+        toma(t, new Grabadora.Toma("C-05", 7.5F, orbita(15.5, 9.5, 20, 80, p(0, 1, 0), 7.5F)).fov(72).en(0.3F, () -> ataque("clavar")));
         nuevo(t, "ultima", false, 1, 12, 5500);
         toma(t, new Grabadora.Toma("C-06", 14F, viaje(p(-4, 1.3, 11), p(3.5, 2.2, 10.5), p(0, 5.2, 0), p(0, 5.2, 0), 10F)).fov(72)
                 .en(0.3F, () -> ataque("ultima")).en(9.2F, () -> sv(j -> j.hurt(j.level().damageSources().playerAttack(yo()), 400))));
         nuevo(t, "ultima cae", false, 2, 12, 5500);
-        toma(t, new Grabadora.Toma("C-07", 13.5F, orbita(20, 7, -35, 25, p(0, 6.5, 0), 13F)).fov(74).en(0.3F, () -> ataque("ultima")));
+        toma(t, new Grabadora.Toma("C-07", 13.5F, orbita(15.5, 3.2, -30, 24, p(0, 6, 0), 13F)).fov(76).en(0.3F, () -> ataque("ultima")));
         nuevo(t, "muerte", false, 2, 12, 5500);
         toma(t, new Grabadora.Toma("C-08", 8.6F, viaje(p(6, 2, 10), p(0, 3, 14), p(0, 3, 0), p(0, 5.5, 0), 7F)).fov(64)
                 .en(0.3F, () -> sv(j -> j.hurt(j.level().damageSources().fellOutOfWorld(), 99999))));
+        // con el jugador: salta la onda, y corre de su propio eco
+        nuevo(t, "salto", false, 0, 4, 2500);
+        t.add("al frente", 1200, () -> {
+            t.cmd("gamemode survival @a");
+            t.cmd("effect give @a minecraft:resistance 600 4 true");
+            Protagonista.get().ponerEn(p(0.5, -60, 10.5), 180F).mirarAdelante();
+        });
+        toma(t, new Grabadora.Toma("C-09", 4F, viaje(p(5.5, 1.5, 14.5), p(4.5, 1.2, 14), p(-0.5, 2.6, 3), p(-0.5, 2.4, 3), 3.5F)).conJugador().fov(66).sinAvisos()
+                .en(0.3F, () -> ataque("campanada")).en(1.98F, () -> Protagonista.get().saltar()));
+        nuevo(t, "eco", false, 1, 6, 5500);
+        t.add("a correr", 1200, () -> Protagonista.get().cortar().ponerEn(p(-9.5, -60, 9.5), -90F).mirarAdelante());
+        toma(t, new Grabadora.Toma("C-10", 9.5F, viaje(p(0, 6.5, 19), p(0, 4.8, 17.5), p(0, 0.8, 4), p(0, 0.8, 5), 9F)).conJugador().fov(66).sinAvisos()
+                .en(0.1F, () -> Protagonista.get().correr(p(9.5, -60, 9.5))).en(3.4F, () -> ataque("eco"))
+                .en(4.2F, () -> Protagonista.get().correr(p(-3.5, -60, 12.5))).en(7.4F, () -> Protagonista.get().correr(p(6.5, -60, 7.5))));
         t.add("fin", 500, () -> t.log("tomas listas"));
     }
 

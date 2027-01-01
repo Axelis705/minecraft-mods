@@ -321,7 +321,7 @@ public class Campanero extends Jefe {
         return position().add(Combate.adelante(yBodyRot).scale(1.9)).add(0, 4.9, 0);
     }
 
-    private void ponerCaratula() {
+    void ponerCaratula() {
         if (caratula == null || caratula.isRemoved()) {
             caratula = Suceso.poner(level(), Suceso.CARATULA, position(), 180F, 0, Suceso.RADIO, 0, 0).de(this);
         }
@@ -338,6 +338,7 @@ public class Campanero extends Jefe {
     /** Las doce en punto. */
     private void detener() {
         quitado = 0;
+        ponerCaratula();
         entityData.set(DETENIDO, true);
         Combate.sonido(level(), position(), "campanero:ultima", 5F, 1F);
         Fx.shakeNear(this, 64, 1.2F, 30);
@@ -358,6 +359,9 @@ public class Campanero extends Jefe {
             }
             Combate.sonido(level(), position(), "campanero:ultima", 5F, 0.8F);
             Fx.shakeNear(this, 64, 1.5F, 40);
+            Suceso.poner(level(), Suceso.DESTELLO, position().add(0, 2, 0), 0, 30, 17F, 0, 0);
+            Suceso.poner(level(), Suceso.COLUMNA, position(), 0, 44, 34F, 3F, 0);
+            Suceso.poner(level(), Suceso.ONDA, position(), 0, 36, 1F, 0, 0);
             for (ServerPlayer p : rivales(40)) {
                 Fx.flash(p, 0xC0FFE6B0, 20);
                 Combate.danar(p, Combate.fuente(level(), this), 17);
@@ -517,6 +521,14 @@ public class Campanero extends Jefe {
     }
 
     // ------------------------------------------------------------------ cliente
+
+    /** Sin el polvito gris de Minecraft al desaparecer: él se va en luz. */
+    @Override
+    public void handleEntityEvent(byte id) {
+        if (id != 60) {
+            super.handleEntityEvent(id);
+        }
+    }
 
     private void enCliente() {
         brillo *= 0.86F;

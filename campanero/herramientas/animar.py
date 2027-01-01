@@ -76,7 +76,7 @@ def arrastre(a, puntos):
         a.rot(f"falda_{n}", lado(u, sg) if sg else u).rot(f"falda_{n}_low", lado(v, sg) if sg else v)
 
 
-ARMA = [-20, 0, 0]          # la manecilla en guardia: la punta casi toca el piso
+ARMA = [-8, 0, 0]          # la manecilla en guardia: la punta casi toca el piso
 
 
 def quieto():

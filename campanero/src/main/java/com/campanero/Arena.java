@@ -38,11 +38,10 @@ public final class Arena {
                 }
             }
         }
-        // luz suave y pareja (bloques de luz, invisibles): de noche se ve la pelea, sin quitarle lo oscuro
+        // brasas entre las losas: una por hora en el aro de afuera y seis en el de adentro
         for (int k = 0; k < 18; k++) {
-            double a = Math.toRadians(k < 6 ? 60 * k : 30 * k), r = k < 6 ? 6 : 15;
-            poner(l, c.offset((int) Math.round(Math.sin(a) * r), 4, (int) Math.round(Math.cos(a) * r)),
-                    Blocks.LIGHT.defaultBlockState().setValue(net.minecraft.world.level.block.LightBlock.LEVEL, 10));
+            double a = Math.toRadians(k < 6 ? 60 * k : 30 * k), r = k < 6 ? 11.5 : 18.5;
+            poner(l, c.offset((int) Math.round(Math.sin(a) * r), 0, (int) Math.round(Math.cos(a) * r)), Blocks.OCHRE_FROGLIGHT.defaultBlockState());
         }
         for (int h = 1; h <= 12; h++) {
             double a = Math.toRadians(30 * h);
