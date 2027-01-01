@@ -8,3 +8,4 @@ harvest_crops 1.20.1 26.3
 divine_pacts 1.20.1 26.3
 spiritlings 1.20.1 26.3
 end_update 1.20.1 26.3
+cajita_musical 1.20.1

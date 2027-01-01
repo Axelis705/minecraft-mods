@@ -130,7 +130,7 @@ for ns in sorted(os.listdir(assets)):
                     continue  # otro evento de sonido (por ejemplo uno del juego): no es un archivo
                 n = snd["name"] if isinstance(snd, dict) else snd
                 sn, sp = split(n, ns)
-                if not os.path.isfile(os.path.join(assets, sn, "sounds", sp + ".ogg")):
+                if sn != "minecraft" and not os.path.isfile(os.path.join(assets, sn, "sounds", sp + ".ogg")):
                     E(f"sounds.json: '{n}' no tiene .ogg")
     # texturas: solo se avisa de PNG corruptos
     tdir = os.path.join(base, "textures")
