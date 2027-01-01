@@ -1,0 +1,44 @@
+{
+ "clip": "phase",
+ "dura": 4.6,
+ "planos": [
+  {
+   "t": 0,
+   "giro": 24,
+   "lejos": 10.5,
+   "alto": 1.2,
+   "mira": 4.0,
+   "fov": 46,
+   "delante": 0.3,
+   "corte": true
+  },
+  {
+   "t": 2.1,
+   "giro": 16,
+   "lejos": 8.4,
+   "alto": 1.1,
+   "mira": 4.4,
+   "fov": 44,
+   "delante": 0.3
+  },
+  {
+   "t": 2.16,
+   "giro": 12,
+   "lejos": 14.5,
+   "alto": 1.6,
+   "mira": 6.6,
+   "fov": 70,
+   "delante": 0,
+   "corte": true
+  },
+  {
+   "t": 4.6,
+   "giro": -4,
+   "lejos": 17.5,
+   "alto": 2.6,
+   "mira": 9.0,
+   "fov": 76,
+   "delante": 0
+  }
+ ]
+}

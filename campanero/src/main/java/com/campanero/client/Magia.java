@@ -41,7 +41,7 @@ import java.util.WeakHashMap;
  * shader pinta lo demás. También la estela de la manecilla (sale de donde de verdad pasa la hoja), las chispas y el tiempo detenido.
  */
 public final class Magia {
-    private static final int CARATULA = 0, ONDA = 1, MANECILLA = 2, CORTINA = 3, MARCA = 4, TAJO = 5, DESTELLO = 6, COLUMNA = 7, LANZA = 8, GRIETA = 9, MOTA = 10, CARRIL = 11, DIANA = 12, SECTOR = 13, OLA = 14, CRATER = 15;
+    private static final int CARATULA = 0, ONDA = 1, MANECILLA = 2, CORTINA = 3, MARCA = 4, TAJO = 5, DESTELLO = 6, COLUMNA = 7, LANZA = 8, GRIETA = 9, MOTA = 10, CARRIL = 11, DIANA = 12, SECTOR = 13, OLA = 14, CRATER = 15, HILO = 16, BARRERA = 17;
     private static ShaderInstance magia, congelado;
     private static RenderTarget copia;
     private static final Matrix4f INVERSA = new Matrix4f();
@@ -191,6 +191,7 @@ public final class Magia {
             }
             Chispas.mover(dt);
             chispas(t);
+            barrera(mc, t);
         } finally {
             RenderSystem.polygonOffset(0F, 0F);
             RenderSystem.disablePolygonOffset();
@@ -201,6 +202,33 @@ public final class Magia {
             RenderSystem.applyModelViewMatrix();
             GlStateManager._glBindFramebuffer(GL30.GL_FRAMEBUFFER, lienzo);
         }
+    }
+
+    /** El borde del reloj: una pared de luz que solo se ve cuando te acercas. */
+    private static void barrera(Minecraft mc, float t) {
+        Campanero j = Mundo.quien;
+        Vec3 c = j == null ? null : j.centroReloj();
+        if (c == null || j.dormido() || j.deathTime > 0 || j.despiertoHace < Campanero.CAMPANADA_ENTRADA || mc.player == null) {
+            return;
+        }
+        double dx = mc.player.getX() - c.x, dz = mc.player.getZ() - c.z, d = Math.sqrt(dx * dx + dz * dz), r = 20.4;
+        float f = suave(13.5F, 18.5F, (float) d);
+        if (f <= 0.01F || d > 26) {
+            return;
+        }
+        double a0 = Math.atan2(dz, dx);
+        int n = 20;
+        empezar();
+        for (int i = 0; i < n; i++) {
+            double a = a0 + (i / (double) n - 0.5) * 1.5, b = a0 + ((i + 1) / (double) n - 0.5) * 1.5;
+            float u = (float) (a * r), w = (float) (b * r), x = Math.abs(i / (float) n - 0.5F) * 2, y = Math.abs((i + 1) / (float) n - 0.5F) * 2;
+            Vec3 p = c.add(Math.cos(a) * r, 0, Math.sin(a) * r), q = c.add(Math.cos(b) * r, 0, Math.sin(b) * r);
+            v(p, u, 0, 1, 1, 1, 1 - x * x);
+            v(q, w, 0, 1, 1, 1, 1 - y * y);
+            v(q.add(0, 7, 0), w, 7, 1, 1, 1, 1 - y * y);
+            v(p.add(0, 7, 0), u, 7, 1, 1, 1, 1 - x * x);
+        }
+        terminar(BARRERA, t, f, (float) (Math.atan2(dz, dx) * r), (float) (mc.player.getY() + 1 - c.y), 0, 0);
     }
 
     private static float suave(float a, float b, float x) {
@@ -344,6 +372,24 @@ public final class Magia {
                     Chispas.soltar(c.add(0, 0.15, 0), R.nextFloat() < dt * 4 ? 5 : 0, 0.25, 0.26, 0.42, 0.035F, 18, 0.12F, 0xFFC25A);
                 }
             }
+            case Suceso.CRISTAL -> cristal(s, p, e, pt, t, dt);
+            case Suceso.SEGUNDERO -> {
+                float f = suave(0, 24, e) * (1 - suave(dura - 10, dura, e));
+                for (int c = 3; c >= 0; c--) {
+                    Vec3 d = Combate.adelante(s.anguloSegundero(e - c * 0.8F));
+                    float q = f * (c == 0 ? 1 : 0.22F / c);
+                    empezar();
+                    tira(p.add(0, 0.07 + 0.01 * c, 0), d, Suceso.SEGUNDERO_LARGO, 1.1);
+                    terminar(MANECILLA, t, Suceso.SEGUNDERO_LARGO / 1.1F, q, 1, 0, 0);
+                    empezar();
+                    Vec3 o = p.add(d.scale(2)), fin = p.add(d.scale(Suceso.SEGUNDERO_LARGO));
+                    v(o, 0, 0);
+                    v(fin, 1, 0);
+                    v(fin.add(0, Suceso.SEGUNDERO_ALTO + 0.1, 0), 1, 1);
+                    v(o.add(0, Suceso.SEGUNDERO_ALTO + 0.1, 0), 0, 1);
+                    terminar(CORTINA, t, Suceso.SEGUNDERO_LARGO, q * 1.1F, 1, 0, 0);
+                }
+            }
             case Suceso.OLA_CIELO -> {
                 double alto = s.b() > 1.5F ? 44 : 33;
                 empezar();
@@ -482,7 +528,7 @@ public final class Magia {
         empezar();
         plano(c, 46, true);
         terminar(CARATULA, t, 12, suave(0, 40, e) * f, 1, 0.5F + 0.5F * Mth.sin(t * 3), 1);
-        float falta = Mth.clamp(e / 180F, 0, 1);
+        float falta = Mth.clamp(e / Math.max(1, s.dura()), 0, 1);
         for (int m = 0; m < 2; m++) {
             // las dos manecillas del cielo llegan juntas a las doce
             float a = (1 - falta) * (m == 0 ? -330 : -60) + 180;
@@ -520,6 +566,56 @@ public final class Magia {
                 frente(new Vec3(q.x, p.y + 0.4, q.z), 3.4);
                 terminar(DESTELLO, t, 1.2F * (1 - (u - 4) / 14F), i, 0, 0, 0);
             }
+        }
+    }
+
+    /** Lo que rodea a una campana de cristal: su aro en el piso y, en la que toca, una columna para verla de lejos y el hilo que lo protege a él. */
+    private static void cristal(Suceso s, Vec3 p, float e, float pt, float t, float dt) {
+        boolean fuera = (s.estado() & (Suceso.ROTO | Suceso.APAGADO)) != 0, lista = !fuera && (s.estado() & Suceso.PRENDIDO) != 0;
+        double y = SucesoRenderer.flota(s, e);
+        for (int i = 0; i < 3; i++) {
+            if (s.cuando[i] == s.tickCount && s.estadoVisto <= i) {
+                s.estadoVisto = i + 1;
+                Chispas.soltar(p.add(0, y + 1.3, 0), i == 2 ? 60 : 24, 0.7, 0.30, 0.20, 0.022F, 26, 0.12F, 0xBFE8FF);
+            }
+        }
+        if (fuera) {
+            return;
+        }
+        float f = suave(18 + s.a() * 2.5F, 30 + s.a() * 2.5F, e), k = lista ? suave(0, 8, e - s.prendio) : 0;
+        empezar();
+        plano(p.add(0, 0.075, 0), lista ? 2.6 : 2.0, false);
+        terminar(MARCA, t, lista ? 0.25F + 0.25F * Mth.sin(t * 6) : 0.1F, f * (0.25F + 0.95F * k), lista ? 1 : 0, 0, 0);
+        if (!lista) {
+            return;
+        }
+        empezar();
+        parado(p, 1.3, 30);
+        terminar(COLUMNA, t, 23, 0.55F * k * (0.85F + 0.15F * Mth.sin(t * 9)), 0.14F, 0, 0);
+        empezar();
+        frente(p.add(0, y + 1.3, 0), 4.4);
+        terminar(DESTELLO, t, 0.55F * k, t * 0.3F, 0, 0, 0);
+        Campanero j = s.jefe();
+        Vec3 a = p.add(0, y + 1.2, 0), b = j == null ? null : Huesos.posicion(j, "luz", pt);
+        if (b != null) {
+            // el hilo de luz: una tira que da la cara, con un poco de panza
+            Vec3 an = a;
+            int n = 14;
+            empezar();
+            for (int i = 1; i <= n; i++) {
+                float u = i / (float) n;
+                Vec3 q = a.lerp(b, u).add(0, -Mth.sin(u * Mth.PI) * 0.9 + Math.sin(u * 9 - t * 7) * 0.12, 0);
+                Vec3 l = q.subtract(an).cross(an.subtract(cam)).normalize().scale(0.34);
+                v(an.subtract(l), (i - 1) / (float) n, -1);
+                v(an.add(l), (i - 1) / (float) n, 1);
+                v(q.add(l), u, 1);
+                v(q.subtract(l), u, -1);
+                an = q;
+            }
+            terminar(HILO, t, (float) a.distanceTo(b), k, 0, 0, 0);
+        }
+        if (dt > 0 && R.nextFloat() < dt * 0.8F) {
+            Chispas.soltar(p.add(0, y + 1.3, 0), 1, 1.3, 0.02, 0.05, -0.002F, 30, 0.10F, 0xBFE8FF);
         }
     }
 

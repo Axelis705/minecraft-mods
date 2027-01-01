@@ -51,6 +51,10 @@ public class SucesoRenderer extends EntityRenderer<Suceso> {
     @Override
     public void render(Suceso s, float yaw, float pt, PoseStack ps, MultiBufferSource buf, int luz) {
         int t = s.tipo();
+        if (t == Suceso.CRISTAL) {
+            cristal(s, pt, ps, buf, luz);
+            return;
+        }
         if (t != Suceso.PENDULO && t != Suceso.GRAN_CAMPANA && t != Suceso.SECTORES && t != Suceso.ENGRANE) {
             return;
         }
@@ -101,6 +105,75 @@ public class SucesoRenderer extends EntityRenderer<Suceso> {
         if (l.deshecho < 0.98F) {
             Malla.de(cual).dibujar(uno, l, buf);
         }
+    }
+
+    private static final ResourceLocation VIDRIO = new ResourceLocation(CampaneroMod.MODID, "textures/epocas/cristal.png"), VIDRIO_LUZ = new ResourceLocation(CampaneroMod.MODID, "textures/epocas/cristal_luz.png");
+    private final Matrix4f[] piezas = new Matrix4f[20];
+
+    /** A qué altura flota la campana de cristal (baja del cielo al aparecer). */
+    static float flota(Suceso s, float e) {
+        float k = 1 - suave(s.a() * 2.5F, 20 + s.a() * 2.5F, e);
+        return 0.75F + k * k * 26 + Mth.sin(e * 0.07F + s.a() * 2) * 0.10F;
+    }
+
+    /** Una campana de cristal: cada golpe le arranca seis pedazos. */
+    private void cristal(Suceso s, float pt, PoseStack ps, MultiBufferSource buf, int luz) {
+        float e = s.tickCount + pt;
+        boolean roto = (s.estado() & Suceso.ROTO) != 0, lista = s.prendio >= 0 && (s.estado() & Suceso.PRENDIDO) != 0;
+        Malla.Luces l = luces(ps, luz);
+        l.color = VIDRIO;
+        l.brillo = VIDRIO_LUZ;
+        float ult = -1;
+        for (int c : s.cuando) {
+            ult = Math.max(ult, c);
+        }
+        float q = ult < 0 ? 99 : e - ult;
+        l.fuego = roto ? 1.6F : lista ? 1.5F + 0.5F * Mth.sin(e * 0.35F) + 2.4F * (float) Math.exp(-q * 0.3F) : 0.30F;
+        l.golpe = ult < 0 ? 0 : 0.7F * (float) Math.exp(-q * 0.45F);
+        if (!lista && !roto) {
+            l.r = 0.55F;
+            l.g = 0.7F;
+        }
+        float fin = (s.estado() & Suceso.APAGADO) != 0 ? 1 : 0;
+        Matrix4f base = new Matrix4f(ps.last().pose()).translate(0, flota(s, e), 0).rotateY((float) Math.toRadians(-s.giro() + e * 0.4F));
+        float me = (float) Math.exp(-q * 0.10F) * Mth.sin(q * 0.55F) * 0.22F + Mth.sin(e * 0.06F + s.a()) * 0.03F;
+        base.translate(0, 3.3F, 0).rotateX(me).translate(0, -3.3F, 0);
+        parar(base, 2.25F);
+        for (int i = 0; i < 20; i++) {
+            Matrix4f m = piezas[i] == null ? piezas[i] = new Matrix4f() : piezas[i];
+            m.set(base);
+            if (i < 2) {
+                // el marco y la luz de adentro: se van al final
+                float k = roto ? Mth.clamp((e - s.cuando[2]) / 16F, 0, 1) : 0;
+                if (i == 1) {
+                    m.translate(0, 1, 0).scale(Math.max(0.001F, (lista ? 1.0F + 0.14F * Mth.sin(e * 0.5F) : 0.55F) * (roto ? 1 + 2.5F * k : 1) * (k >= 0.6F ? 0.001F : 1))).translate(0, -1, 0);
+                } else if (k > 0) {
+                    m.translate(0, 1, 0).rotateZ(k * 1.3F).scale(Math.max(0.001F, 1 - k * k)).translate(0, -1, 0);
+                }
+                continue;
+            }
+            int j = i - 2, tanda = (j * 7 % 18) / 6;
+            if (s.cuando[tanda] < 0) {
+                continue;
+            }
+            float u = e - s.cuando[tanda], a = (float) ((j / 2 + 0.5) / 9 * Math.PI * 2), y = 1.5F - (j % 2 == 0 ? 13.5F : 5F) / 16F, r = 7.5F / 16F;
+            float x = Mth.sin(a), z = -Mth.cos(a), v = 0.055F + 0.02F * (j % 5), g = u * u * 0.0032F;
+            float esc = Math.max(0.001F, 1 - Mth.clamp((u - 12) / 16F, 0, 1));
+            m.translate(x * (r + v * u), y - u * 0.035F + g, z * (r + v * u)).rotateY(u * 0.10F * (j % 3 - 1)).rotateX(u * (0.12F + 0.03F * (j % 4))).scale(esc).translate(-x * r, -y, -z * r);
+        }
+        if (fin > 0 && !roto) {
+            l.deshecho = suave(0, 20, apagada(s, e));
+        }
+        if (l.deshecho < 0.98F) {
+            Malla.de("cristal").dibujar(piezas, l, buf);
+        }
+    }
+
+    private static final java.util.Map<Suceso, Float> APAGADAS = new java.util.WeakHashMap<>();
+
+    /** Hace cuánto se apagó. */
+    private static float apagada(Suceso s, float e) {
+        return e - APAGADAS.computeIfAbsent(s, k -> e);
     }
 
     @Override

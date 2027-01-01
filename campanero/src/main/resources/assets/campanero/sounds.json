@@ -352,6 +352,67 @@
    }
   ]
  },
+ "epoca": {
+  "subtitle": "campanero.sub.epoca",
+  "sounds": [
+   {
+    "name": "campanero:epoca",
+    "attenuation_distance": 128
+   }
+  ]
+ },
+ "cristal_prende": {
+  "subtitle": "campanero.sub.cristal_prende",
+  "sounds": [
+   {
+    "name": "campanero:cristal_prende",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "cristal_golpe": {
+  "subtitle": "campanero.sub.cristal_golpe",
+  "sounds": [
+   {
+    "name": "campanero:cristal_golpe_1",
+    "attenuation_distance": 48
+   },
+   {
+    "name": "campanero:cristal_golpe_2",
+    "attenuation_distance": 48
+   },
+   {
+    "name": "campanero:cristal_golpe_3",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "cristal_rompe": {
+  "subtitle": "campanero.sub.cristal_rompe",
+  "sounds": [
+   {
+    "name": "campanero:cristal_rompe_1",
+    "attenuation_distance": 72
+   },
+   {
+    "name": "campanero:cristal_rompe_2",
+    "attenuation_distance": 72
+   }
+  ]
+ },
+ "cristal_apagado": {
+  "subtitle": "campanero.sub.cristal_apagado",
+  "sounds": [
+   {
+    "name": "campanero:cristal_apagado_1",
+    "attenuation_distance": 40
+   },
+   {
+    "name": "campanero:cristal_apagado_2",
+    "attenuation_distance": 40
+   }
+  ]
+ },
  "cae": {
   "subtitle": "campanero.sub.cae",
   "sounds": [
@@ -408,6 +469,30 @@
   "sounds": [
    {
     "name": "campanero:musica/campanero_3",
+    "stream": true
+   }
+  ]
+ },
+ "ambiente.pasado": {
+  "sounds": [
+   {
+    "name": "campanero:ambiente/pasado",
+    "stream": true
+   }
+  ]
+ },
+ "ambiente.futuro": {
+  "sounds": [
+   {
+    "name": "campanero:ambiente/futuro",
+    "stream": true
+   }
+  ]
+ },
+ "ambiente.caida": {
+  "sounds": [
+   {
+    "name": "campanero:ambiente/caida",
     "stream": true
    }
   ]

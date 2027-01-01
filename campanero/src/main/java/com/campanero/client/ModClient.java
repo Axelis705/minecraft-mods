@@ -31,10 +31,17 @@ public final class ModClient {
     public static void shaders(RegisterShadersEvent e) throws IOException {
         Magia.registrar(e);
         Malla.registrar(e);
+        Mundo.registrar(e);
     }
 
     @SubscribeEvent
     public static void alEmpezar(FMLClientSetupEvent e) {
+        // los escenarios van primero: lo demás se dibuja encima
+        MinecraftForge.EVENT_BUS.addListener(EventPriority.HIGHEST, Mundo::dibujar);
+        MinecraftForge.EVENT_BUS.addListener(Mundo::tick);
+        MinecraftForge.EVENT_BUS.addListener(EventPriority.LOWEST, Cinta::oido);
+        MinecraftForge.EVENT_BUS.addListener(Cinta::lente);
+        MinecraftForge.EVENT_BUS.addListener(Cinta::clics);
         MinecraftForge.EVENT_BUS.addListener(Escombros::dibujar);
         MinecraftForge.EVENT_BUS.addListener(Magia::dibujar);
         MinecraftForge.EVENT_BUS.addListener(EventPriority.LOWEST, Magia::congelar);

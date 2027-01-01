@@ -374,20 +374,83 @@ def _(k):
 
 @efecto("despertar", 64, 1)
 def _(k):
-    """La estatua despierta (9 s): gotea el silencio, truena la piedra, arrastra cadenas y se levanta; la campanada va aparte (7.4 s)."""
-    m = Mezcla(9.6)
-    m.pon(env(filtro(voz("gong_mf", -14), 20, 260), 2, 9, 3), 0, .55)
-    m.pon(env(voz("gong_roda_l", -9), 1.5, 7.3, .1), 0, .55)
-    for t, g, s in ((.5, .25, 4), (1.15, .35, 2), (1.9, .5, 0), (2.3, .4, 3), (3.0, .7, -2), (3.25, .5, 1), (3.6, .8, -3), (4.3, .7, -4), (4.8, .9, -6), (5.6, 1.0, -7)):
-        m.pon(voz(f"impactMining_00{int(t * 10) % 5}", s), t, g * .6)
-        m.pon(env(voz("brick_scrape2", s - 6), .05, .9, .4), t, g * .4)
-    for t, n in ((1.4, "chain-1"), (3.3, "chain-3"), (4.4, "chain_grind"), (5.2, "chain-1"), (6.1, "chain-3")):
+    """La estatua despierta (10 s): un toque dormido (1.05), planta el pie (2.3), se levanta rugiendo (3.6), arranca la manecilla (5.0), la hace
+    girar y salta; la campanada va aparte (7.0)."""
+    m = Mezcla(10.0)
+    m.pon(env(filtro(voz("gong_mf", -14), 20, 260), 1, 7, 2), 0, .5)
+    m.pon(env(voz("gong_roda_l", -9), 1.2, 6.9, .1), 0, .55)
+    for t, g, st in ((.35, .25, 4), (1.1, .5, 1), (1.5, .35, 2), (2.3, 1.0, -5), (2.36, .7, -2), (2.9, .5, 0), (3.3, .7, -3), (3.6, 1.0, -7), (4.1, .5, -2), (4.75, .6, -3), (5.0, 1.0, -6)):
+        m.pon(voz(f"impactMining_00{int(t * 10) % 5}", st), t, g * .6)
+        m.pon(env(voz("brick_scrape2", st - 6), .05, .9, .4), t, g * .4)
+    m.pon(env(voz("gigante1", -7), 0, 1.2, .6), 2.31, .8)
+    for t, n in ((1.1, "chain-1"), (2.9, "chain-3"), (3.5, "chain_grind"), (4.7, "chain-1"), (6.4, "chain-3")):
         m.pon(env(voz(n, -7), .02, 1.4, .6), t, .3)
-    m.pon(env(filtro(voz("roar-2", -10), 30, 1500), .8, 3.4, 1.5), 3.4, .7)            # algo respira adentro
-    m.pon(env(desliza(voz("plato_arco2", -16), 0, 3), .4, 2.4, .8), 4.0, .5)
-    m.pon(DO["mandoble"][0](2), 6.15, .55)                                                # arranca la manecilla
-    m.pon(env(voz("plato_crece4", -4)[-int(1.3 * SR) - int(2.2 * SR):], .4, 1.25, .05), 6.15, .6)
-    return limita(sala(m.x, 3.2, .3, 5000), .95, 1.3)
+    m.pon(env(filtro(voz("roar-2", -10), 30, 1700), .5, 3.0, 1.2), 3.1, 1.0)           # se levanta: algo ruge adentro
+    m.pon(env(desliza(voz("plato_arco2", -16), 0, 3), .4, 2.0, .6), 3.0, .5)
+    m.pon(DO["mandoble"][0](2), 4.95, .6)
+    for q, t in enumerate((5.3, 5.62, 5.92, 6.2)):                                       # las vueltas de la manecilla
+        m.pon(aire(.42, -3, q), t, .34)
+    m.pon(env(voz("plato_crece4", -4)[-int(1.6 * SR) - int(2.2 * SR):], .5, 1.6, .05), 5.42, .75)
+    return limita(sala(m.x, 3.0, .28, 5200), .95, 1.35)
+
+
+@efecto("epoca", 128)
+def _(k):
+    """El mundo se dobla y aparece otra época: todo se jala al revés, truena y se abre un acorde de campanas tubulares."""
+    m = Mezcla(7.5)
+    m.pon(env(voz("gong_x", -7), 0, 1.3, .1)[::-1], 0, .7)
+    m.pon(env(voz("plato_crece", -2)[-int(1.3 * SR) - int(1.0 * SR):], .2, 1.3, .04), 0, .55)
+    m.pon(env(filtro(voz("thunder-1", -7), None, 1100), .01, 4, 2), 1.25, .9)
+    m.pon(env(voz("gigante2", -9), 0, 1.6, .8), 1.28, 1.0)
+    m.pon(env(voz("gong_fff", -9), 0, 5.5, 3), 1.28, .6)
+    for i, (n, st) in enumerate((("tubo_re", -12), ("tubo_la", -12), ("tubo_fa", -12), ("tubo_re", 0), ("tubo_mi", 0))):
+        m.pon(env(voz(n, st), 0, 5, 3), 1.32 + i * .11, .34)
+    m.pon(env(voz("viento_ch2", -3), .05, 2.6, 1.2), 1.4, .28)
+    m.pon(env(voz("brick_scrape2", -12), .1, 2.0, 1), 1.5, .4)
+    return limita(sala(m.x, 4.6, .4, 7000), .95, 1.35)
+
+
+@efecto("cristal_prende", 64)
+def _(k):
+    """Una campana de cristal se enciende: clara, para saber hacia dónde correr."""
+    m = Mezcla(4)
+    m.pon(env(voz("tubo_re", 12), 0, 3.4, 2.4), 0, .7)
+    m.pon(env(voz("tubo_la", 12), 0, 3.0, 2.2), .10, .45)
+    m.pon(env(voz("glass_004", -5), 0, .6, .4), 0, .5)
+    m.pon(env(voz("viento_ch2", 2), .02, 1.4, .9), .02, .22)
+    return limita(sala(m.x, 3.0, .4, 10000), .9, 1.1)
+
+
+@efecto("cristal_golpe", 48, 3)
+def _(k):
+    m = Mezcla(2.2)
+    m.pon(voz(f"impactGlass_heavy_00{k + 1}", -4), 0, 1)
+    m.pon(voz(f"impactGlass_medium_00{k}", -2), .012, .8)
+    m.pon(env(voz("tubo_mi", 14 + k), 0, 1.6, 1.2), 0, .5)
+    m.pon(env(voz(f"vidrio{k + 2}", 2), 0, .5, .3), .02, .35)
+    return limita(sala(m.x, 1.8, .26, 10000), .9, 1.5)
+
+
+@efecto("cristal_rompe", 72, 2)
+def _(k):
+    """Estalla en mil pedazos."""
+    m = Mezcla(4.2)
+    for i, (t, st, g) in enumerate(((0, -5, 1), (.03, 0, .8), (.08, 4, .6), (.16, -2, .5), (.26, 6, .35), (.40, 2, .25))):
+        m.pon(voz(f"vidrio{(i + k * 3) % 8 + 1}", st), t, g)
+    m.pon(voz("impactGlass_heavy_000", -7), 0, 1)
+    m.pon(env(voz("tubo_re", 2), 0, 3.4, 2.4), 0, .55)
+    m.pon(env(voz("gigante1", -2), 0, .7, .4), 0, .55)
+    m.pon(env(voz("viento_ch", 0), .01, 2.4, 1.4), .06, .35)
+    return limita(sala(m.x, 2.8, .32, 11000), .95, 1.5)
+
+
+@efecto("cristal_apagado", 40, 2)
+def _(k):
+    """El golpe rebota: todavía no se puede."""
+    m = Mezcla(1.4)
+    m.pon(voz("impactGlass_light_001", -7 - k), 0, .8)
+    m.pon(env(filtro(voz("freno", 4 + k), 200, 2600), 0, .8, .6), 0, .6)
+    return limita(sala(m.x, 1.3, .25, 5000), .8)
 
 
 @efecto("cae", 64)
@@ -651,6 +714,64 @@ def musica3():
     P.fin("campanero_3", 2.4, .2)
 
 
+# ------------------------------------------------------------------ cómo suena cada época (lazos)
+def _lazo(capas, dura, cruce=3.0):
+    """capas: [(grabación, semitonos, desde, volumen, grave, agudo)] que se repiten encimándose; cierra sin que se note."""
+    n, c = int(dura * SR), int(cruce * SR)
+    y = np.zeros((n + c, 2))
+    for q, (nom, st, g, a, b) in enumerate(capas):
+        x = filtro(voz(nom, st), a, b)
+        m = min(len(x) // 3, int(2.0 * SR))
+        x = x.copy()
+        x[:m] *= np.linspace(0, 1, m) ** .5
+        x[-m:] *= np.linspace(1, 0, m) ** .5
+        for lado in (0, 1):
+            i = -int((q * .37 + lado * .5) % 1 * len(x))
+            while i < n + c:
+                a0, b0 = max(0, i), min(n + c, i + len(x))
+                if b0 > a0:
+                    y[a0:b0, lado] += x[a0 - i:b0 - i] * g
+                i += len(x) - m
+    k = np.sin(np.linspace(0, np.pi / 2, c))[:, None]
+    z = y[:n].copy()
+    z[:c] = y[:c] * k + y[n:n + c] * k[::-1]
+    return z
+
+
+def _sueltos(z, cosas, seg=4.0, m=.5):
+    """Sonidos a lo lejos encima del lazo (el eco da la vuelta al final): [(segundo, onda, volumen, hacia dónde -1..1)]."""
+    n = len(z)
+    for t, x, g, p in cosas:
+        w = sala(x, seg, m, 4200)
+        i = (int(t * SR) + np.arange(len(w))) % n
+        np.add.at(z[:, 0], i, w * g * np.sqrt((1 - p) / 2))
+        np.add.at(z[:, 1], i, w * g * np.sqrt((1 + p) / 2))
+    return z
+
+
+def ambientes():
+    def sal(n, z, q=2):
+        z = z / (np.abs(z).max() + 1e-9)
+        z = np.tanh(z * 1.3) / np.tanh(1.3) * .8
+        M.guarda(z, os.path.join(RES, "sounds", "ambiente", n + ".ogg"), q)
+        print("ambiente", n, round(len(z) / SR, 1), "s rms", round(20 * np.log10(np.sqrt((z ** 2).mean())), 1))
+    # el pasado: viento alto y campanas de otras torres
+    z = _lazo([("wind-3", 2, .5, 120, 2600), ("wind-4", 0, .4, 80, 1800)], 26)
+    le = lambda st, d=5: env(filtro(voz("tubo_re_p", st), 150, 1500), .01, d, 3)                  # noqa: E731
+    sal("pasado", _sueltos(z, [(2, le(-5), .42, -.6), (4.6, le(-5), .30, -.6), (10.5, le(0), .32, .7), (12.4, le(-3), .28, .7), (19, le(-10), .46, .1), (22.2, le(-10), .30, .1),
+                               (7.5, env(filtro(voz("chain-3", -5), 200, 2000), .1, 1.2, .6), .10, .4), (16, env(filtro(voz("impactWood_heavy_001", -8), None, 900), 0, .5, .3), .16, -.3)]))
+    # el futuro: el zumbido de la ciudad y naves que pasan
+    z = _lazo([("vibraring3", -24, .42, 35, 420), ("plato_arco2", -26, .34, 40, 700), ("wind-4", -7, .30, 60, 900), ("rain-1", 0, .05, 1500, 9000)], 26)
+    na = lambda a, b: env(filtro(desliza(voz("wind-3", -3), a, b), 120, 1600), 1.6, 4.2, 2.0)     # noqa: E731
+    sal("futuro", _sueltos(z, [(1.5, na(5, -4), .55, -.7), (8.5, na(8, -2), .45, .7), (15, na(2, -7), .6, .2), (20.5, na(9, 1), .40, -.5),
+                               (5.5, env(filtro(voz("tubo_fa", 12), 300, 5000), 0, 3, 2), .05, .5), (12.2, env(filtro(voz("tubo_mi", 12), 300, 5000), 0, 3, 2), .05, -.5), (18.1, env(filtro(voz("tubo_re", 12), 300, 5000), 0, 3, 2), .05, .2)]))
+    # la caída: el aire en los oídos, truenos y piedras que pasan
+    z = _lazo([("wind-3", 7, .8, 90, 6500), ("wind-4", 5, .7, 60, 5000), ("wind-3", -5, .7, 25, 500), ("bombo_rueda", -12, .30, 20, 140)], 26)
+    tr = lambda st: env(filtro(voz("thunder-1", st), None, 1300), .02, 4, 2.5)                     # noqa: E731
+    pa = lambda a, b: env(filtro(desliza(voz("wind-4", 3), a, b), 200, 5000), .5, 1.3, .6)         # noqa: E731
+    sal("caida", _sueltos(z, [(4, tr(-6), .55, -.4), (13.5, tr(-9), .6, .5), (21, tr(-4), .45, 0), (2.2, pa(9, -5), .7, .8), (7.4, pa(7, -7), .7, -.8), (11, pa(10, -4), .6, .5), (17.3, pa(8, -6), .7, -.6), (23.6, pa(9, -5), .6, .7)], 3.5, .4))
+
+
 SUB = None
 
 
@@ -673,12 +794,16 @@ def main():
             j[n] = {"subtitle": f"campanero.sub.{n}", "sounds": [{"name": f"campanero:{n}" + (f"_{k + 1}" if var > 1 else ""), "attenuation_distance": lejos} for k in range(var)]}
         for k in (1, 2, 3):
             j[f"musica.{k}"] = {"sounds": [{"name": f"campanero:musica/campanero_{k}", "stream": True}]}
+        for k in ("pasado", "futuro", "caida"):
+            j[f"ambiente.{k}"] = {"sounds": [{"name": f"campanero:ambiente/{k}", "stream": True}]}
         json.dump(j, open(os.path.join(RES, "sounds.json"), "w"), indent=1)
         quedan = {s["name"].split(":")[1] for v in j.values() for s in v["sounds"]}
         for r, _, fs in os.walk(os.path.join(RES, "sounds")):
             for f in fs:
                 if os.path.relpath(os.path.join(r, f), os.path.join(RES, "sounds"))[:-4] not in quedan:
                     os.remove(os.path.join(r, f))
+    if que in ("ambiente", "todo"):
+        ambientes()
     if que in ("musica", "todo"):
         orquesta()
         for n, f in (("1", musica1), ("2", musica2), ("3", musica3)):

@@ -25,7 +25,12 @@ import java.util.UUID;
  * robada... Una sola entidad con un tipo; el dibujo está en {@code client/Magia}. No se guarda con el mundo.
  */
 public class Suceso extends Entity {
-    public static final int CARATULA = 0, ONDA = 1, MANECILLAS = 2, MARCA = 3, DESTELLO = 4, COLUMNA = 5, LANZA = 6, GRIETA = 7, CIELO = 8, PENDULO = 9, GRAN_CAMPANA = 10, SECTORES = 11, ENGRANE = 12, OLA_CIELO = 13, GOLPE = 14;
+    public static final int CARATULA = 0, ONDA = 1, MANECILLAS = 2, MARCA = 3, DESTELLO = 4, COLUMNA = 5, LANZA = 6, GRIETA = 7, CIELO = 8, PENDULO = 9, GRAN_CAMPANA = 10, SECTORES = 11, ENGRANE = 12, OLA_CIELO = 13, GOLPE = 14, CRISTAL = 15, SEGUNDERO = 16;
+    /** Estados de una campana de cristal: los golpes que le faltan (1..3), si ya se le puede pegar, rota, y apagada. */
+    public static final int VIDAS_CRISTAL = 3, PRENDIDO = 4, ROTO = 8, APAGADO = 16;
+    /** El segundero de las doce: cuánto avisa, su largo y qué tan alto hay que saltar. */
+    public static final int SEGUNDERO_AVISA = 50;
+    public static final float SEGUNDERO_LARGO = 17F, SEGUNDERO_ALTO = 0.5F;
     /** Lo que mide la carátula (y la arena). */
     public static final float RADIO = 18F;
     /** Cuánto avanza la onda en cada tick, y cuánto hay que saltar para librarla. */
@@ -60,6 +65,10 @@ public class Suceso extends Entity {
     private Campanero jefe;
     private float dano;
     private final Map<UUID, Integer> tocados = new HashMap<>();
+    private int golpeado = -99, seVa = -1;
+    /** (Cliente) en qué tick le dieron cada golpe a la campana de cristal, y cuándo se prendió. */
+    public final int[] cuando = {-1, -1, -1};
+    public int prendio = -1;
     /** (Cliente) desde cuándo está en su estado de ahora. */
     public int desdeEstado, estadoVisto;
 
@@ -126,6 +135,17 @@ public class Suceso extends Entity {
     public void tick() {
         super.tick();
         if (level().isClientSide()) {
+            if (tipo() == CRISTAL) {
+                int v = estado() & 3, rotos = (estado() & (ROTO | APAGADO)) != 0 && (estado() & ROTO) != 0 ? 3 : v == 0 ? 0 : VIDAS_CRISTAL - v;
+                for (int i = 0; i < rotos; i++) {
+                    if (cuando[i] < 0) {
+                        cuando[i] = tickCount;
+                    }
+                }
+                if (prendio < 0 && (estado() & PRENDIDO) != 0) {
+                    prendio = tickCount;
+                }
+            }
             if (tipo() == CIELO) {
                 desdeEstado = estadoVisto == estado() ? desdeEstado + 1 : 0;
                 estadoVisto = estado();
@@ -143,7 +163,7 @@ public class Suceso extends Entity {
             }
             return;
         }
-        if (tickCount > dura()) {
+        if (tickCount > dura() || seVa >= 0 && tickCount > seVa) {
             discard();
             return;
         }
@@ -155,6 +175,8 @@ public class Suceso extends Entity {
             onda();
         } else if (t == MANECILLAS && tickCount > AVISO_MANECILLAS) {
             manecillas();
+        } else if (t == SEGUNDERO) {
+            segundero();
         } else if (t == PENDULO) {
             pendulo();
         } else if (t == GRAN_CAMPANA) {
@@ -185,6 +207,113 @@ public class Suceso extends Entity {
                     Combate.empujarDesde(p, position(), 0.9, 0.45);
                     Fx.shake(p, 0.5F, 12);
                 }
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ las campanas de cristal y el segundero de las doce
+
+    /** ¿Es uno de sus ataques? (se apagan cuando cambia de fase) */
+    boolean ataca(Campanero j) {
+        int t = tipo();
+        return jefe == j && (t == ONDA || t == MANECILLAS || t == MARCA || t == LANZA || t == PENDULO || t == GRAN_CAMPANA || t == SECTORES || t == ENGRANE || t == SEGUNDERO);
+    }
+
+    @Override
+    public net.minecraft.world.entity.EntityDimensions getDimensions(net.minecraft.world.entity.Pose p) {
+        return tipo() == CRISTAL ? net.minecraft.world.entity.EntityDimensions.fixed(2.9F, 3.9F) : super.getDimensions(p);
+    }
+
+    @Override
+    public void onSyncedDataUpdated(EntityDataAccessor<?> k) {
+        super.onSyncedDataUpdated(k);
+        if (TIPO.equals(k)) {
+            refreshDimensions();
+        }
+    }
+
+    @Override
+    public boolean isPickable() {
+        return tipo() == CRISTAL && (estado() & (ROTO | APAGADO)) == 0;
+    }
+
+    @Override
+    public boolean hurt(net.minecraft.world.damagesource.DamageSource s, float n) {
+        if (level().isClientSide() || tipo() != CRISTAL || (estado() & (ROTO | APAGADO)) != 0 || !(s.getEntity() instanceof net.minecraft.world.entity.player.Player)) {
+            return false;
+        }
+        if ((estado() & PRENDIDO) == 0) {
+            // todavía no le toca: suena hueca
+            if (tickCount - golpeado > 5) {
+                golpeado = tickCount;
+                Combate.sonido(level(), position(), "campanero:cristal_apagado", 1.5F, 1F);
+            }
+            return false;
+        }
+        // cuentan los golpes, no la fuerza (pero un manotazo apurado, no)
+        if (n < 3 || tickCount - golpeado < 7) {
+            return false;
+        }
+        golpeado = tickCount;
+        int v = (estado() & 3) - 1;
+        poner(level(), DESTELLO, position().add(0, 1.9, 0), 0, 12, v <= 0 ? 8F : 4.4F, 0, 0);
+        Fx.shakeNear(this, 12, v <= 0 ? 0.7F : 0.35F, 8);
+        if (v <= 0) {
+            reventar();
+        } else {
+            estado(v | PRENDIDO);
+            Combate.sonido(level(), position(), "campanero:cristal_golpe", 2.4F, 0.9F + 0.14F * (VIDAS_CRISTAL - v));
+        }
+        return true;
+    }
+
+    /** Se rompe y le avisa al jefe. */
+    void reventar() {
+        if ((estado() & (ROTO | APAGADO)) != 0) {
+            return;
+        }
+        estado(ROTO);
+        seVa = tickCount + 34;
+        Combate.sonido(level(), position(), "campanero:cristal_rompe", 4F, 0.95F + 0.06F * a());
+        if (jefe != null) {
+            jefe.cristalRoto(this);
+        }
+    }
+
+    /** Se acabaron las doce: las que quedan se apagan. */
+    void apagar(boolean caen) {
+        if ((estado() & ROTO) == 0) {
+            estado(caen ? ROTO | APAGADO : APAGADO);
+            seVa = tickCount + 24;
+        }
+    }
+
+    /** Hacia dónde apunta el segundero (grados). */
+    public float anguloSegundero(float t) {
+        float u = Math.max(0, t - SEGUNDERO_AVISA);
+        return giro() + a() * b() * (u < 30 ? u * u / 60F : u - 15F);
+    }
+
+    private void segundero() {
+        if (jefe != null && !jefe.detenido()) {
+            discard();
+            return;
+        }
+        if (tickCount <= SEGUNDERO_AVISA) {
+            return;
+        }
+        Vec3 f = Combate.adelante(anguloSegundero(tickCount));
+        for (ServerPlayer p : level().getEntitiesOfClass(ServerPlayer.class, getBoundingBox().inflate(SEGUNDERO_LARGO + 1, 5, SEGUNDERO_LARGO + 1))) {
+            Vec3 d = p.position().subtract(position());
+            double largo = d.x * f.x + d.z * f.z, lado = Math.abs(d.x * f.z - d.z * f.x);
+            if (largo < 2.2 || largo > SEGUNDERO_LARGO || lado > 0.65 || d.y > SEGUNDERO_ALTO - 0.15 || d.y < -2 || !puede(p, 18)) {
+                continue;
+            }
+            tocados.put(p.getUUID(), tickCount);
+            if (pegar(p, dano, "segundero")) {
+                Vec3 v = new Vec3(-f.z, 0, f.x).scale(a() > 0 ? 0.7 : -0.7);
+                Combate.empujarDesde(p, p.position().subtract(v), 0.6, 0.3);
+                Fx.shake(p, 0.4F, 10);
             }
         }
     }

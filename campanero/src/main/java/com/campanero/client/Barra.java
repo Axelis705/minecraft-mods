@@ -6,6 +6,7 @@ import com.axeliscore.ui.Ui;
 import com.campanero.Campanero;
 import com.campanero.CampaneroMod;
 import net.minecraft.client.Minecraft;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 
@@ -119,6 +120,12 @@ final class Barra {
         pintar(g, AGUJA, -1.5F * u, -10.5F * u, 3F * u, 12F * u, 24, 96, Ui.alpha(0xFFFFFFFF, a));
         g.pop();
         pintar(g, MARCO, x0, y0, an, al, 1200, 200, Ui.alpha(0xFFFFFFFF, a));
+        // en las doce: las campanas de cristal que faltan
+        int q = j.quedan();
+        if (q > 0) {
+            String tx = Component.translatable("campanero.ultima.quedan", q).getString();
+            Axelis.textoCentro(g, tx, w / 2, Math.round(cy + 31F * u), Ui.alpha(Ui.mix(0xFFBFE8FF, 0xFFFFFFFF, 0.5F + 0.5F * Mth.sin(edad * 8)), a));
+        }
         // las fases: una gema cada una
         int gy = Math.round(cy + 24.5F * u);
         for (int i = 0; i < 3; i++) {

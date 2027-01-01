@@ -345,11 +345,37 @@ vec4 crater() {
     return vec4(c * f, clamp((1.0 - smoothstep(0.0, 0.03, e)) * 0.7 + 0.30 * exp(-r * 4.0), 0.0, 1.0) * f);
 }
 
+/** El hilo que une una campana de cristal con él. uv.x = 0..1 de la campana a él, uv.y = -1..1. A.x = largo, A.y = fuerza. */
+vec4 hilo() {
+    float x = uv.x * A.x, y = uv.y + (ruido(vec2(x * 1.4 - Tiempo * 5.0, 2.0)) - 0.5) * 0.9 * sin(uv.x * PI);
+    float a = exp(-abs(y) * 16.0), b = exp(-abs(y) * 3.6);
+    float pulso = pow(0.5 + 0.5 * sin(x * 1.1 - Tiempo * 11.0), 6.0);
+    vec3 c = mix(vec3(0.65, 0.88, 1.0), ORO, smoothstep(0.3, 1.0, uv.x));
+    c = c * (b * (0.45 + 1.1 * pulso) + a * 0.8) + BLANCO * a * (0.7 + pulso);
+    return vec4(c * A.y, 0.12 * b * A.y);
+}
+
+/** La orilla del reloj. uv en bloques; A.x = fuerza, A.y = dónde está el jugador a lo largo, A.z = a qué altura. */
+vec4 barrera() {
+    float d = length(vec2(uv.x - A.y, (uv.y - A.z) * 1.15)), f = A.x * exp(-d * d * 0.045);
+    vec2 q = uv * 0.62;
+    vec2 h = vec2(1.0, 1.7320508), a = mod(q, h) - h * 0.5, b = mod(q - h * 0.5, h) - h * 0.5, g = dot(a, a) < dot(b, b) ? a : b;
+    float bo = 0.5 - max(abs(g.x), dot(abs(g), normalize(h)));             // panal
+    vec2 id = q - g;
+    float pr = 0.5 + 0.5 * sin(azar(id) * 40.0 + Tiempo * 2.4);
+    vec3 c = ORO * (exp(-bo * 26.0) * 1.1 + 0.10 + 0.28 * pr * pr);
+    float an = atan(g.x, g.y), m = smoothstep(0.03, 0.01, abs(length(g) - 0.26)) + smoothstep(0.03, 0.01, abs(dot(g, vec2(cos(Tiempo + pr * 6.0), -sin(Tiempo + pr * 6.0))))) * step(length(g), 0.22);
+    c += BLANCO * m * 0.30 * pr;
+    c += ORO * exp(-abs(d - fract(Tiempo * 0.7) * 7.0) * 2.4) * 0.5 + BLANCO * exp(-uv.y * 5.0) * 0.8;
+    f *= smoothstep(7.0, 4.5, uv.y);
+    return vec4(c * f, 0.16 * f);
+}
+
 void main() {
     int m = int(Modo + 0.5);
     vec4 c = m == 0 ? caratula() : m == 1 ? onda() : m == 2 ? manecilla() : m == 3 ? cortina() : m == 4 ? marca() : m == 5 ? tajo()
            : m == 6 ? destello() : m == 7 ? columna() : m == 8 ? lanza() : m == 9 ? grieta() : m == 10 ? mota() : m == 11 ? carril() : m == 12 ? diana()
-           : m == 13 ? sector() : m == 14 ? ola() : crater();
+           : m == 13 ? sector() : m == 14 ? ola() : m == 15 ? crater() : m == 16 ? hilo() : barrera();
     if (m != 6 && m != 10) c *= vec4(tinte.rgb, 1.0) * tinte.a;
     fragColor = c * ColorModulator;
 }

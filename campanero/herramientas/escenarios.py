@@ -19,7 +19,7 @@ def pasado():
     L = []
     T = lambda m, *a, **k: L.append(p(m, "pasado", *a, **{"desde": 120, **k}))                    # noqa: E731
     # la torre madre, detrás de él, y sus hermanas
-    T("torre", 180, 74, -30, 8.6, giro=0, tarda=.10)
+    T("torre", 169, 74, -30, 8.6, giro=0, tarda=.10)
     for az, d, s in ((118, 92, 7.4), (243, 86, 7.0), (38, 98, 7.8), (-52, 112, 8.2)):
         T("torre", az, d, -34, s, giro=float(r.uniform(-20, 20)), tarda=float(r.uniform(.15, .55)))
     # dos en obra: van creciendo
@@ -27,7 +27,7 @@ def pasado():
         T("torre", az, d, -28, s, giro=12, corte=[-9, 5.2, 1.1, .5], crece=[5.0, 11.0, 70], tarda=.3)
         T("grua", az + 13, d - 3, -28 + 5.0 * s + 2, s * .95, giro=float(r.uniform(0, 360)), mece=[42, 17], sobre=1, tarda=.5)
         T("grua", az - 12, d + 4, -28 + 4.0 * s, s * .85, giro=float(r.uniform(0, 360)), mece=[-36, 21], tarda=.6)
-    for az, d, s, y in ((165, 50, 5.0, -34), (197, 52, 5.6, -30), (222, 64, 6.6, -34), (92, 56, 5.4, -33), (70, 80, 7, -34), (12, 52, 5.0, -35), (-30, 60, 6.2, -33), (-82, 58, 5.8, -32), (-105, 82, 7.4, -34), (135, 110, 9, -36), (205, 120, 9.6, -36), (-20, 130, 9, -36)):
+    for az, d, s, y in ((165, 50, 5.0, -34), (214, 50, 5.4, -30), (222, 64, 6.6, -34), (92, 56, 5.4, -33), (70, 80, 7, -34), (12, 52, 5.0, -35), (-30, 60, 6.2, -33), (-82, 58, 5.8, -32), (-105, 82, 7.4, -34), (135, 110, 9, -36), (182, 122, 9.6, -36), (-20, 130, 9, -36)):
         T("aguja_g", az, d, y, s, giro=float(r.uniform(0, 45)), tarda=float(r.uniform(.1, .6)))
     # el viaducto da media vuelta
     s, R = 6.4, 104
@@ -35,9 +35,9 @@ def pasado():
     for k in range(13):
         T("viaducto", 172 + (k - 6) * paso + 8, R, -40, s, giro=0, tarda=.2 + abs(k - 6) * .05)
     # maquinaria y campanas colgadas del aire
-    for az, d, y, s, v in ((161, 96, 26, 15, 7), (200, 100, 12, 20, -5), (-64, 84, 8, 13, 9), (55, 88, 30, 12, -10), (100, 120, 14, 22, 4)):
+    for az, d, y, s, v in ((152, 96, 26, 15, 7), (222, 104, 10, 20, -5), (-64, 84, 8, 13, 9), (55, 88, 30, 12, -10), (100, 120, 14, 22, 4)):
         L.append(p("engrane", "enseres", az, d, y, s, rueda=float(v), desde=120, tarda=.35, br=1.4))
-    for az, d, y, s in ((146, 47, 27, 4.4), (214, 44, 32, 3.8), (-40, 46, 30, 4.2), (30, 50, 25, 4.8), (-120, 60, 36, 5.4)):
+    for az, d, y, s in ((146, 47, 27, 4.4), (218, 44, 32, 3.8), (-40, 46, 30, 4.2), (30, 50, 25, 4.8), (-120, 60, 36, 5.4)):
         L.append(p("gran_campana", "enseres", az, d, y, s, mece=[14, float(r.uniform(5, 7.5))], cuelga=1, desde=-90, tarda=float(r.uniform(.3, .7)), br=1.3))
     return L
 

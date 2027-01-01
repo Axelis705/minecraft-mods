@@ -155,9 +155,9 @@ final class Escenario {
         toma(t, new Grabadora.Toma("C-05", 7.5F, orbita(15.5, 9.5, 20, 80, p(0, 1, 0), 7.5F)).fov(72).en(0.3F, () -> ataque("clavar")));
         nuevo(t, "ultima", false, 1, 12, 5500);
         toma(t, new Grabadora.Toma("C-06", 14F, viaje(p(-4, 1.3, 11), p(3.5, 2.2, 10.5), p(0, 5.2, 0), p(0, 5.2, 0), 10F)).fov(72)
-                .en(0.3F, () -> ataque("ultima")).en(9.2F, () -> sv(j -> j.hurt(j.level().damageSources().playerAttack(yo()), 400))));
+                .en(0.3F, () -> ataque("ultima")).en(9.2F, () -> sv(Campanero::romperCristales)));
         nuevo(t, "ultima cae", false, 2, 12, 5500);
-        toma(t, new Grabadora.Toma("C-07", 13.5F, orbita(15.5, 3.2, -30, 24, p(0, 6, 0), 13F)).fov(76).en(0.3F, () -> ataque("ultima")));
+        toma(t, new Grabadora.Toma("C-07", 26.5F, orbita(15.5, 3.2, -30, 24, p(0, 6, 0), 26F)).fov(76).en(0.3F, () -> ataque("ultima")));
         nuevo(t, "muerte", false, 2, 12, 5500);
         toma(t, new Grabadora.Toma("C-08", 13.6F, viaje(p(7, 2, 12), p(-3, 3, 17), p(0, 3, 0), p(0, 5, 0), 11F)).fov(64)
                 .en(0.3F, () -> sv(j -> j.hurt(j.level().damageSources().fellOutOfWorld(), 99999))));
@@ -289,7 +289,7 @@ final class Escenario {
                 j.empezar(j.buscarAtaque("ultima"), yo());
             }));
             t.shot2(modo + "_doce");
-            t.add("romper " + modo, 2500, () -> mundo().getServer().execute(() -> jefe().hurt(mundo().damageSources().playerAttack(yo()), 160)));
+            t.add("romper " + modo, 2500, () -> mundo().getServer().execute(() -> jefe().romperCristales()));
         }
         t.add("apagar shaders", 1500, () -> com.axeliscore.shaders.client.ShadersCore.prender(false));
         t.add("otra vez", 6000, () -> t.cmd("execute as @p at @s run campanero probar"));
@@ -338,6 +338,12 @@ final class Escenario {
                 return System.currentTimeMillis() > fin[0];
             });
             t.shot2("solo_fase" + f);
+            if (f == 1) {
+                t.add("tratar de irse", 1500, () -> t.cmd("tp @a 0.5 -60 60.5 0 0"));
+                t.add("no lo deja", 300, () -> t.check(yo().position().distanceTo(CENTRO) < 22, "la barrera no deja salir (quedó a " + Math.round(yo().position().distanceTo(CENTRO)) + " bloques)"));
+                t.add("tratar de volar", 1500, () -> t.cmd("tp @a 0.5 -10 0.5"));
+                t.add("no lo deja 2", 300, () -> t.check(yo().getY() < -35, "tampoco por arriba (y=" + Math.round(yo().getY()) + ")"));
+            }
             t.add("anotar " + f, 300, () -> t.log("fase=" + (jefe().fase() + 1) + " hora=" + jefe().hora() + " ataques=" + vistos + " lugar=" + jefe().position()));
             if (f < 3) {
                 t.add("a la otra fase", 500, () -> sv(j -> j.setHealth(j.getMaxHealth() * (fase == 1 ? 0.6F : 0.3F))));
@@ -405,8 +411,30 @@ final class Escenario {
         });
         t.shot2("ultima");
         t.add("detenido", 200, () -> t.check(jefe() != null && jefe().detenido(), "a las doce se detiene el tiempo"));
-        t.add("golpes", 1500, () -> sv(j -> j.hurt(j.level().damageSources().playerAttack(yo()), 160)));
-        t.add("roto", 200, () -> t.check(jefe() != null && !jefe().detenido() && jefe().hora() == 0, "pegarle rompe la última campanada y el reloj vuelve a cero"));
+        float[] vida = {0};
+        t.add("pegarle a él", 600, () -> sv(j -> {
+            vida[0] = j.getHealth();
+            j.hurt(j.level().damageSources().playerAttack(yo()), 160);
+        }));
+        t.add("protegido", 200, () -> t.check(jefe().detenido() && jefe().getHealth() == vida[0] && jefe().quedan() == 3, "con el tiempo detenido no le entra nada, y hay 3 campanas de cristal (" + jefe().quedan() + ")"));
+        for (int c = 0; c < 3; c++) {
+            int cual = c;
+            t.waitFor("campana " + c + " encendida", 8000, () -> jefe() != null && jefe().cristalListo() != null);
+            for (int g = 0; g < 3; g++) {
+                t.add("golpe " + c + g, 600, () -> sv(j -> {
+                    Suceso s = j.cristalListo();
+                    if (s != null) {
+                        s.hurt(j.level().damageSources().playerAttack(yo()), 1);              // un manotazo no cuenta
+                        s.hurt(j.level().damageSources().playerAttack(yo()), 7);
+                    }
+                }));
+                if (c == 1 && g == 1) {
+                    t.shot2("cristal");
+                }
+            }
+            t.add("rota " + c, 100, () -> t.check(jefe().quedan() == 2 - cual, "tres golpes rompen la campana " + (cual + 1) + " (quedan " + jefe().quedan() + ")"));
+        }
+        t.add("roto", 200, () -> t.check(jefe() != null && !jefe().detenido() && jefe().hora() == 0, "romper las campanas rompe las doce y el reloj vuelve a cero"));
         t.shot2("roto");
         t.add("lejos", 1000, () -> t.cmd("gamemode creative @a"));
         // un golpe enorme no se come la fase que sigue: se detiene justo donde empieza, y mientras entra no recibe nada
@@ -419,6 +447,10 @@ final class Escenario {
         }
         t.add("fase completa", 300, () -> t.check(jefe() != null && jefe().fase() == 1 && Math.abs(jefe().getHealth() - jefe().getMaxHealth() * 0.66F) < 0.5F && jefe().vidaDeFase() > 0.999F,
                 "entra a la fase 2 con esa vida completa (" + jefe().getHealth() + ", fase " + (jefe().fase() + 1) + ")"));
+        t.add("llega el futuro", 7000, () -> {
+        });
+        t.add("epoca", 200, () -> t.check(Mundo.epocaActual() == 2 && !Cinta.activa(), "con la fase 2 llega el futuro (época " + Mundo.epocaActual() + ") y la cámara regresa"));
+        t.shot2("futuro");
         // lo que marca en el piso es por donde sale, aunque te quites
         nuevo(t, "rumbo", false, 0, 0, 2500);
         float[] rumbo = new float[1];

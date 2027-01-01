@@ -210,13 +210,34 @@ def robo():
     return a
 
 
-def ultima():
+def ultima(fase=0):
+    """Las doce: se eleva, todo se congela (2.0) y se queda ahí mientras dure el plazo de esa fase; al final, cae."""
+    mas = (7.0, 11.0, 13.0)[fase]                                                           # segundos que se agregan a los 9 de antes
     a = limpia(V1.ultima())
-    L = a.length
-    pies(a, [(0, *PR), (.7, -9, 4, 0, 0, 18), (10.9, -11, 5, 0, 0, 24), (11.0, -11, 5, 0, 0, 24), (12.9, -11, 5, 0, 0, 24), (13.4, -9, 4, 2.5, 8, 18), (L, *PR)],
-         [(0, *PL), (.7, 9, -4, 0, 0, -14), (10.9, 11, -7, 0, 0, -22), (13.1, 11, -7, 0, 0, -22), (13.6, 9, -5, 2.5, 8, -14), (L, *PL)])
-    peso(a, "peso_pies", 0, 1, .8, 1, 1.15, 0, 10.9, 0, 11.0, 1)
+    a.name = "ultima" + ("" if fase == 0 else f"_{fase + 1}")
+
+    def w(t):
+        return t if t <= 3.5 else 3.5 + (t - 3.5) * (7.0 + mas) / 7.0 if t <= 10.5 else t + mas
+    for h in a.bones.values():
+        for c, v in h.items():
+            if isinstance(v, list):
+                h[c] = [(w(q[0]), *q[1:]) for q in v]
+            elif isinstance(v, dict):
+                h[c] = {str(round(w(float(t)), 4)): x for t, x in v.items()}
+    a.timeline = {str(round(w(float(t)), 4)): x for t, x in a.timeline.items()}
+    a.length = L = a.length + mas
+    pies(a, [(0, *PR), (.7, -9, 4, 0, 0, 18), (10.9 + mas, -11, 5, 0, 0, 24), (11.0 + mas, -11, 5, 0, 0, 24), (12.9 + mas, -11, 5, 0, 0, 24), (13.4 + mas, -9, 4, 2.5, 8, 18), (L, *PR)],
+         [(0, *PL), (.7, 9, -4, 0, 0, -14), (10.9 + mas, 11, -7, 0, 0, -22), (13.1 + mas, 11, -7, 0, 0, -22), (13.6 + mas, 9, -5, 2.5, 8, -14), (L, *PL)])
+    peso(a, "peso_pies", 0, 1, .8, 1, 1.15, 0, 10.9 + mas, 0, 11.0 + mas, 1)
     return a
+
+
+def ultima_2():
+    return ultima(1)
+
+
+def ultima_3():
+    return ultima(2)
 
 
 def roto():
@@ -410,7 +431,7 @@ def morir():
     return a
 
 
-TODAS = (quieto, caminar, dormido, despertar, tajo, estocada, clavar, campanada, eco, robo, ultima, roto, fase, molinete, pendulo, requiem, horas, engranes, herido, morir)
+TODAS = (quieto, caminar, dormido, despertar, tajo, estocada, clavar, campanada, eco, robo, ultima, ultima_2, ultima_3, roto, fase, molinete, pendulo, requiem, horas, engranes, herido, morir)
 
 
 def main():
