@@ -1,0 +1,8 @@
+30	campanero:sounds/gran_campana_baja.ogg	5.000	0.950	-1.75	171.00	-8.13	false	LINEAR	6.05	176.87	21.20	165.0	480.0	hostile
+50	minecraft:sounds/block/deepslate_bricks/step2.ogg	0.150	1.200	0.54	171.00	3.25	false	LINEAR	5.96	176.74	20.88	165.0	16.0	player
+57	minecraft:sounds/block/deepslate_bricks/step5.ogg	0.150	1.200	1.51	171.00	4.70	false	LINEAR	5.93	176.69	20.76	165.0	16.0	player
+63	minecraft:sounds/block/deepslate_bricks/step4.ogg	0.150	1.200	1.57	171.00	6.31	false	LINEAR	5.90	176.64	20.65	165.0	16.0	player
+69	minecraft:sounds/block/deepslate_bricks/step4.ogg	0.150	1.200	1.82	171.00	7.83	false	LINEAR	5.87	176.60	20.54	165.0	16.0	player
+70	campanero:sounds/gran_campana.ogg	8.000	1.000	0.75	171.00	1.38	false	LINEAR	5.87	176.59	20.53	165.0	1024.0	hostile
+77	minecraft:sounds/block/deepslate_bricks/step4.ogg	0.150	1.200	2.76	171.00	9.06	false	LINEAR	5.83	176.54	20.40	165.0	16.0	player
+102	campanero:sounds/gran_toque_2.ogg	6.000	1.000	0.75	171.00	1.38	false	LINEAR	5.71	176.36	19.96	165.0	768.0	hostile

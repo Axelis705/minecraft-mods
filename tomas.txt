@@ -1,0 +1,4 @@
+C-04 130 cuadros a 20 fps 26M
+C-05 120 cuadros a 20 fps 23M
+C-07 120 cuadros a 20 fps 192K
+C-08 80 cuadros a 20 fps 4.8M
