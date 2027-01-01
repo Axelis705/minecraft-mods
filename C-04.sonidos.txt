@@ -1,0 +1,3 @@
+45	campanero:sounds/campanada_3.ogg	4.000	0.994	0.50	-60.00	0.50	false	LINEAR	-7.00	-55.25	14.25	-151.4	384.0	hostile
+61	campanero:sounds/campanada_1.ogg	3.000	1.180	0.50	-60.00	0.50	false	LINEAR	-7.33	-54.75	14.75	-151.1	288.0	hostile
+78	campanero:sounds/campanada_3.ogg	3.000	1.260	0.50	-60.00	0.50	false	LINEAR	-7.71	-54.19	15.31	-151.0	288.0	hostile
