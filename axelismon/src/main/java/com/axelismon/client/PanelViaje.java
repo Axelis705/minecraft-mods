@@ -72,7 +72,7 @@ final class PanelViaje {
         if (d == null) {
             return;
         }
-        ancho = 200;
+        ancho = 212;
         int alto = alto();
         x = w - ancho - 8;
         y = Math.max(4, (h - alto) / 2);
@@ -179,7 +179,7 @@ final class PanelViaje {
     }
 
     private int[] pestana(int j) {
-        return new int[]{x + 8 + j * (ancho - 14) / 3, y + 22, (ancho - 14) / 3 - 2, 14};
+        return new int[]{x + 8 + (j > 0 ? 73 : 0) + (j > 1 ? 71 : 0), y + 22, j == 0 ? 71 : j == 1 ? 69 : 52, 14};
     }
 
     boolean encima(double mx, double my) {

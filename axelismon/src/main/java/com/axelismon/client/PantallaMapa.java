@@ -180,7 +180,7 @@ public final class PantallaMapa extends Screen {
             }
             // toda la isla, y se queda así: acercarse es cosa del jugador. Con la lista de viaje, un poco a la izquierda
             zoom = vaZoom = minimo();
-            cx = vaX = MapaIsla.X0 + MapaIsla.ANCHO / 2.0 + (viaje != null ? Math.min(110, 4 + Math.max(0, MapaIsla.ANCHO * zoom / 2 + 202 - width / 2.0)) / zoom : 0);
+            cx = vaX = MapaIsla.X0 + MapaIsla.ANCHO / 2.0 + (viaje != null ? Math.min(120, 4 + Math.max(0, MapaIsla.ANCHO * zoom / 2 + 214 - width / 2.0)) / zoom : 0);
             cz = vaZ = MapaIsla.Z0 + MapaIsla.ALTO / 2.0;
             Sonidos.tocar("abre", 0.8f, 0.5f);
         }
