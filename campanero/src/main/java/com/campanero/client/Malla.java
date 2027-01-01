@@ -29,7 +29,6 @@ import java.io.BufferedInputStream;
 import java.io.DataInputStream;
 import java.io.IOException;
 import java.nio.FloatBuffer;
-import java.util.HashMap;
 import java.util.Map;
 
 /**
@@ -40,7 +39,7 @@ import java.util.Map;
 public final class Malla {
     /** Banderas de cada cara. */
     public static final int ENCENDIDA = 1, TELA = 2, CON_BRILLO = 4;
-    private static final Map<String, Malla> TODAS = new HashMap<>();
+    private static final Map<String, Malla> TODAS = new java.util.concurrent.ConcurrentHashMap<>();
     private static ShaderInstance bronce;
     private static final int POR_PUNTO = 16;
 
@@ -53,6 +52,9 @@ public final class Malla {
     final float[] uv;
     final byte[] primero, banderas;
     private int vao = -1, vbo = -1, vertices;
+    /** La bola que la encierra (para no dibujar lo que no se ve). */
+    final Vector3f medio = new Vector3f();
+    float radio;
     /** Mientras se dibuja por el camino de Minecraft. */
     private float[] tp, tn;
 
@@ -96,6 +98,32 @@ public final class Malla {
             primero[i] = in.readByte();
             banderas[i] = in.readByte();
         }
+        Vector3f a = new Vector3f(Float.MAX_VALUE), b = new Vector3f(-Float.MAX_VALUE), q = new Vector3f();
+        for (int i = 0; i < puntos; i++) {
+            q.set(pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]);
+            a.min(q);
+            b.max(q);
+        }
+        a.add(b, medio).mul(0.5F);
+        radio = b.sub(a, q).length() * 0.5F;
+    }
+
+    /** La malla, si ya se leyó y ya está en la tarjeta de video. */
+    static Malla siEsta(String nombre) {
+        Malla m = TODAS.get(nombre);
+        return m == null || m.vao < 0 ? null : m;
+    }
+
+    /** La sube a la tarjeta de video si ya se terminó de leer (una por vez, para que no se sienta). */
+    static boolean subirSiEsta(String nombre) {
+        Malla m = TODAS.get(nombre);
+        if (m == null) {
+            return false;
+        }
+        if (m.vao < 0) {
+            m.subir();
+        }
+        return true;
     }
 
     public static Malla de(String nombre) {
@@ -110,11 +138,14 @@ public final class Malla {
     }
 
     static void registrar(RegisterShadersEvent e) throws IOException {
-        VertexFormat f = new VertexFormat(ImmutableMap.<String, VertexFormatElement>builder().put("Position", DefaultVertexFormat.ELEMENT_POSITION)
+        e.registerShader(new ShaderInstance(e.getResourceProvider(), new ResourceLocation(CampaneroMod.MODID, "bronce"), formato()), s -> bronce = s);
+    }
+
+    static VertexFormat formato() {
+        return new VertexFormat(ImmutableMap.<String, VertexFormatElement>builder().put("Position", DefaultVertexFormat.ELEMENT_POSITION)
                 .put("UV0", DefaultVertexFormat.ELEMENT_UV0).put("Normal", DefaultVertexFormat.ELEMENT_NORMAL)
                 .put("Hueso", new VertexFormatElement(0, VertexFormatElement.Type.FLOAT, VertexFormatElement.Usage.GENERIC, 4))
                 .put("Peso", new VertexFormatElement(0, VertexFormatElement.Type.FLOAT, VertexFormatElement.Usage.GENERIC, 4)).build());
-        e.registerShader(new ShaderInstance(e.getResourceProvider(), new ResourceLocation(CampaneroMod.MODID, "bronce"), f), s -> bronce = s);
     }
 
     // ------------------------------------------------------------------ en la tarjeta de video
@@ -212,6 +243,7 @@ public final class Malla {
         s.safeGetUniform("Luz").set((l.luz & 0xFFFF) / 16F, (l.luz >> 16 & 0xFFFF) / 16F, l.golpe, l.deshecho);
         s.safeGetUniform("Fuego").set(l.r, l.g, l.b, l.fuego);
         s.safeGetUniform("Arriba").set(l.arriba.x, l.arriba.y, l.arriba.z, (float) ((System.nanoTime() / 1000000L) % 1000000L) / 1000F);
+        Mundo.alumbrar(s);
         s.safeGetUniform("Farol").set(l.sitioFarol.x, l.sitioFarol.y, l.sitioFarol.z, l.farol);
         s.apply();
     }
@@ -302,6 +334,51 @@ public final class Malla {
         GL11.glDrawArrays(GL11.GL_TRIANGLES, 0, n);
         GlStateManager._glBindBuffer(GL15.GL_ARRAY_BUFFER, 0);
         terminar();
+    }
+
+    // ------------------------------------------------------------------ los edificios de las épocas
+
+    private static final java.util.Set<Integer> SUAVIZADAS = new java.util.HashSet<>();
+
+    static void empezarEpoca(ShaderInstance s, Matrix4f proyeccion) {
+        BufferUploader.reset();
+        RenderSystem.enableDepthTest();
+        RenderSystem.depthFunc(GL11.GL_LEQUAL);
+        RenderSystem.depthMask(true);
+        RenderSystem.disableBlend();
+        RenderSystem.disableCull();
+        s.safeGetUniform("ProjMat").set(proyeccion);
+    }
+
+    /** Las texturas de las que siguen (con sus versiones chicas: de lejos, las ventanas no parpadean). */
+    static void texturaEpoca(ShaderInstance s, ResourceLocation color, ResourceLocation brillo) {
+        var tm = Minecraft.getInstance().getTextureManager();
+        for (ResourceLocation r : new ResourceLocation[] {color, brillo}) {
+            var t = tm.getTexture(r);
+            int id = t.getId();
+            RenderSystem.bindTexture(id);
+            if (SUAVIZADAS.add(id)) {
+                GL11.glTexParameteri(GL11.GL_TEXTURE_2D, org.lwjgl.opengl.GL12.GL_TEXTURE_MAX_LEVEL, 3);
+                GL30.glGenerateMipmap(GL11.GL_TEXTURE_2D);
+            }
+            t.setFilter(true, true);
+            s.setSampler(r == color ? "Sampler0" : "Brillo", id);
+        }
+    }
+
+    void dibujarEpoca(ShaderInstance s, Matrix4f pieza) {
+        s.safeGetUniform("Pieza").set(pieza);
+        s.apply();
+        RenderSystem.disableBlend();
+        GlStateManager._glBindVertexArray(vao);
+        GL11.glDrawArrays(GL11.GL_TRIANGLES, 0, vertices);
+    }
+
+    static void terminarEpoca(ShaderInstance s) {
+        GlStateManager._glBindVertexArray(0);
+        s.clear();
+        mezclaDeSiempre();
+        RenderSystem.enableCull();
     }
 
     // ------------------------------------------------------------------ por el camino de Minecraft (con shaders de otro mod)

@@ -12,6 +12,8 @@ uniform vec4 FogColor;
 uniform vec4 Luz;       // x, y = luz de bloque y de cielo (0..15); z = golpe (0..1); w = cuánto ya se deshizo (0..1)
 uniform vec4 Fuego;     // rgb = tinte del brillo; w = fuerza
 uniform vec4 Arriba;    // hacia dónde está el cielo, visto desde la cámara; w = reloj
+uniform vec4 Sol;       // la luz de la época: hacia dónde (vista de cámara) y qué tan fuerte
+uniform vec4 SolC;      // su color; w = cuánta hay por todos lados
 uniform vec4 Farol;     // la luz de su campana: xyz = dónde (vista de cámara), w = alcance
 
 in vec2 uv;
@@ -54,6 +56,12 @@ void main() {
     c += vec3(1.0, 0.86, 0.58) * m * pow(max(0.0, dot(r, Light0_Direction)), 22.0) * 0.55 * fuerte;
     // contraluz frío (separa la silueta de la noche)
     c += vec3(0.34, 0.44, 0.85) * fr * (0.14 + 0.30 * smoothstep(0.0, 0.8, dot(n, Arriba.xyz))) * (1.0 - 0.5 * m);
+    if (Sol.w > 0.0) {
+        // el sol de la época: le da de lleno por un lado y le dibuja la orilla a contraluz
+        c += base * SolC.rgb * (max(0.0, dot(n, Sol.xyz)) * 1.15 * Sol.w + SolC.w * (0.75 + 0.25 * dot(n, Arriba.xyz)));
+        c += SolC.rgb * m * pow(max(0.0, dot(r, Sol.xyz)), 14.0) * 0.8 * Sol.w;
+        c += SolC.rgb * pow(1.0 - max(0.0, dot(n, v)), 2.2) * (0.16 + 0.95 * pow(max(0.0, dot(-v, Sol.xyz)), 1.5)) * Sol.w * 0.8;
+    }
     if (Farol.w > 0.0) {
         vec3 d = Farol.xyz - ver;
         float k = max(0.0, dot(n, normalize(d)) * 0.7 + 0.3) * Farol.w / (1.0 + dot(d, d) * 0.55);

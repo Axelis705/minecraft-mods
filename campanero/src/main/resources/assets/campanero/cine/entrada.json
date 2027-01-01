@@ -1,0 +1,137 @@
+{
+ "clip": "awaken",
+ "dura": 10.0,
+ "planos": [
+  {
+   "t": 0,
+   "giro": 32,
+   "lejos": 10.5,
+   "alto": 1.0,
+   "mira": 2.9,
+   "fov": 40,
+   "delante": 0.8,
+   "corte": true
+  },
+  {
+   "t": 1.9,
+   "giro": 24,
+   "lejos": 9.3,
+   "alto": 1.2,
+   "mira": 2.9,
+   "fov": 40,
+   "delante": 0.8
+  },
+  {
+   "t": 1.9,
+   "giro": -68,
+   "lejos": 13,
+   "alto": 1.3,
+   "mira": 3.5,
+   "fov": 40,
+   "delante": 0.8,
+   "corte": true
+  },
+  {
+   "t": 3.1,
+   "giro": -62,
+   "lejos": 12.2,
+   "alto": 1.1,
+   "mira": 3.5,
+   "fov": 40,
+   "delante": 0.8
+  },
+  {
+   "t": 3.7,
+   "giro": -60,
+   "lejos": 13,
+   "alto": 1.0,
+   "mira": 4.6,
+   "fov": 42,
+   "delante": 0.8
+  },
+  {
+   "t": 4.55,
+   "giro": -56,
+   "lejos": 13,
+   "alto": 1.0,
+   "mira": 4.6,
+   "fov": 42,
+   "delante": 0.8
+  },
+  {
+   "t": 4.55,
+   "giro": 30,
+   "lejos": 13.8,
+   "alto": 1.0,
+   "mira": 5.2,
+   "fov": 46,
+   "delante": 0.5,
+   "corte": true
+  },
+  {
+   "t": 6.2,
+   "giro": 20,
+   "lejos": 13.2,
+   "alto": 0.9,
+   "mira": 5.4,
+   "fov": 46,
+   "delante": 0.5
+  },
+  {
+   "t": 6.7,
+   "giro": 18,
+   "lejos": 14,
+   "alto": 0.9,
+   "mira": 5.6,
+   "fov": 48,
+   "delante": 0.5
+  },
+  {
+   "t": 6.96,
+   "giro": 16,
+   "lejos": 13,
+   "alto": 1.0,
+   "mira": 4.4,
+   "fov": 46,
+   "delante": 0.5
+  },
+  {
+   "t": 7.04,
+   "giro": 8,
+   "lejos": 12,
+   "alto": 1.2,
+   "mira": 4.2,
+   "fov": 50,
+   "delante": 0.5,
+   "corte": true
+  },
+  {
+   "t": 8.5,
+   "giro": -8,
+   "lejos": 16,
+   "alto": 2.4,
+   "mira": 6.4,
+   "fov": 62,
+   "delante": 0.5
+  },
+  {
+   "t": 8.5,
+   "giro": -26,
+   "lejos": 12,
+   "alto": 1.1,
+   "mira": 4.4,
+   "fov": 44,
+   "delante": 0.5,
+   "corte": true
+  },
+  {
+   "t": 10.0,
+   "giro": -16,
+   "lejos": 10.5,
+   "alto": 1.2,
+   "mira": 4.6,
+   "fov": 44,
+   "delante": 0.5
+  }
+ ]
+}

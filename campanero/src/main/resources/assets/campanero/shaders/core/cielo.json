@@ -1,0 +1,14 @@
+{
+  "blend": {"func": "add", "srcrgb": "srcalpha", "dstrgb": "1-srcalpha"},
+  "vertex": "campanero:cielo",
+  "fragment": "campanero:cielo",
+  "attributes": ["Position"],
+  "samplers": [{"name": "Escena"}, {"name": "Profundo"}],
+  "uniforms": [
+    {"name": "Inversa", "type": "matrix4x4", "count": 16, "values": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]},
+    {"name": "Camara", "type": "float", "count": 4, "values": [0, 0, 0, 24]},
+    {"name": "Epoca", "type": "float", "count": 4, "values": [0, 0, 0, 0]},
+    {"name": "Sol", "type": "float", "count": 4, "values": [0, 1, 0, 1]},
+    {"name": "Hacia", "type": "float", "count": 4, "values": [0, 0, 1, 0]}
+  ]
+}
