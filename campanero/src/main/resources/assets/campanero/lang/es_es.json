@@ -35,5 +35,9 @@
  "campanero.sub.paso": "Pasos pesados",
  "campanero.sub.herido": "Bronce golpeado",
  "campanero.sub.fase": "La campana se agrieta",
- "campanero.sub.muerte": "El Campanero descansa"
+ "campanero.sub.muerte": "El Campanero descansa",
+ "campanero.kit": "Kit de diamante: para eso está hecha la pelea",
+ "campanero.probar": "Todo listo. Acércate y despertará. Para empezar de nuevo: /campanero probar",
+ "campanero.comando.techo": "Aquí no hay cielo abierto. Hazlo en el mundo normal.",
+ "campanero.reporte": "Pelea: %s min %s s, fase %s, %s campanadas, rompiste %s de %s veces las doce"
 }

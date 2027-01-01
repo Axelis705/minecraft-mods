@@ -57,7 +57,7 @@ public class Campanero extends Jefe {
     /** Cuántos ticks atrás camina el eco. */
     static final int ATRAS = 100;
     /** La parte de su vida que hay que quitarle para romper la última campanada. */
-    static final float PARA_ROMPER = 0.055F;
+    static final float PARA_ROMPER = 0.08F;
     private static final int CONGELA_EN = 40, CAE_EN = 220;
 
     private static Campanero c(Jefe j) {
@@ -190,6 +190,9 @@ public class Campanero extends Jefe {
     /** El centro de su reloj: ahí despertó, y de ahí no se aleja. */
     private Vec3 centro;
     private int solo;
+    private Reporte reporte;
+    /** De qué es el golpe que está por dar (para el reporte); null = del ataque que hace. */
+    String por;
     /** (Pruebas) sin esto no vuelve a dormir aunque no haya con quién pelear. */
     public boolean conIA = true;
     /** Hasta dónde puede ir él, y desde dónde (y hasta dónde) el borde del reloj regresa a los que pelean. */
@@ -207,7 +210,7 @@ public class Campanero extends Jefe {
     }
 
     public static AttributeSupplier.Builder atributos() {
-        return Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 500).add(Attributes.ARMOR, 8).add(Attributes.KNOCKBACK_RESISTANCE, 1)
+        return Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 800).add(Attributes.ARMOR, 8).add(Attributes.KNOCKBACK_RESISTANCE, 1)
                 .add(Attributes.MOVEMENT_SPEED, 0.25).add(Attributes.ATTACK_DAMAGE, 12).add(Attributes.FOLLOW_RANGE, 48);
     }
 
@@ -318,6 +321,9 @@ public class Campanero extends Jefe {
 
     /** Una campanada: se enciende la hora que sigue y sale la primera onda. */
     private void sonar(int ondas) {
+        if (reporte != null) {
+            reporte.campanadas++;
+        }
         hora(hora() + 1);
         Combate.sonido(level(), position(), "campanero:campanada", 4F, 0.84F + hora() * 0.022F);
         Suceso.poner(level(), Suceso.ONDA, position(), 0, 36, 1F, 0, dano(7)).de(this);
@@ -380,6 +386,10 @@ public class Campanero extends Jefe {
 
     /** Si ya no queda nadie con quién pelear (murieron o se fueron), se cura, regresa a su lugar y vuelve a dormir. */
     private void descansar() {
+        if (reporte != null) {
+            reporte.salir(this, "sin_rivales");
+            reporte = null;
+        }
         solo = 0;
         hora(0);
         regresos.clear();
@@ -409,6 +419,9 @@ public class Campanero extends Jefe {
     /** Las doce en punto. */
     private void detener() {
         quitado = 0;
+        if (reporte != null) {
+            reporte.doce++;
+        }
         ponerCaratula();
         entityData.set(DETENIDO, true);
         Combate.sonido(level(), position(), "campanero:ultima", 5F, 1F);
@@ -435,7 +448,7 @@ public class Campanero extends Jefe {
             Suceso.poner(level(), Suceso.ONDA, position(), 0, 36, 1F, 0, 0);
             for (ServerPlayer p : rivales(40)) {
                 Fx.flash(p, 0xC0FFE6B0, 20);
-                Combate.danar(p, Combate.fuente(level(), this), 17);
+                herir(p, 17, "las_doce");
                 Combate.empujarDesde(p, position(), 1.2, 0.6);
             }
             hora(0);
@@ -443,6 +456,9 @@ public class Campanero extends Jefe {
     }
 
     private void romper() {
+        if (reporte != null) {
+            reporte.rotas++;
+        }
         entityData.set(DETENIDO, false);
         if (cielo != null) {
             cielo.estado(Suceso.ROTAS);
@@ -456,6 +472,27 @@ public class Campanero extends Jefe {
             Fx.flash(p, 0xA0FFF2D0, 14);
         }
         empezar(ROTO, getTarget());
+    }
+
+    /** Un golpe suyo, apuntado en el reporte con su nombre. Devuelve si entró. */
+    boolean herir(LivingEntity p, float cuanto, String de) {
+        float antes = p.getHealth() + p.getAbsorptionAmount();
+        por = de;
+        boolean si = Combate.danar(p, Combate.fuente(level(), this), cuanto);
+        por = null;
+        if (si && reporte != null) {
+            reporte.golpe(de, antes - p.getHealth() - p.getAbsorptionAmount(), !p.isAlive());
+        }
+        return si;
+    }
+
+    /** Los golpes que dan los avisos del Core (tajos, estocada, lluvia...) se apuntan aquí; los demás, en {@link #herir}. */
+    @Override
+    public void alPegar(LivingEntity p, DamageSource s, float n) {
+        if (por == null && reporte != null) {
+            Ataque a = ataqueActual();
+            reporte.golpe(a == null ? "otro" : a.id, p.getMaxHealth() * PROPORCIONAL.parte(n, p.getArmorValue(), (float) p.getAttributeValue(Attributes.ARMOR_TOUGHNESS)), !p.isAlive());
+        }
     }
 
     @Override
@@ -481,6 +518,7 @@ public class Campanero extends Jefe {
             desdeDespertar = 0;
             centro = position();
             solo = 0;
+            reporte = new Reporte(level().getGameTime());
         }
     }
 
@@ -582,6 +620,10 @@ public class Campanero extends Jefe {
         if (!level().isClientSide()) {
             entityData.set(DETENIDO, false);
             hora(12);
+            if (reporte != null) {
+                reporte.salir(this, "lo_vencieron");
+                reporte = null;
+            }
             Combate.sonido(level(), position(), "campanero:muerte", 4F, 1F);
             if (cielo != null) {
                 cielo.estado(Suceso.ROTAS);

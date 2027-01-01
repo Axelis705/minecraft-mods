@@ -67,7 +67,7 @@ public class Eco extends Entity {
         moveTo(q[0], q[1], q[2], (float) q[3], 0);
         if (--espera <= 0 && tickCount > 15) {
             for (ServerPlayer p : level().getEntitiesOfClass(ServerPlayer.class, getBoundingBox().inflate(0.25))) {
-                if (Combate.blanco(jefe, p) && Combate.danar(p, Combate.fuente(level(), jefe), jefe.dano(8))) {
+                if (Combate.blanco(jefe, p) && jefe.herir(p, jefe.dano(8), "eco")) {
                     Combate.empujarDesde(p, position(), 0.7, 0.3);
                     Suceso.poner(level(), Suceso.DESTELLO, position().add(0, 1, 0), 0, 12, 2.2F, 0, 0);
                     espera = 20;

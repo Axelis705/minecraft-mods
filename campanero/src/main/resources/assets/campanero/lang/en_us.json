@@ -35,5 +35,9 @@
  "campanero.sub.paso": "Heavy steps",
  "campanero.sub.herido": "Struck bronze",
  "campanero.sub.fase": "The bell cracks",
- "campanero.sub.muerte": "The Bell Keeper rests"
+ "campanero.sub.muerte": "The Bell Keeper rests",
+ "campanero.kit": "Diamond kit: what this fight is balanced for",
+ "campanero.probar": "All set. Walk up to him and he will wake. Use /campanero probar to start over.",
+ "campanero.comando.techo": "There is no open sky here. Try it in the Overworld.",
+ "campanero.reporte": "Fight: %s min %s s, phase %s, %s tolls, %s of %s midnights broken"
 }

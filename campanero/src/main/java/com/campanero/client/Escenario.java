@@ -29,6 +29,7 @@ final class Escenario {
         ClientTest.scenario("campanero_video", Escenario::video);
         ClientTest.scenario("campanero", Escenario::pelea);
         ClientTest.scenario("campanero_solo", Escenario::solo);
+        ClientTest.scenario("campanero_probar", Escenario::probar);
     }
 
     private static ServerLevel mundo() {
@@ -164,6 +165,101 @@ final class Escenario {
 
     private static ServerPlayer yo() {
         return Minecraft.getInstance().getSingleplayerServer().getPlayerList().getPlayers().get(0);
+    }
+
+    private static Campanero delMundo() {
+        for (var e : mundo().getAllEntities()) {
+            if (e instanceof Campanero j && j.isAlive()) {
+                return j;
+            }
+        }
+        return null;
+    }
+
+    private static int cuantos(net.minecraft.world.item.Item i) {
+        return yo().getInventory().countItem(i);
+    }
+
+    /** Lo que va a hacer Axelis: un solo comando, y a pelear. También con gráficos fabulosos y con los shaders Ultra del Core. */
+    static void probar(ClientTest.Script t) {
+        var mc = Minecraft.getInstance();
+        t.add("limpio", 1500, () -> {
+            t.cmd("gamerule doMobSpawning false");
+            t.cmd("difficulty peaceful");
+            t.cmd("clear @a");
+            t.cmd("gamemode creative @a");
+            t.cmd("item replace entity @p armor.chest with minecraft:elytra");
+            t.cmd("item replace entity @p hotbar.0 with minecraft:spyglass");
+        });
+        t.add("probar", 7000, () -> t.cmd("execute as @p at @s run campanero probar"));
+        t.add("todo listo", 300, () -> {
+            var p = yo();
+            t.check(delMundo() != null && delMundo().dormido(), "el jefe aparece dormido");
+            t.check(Math.abs(p.distanceTo(delMundo()) - 17) < 2, "a 17 bloques del jugador (" + p.distanceTo(delMundo()) + ")");
+            t.check(p.onGround() && p.getY() > 150, "de pie en la arena del cielo (y=" + p.getY() + ")");
+            t.check(!p.isCreative() && mundo().getDifficulty() != net.minecraft.world.Difficulty.PEACEFUL, "en supervivencia y no en pacífico");
+            t.check(p.getArmorValue() == 20 && p.getMainHandItem().is(net.minecraft.world.item.Items.DIAMOND_SWORD), "con el kit de diamante puesto (armadura " + p.getArmorValue() + ")");
+            t.check(cuantos(net.minecraft.world.item.Items.ELYTRA) == 1 && cuantos(net.minecraft.world.item.Items.SPYGLASS) == 1, "lo que traía sigue en el inventario");
+        });
+        t.shot2("listo");
+        t.add("kit otra vez", 800, () -> t.cmd("execute as @p run kit"));
+        t.add("sin duplicar", 300, () -> t.check(cuantos(net.minecraft.world.item.Items.DIAMOND_SWORD) == 1 && cuantos(net.minecraft.world.item.Items.GOLDEN_APPLE) == 8
+                && cuantos(net.minecraft.world.item.Items.ELYTRA) == 1, "pedir el kit otra vez no lo duplica"));
+        t.add("acercarse", 9000, () -> t.cmd("execute as @p at @s run tp @s ~ ~ ~-7"));
+        t.add("despierta", 300, () -> t.check(!delMundo().dormido(), "despierta al acercarse"));
+        float[] v = {0};
+        t.add("pegarle", 500, () -> mundo().getServer().execute(() -> {
+            v[0] = delMundo().getHealth();
+            delMundo().invulnerableTime = 0;
+            yo().resetAttackStrengthTicker();
+            delMundo().hurt(mundo().damageSources().playerAttack(yo()), 9.5F);
+        }));
+        t.add("le duele", 300, () -> t.check(delMundo().getHealth() < v[0], "se le puede pegar (" + v[0] + " → " + delMundo().getHealth() + ")"));
+        t.add("que dure", 300, () -> {
+            t.cmd("effect give @a minecraft:resistance 900 4 true");
+            t.cmd("effect give @a minecraft:regeneration 900 4 true");
+        });
+        for (String modo : new String[] {"elegante", "fabuloso", "ultra"}) {
+            t.add("graficos " + modo, 5000, () -> {
+                try {
+                    mc.options.graphicsMode().set(modo.equals("fabuloso") ? net.minecraft.client.GraphicsStatus.FABULOUS : net.minecraft.client.GraphicsStatus.FANCY);
+                    mc.levelRenderer.allChanged();
+                    if (modo.equals("ultra")) {
+                        com.axeliscore.shaders.client.ShadersCore.calidad(com.axeliscore.shaders.client.ShadersCore.ULTRA);
+                        com.axeliscore.shaders.client.ShadersCore.prender(true);
+                    }
+                } catch (RuntimeException ex) {
+                    t.log("no se pudo poner " + modo + ": " + ex);
+                }
+            });
+            t.add("onda " + modo, 1500, () -> mundo().getServer().execute(() -> {
+                Campanero j = delMundo();
+                j.conIA = false;
+                j.empezar(j.buscarAtaque("campanada"), yo());
+            }));
+            t.shot2(modo + "_onda");
+            t.add("doce " + modo, 5200, () -> mundo().getServer().execute(() -> {
+                Campanero j = delMundo();
+                j.empezar(j.buscarAtaque("ultima"), yo());
+            }));
+            t.shot2(modo + "_doce");
+            t.add("romper " + modo, 2500, () -> mundo().getServer().execute(() -> delMundo().hurt(mundo().damageSources().playerAttack(yo()), 400)));
+        }
+        t.add("apagar shaders", 1500, () -> com.axeliscore.shaders.client.ShadersCore.prender(false));
+        t.add("otra vez", 6000, () -> t.cmd("execute as @p at @s run campanero probar"));
+        t.add("empezar de nuevo", 300, () -> {
+            int n = 0;
+            for (var e : mundo().getAllEntities()) {
+                n += e instanceof Campanero ? 1 : 0;
+            }
+            t.check(n == 1 && delMundo().dormido() && delMundo().getHealth() == delMundo().getMaxHealth(), "otra vez el comando = un solo jefe, dormido y con la vida llena");
+        });
+        t.add("matarlo", 2000, () -> mundo().getServer().execute(() -> {
+            delMundo().despertarAhora();
+            delMundo().hurt(mundo().damageSources().fellOutOfWorld(), 99999);
+        }));
+        t.waitFor("muere", 30000, () -> delMundo() == null);
+        t.add("fin", 2500, () -> t.log("listo"));
     }
 
     /** El jefe solo, con su propia IA: despierta al acercarse, elige sus ataques, el reloj avanza, cambia de fase y llega a las doce. */

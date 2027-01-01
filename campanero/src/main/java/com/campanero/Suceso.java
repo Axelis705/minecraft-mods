@@ -158,12 +158,16 @@ public class Suceso extends Entity {
             double d = Math.sqrt(Mth.square(p.getX() - getX()) + Mth.square(p.getZ() - getZ()));
             if (Math.abs(d - r) < 0.75 && p.getY() - getY() < ALTO_ONDA && p.getY() - getY() > -2 && dano > 0 && puede(p, 0)) {
                 tocados.put(p.getUUID(), tickCount);
-                if (Combate.danar(p, Combate.fuente(level(), jefe), dano)) {
+                if (pegar(p, dano, "onda")) {
                     Combate.empujarDesde(p, position(), 0.9, 0.45);
                     Fx.shake(p, 0.5F, 12);
                 }
             }
         }
+    }
+
+    private boolean pegar(ServerPlayer p, float n, String de) {
+        return jefe != null ? jefe.herir(p, n, de) : Combate.danar(p, Combate.fuente(level(), null), n);
     }
 
     public static float radioOnda(float t) {
@@ -191,7 +195,7 @@ public class Suceso extends Entity {
                     continue;
                 }
                 tocados.put(p.getUUID(), tickCount);
-                if (Combate.danar(p, Combate.fuente(level(), jefe), dano * (h ? 1.35F : 1F))) {
+                if (pegar(p, dano * (h ? 1.35F : 1F), h ? "manecilla_horas" : "manecilla_minutos")) {
                     Vec3 v = new Vec3(-f.z, 0, f.x).scale((h ? GIRO_HORA : GIRO_MIN) * b() > 0 ? 0.7 : -0.7);
                     Combate.empujarDesde(p, p.position().subtract(v), 0.8, 0.35);
                     Fx.shake(p, 0.4F, 10);

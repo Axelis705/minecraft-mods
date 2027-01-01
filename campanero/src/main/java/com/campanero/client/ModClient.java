@@ -46,6 +46,7 @@ public final class ModClient {
     public static void alEmpezar(FMLClientSetupEvent e) {
         MinecraftForge.EVENT_BUS.addListener(Magia::dibujar);
         MinecraftForge.EVENT_BUS.addListener(EventPriority.LOWEST, Magia::congelar);
+        MinecraftForge.EVENT_BUS.addListener(Medidor::tick);
         Escenario.registrar();
     }
 }
