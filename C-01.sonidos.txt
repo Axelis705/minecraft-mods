@@ -1,0 +1,7 @@
+18	campanero:sounds/mandoble_2.ogg	3.000	0.900	0.50	171.00	0.50	false	LINEAR	0.50	172.87	19.21	-180.0	168.0	hostile
+26	campanero:sounds/molinete_2.ogg	2.400	1.000	0.50	171.00	0.50	false	LINEAR	0.50	172.85	18.89	-180.0	115.2	hostile
+34	campanero:sounds/molinete_1.ogg	2.400	1.150	0.50	171.00	0.50	false	LINEAR	0.50	172.82	18.54	-180.0	115.2	hostile
+58	campanero:sounds/ultima.ogg	6.000	1.000	0.50	171.00	0.50	false	LINEAR	0.50	172.72	17.49	-180.0	576.0	hostile
+58	minecraft:sounds/block/bell/bell_use01.ogg	48.000	0.465	0.50	171.00	0.50	false	LINEAR	0.50	172.72	17.49	-180.0	768.0	hostile
+58	campanero:sounds/epoca.ogg	1.000	1.000	0.00	0.00	0.00	true	NONE	0.50	172.72	17.49	-180.0	128.0	master
+58	campanero:sounds/ambiente/pasado.ogg	0.010	1.000	0.00	0.00	0.00	true	NONE	0.50	172.72	17.49	-180.0	16.0	ambient

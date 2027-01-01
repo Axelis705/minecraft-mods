@@ -1,0 +1,6 @@
+C-01 100 cuadros a 20 fps 14M
+C-02 160 cuadros a 20 fps 25M
+C-06 100 cuadros a 20 fps 52K
+P-01a 8 cuadros a 20 fps 1.4M
+P-01b 8 cuadros a 20 fps 1.2M
+P-01c 8 cuadros a 20 fps 1.1M
