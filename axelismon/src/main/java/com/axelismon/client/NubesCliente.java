@@ -27,8 +27,8 @@ final class NubesCliente {
     private static final int K = (int) Math.round(Orilla.LARGO / 6 / 48) * 48;
     private static final double ANCHO = Orilla.LARGO / K;
     private static final double ALTO = 4.6;
-    private static final double SALE = 2.3;
-    private static final int NIVELES = 6;
+    private static final double SALE = 2;
+    private static final int NIVELES = 7;
     /** Qué tanto sale cada cubo, calculado una sola vez. */
     private static byte[][] relieve;
     private static final int BASE = 50;
@@ -79,14 +79,20 @@ final class NubesCliente {
     /** Cuánto sale hacia la isla ese cubo: de 0 a NIVELES escalones. Son bolas de nube encimadas: grandes, medianas y los pedacitos sueltos. */
     private static int sale(int k, int f) {
         if (relieve == null) {
-            byte[][] r = new byte[K][80];
+            float[] v = new float[K * 80];
             for (int i = 0; i < K; i++) {
                 for (int j = 0; j < 80; j++) {
-                    float a = bola(i, j, 12, 9, 1);
-                    float b = bola(i, j, 6, 5, 2);
-                    float c = bola(i, j, 3, 3, 3);
-                    r[i][j] = (byte) Mth.clamp(Math.round((Math.max(a, b * 0.82f) * 0.8f + c * 0.3f) * NIVELES * 1.02f), 0, NIVELES);
+                    float b = bola(i, j, 8, 5, 2);
+                    v[i * 80 + j] = Math.max(bola(i, j, 16, 9, 1), b * 0.8f) * 0.72f + b * 0.2f + bola(i, j, 4, 3, 3) * 0.16f;
                 }
+            }
+            // la misma cantidad de cubos en cada escalón: así nunca queda liso
+            float[] orden = v.clone();
+            java.util.Arrays.sort(orden);
+            byte[][] r = new byte[K][80];
+            for (int i = 0; i < v.length; i++) {
+                int q = java.util.Arrays.binarySearch(orden, v[i]);
+                r[i / 80][i % 80] = (byte) Math.min(NIVELES, Math.abs(q) * (long) (NIVELES + 1) / v.length);
             }
             relieve = r;
         }
@@ -110,7 +116,7 @@ final class NubesCliente {
                 m = Math.max(m, 1 - dx * dx - dy * dy);
             }
         }
-        return (float) Math.sqrt(m);
+        return (float) Math.pow(m, 0.8);
     }
 
     private static void dibujar(WorldRenderContext c) {
@@ -165,7 +171,7 @@ final class NubesCliente {
                 double y1 = y0 + ALTO;
                 double e = s * SALE;
                 // más claro lo que sobresale, y abajo un poco más oscuro, como las nubes con sol arriba
-                float luz = (0.80f + s * 0.2f / NIVELES) * (0.93f + 0.07f * Math.min(1, (f0 + j) / 24f));
+                float luz = (0.76f + 0.24f * (float) Math.pow(s / (float) NIVELES, 0.8)) * (0.93f + 0.07f * Math.min(1, (f0 + j) / 24f));
                 cuadro(v, p, cam, color, alfa, luz, a, b, e, e, y0, y1);
                 int arr = m[i + 1][j + 2];
                 if (arr < s) {

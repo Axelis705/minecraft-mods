@@ -98,6 +98,8 @@ public final class PantallaMapa extends Screen {
     private static final int NUBE = 0xB4C3DC;
     private static float[] ruido;
     private static byte[] deZona;
+    /** Cuánto se meten las nubes desde la orilla de la isla. */
+    private static float[] orilla;
     private DynamicTexture nubes;
     private ResourceLocation nubesId;
     private final float[] tapa = new float[10];
@@ -136,9 +138,12 @@ public final class PantallaMapa extends Screen {
             if (ruido == null) {
                 ruido = hacerRuido();
                 deZona = new byte[NW * NH];
+                orilla = new float[NW * NH];
                 for (int j = 0; j < NH; j++) {
                     for (int i = 0; i < NW; i++) {
-                        boolean fuera = Orilla.distancia(MapaIsla.X0 + (i - ORILLA) * PASO + 4, MapaIsla.Z0 + (j - ORILLA) * PASO + 4) > -12;
+                        double lejos = Orilla.distancia(MapaIsla.X0 + (i - ORILLA) * PASO + 4, MapaIsla.Z0 + (j - ORILLA) * PASO + 4);
+                        boolean fuera = lejos > 0;
+                        orilla[j * NW + i] = (float) Mth.clamp((lejos + 75) / 75, 0, 1);
                         deZona[j * NW + i] = (byte) (fuera ? 0 : MapaIsla.zona(MapaIsla.X0 + (i - ORILLA) * PASO + 4, MapaIsla.Z0 + (j - ORILLA) * PASO + 4));
                     }
                 }
@@ -231,7 +236,7 @@ public final class PantallaMapa extends Screen {
                     float dz = MapaIsla.Z0 + (j - ORILLA) * PASO - TORRES[abre].z;
                     m = Mth.clamp((Mth.sqrt(dx * dx + dz * dz) - radio) / 150 + 1, 0, 1);
                 }
-                mascara[q] = m;
+                mascara[q] = Math.max(m, orilla[q]);
             }
         }
         for (int v = 0; v < 2; v++) { // suaviza la frontera

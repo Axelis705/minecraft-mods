@@ -28,6 +28,18 @@ final class PruebaMapa {
         Screenshot.grab(mc.gameDirectory, n + ".png", mc.getMainRenderTarget(), c -> System.out.println("[PRUEBA] foto " + n));
     }
 
+    /** Lo que ve un jugador normal (en un mundo de uno, el dueño nunca tiene límite). */
+    private static void jugador() {
+        try {
+            Class<?> c = Class.forName("com.axelismon.TiempoPayload");
+            var f = Class.forName("com.axelismon.client.RelojCliente").getDeclaredField("dato");
+            f.setAccessible(true);
+            f.set(null, c.getConstructors()[0].newInstance(4260, 18000, false, "mañana a las 12:00 p. m."));
+        } catch (ReflectiveOperationException e) {
+            System.out.println("[PRUEBA] FALLA: " + e);
+        }
+    }
+
     static void registrar() {
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
             mc.getToasts().clear();
@@ -141,6 +153,9 @@ final class PruebaMapa {
                 }
                 if (t == 1000) {
                     foto(mc, "nubes_e_mar_de_afuera");
+                    orden(mc, "gamemode creative @a");
+                }
+                if (t == 1010) {
                     mc.setScreen(new net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen(mc.player, mc.level.enabledFeatures(), false));
                 }
                 if (t == 1020) {
@@ -153,6 +168,10 @@ final class PruebaMapa {
                 }
                 if (t == 1050) {
                     foto(mc, "reloj_inventario");
+                    jugador();
+                }
+                if (t == 1054) {
+                    foto(mc, "reloj_jugador");
                     System.out.println("[PRUEBA] mapa terminado");
                     mc.stop();
                 }
