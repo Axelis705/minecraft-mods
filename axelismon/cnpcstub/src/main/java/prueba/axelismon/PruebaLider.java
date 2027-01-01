@@ -115,7 +115,7 @@ final class PruebaLider {
                 if (ticks == 0 && mc.getOverlay() == null) {
                     java.util.Map<String, String> usa = new java.util.TreeMap<>();
                     for (var k : mc.options.keyMappings) {
-                        if (!k.isUnbound()) {
+                        if (!k.isUnbound() && !k.getName().startsWith("key.jei.")) { // las de JEI solo viven en sus ventanas
                             String otra = usa.put(k.saveString(), k.getName());
                             if (otra != null) {
                                 di("FALLA: tecla repetida " + k.saveString() + ": " + otra + " y " + k.getName());

@@ -15,7 +15,7 @@ import net.minecraft.world.item.Items;
 final class PantallaPermisos extends Screen {
     private static final ItemStack[] ICONOS = {new ItemStack(Items.SADDLE), new ItemStack(Items.NAUTILUS_SHELL), new ItemStack(Items.FEATHER)};
     private static final int[] COLORES = {0xFFD79A5B, 0xFF4FB4FF, 0xFFF2C14E};
-    private static final String[] PARA = {"Para montar Pokémon que corren", "Para montar Pokémon que nadan", "Para montar Pokémon que vuelan"};
+    private static final String[] PARA = {"Para los que corren", "Para los que nadan", "Para los que vuelan"};
     private static final int ANCHO = 306;
     private static final int CARTA = 37;
 

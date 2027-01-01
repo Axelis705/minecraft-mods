@@ -323,7 +323,7 @@ final class PruebaViaje {
                 if (v > 160) {
                     PruebaEquipo.tick(mc, v - 160, lugar(9));
                 }
-                if (v == 160 + 440) {
+                if (v == 160 + 500) {
                     System.out.println("[PRUEBA] viaje terminado");
                     mc.stop();
                 }
