@@ -30,9 +30,11 @@ public final class Torres {
     static final Diseno DISENO = new Diseno("torres.bin", false);
     /** Los árboles del mapa que chocaban con una torre, enteros. */
     static final Diseno ARBOLES = new Diseno("torres_arboles.bin", false);
-    /** Donde estaban en la 1.11.0. Solo sirven para quitarlas de los mundos que ya las tenían. */
-    static final Diseno VIEJAS = new Diseno("torres_viejas.bin", false);
-    static final Diseno ARBOLES_VIEJOS = new Diseno("torres_arboles_viejos.bin", false);
+    /** Donde estaban antes: 1.11.0 (adentro de las ciudades) y 1.12.0 (junto al camino). Solo sirven para quitarlas de los mundos que ya las tenían. */
+    static final Diseno V1 = new Diseno("torres_v1.bin", false);
+    static final Diseno ARBOLES_V1 = new Diseno("torres_arboles_v1.bin", false);
+    static final Diseno V2 = new Diseno("torres_v2.bin", false);
+    static final Diseno ARBOLES_V2 = new Diseno("torres_arboles_v2.bin", false);
     private static final Deque<Long> COLA = new ArrayDeque<>();
     private static final long VIGIAS = Long.MIN_VALUE;
     private static final int TROZO = 200_000;
@@ -62,13 +64,15 @@ public final class Torres {
     }
 
     private static boolean pendiente(Datos d, long k) {
-        return DISENO.cambios().containsKey(k) && !d.torresAfuera.contains(k) || ARBOLES.cambios().containsKey(k) && !d.claros.contains(k) || d.torres.contains(k) || d.arboles.contains(k);
+        return DISENO.cambios().containsKey(k) && !d.torresLejos.contains(k) || ARBOLES.cambios().containsKey(k) && !d.clarosLejos.contains(k)
+                || d.torres.contains(k) || d.arboles.contains(k) || d.torresAfuera.contains(k) || d.claros.contains(k);
     }
 
     static void tick(MinecraftServer s) {
         Datos d = Datos.get();
-        if (es() && d.torresAfuera.add(VIGIAS)) {
+        if (es() && d.torresLejos.add(VIGIAS)) {
             d.torres.remove(VIGIAS);
+            d.torresAfuera.remove(VIGIAS);
             Entrenador.todos().values().stream().filter(t -> t.torre).forEach(t -> d.lideres.remove(t.id)); // se mudan con su torre
             Lideres.colocar(d);
             Datos.cambio();
@@ -91,21 +95,25 @@ public final class Torres {
         if (c == null) {
             return;
         }
-        int fuera = (d.torres.remove(k) ? VIEJAS.quitar(s.overworld(), c.getPos()) : 0) + (d.arboles.remove(k) ? ARBOLES_VIEJOS.quitar(s.overworld(), c.getPos()) : 0);
+        int fuera = quitar(s, c.getPos(), d.torres, V1) + quitar(s, c.getPos(), d.arboles, ARBOLES_V1) + quitar(s, c.getPos(), d.torresAfuera, V2) + quitar(s, c.getPos(), d.claros, ARBOLES_V2);
         if (fuera > 0) {
             Datos.cambio();
             Cartografo.olvidar();
             Axelismon.LOG.info("[Axelismon] Torre vieja: se quitaron {} bloques del pedazo {}", fuera, c.getPos());
         }
-        if (ARBOLES.cambios().containsKey(k) && d.claros.add(k)) {
+        if (ARBOLES.cambios().containsKey(k) && d.clarosLejos.add(k)) {
             Datos.cambio();
             ARBOLES.poner(s.overworld(), c.getPos(), false);
         }
-        if (DISENO.cambios().containsKey(k) && d.torresAfuera.add(k)) {
+        if (DISENO.cambios().containsKey(k) && d.torresLejos.add(k)) {
             Datos.cambio();
             Cartografo.olvidar();
             Axelismon.LOG.info("[Axelismon] Torre: {} bloques en el pedazo {}", DISENO.poner(s.overworld(), c.getPos(), false), c.getPos());
         }
+    }
+
+    private static int quitar(MinecraftServer s, ChunkPos c, java.util.Set<Long> tienen, Diseno que) {
+        return tienen.remove(c.toLong()) ? que.quitar(s.overworld(), c) : 0;
     }
 
     /** Si se pasó de las nubes (con un comando, una perla...), lo regresa a este lado. */
@@ -138,7 +146,18 @@ public final class Torres {
         }
         String si = Datos.jugador(p.getUUID()).mapas.stream().map(String::valueOf).collect(Collectors.joining(","));
         String abre = java.util.stream.IntStream.rangeClosed(1, 9).filter(i -> abierta(p, i)).mapToObj(String::valueOf).collect(Collectors.joining(","));
-        ServerPlayNetworking.send(p, new MapaPayload(0, si + "|" + abre + "|" + nueva, 0, 0, new byte[0]));
+        // por qué no puede entrar todavía a cada ciudad y a cada gimnasio
+        java.util.List<String> faltan = new java.util.ArrayList<>();
+        for (int i = 1; i <= 9; i++) {
+            for (String que : new String[]{"zona", "gimnasio"}) {
+                Datos.Cupula c = Datos.get().cupulas.get(que + i);
+                String f = c == null ? null : Cupulas.falta(p, c);
+                if (f != null) {
+                    faltan.add(que.charAt(0) + "" + i + "=" + f.replace("vence a ???", "vence al líder anterior").replace(";", ",").replace("|", ""));
+                }
+            }
+        }
+        ServerPlayNetworking.send(p, new MapaPayload(0, si + "|" + abre + "|" + nueva + "|" + String.join(";", faltan), 0, 0, new byte[0]));
     }
 
     /** Venció al vigía de esa zona. */

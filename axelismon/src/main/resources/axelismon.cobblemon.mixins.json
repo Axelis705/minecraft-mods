@@ -4,7 +4,8 @@
   "package": "com.axelismon.compat.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "DormirMixin"
+    "DormirMixin",
+    "DespegueMixin"
   ],
   "injectors": {
     "defaultRequire": 0

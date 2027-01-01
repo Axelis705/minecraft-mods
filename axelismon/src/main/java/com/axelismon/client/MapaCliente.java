@@ -54,6 +54,8 @@ public final class MapaCliente {
 
     static final Set<Integer> DESCUBIERTAS = new TreeSet<>();
     static final Set<Integer> ABIERTAS = new TreeSet<>();
+    /** Por qué no puede entrar todavía: "z3" la ciudad 3, "g3" su gimnasio. */
+    static final Map<String, String> FALTA = new HashMap<>();
     static final Map<Integer, Lamina> LAMINAS = new HashMap<>();
     private static final Map<Integer, byte[][]> TROZOS = new HashMap<>();
     private static final Map<Integer, Integer> PEDIR = new HashMap<>();
@@ -111,6 +113,7 @@ public final class MapaCliente {
         PEDIR.clear();
         DESCUBIERTAS.clear();
         ABIERTAS.clear();
+        FALTA.clear();
         nueva = 0;
         hay = false;
     }
@@ -126,7 +129,13 @@ public final class MapaCliente {
 
     private static void recibir(MapaPayload p) {
         if (p.zona() == 0) {
-            String[] q = p.texto().split("\\|", 3);
+            String[] q = p.texto().split("\\|", 4);
+            FALTA.clear();
+            for (String f : q.length > 3 ? q[3].split(";") : new String[0]) {
+                if (f.indexOf('=') > 0) {
+                    FALTA.put(f.substring(0, f.indexOf('=')), f.substring(f.indexOf('=') + 1));
+                }
+            }
             hay = true;
             numeros(q[0], DESCUBIERTAS);
             numeros(q[1], ABIERTAS);

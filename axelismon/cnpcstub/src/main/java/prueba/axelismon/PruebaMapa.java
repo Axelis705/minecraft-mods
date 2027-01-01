@@ -56,7 +56,7 @@ final class PruebaMapa {
             ticks++;
             if (ticks == 20) {
                 orden(mc, "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "time set 3000", "weather clear", "function axelismon:meridian", "serie iniciar", "gamemode spectator @a",
-                        "forceload add -90 640 130 860", "tp @a 62 140 766 125 25");
+                        "forceload add 170 970 390 1190", "tp @a 317 150 1108 125 25");
             }
             if (ticks == 700) {
                 MinecraftServer s = mc.getSingleplayerServer();
@@ -67,8 +67,8 @@ final class PruebaMapa {
                         var m = f.get(null).getClass().getDeclaredMethod("poner", net.minecraft.server.level.ServerLevel.class, ChunkPos.class, boolean.class);
                         m.setAccessible(true);
                         int n = 0;
-                        for (int x = -1; x <= 3; x++) {
-                            for (int z = 44; z <= 48; z++) {
+                        for (int x = 15; x <= 19; x++) {
+                            for (int z = 65; z <= 69; z++) {
                                 n += (int) m.invoke(f.get(null), s.overworld(), new ChunkPos(x, z), true);
                             }
                         }
@@ -78,11 +78,11 @@ final class PruebaMapa {
                     }
                 });
                 mc.options.hideGui = true;
-                orden(mc, "tp @a 50 96 764 133 18");
+                orden(mc, "tp @a 305 106 1106 133 18");
             }
             if (ticks == 780) {
                 foto(mc, "torre_a");
-                orden(mc, "gamemode creative @a", "tp @a 22.5 91 742.5 135 4");
+                orden(mc, "gamemode creative @a", "tp @a 282.5 101 1080.5 110 4");
             }
             if (ticks == 830) {
                 foto(mc, "torre_b_arriba");

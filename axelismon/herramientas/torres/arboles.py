@@ -40,7 +40,7 @@ for n, (X, W, Y) in t.SITIO.items():
     for g, h in arb:
         todo = [(*p, logs[p]) for p in g] + h
         # lo que tape la torre, el campamento o el sendero
-        if any(math.hypot(x - X, z - W) <= 15.5 or (x, y, z) in T[n] for x, y, z, b in todo) or any(math.hypot(x - i, z - j) < 3.2 for i, j in t.SENDA[n][::4] for x, y, z, b in todo):
+        if any(math.hypot(x - X, z - W) <= 15.5 or (x, y, z) in T[n] and math.hypot(x - X, z - W) < 30 for x, y, z, b in todo) or any(math.hypot(x - i, z - j) < 3.2 for i, j in t.SENDA[n][::4] for x, y, z, b in todo):
             k += 1
             quita += [q for q in todo if q[:3] not in T[n]]
     print('torre', n, 'árboles', len(arb), 'quitados', k)

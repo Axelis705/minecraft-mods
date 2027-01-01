@@ -1,0 +1,170 @@
+package prueba.axelismon;
+
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.Screenshot;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+
+/** El viaje rápido entero, con fotos: reclamar, elegir en el mapa, despegar, las nubes y aterrizar en otra ciudad. */
+final class PruebaViaje {
+    private PruebaViaje() {
+    }
+
+    private static int ticks;
+    private static int vuela;
+    private static int[][] p = new int[10][];
+    private static BlockPos[] poste = new BlockPos[10];
+
+    private static void orden(Minecraft mc, String... c) {
+        MinecraftServer s = mc.getSingleplayerServer();
+        s.execute(() -> {
+            for (String x : c) {
+                s.getCommands().performPrefixedCommand(s.createCommandSourceStack(), x);
+            }
+        });
+    }
+
+    private static void foto(Minecraft mc, String n) {
+        Screenshot.grab(mc.gameDirectory, n + ".png", mc.getMainRenderTarget(), c -> System.out.println("[PRUEBA] foto " + n));
+    }
+
+    private static void leer() {
+        try {
+            for (int i = 1; i <= 9; i++) {
+                Object q = Class.forName("com.axelismon.Paradas").getMethod("de", int.class).invoke(null, i);
+                int[] l = (int[]) q.getClass().getField("poste").get(q);
+                poste[i] = new BlockPos(l[0], l[1], l[2]);
+                p[i] = new int[]{q.getClass().getField("x").getInt(q), q.getClass().getField("y").getInt(q), q.getClass().getField("z").getInt(q)};
+            }
+        } catch (ReflectiveOperationException e) {
+            System.out.println("[PRUEBA] FALLA: " + e);
+        }
+    }
+
+    private static void poner(Minecraft mc, int zona) {
+        MinecraftServer s = mc.getSingleplayerServer();
+        s.execute(() -> {
+            try {
+                var f = Class.forName("com.axelismon.serie.Vuelos").getDeclaredField("DISENO");
+                f.setAccessible(true);
+                var m = f.get(null).getClass().getDeclaredMethod("poner", net.minecraft.server.level.ServerLevel.class, ChunkPos.class, boolean.class);
+                m.setAccessible(true);
+                // una plancha de pasto debajo, para que no quede flotando en este mundo de prueba
+                for (BlockPos b : BlockPos.betweenClosed(p[zona][0] - 20, p[zona][1] - 2, p[zona][2] - 20, p[zona][0] + 20, p[zona][1] + 14, p[zona][2] + 20)) {
+                    s.overworld().setBlock(b, (b.getY() < p[zona][1] ? net.minecraft.world.level.block.Blocks.GRASS_BLOCK : net.minecraft.world.level.block.Blocks.AIR).defaultBlockState(), 2);
+                }
+                int n = 0;
+                for (int x = -1; x <= 1; x++) {
+                    for (int z = -1; z <= 1; z++) {
+                        n += (int) m.invoke(f.get(null), s.overworld(), new ChunkPos((p[zona][0] >> 4) + x, (p[zona][2] >> 4) + z), true);
+                    }
+                }
+                System.out.println("[PRUEBA] parada " + zona + ": " + n);
+            } catch (ReflectiveOperationException e) {
+                System.out.println("[PRUEBA] FALLA: " + e);
+            }
+        });
+    }
+
+    private static void clic(Minecraft mc, int zona) {
+        mc.gameMode.useItemOn(mc.player, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(poste[zona]), Direction.SOUTH, poste[zona], false));
+    }
+
+    static void registrar() {
+        ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+            mc.getToasts().clear();
+            if (mc.level == null) {
+                if (mc.getOverlay() == null && mc.screen != null && mc.screen.getClass().getSimpleName().equals("PantallaInicio") && ++ticks == 40) {
+                    ticks = 0;
+                    leer();
+                    mc.createWorldOpenFlows().openWorld("prueba", () -> System.out.println("[PRUEBA] FALLA: no abrió el mundo"));
+                }
+                return;
+            }
+            if (mc.player == null || mc.getSingleplayerServer() == null || mc.getOverlay() != null) {
+                return;
+            }
+            ticks++;
+            if (ticks == 20) {
+                orden(mc, "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "time set 3000", "weather clear", "function axelismon:meridian", "serie iniciar", "gamemode creative @a",
+                        "monedas fijar @p 25000", "forceload add " + (p[2][0] - 40) + " " + (p[2][2] - 40) + " " + (p[2][0] + 40) + " " + (p[2][2] + 40), "tp @a " + p[1][0] + " " + (p[1][1] + 1) + " " + (p[1][2] + 8));
+            }
+            if (ticks == 260) {
+                poner(mc, 1);
+                poner(mc, 2);
+                // se ve el poste, el arco y la plataforma
+                orden(mc, "tp @a " + (p[1][0] - 7) + " " + (p[1][1] + 3) + " " + (p[1][2] + 7) + " -135 15");
+            }
+            if (ticks == 330) {
+                mc.options.hideGui = true;
+                foto(mc, "viaje_a_parada");
+            }
+            if (ticks == 334) {
+                mc.options.hideGui = false;
+                orden(mc, "gamemode survival @a", "tp @a " + (p[1][0] + 0.5) + " " + p[1][1] + " " + (p[1][2] + 0.5) + " 90 0", "effect give @a minecraft:resistance infinite 4 true");
+            }
+            if (ticks == 350) {
+                clic(mc, 1);
+            }
+            if (ticks == 362) {
+                foto(mc, "viaje_b_reclamada");
+                orden(mc, "vuelo parada @p dar 2", "vuelo parada @p dar 5", "medalla dar @p 1", "mapa dar @p 1");
+            }
+            if (ticks > 380 && ticks < 700 && mc.screen != null && ticks % 20 == 0 && vuela == 0 && ticks < 640) {
+                mc.setScreen(null); // el mapa que se abre solo
+            }
+            if (ticks == 700) {
+                clic(mc, 1);
+            }
+            if (ticks == 730) {
+                if (mc.screen == null) {
+                    System.out.println("[PRUEBA] FALLA: no se abrió la ventana del viaje");
+                } else {
+                    // la fila de la zona 2
+                    int w = mc.screen.width;
+                    int h = mc.screen.height;
+                    int y = Math.max(8, (h - (24 + 9 * 16 + 56)) / 2);
+                    mc.screen.mouseClicked(w - 90, y + 24 + 16 + 6, 0);
+                }
+            }
+            if (ticks == 736) {
+                foto(mc, "viaje_c_ventana");
+                int w = mc.screen.width;
+                int h = mc.screen.height;
+                int y = Math.max(8, (h - (24 + 9 * 16 + 56)) / 2);
+                mc.screen.mouseClicked(w - 90, y + 24 + 9 * 16 + 4 + 8, 0);
+                vuela = ticks;
+                mc.options.hideGui = false;
+            }
+            if (vuela > 0) {
+                int t = ticks - vuela;
+                for (int q : new int[]{15, 45, 65, 90, 112, 135, 175, 200, 225, 250, 275, 292}) {
+                    if (t == q) {
+                        foto(mc, "viaje_d_" + (1000 + q));
+                        System.out.println("[PRUEBA] " + q + ": va en " + mc.player.getVehicle() + " " + mc.player.position());
+                    }
+                }
+                if (t == 340) {
+                    double d = mc.player.position().distanceTo(new Vec3(p[2][0] + 0.5, p[2][1], p[2][2] + 0.5));
+                    System.out.println("[PRUEBA] " + (d < 5 && mc.player.getVehicle() == null ? "llegó a la otra parada, a " + d : "FALLA: quedó a " + d + " de la parada, en " + mc.player.getVehicle()));
+                    foto(mc, "viaje_e_llegada");
+                }
+                if (t == 360) {
+                    mc.options.hideGui = false;
+                    clic(mc, 2);
+                }
+                if (t == 380) {
+                    foto(mc, "viaje_f_de_regreso");
+                    System.out.println("[PRUEBA] viaje terminado");
+                    mc.stop();
+                }
+            }
+        });
+    }
+}

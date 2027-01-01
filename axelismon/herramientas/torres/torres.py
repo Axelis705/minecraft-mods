@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Las 9 torres del mapa: una por zona, con escalera de caracol y el vigía arriba. Escribe data/axelismon/torres.bin y torres.json.
 Lee el mapa original (/tmp/mapa3d.npz, no va en el repo) solo para saber qué bloque había en cada lugar."""
-import gzip, json, math, os, pickle, random, struct, sys
+import gzip, heapq, json, math, os, pickle, random, struct, sys
 import numpy as np
 
 AQ = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../src/main/resources/data/axelismon')
 # x, z, altura del suelo
-# fuera de las ciudades, junto al camino por el que se llega (las de la 1.11.0 estaban adentro: ver torres_viejas.bin)
-SITIO = {1: (22, 738), 2: (-484, 716), 3: (-952, 242), 4: (-688, -470), 5: (-224, -852), 6: (462, -630), 7: (952, -162), 8: (560, 466), 9: (30, 198)}
+# lejos de las ciudades, para explorar (Axel marcó las dos primeras en el mapa). Las de antes: torres_v1.bin (adentro) y torres_v2.bin (junto al camino)
+SITIO = {1: (275, 1054), 2: (-1053, 640), 3: (-1196, -372), 4: (-464, -1064), 5: (-104, -516), 6: (600, -1056), 7: (1012, -380), 8: (1104, 496), 9: (-408, 16)}
 # muro, muro 2, losa, escalón, madera/adorno, vidrio, luz, color fuerte, pilar
 TEMA = {
     1: ('stone_bricks', 'mossy_stone_bricks', 'spruce_slab', 'stone_brick_stairs', 'stripped_spruce_log', 'lime', 'verdant', 'moss_block', 'stone_brick_wall'),
@@ -27,6 +27,19 @@ Z = np.load('/tmp/mapa3d.npz'); ids = ['air'] + pickle.load(open('/tmp/ids.pkl',
 
 _s = np.load('/tmp/m/s4.npz'); _t = np.load('/tmp/m/sup.npz')
 SUELO, CAM, RAS = _s['S'].astype(int), _s['cam'], _s['ras']
+
+
+def _afina(x, z):
+    """El pedazo más parejo a la redonda, sin moverse mucho de donde se pidió."""
+    m = []
+    for i in range(-26, 27, 2):
+        for j in range(-26, 27, 2):
+            a = SUELO[x + i + 1536 - 9:x + i + 1536 + 10, z + j + 1536 - 9:z + j + 1536 + 10]
+            m.append(((a.max() - a.min()) * 5 + (a.min() < 64) * 99 + math.hypot(i, j) * .35, x + i, z + j))
+    return min(m)[1:]
+
+
+SITIO = {n: _afina(*q) for n, q in SITIO.items()}
 # el centro queda a la altura más común del terreno de alrededor
 SITIO = {n: (x, z, int(round(np.median(SUELO[x + 1536 - 7:x + 1536 + 8, z + 1536 - 7:z + 1536 + 8])))) for n, (x, z) in SITIO.items()}
 
@@ -198,7 +211,7 @@ def torre(n, puerta):
     return {(X + x, Y + y, W + z): b for (x, y, z), b in B.items()}
 
 
-CIUDAD = {3: (-955, 40)}  # no tiene camino: el sendero apunta a la ciudad
+RUTA = {}
 SENDA = {}
 FLOR = {1: ('poppy', 'dandelion', 'azure_bluet'), 2: ('pink_tulip', 'allium', 'oxeye_daisy'), 3: ('dead_bush', 'orange_tulip', 'dandelion'), 4: ('blue_orchid', 'cornflower', 'white_tulip'),
         5: ('white_tulip', 'lily_of_the_valley', 'blue_orchid'), 6: ('allium', 'blue_orchid', 'fern'), 7: ('red_tulip', 'orange_tulip', 'dead_bush'), 8: ('dandelion', 'oxeye_daisy', 'orange_tulip'),
@@ -212,14 +225,85 @@ def piso(x, z):
     return int(SUELO[x + 1536, z + 1536])
 
 
+def ruta(n):
+    """Por dónde se llega caminando desde el camino más cercano (de la torre hacia afuera), sin cruzar agua ni barrancos. Cuadros de 2 bloques."""
+    if n in RUTA:
+        return RUTA[n]
+    X, W, _ = SITIO[n]; G = SUELO[::2, ::2]; C = CAM[::2, ::2]; F = RAS[::2, ::2]
+    ini = ((X + 1536) // 2, (W + 1536) // 2); cola = [(0, ini)]; costo = {ini: 0}; de = {}; fin = None
+    while cola:
+        c, a = heapq.heappop(cola)
+        if c > costo[a]:
+            continue
+        if F[a] and math.hypot(a[0] - ini[0], a[1] - ini[1]) > 15:
+            fin = a; break
+        for i in (-1, 0, 1):
+            for j in (-1, 0, 1):
+                q = (a[0] + i, a[1] + j)
+                if q == a or not (0 <= q[0] < G.shape[0] and 0 <= q[1] < G.shape[1]) or (G[q] <= 62 and not C[q]):
+                    continue
+                h = abs(int(G[q]) - int(G[a]))
+                if h > 2:
+                    continue
+                k = c + math.hypot(i, j) * (1 + h * 1.6)
+                if k < costo.get(q, 1e9):
+                    costo[q] = k; de[q] = a; heapq.heappush(cola, (k, q))
+    l = [fin]
+    while l[-1] != ini:
+        l.append(de[l[-1]])
+    RUTA[n] = [(a * 2 - 1536, b * 2 - 1536) for a, b in reversed(l)]; return RUTA[n]
+
+
 def camino_de(n):
-    """El punto del camino más cercano (o hacia la ciudad, 24 bloques)."""
+    """El punto de la ruta a unos 24 bloques de la torre: hasta ahí llega el sendero ancho."""
     X, W, _ = SITIO[n]
-    if n in CIUDAD:
-        dx, dz = CIUDAD[n][0] - X, CIUDAD[n][1] - W; d = math.hypot(dx, dz)
-        return X + round(dx / d * 26), W + round(dz / d * 26)
-    i, j = np.nonzero(RAS[X + 1536 - 60:X + 1536 + 61, W + 1536 - 60:W + 1536 + 61]); k = np.hypot(i - 60, j - 60).argmin()
-    return X + int(i[k]) - 60, W + int(j[k]) - 60
+    return next(q for q in ruta(n) if math.hypot(q[0] - X, q[1] - W) > 23)
+
+
+def mojones(n):
+    """El resto de la ruta: una vereda gastada y, cada tanto, un mojón con farol."""
+    X, W, Y = SITIO[n]; R = random.Random(n * 31); M, M2, LO, ES, AD, VI, LU, CO, PI = TEMA[n]; B = {}; L = [q for q in ruta(n) if math.hypot(q[0] - X, q[1] - W) > 23]
+    hecho = set(); va = 0; lado = 1; k = 0
+    for q, w in zip(L, L[1:]):
+        for i in (-1, 0, 1):
+            for j in (-1, 0, 1):
+                x, z = q[0] + i, q[1] + j
+                if (x, z) in hecho or CAM[x + 1536, z + 1536] or R.random() > (.62 if i == 0 or j == 0 else .22):
+                    continue
+                hecho.add((x, z)); h = piso(x, z); g = mapa(x, h, z)
+                if h <= 62 or 'leaves' in g or 'log' in g or g == 'air':
+                    continue
+                B[x, h, z] = R.choice(('coarse_dirt', 'gravel', 'coarse_dirt', 'packed_mud', M))
+                if mapa(x, h + 1, z) in AIRE_O_PLANTA and mapa(x, h + 1, z) != 'air':
+                    B[x, h + 1, z] = 'air'
+        va += math.hypot(w[0] - q[0], w[1] - q[1])
+        if va < 19:
+            continue
+        t = (w[0] - q[0], w[1] - q[1]); d = math.hypot(*t) or 1
+        for s in (lado, -lado):
+            x, z = round(q[0] - t[1] / d * 3.2 * s), round(q[1] + t[0] / d * 3.2 * s); h = piso(x, z)
+            if CAM[x + 1536, z + 1536] or h <= 62 or any(mapa(x, h + i, z) not in AIRE_O_PLANTA for i in range(1, 5)) or abs(h - piso(*q)) > 2 or mapa(x, h, z) == 'air':
+                continue
+            va = 0; lado = -s; k += 1
+            B[x, h, z] = M
+            if k % 4 == 0:  # cada cuarto, una bandera de la zona que se ve desde lejos
+                for i in range(1, 6):
+                    B[x, h + i, z] = 'spruce_fence[east=false,north=false,south=false,waterlogged=false,west=false]'
+                e = (1, 0) if abs(t[1]) > abs(t[0]) else (0, 1)
+                for i in (1, 2):
+                    B[x + e[0] * i, h + 5, z + e[1] * i] = VI + '_wool'; B[x + e[0] * i, h + 4, z + e[1] * i] = ('white' if i == 1 else VI) + '_wool'
+                B[x, h + 6, z] = 'lantern[hanging=false,waterlogged=false]'
+            else:
+                B[x, h + 1, z] = M2; B[x, h + 2, z] = muro(PI); B[x, h + 3, z] = 'lantern[hanging=false,waterlogged=false]'
+                for i, j in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    if R.random() < .5 and piso(x + i, z + j) == h and mapa(x + i, h + 1, z + j) in AIRE_O_PLANTA:
+                        B[x + i, h + 1, z + j] = losa(LO)
+            break
+    LARGO[n] = (len(L) * 2, k)
+    return B
+
+
+LARGO = {}
 
 
 def puerta_de(n):
@@ -399,6 +483,8 @@ def todas():
         q = puerta_de(n); T[n] = {k: b for k, b in campamento(n, q).items() if math.hypot(k[0] - SITIO[n][0], k[2] - SITIO[n][1]) > 6.4 or k[1] > SITIO[n][2] + 34}
         for (x, y, z), b in torre(n, q).items():
             T[n][x, y, z] = b
+        for k, b in mojones(n).items():
+            T[n].setdefault(k, b)
     return T
 
 
@@ -413,7 +499,7 @@ def escribe(T, f):
     usa = sorted({q[3] for q in L} | {q[4] for q in L}); num = {k: i for i, k in enumerate(usa)}
     b = struct.pack('>H', len(usa))
     for k in usa:
-        t = ('minecraft:' + k).encode(); b += struct.pack('>H', len(t)) + t
+        t = (k if ':' in k else 'minecraft:' + k).encode(); b += struct.pack('>H', len(t)) + t
     b += struct.pack('>i', len(L)) + b''.join(struct.pack('>hhhHH', x, y, z, num[n], num[a]) for x, y, z, n, a in L)
     open(f, 'wb').write(gzip.compress(b, 9, mtime=0)); print(len(L), 'bloques', os.path.getsize(f))
 
@@ -422,4 +508,4 @@ if __name__ == '__main__':
     T = todas()
     escribe(T, os.path.join(AQ, 'torres.bin'))
     json.dump([{'zona': n, 'x': SITIO[n][0], 'y': SITIO[n][2], 'z': SITIO[n][1], 'vigia': PUESTO[n]} for n in SITIO], open(os.path.join(AQ, 'torres.json'), 'w'))
-    print(PUESTO); pickle.dump((T, SITIO), open('/tmp/m/torres.pkl', 'wb'))
+    print(SITIO, PUESTO, 'sendero (bloques, mojones):', LARGO); pickle.dump((T, SITIO), open('/tmp/m/torres.pkl', 'wb'))

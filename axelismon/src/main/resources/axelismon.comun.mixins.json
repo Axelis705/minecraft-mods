@@ -13,7 +13,8 @@
     "MarSinNadaMixin",
     "ExplosionMixin",
     "FuegoMixin",
-    "EndermanMixin"
+    "EndermanMixin",
+    "BajarseMixin"
   ],
   "injectors": {
     "defaultRequire": 1

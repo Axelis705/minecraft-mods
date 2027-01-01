@@ -50,9 +50,14 @@ public final class Datos {
     /** Las torres de la 1.11.0, que estaban adentro de las ciudades: qué pedazos las tienen todavía. */
     public java.util.Set<Long> torres = new java.util.HashSet<>();
     public java.util.Set<Long> arboles = new java.util.HashSet<>();
-    /** Qué pedazos ya tienen su torre de las de ahora (con su campamento), y cuáles quedaron sin los árboles que la tapaban. */
+    /** Las de la 1.12.0, que estaban junto al camino: igual, lo que falta quitar. */
     public java.util.Set<Long> torresAfuera = new java.util.HashSet<>();
     public java.util.Set<Long> claros = new java.util.HashSet<>();
+    /** Qué pedazos ya tienen su torre de las de ahora (lejos, con campamento y sendero), y cuáles quedaron sin los árboles que la tapaban. */
+    public java.util.Set<Long> torresLejos = new java.util.HashSet<>();
+    public java.util.Set<Long> clarosLejos = new java.util.HashSet<>();
+    /** Qué pedazos ya tienen su parada del viaje rápido. */
+    public java.util.Set<Long> paradas = new java.util.HashSet<>();
     /** Sube cuando cambian los nombres o las reglas de la isla, para poner al día los mundos ya preparados. */
     public int version;
 
@@ -73,6 +78,10 @@ public final class Datos {
         /** Entrenadores vencidos → qué día dieron premio por última vez. */
         public Map<String, String> vencidos = new java.util.LinkedHashMap<>();
         public boolean pokeBalls;
+        /** Qué paradas del viaje rápido ya reclamó. */
+        public java.util.Set<Integer> paradas = new java.util.TreeSet<>();
+        /** Ya compró el permiso para volar en sus propios Pokémon. */
+        public boolean permisoVuelo;
         /** De qué zonas ya tiene el mapa. */
         public java.util.Set<Integer> mapas = new java.util.TreeSet<>();
         /** Premios de cajas ya ganados que faltan entregar (la caja todavía se está abriendo, o se desconectó). */

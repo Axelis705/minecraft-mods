@@ -104,6 +104,11 @@ public final class Config {
     public double horasDiarias = 5;
     public boolean adminsSinLimite = true;
     public int parcelasPorJugador = 1;
+    /** Lo que cuesta cada viaje rápido: como una Poké Ball normal. */
+    public long precioVuelo = 200;
+    /** El permiso para volar en los Pokémon propios. */
+    public long precioPermisoVuelo = 20000;
+    public boolean pedirPermisoVuelo = true;
     /** Ya se bajó de 2 a 1 en las configuraciones de antes. */
     public boolean unaParcela;
     /** Lo que cuesta cada local del centro comercial (se compra una vez). */

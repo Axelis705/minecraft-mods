@@ -91,6 +91,39 @@ public final class Cosas {
         }
     }
 
+    public static Block parada;
+
+    /** El poste de una parada de vuelo. Como las cajas, nadie lo rompe en supervivencia. */
+    public static final class Poste extends HorizontalDirectionalBlock {
+        private static final MapCodec<Poste> CODEC = simpleCodec(Poste::new);
+        private static final VoxelShape FORMA = Block.box(3, 0, 3, 13, 24, 13);
+
+        public Poste(BlockBehaviour.Properties p) {
+            super(p);
+            registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
+        }
+
+        @Override
+        protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
+            return CODEC;
+        }
+
+        @Override
+        protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
+            b.add(FACING);
+        }
+
+        @Override
+        public BlockState getStateForPlacement(BlockPlaceContext c) {
+            return defaultBlockState().setValue(FACING, c.getHorizontalDirection().getOpposite());
+        }
+
+        @Override
+        protected VoxelShape getShape(BlockState s, BlockGetter w, BlockPos p, CollisionContext c) {
+            return FORMA;
+        }
+    }
+
     /** Solo existe para poder dibujar la tapa que se abre y los premios. */
     public static final class CajaEntidad extends net.minecraft.world.level.block.entity.BlockEntity {
         public CajaEntidad(BlockPos p, BlockState s) {
@@ -150,6 +183,12 @@ public final class Cosas {
         }
         cajaEntidad = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, id("caja"),
                 net.minecraft.world.level.block.entity.BlockEntityType.Builder.of(CajaEntidad::new, CAJA.values().toArray(new Block[0])).build(null));
+        parada = Registry.register(BuiltInRegistries.BLOCK, id("parada"), new Poste(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(-1, 3600000)
+                .sound(SoundType.WOOD).noOcclusion().lightLevel(x -> 12).noLootTable()));
+        Registry.register(BuiltInRegistries.ITEM, id("parada"), new BlockItem(parada, new Item.Properties().rarity(Rarity.UNCOMMON)));
+        com.axelismon.Vuelo.tipo = Registry.register(BuiltInRegistries.ENTITY_TYPE, id("vuelo"), net.minecraft.world.entity.EntityType.Builder
+                .<com.axelismon.Vuelo>of(com.axelismon.Vuelo::new, net.minecraft.world.entity.MobCategory.MISC).sized(1.9f, 1.3f)
+                .passengerAttachments(new net.minecraft.world.phys.Vec3(0, 0.62, -0.35)).noSave().noSummon().fireImmune().clientTrackingRange(12).updateInterval(20).build("vuelo"));
         for (String n : DE) {
             Block b = Registry.register(BuiltInRegistries.BLOCK, id("trofeo_" + n), new Trofeo(BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).strength(0.6f)
                     .sound(SoundType.METAL).noOcclusion()));
@@ -160,6 +199,7 @@ public final class Cosas {
                 .icon(() -> new ItemStack(LLAVE.get("comun"))).displayItems((p, o) -> {
                     LLAVE.values().forEach(o::accept);
                     CAJA.values().forEach(o::accept);
+                    o.accept(parada);
                     TROFEOS.values().forEach(o::accept);
                 }).build());
     }

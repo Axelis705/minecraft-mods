@@ -115,6 +115,53 @@ public final class PokemonVivo {
         modelo.setDefault();
     }
 
+    /** En el mundo: los pies quedan en el origen, mirando hacia +z, y mide "alto" bloques. */
+    public static boolean enMundo(PoseStack ps, MultiBufferSource bufs, String clave, String especie, float alto, String pose, int luz) {
+        if (FALLAN.containsKey(especie)) {
+            return false;
+        }
+        ps.pushPose();
+        try {
+            Actor actor = ACTORES.computeIfAbsent(clave + ":" + especie, k -> new Actor());
+            FloatingState estado = actor.estado;
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath("cobblemon", especie);
+            Datos d = datos(especie);
+            PosableModel modelo = VaryingModelRepository.INSTANCE.getPoser(id, estado);
+            ResourceLocation textura = VaryingModelRepository.INSTANCE.getTexture(id, estado);
+            RenderContext con = new RenderContext();
+            modelo.setContext(con);
+            con.put(RenderContext.Companion.getTEXTURE(), textura);
+            con.put(RenderContext.Companion.getSCALE(), d.base());
+            con.put(RenderContext.Companion.getSPECIES(), id);
+            con.put(RenderContext.Companion.getASPECTS(), estado.getCurrentAspects());
+            con.put(RenderContext.Companion.getRENDER_STATE(), RenderContext.RenderState.WORLD);
+            con.put(RenderContext.Companion.getPOSABLE_STATE(), estado);
+            con.put(RenderContext.Companion.getDO_QUIRKS(), true);
+            estado.setCurrentModel(modelo);
+            estado.setPoseToFirstSuitable(PoseType.valueOf(pose));
+            long ahora = Util.getMillis();
+            estado.updatePartialTicks(Math.min(5f, (ahora - actor.antes) / 50f));
+            actor.antes = ahora;
+            float s = alto / d.alto() * d.base();
+            ps.mulPose(new Quaternionf().rotationY((float) Math.PI));
+            ps.scale(-s, -s, s);
+            modelo.applyAnimations(null, estado, 0, 0, 0, 0, 0);
+            VertexConsumer v = bufs.getBuffer(RenderType.entityCutout(textura));
+            modelo.withLayerContext(bufs, estado, VaryingModelRepository.INSTANCE.getLayers(id, estado), () -> {
+                modelo.render(con, ps, v, luz, OverlayTexture.NO_OVERLAY, 0xFFFFFFFF);
+                return Unit.INSTANCE;
+            });
+            modelo.setDefault();
+            return true;
+        } catch (Throwable e) {
+            FALLAN.put(especie, true);
+            Axelismon.LOG.warn("[Axelismon] No se pudo dibujar a {} en el mundo", especie, e);
+            return false;
+        } finally {
+            ps.popPose();
+        }
+    }
+
     /** Hace una de sus animaciones (la primera que tenga): "cry" ruge, "physical" y "special" atacan. */
     public static void animar(String clave, String especie, String... nombres) {
         Actor a = ACTORES.get(clave + ":" + especie);

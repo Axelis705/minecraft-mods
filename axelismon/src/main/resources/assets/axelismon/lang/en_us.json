@@ -17,5 +17,7 @@
  "item.axelismon.llave_legendaria": "Llave Legendaria",
  "item.axelismon.llave_legendaria.que": "Abre una Caja Legendaria",
  "key.axelismon.mapa": "Mapa de la isla",
- "key.categories.axelismon": "Axelismon"
+ "key.categories.axelismon": "Axelismon",
+ "block.axelismon.parada": "Parada de Vuelo",
+ "entity.axelismon.vuelo": "Canasta de vuelo"
 }

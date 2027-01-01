@@ -42,7 +42,9 @@ public final class PantallaMapa extends Screen {
     private static final int TIENDA = 9;
     private static final int CASAS = 10;
     private static final int FARO = 11;
-    private static final int ATLAS = 192;
+    private static final int PARADA = 12;
+    private static final int PARADA_NO = 13;
+    private static final int ATLAS = 224;
 
     private record Marca(int icono, int x, int z, int zona, String texto) {
     }
@@ -119,8 +121,16 @@ public final class PantallaMapa extends Screen {
     private float abriendo = -1;
     private int sonido;
 
+    /** La lista para viajar, si se abrió desde una parada. */
+    private final PanelViaje viaje;
+
     PantallaMapa() {
+        this(0);
+    }
+
+    PantallaMapa(int desdeParada) {
         super(Component.literal("Mapa de la isla"));
+        viaje = desdeParada > 0 ? new PanelViaje(desdeParada) : null;
         marcas();
         ClientPlayNetworking.send(new RespuestaPayload("mapa", "estado"));
         for (int i = 1; i < 10; i++) {
@@ -161,6 +171,12 @@ public final class PantallaMapa extends Screen {
                 cz = vaZ = TORRES[abre].z;
                 zoom = todo * 4;
                 vaZoom = todo * 2;
+            } else if (viaje != null) {
+                // toda la isla, un poco a la izquierda de la lista
+                cx = vaX = MapaIsla.X0 + MapaIsla.ANCHO / 2.0 + 90 / todo;
+                cz = vaZ = MapaIsla.Z0 + MapaIsla.ALTO / 2.0;
+                zoom = todo * 0.7;
+                vaZoom = todo * 0.84;
             } else {
                 cx = vaX = Mth.clamp(minecraft.player.getX(), MapaIsla.X0, MapaIsla.X0 + MapaIsla.ANCHO);
                 cz = vaZ = Mth.clamp(minecraft.player.getZ(), MapaIsla.Z0, MapaIsla.Z0 + MapaIsla.ALTO);
@@ -360,14 +376,24 @@ public final class PantallaMapa extends Screen {
         String dice = null;
         for (Marca m : marcas()) {
             if (tapa[m.zona] < 0.5f && abre != m.zona && zoom * minecraft.getWindow().getGuiScale() > 0.42) {
-                dice = icono(g, m.icono, m.x, m.z, 12, mx, my, 1) ? m.texto : dice;
+                boolean sobre = icono(g, m.icono, m.x, m.z, 12, mx, my, 1);
+                String cierra = m.icono == GIMNASIO ? MapaCliente.FALTA.getOrDefault("g" + m.zona, MapaCliente.FALTA.get("z" + m.zona)) : null;
+                if (cierra != null) {
+                    g.pose().pushPose();
+                    g.pose().translate(sx(m.x) + 3, sz(m.z) + 1, 1);
+                    g.pose().scale(0.5f, 0.5f, 1);
+                    g.blit(ICONOS, 0, 0, CANDADO * 16, 0, 16, 16, ATLAS, 16);
+                    g.pose().popPose();
+                }
+                dice = sobre ? cierra == null ? m.texto : m.texto + " cerrado. " + cierra : dice;
             }
         }
         for (int i = 1; i < 10; i++) {
             boolean si = MapaCliente.DESCUBIERTAS.contains(i) && (abre != i || abriendo > 1);
             boolean abierta = MapaCliente.ABIERTAS.contains(i);
             Torre t = TORRES[i];
-            if (si || abierta) {
+            {
+                // aunque todo esté bajo las nubes, las torres se ven: para eso se buscan
                 if (!si) {
                     float p = 0.5f + 0.5f * Mth.sin(ya % 100000 / 260f);
                     g.setColor(1, 0.86f, 0.4f, 0.55f + 0.45f * p);
@@ -375,7 +401,7 @@ public final class PantallaMapa extends Screen {
                     g.setColor(1, 1, 1, 1);
                 }
                 if (icono(g, si ? TORRE_SI : TORRE, t.x, t.z, 16, mx, my, 1)) {
-                    dice = si ? "Torre de " + MapaIsla.NOMBRE[i] : "Torre: sube y vence al vigía para descubrir esta zona";
+                    dice = si ? "Torre de " + MapaIsla.NOMBRE[i] : "Torre sin descubrir: sube y vence al vigía para ver esta zona";
                 }
             }
             // el nombre, o el candado de las que siguen
@@ -384,14 +410,37 @@ public final class PantallaMapa extends Screen {
             if (abre > 0 && i == abre && abriendo > 1.2f) {
                 continue; // ya está su nombre en grande
             }
-            if (abierta || si) {
+            if (si) {
                 letrero(g, Pincel.negra(MapaIsla.NOMBRE[i]), x, y - 26, 0xFF000000 | CajaCliente.ZONAS[i], a);
+                String falta = MapaCliente.FALTA.get("z" + i);
+                if (falta != null) {
+                    // ya se ve, pero todavía no se puede entrar
+                    double lado = Math.max(14, Math.min(26, 90 * zoom));
+                    if (icono(g, CANDADO, MapaIsla.CENTRO[i][0], MapaIsla.CENTRO[i][1], (int) lado, mx, my, 1)) {
+                        dice = MapaIsla.NOMBRE[i] + " está cerrada. " + falta;
+                    }
+                    letrero(g, Pincel.fina(falta), x, y + lado / 2 + 3, Pincel.BLANCO, a);
+                }
                 if (MapaCliente.DESCUBIERTAS.contains(i) && !MapaCliente.LAMINAS.containsKey(i)) {
                     letrero(g, Pincel.fina("Dibujando el mapa..."), x, y - 12, Pincel.BLANCO, a);
                 }
             } else {
-                icono(g, CANDADO, MapaIsla.CENTRO[i][0], MapaIsla.CENTRO[i][1], 16, mx, my, 0);
-                letrero(g, Pincel.negra("???"), x, y - 22, 0xFFF4F0E8, a);
+                letrero(g, Pincel.negra(abierta ? MapaIsla.NOMBRE[i] : "???"), x, y - 6, abierta ? 0xFF000000 | CajaCliente.ZONAS[i] : 0xFFF4F0E8, a);
+            }
+        }
+        for (int i = 1; i < 10 && VueloCliente.dato != null; i++) {
+            com.axelismon.Paradas.Parada q = com.axelismon.Paradas.de(i);
+            boolean tiene = VueloCliente.tiene(i);
+            if (q == null || !tiene && tapa[i] > 0.5f || viaje == null && zoom * minecraft.getWindow().getGuiScale() < 0.3) {
+                continue;
+            }
+            if (viaje != null && viaje.elegida == i) {
+                g.setColor(1, 0.86f, 0.4f, 0.6f + 0.4f * Mth.sin(ya % 100000 / 200f));
+                icono(g, BRILLO, q.x, q.z, 40, mx, my, 0);
+                g.setColor(1, 1, 1, 1);
+            }
+            if (icono(g, tiene ? PARADA : PARADA_NO, q.x, q.z, viaje != null ? 18 : 12, mx, my, 1)) {
+                dice = "Parada de " + MapaIsla.NOMBRE[i] + (tiene ? viaje != null && viaje.aqui == i ? ": estás aquí" : viaje != null ? ": clic para elegirla" : "" : ": ve a reclamarla para poder volar aquí");
             }
         }
         for (AbstractClientPlayer p : minecraft.level.players()) {
@@ -427,6 +476,13 @@ public final class PantallaMapa extends Screen {
             float q = suave((abriendo - 1.3f) / 0.5f) * (1 - suave((abriendo - 4f) / 0.6f));
             titulo(g, Pincel.negra(MapaIsla.NOMBRE[abre]), height * 0.24f, 2.4f, 0xFF000000 | CajaCliente.ZONAS[abre], q);
             titulo(g, Pincel.fina("Zona descubierta"), height * 0.24f + 32, 1.2f, Pincel.BLANCO, q);
+        }
+        if (viaje != null) {
+            g.pose().pushPose();
+            g.pose().translate(0, 0, 250);
+            viaje.dibujar(g, font, width, height, mx, my);
+            g.pose().popPose();
+            dice = viaje.encima(mx, my) ? viaje.ayuda(mx, my) : dice;
         }
         if (dice != null) {
             Component c = Pincel.fina(dice);
@@ -505,6 +561,26 @@ public final class PantallaMapa extends Screen {
     private void limites() {
         vaX = Mth.clamp(vaX, MapaIsla.X0, MapaIsla.X0 + MapaIsla.ANCHO);
         vaZ = Mth.clamp(vaZ, MapaIsla.Z0, MapaIsla.Z0 + MapaIsla.ALTO);
+    }
+
+    @Override
+    public boolean mouseClicked(double mx, double my, int b) {
+        if (viaje != null && b == 0) {
+            if (viaje.encima(mx, my)) {
+                if (viaje.clic(mx, my)) {
+                    onClose();
+                }
+                return true;
+            }
+            for (int i = 1; i < 10; i++) {
+                com.axelismon.Paradas.Parada q = com.axelismon.Paradas.de(i);
+                if (q != null && Math.abs(mx - sx(q.x)) < 11 && Math.abs(my - sz(q.z)) < 11) {
+                    viaje.elegir(i);
+                    return true;
+                }
+            }
+        }
+        return super.mouseClicked(mx, my, b);
     }
 
     @Override

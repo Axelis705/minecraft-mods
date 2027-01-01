@@ -39,6 +39,7 @@ public final class Axelismon implements ModInitializer {
         PayloadTypeRegistry.playS2C().register(CajaPayload.TYPE, CajaPayload.CODEC);
         PayloadTypeRegistry.playS2C().register(MapaPayload.TYPE, MapaPayload.CODEC);
         PayloadTypeRegistry.playS2C().register(TiempoPayload.TYPE, TiempoPayload.CODEC);
+        PayloadTypeRegistry.playS2C().register(VueloPayload.TYPE, VueloPayload.CODEC);
         PayloadTypeRegistry.playC2S().register(RespuestaPayload.TYPE, RespuestaPayload.CODEC);
 
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {

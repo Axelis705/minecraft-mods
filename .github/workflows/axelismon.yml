@@ -198,6 +198,26 @@ jobs:
           grep -E 'PRUEBA|Axelismon' prueba16.log | head -60
           grep -q 'mapa terminado' prueba16.log
 
+      - name: "Prueba 17: el viaje rápido (juego con fotos)"
+        if: ${{ !cancelled() && steps.compilar.outcome != 'failure' && !contains(github.event.head_commit.message, '[sondeo]') && !contains(github.event.head_commit.message, '[mano]') && !contains(github.event.head_commit.message, '[lider]') }}
+        continue-on-error: true
+        run: |
+          sudo apt-get install -y -qq xvfb libgl1-mesa-dri mesa-utils > /dev/null
+          python3 prueba/bajar.py fabric-api
+          J="$(ls build/libs/*.jar | grep -v sources) $(ls cnpcstub/build/libs/*.jar | grep -v sources)"
+          mkdir -p real17s/mods real17/mods-prueba real17/saves run/screenshots
+          cp libs/cobblemon.jar libs/kotlin.jar libs/fabric-api.jar $J real17s/mods/
+          cp libs/cobblemon.jar libs/kotlin.jar libs/fabric-api.jar $J real17/mods-prueba/
+          printf "xaeros-minimap\nxaeros-world-map\n" > /tmp/xaero.txt && python3 prueba/paquete.py real17/mods-prueba /tmp/xaero.txt cliente || true
+          mkdir -p real17/config && cp prueba/xaerohud.txt real17/config/ && cp -r prueba/xaero real17/config/
+          NIVEL=normal prueba/servidor_real.sh real17s arranque prueba17s.log 300
+          cp -r real17s/world real17/saves/prueba && rm -rf real17/saves/prueba/session.lock real17/saves/prueba/playerdata
+          printf "onboardAccessibility:false\npauseOnLostFocus:false\ntutorialStep:none\nnarrator:0\nsoundCategory_master:0.0\nguiScale:2\nlang:es_mx\njoinedFirstServer:true\nrenderDistance:12\noverrideWidth:1280\noverrideHeight:720\n" > real17/options.txt
+          timeout -k 20 700 xvfb-run -a -s "-screen 0 1280x720x24" gradle --no-daemon clienteReal -Pcarpeta=real17 -Pfase=viaje > prueba17.log 2>&1 || true
+          cp real17/screenshots/*.png run/screenshots/ || true
+          grep -E 'PRUEBA|Axelismon' prueba17.log | head -60
+          grep -q 'viaje terminado' prueba17.log
+
       - name: "Prueba 10: el juego con todos los mods recomendados (fotos del menú)"
         if: ${{ !cancelled() && steps.compilar.outcome != 'failure' && !contains(github.event.head_commit.message, '[rapido]') }}
         continue-on-error: true

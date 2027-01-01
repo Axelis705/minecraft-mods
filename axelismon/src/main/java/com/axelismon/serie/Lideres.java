@@ -82,6 +82,8 @@ public final class Lideres {
                 pelear(c.player(), r.id());
             } else if (r.id().equals("mapa")) {
                 Torres.pide(c.player(), r.opcion());
+            } else if (r.id().equals("vuelo")) {
+                Vuelos.pide(c.player(), r.opcion());
             } else if ("abrir".equals(r.opcion()) && r.id().startsWith("caja:")) {
                 try {
                     Cajas.abrir(c.player(), BlockPos.of(Long.parseLong(r.id().substring(5))));

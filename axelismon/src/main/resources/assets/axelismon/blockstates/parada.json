@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "axelismon:block/parada"
+  },
+  "facing=east": {
+   "model": "axelismon:block/parada",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "axelismon:block/parada",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "axelismon:block/parada",
+   "y": 270
+  }
+ }
+}

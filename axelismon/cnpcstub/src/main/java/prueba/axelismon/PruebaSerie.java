@@ -727,13 +727,13 @@ final class PruebaSerie {
                 boolean en = false;
                 for (Object cu : ((java.util.Map<String, ?>) d.getClass().getField("cupulas").get(d)).values()) {
                     Class<?> kc = cu.getClass();
-                    en |= q[0] >= kc.getField("x0").getInt(cu) - 20 && q[0] <= kc.getField("x1").getInt(cu) + 20 && q[2] >= kc.getField("z0").getInt(cu) - 20 && q[2] <= kc.getField("z1").getInt(cu) + 20;
+                    en |= q[0] >= kc.getField("x0").getInt(cu) - 100 && q[0] <= kc.getField("x1").getInt(cu) + 100 && q[2] >= kc.getField("z0").getInt(cu) - 100 && q[2] <= kc.getField("z1").getInt(cu) + 100;
                 }
                 afuera += !en && (boolean) ci.invoke(null, BlockPos.containing(q[0], q[1], q[2])) ? 1 : 0;
             }
         }
-        igual.accept("las 9 torres están afuera de las ciudades y protegidas", new Object[]{9, afuera});
-        for (String nombre : java.util.List.of("VIEJAS", "ARBOLES_VIEJOS")) {
+        igual.accept("las 9 torres están a más de 100 bloques de toda ciudad, y protegidas", new Object[]{9, afuera});
+        for (String nombre : java.util.List.of("V1", "ARBOLES_V1", "V2", "ARBOLES_V2")) {
             var fv = Class.forName("com.axelismon.serie.Torres").getDeclaredField(nombre);
             fv.setAccessible(true);
             Object vieja = fv.get(null);
@@ -754,6 +754,8 @@ final class PruebaSerie {
         }
         byte[] b = (byte[]) Class.forName("com.axelismon.serie.Cartografo").getMethod("dibujar", ServerLevel.class, int.class).invoke(null, w, 1);
         igual.accept("dibuja una zona aunque falten pedazos (" + b.length + " bytes)", new Object[]{true, b.length > 100});
+
+        viajes(s, w, igual);
 
         // la luz cortada entre dos pedazos
         w.getChunk(20, 20);
@@ -786,6 +788,71 @@ final class PruebaSerie {
     private static int cuantos(ServerPlayer p, String id) {
         var i = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(id));
         return p.getInventory().items.stream().filter(x -> x.is(i)).mapToInt(ItemStack::getCount).sum();
+    }
+
+    /** Las paradas se reclaman yendo, el viaje cuesta 200 y volar en los propios pide permiso. */
+    private static void viajes(MinecraftServer s, ServerLevel w, BiConsumer<String, Object[]> igual) throws Exception {
+        CommandSourceStack con = s.createCommandSourceStack();
+        Class<?> k = Class.forName("com.axelismon.serie.Vuelos");
+        Class<?> pa = Class.forName("com.axelismon.Paradas");
+        int bloques = diseno(k).values().stream().mapToInt(java.util.List::size).sum();
+        igual.accept("las 9 paradas se leen completas: " + bloques, new Object[]{true, bloques > 900});
+        int postes = 0;
+        for (var l : diseno(k).values()) {
+            for (Object q : l) {
+                postes += net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(((net.minecraft.world.level.block.state.BlockState) de(q, "nuevo")).getBlock()).toString().equals("axelismon:parada") ? 1 : 0;
+            }
+        }
+        igual.accept("un poste en cada parada", new Object[]{9, postes});
+        var g = UUIDUtil.createOfflineProfile("PruebaVuelo");
+        s.getProfileCache().add(g);
+        ServerPlayer p = FakePlayer.get(w, g);
+        cmd(con, "monedas fijar PruebaVuelo 500");
+        Method usar = k.getMethod("usar", ServerPlayer.class, BlockPos.class);
+        Method volar = k.getMethod("volar", ServerPlayer.class, int.class);
+        Method pide = k.getMethod("pide", ServerPlayer.class, String.class);
+        Method puede = k.getMethod("puedeVolar", net.minecraft.world.entity.LivingEntity.class);
+        BlockPos[] poste = new BlockPos[10];
+        int[][] centro = new int[10][];
+        for (int i = 1; i <= 9; i++) {
+            Object q = pa.getMethod("de", int.class).invoke(null, i);
+            int[] l = (int[]) q.getClass().getField("poste").get(q);
+            poste[i] = new BlockPos(l[0], l[1], l[2]);
+            centro[i] = new int[]{q.getClass().getField("x").getInt(q), q.getClass().getField("y").getInt(q), q.getClass().getField("z").getInt(q)};
+        }
+        p.setPos(centro[1][0] + 0.5, centro[1][1], centro[1][2] + 0.5);
+        igual.accept("sin reclamar no se vuela", new Object[]{false, volar.invoke(null, p, 2)});
+        igual.accept("reclama la de la zona 1", new Object[]{1, usar.invoke(null, p, poste[1])});
+        igual.accept("a una no reclamada tampoco", new Object[]{false, volar.invoke(null, p, 2)});
+        p.setPos(centro[2][0] + 0.5, centro[2][1], centro[2][2] + 0.5);
+        igual.accept("reclama la de la zona 2", new Object[]{2, usar.invoke(null, p, poste[2])});
+        cmd(con, "cupula cerrar zona1");
+        igual.accept("a una ciudad cerrada no", new Object[]{false, volar.invoke(null, p, 1)});
+        cmd(con, "cupula auto zona1");
+        igual.accept("nada de esto cobró", new Object[]{500, cmd(con, "monedas ver PruebaVuelo")});
+        p.setPos(centro[2][0] + 60, centro[2][1], centro[2][2]);
+        igual.accept("lejos de la parada no", new Object[]{false, volar.invoke(null, p, 1)});
+        p.setPos(centro[2][0] + 0.5, centro[2][1], centro[2][2] + 0.5);
+        cmd(con, "monedas fijar PruebaVuelo 199");
+        igual.accept("con 199 no alcanza", new Object[]{false, volar.invoke(null, p, 1)});
+        cmd(con, "monedas fijar PruebaVuelo 500");
+        igual.accept("volar", new Object[]{true, pide.invoke(null, p, "ir:1")});
+        igual.accept("cobró 200", new Object[]{300, cmd(con, "monedas ver PruebaVuelo")});
+        if (p.getVehicle() != null) {
+            p.getVehicle().discard();
+        }
+        p.stopRiding();
+        igual.accept("sin permiso no despega en su Pokémon", new Object[]{false, puede.invoke(null, p)});
+        igual.accept("no le alcanza para el permiso", new Object[]{false, pide.invoke(null, p, "permiso")});
+        cmd(con, "monedas fijar PruebaVuelo 20500");
+        igual.accept("compra el permiso", new Object[]{true, pide.invoke(null, p, "permiso")});
+        igual.accept("cobró 20,000", new Object[]{500, cmd(con, "monedas ver PruebaVuelo")});
+        igual.accept("no se cobra dos veces", new Object[]{false, pide.invoke(null, p, "permiso")});
+        igual.accept("ya puede despegar", new Object[]{true, puede.invoke(null, p)});
+        var mx = com.cobblemon.mod.common.api.riding.behaviour.RidingController.class.getDeclaredMethods();
+        igual.accept("el permiso está puesto en las monturas de Cobblemon", new Object[]{true, java.util.Arrays.stream(mx).anyMatch(m -> m.getName().contains("axelismon$permiso"))});
+        var solo = PokemonProperties.Companion.parse("pidgeot level=30").createEntity(w);
+        System.out.println("[PRUEBA] pidgeot se monta por: " + solo.getRideProp().getBehaviours().keySet());
     }
 
     /** Las construcciones no se rompen, el botín es de cada quien y la tienda de la zona 1 solo trae la bola normal. */

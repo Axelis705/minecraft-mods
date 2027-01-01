@@ -17,6 +17,8 @@ I = {
  'tienda': ['................', '......kkkk......', '.....kk..kk.....', '.....k....k.....', '...kkkkkkkkkk...', '...kbbbbbbBBk...', '...kbkbbbbkBk...', '...kbbbbbbBBk...', '..kbbbbggbbBBk..', '..kbbggggggBBk..', '..kbbbggggbBBk..', '..kbbbgbbgbBBk..', '..kbbbbbbbBBBk..', '..kkkkkkkkkkkk..', '................', '................'],
  'casas': ['................', '.......kk.......', '......krrk......', '.....krrrRk.kk..', '....krrrrRRkkk..', '...krrrrrRRRkk..', '..krrrrrrRRRRk..', '.kkkkkkkkkkkkkk.', '..kccccccccccк..'.replace('к', 'k'), '..kcbbckkkcGck..', '..kcbbckGkccGk..', '..kcccckGkccck..', '..kcccckGkccGk..', '..kkkkkkkkkkkk..', '................', '................'],
  'faro': ['.......kk.......', '......krrk......', '.gg..krrrRk..gg.', '..gg.kkkkkk.gg..', '.....kgwwgk.....', '..gg.kgwwgk.gg..', '.gg..kkkkkk..gg.', '.....kwwwsk.....', '.....krrrRk.....', '.....krrrRk.....', '....kwwwwssk....', '....krrrrRRk....', '....krrrrRRk....', '....kwwkkssk....', '...kwwwkkwssk...', '...kkkkkkkkkk...']}
+I['parada'] = ['................', '............kkk.', '..........kkwwk.', '........kkwwwbk.', '......kkwwwwbk..', '.....kwwwwwbbk..', '....kwwwwwbbk...', '...kwwwwwbbk....', '...kwwwwbbk.....', '..kwwwwbbk......', '..kwwbbbk.......', '..kwbkkk........', '.kgkk...........', '.kgk............', '.kk.............', '................']
+I['parada_no'] = [l.replace('w', 's').replace('b', 'S').replace('g', 'd') for l in I['parada']]
 im = Image.new('RGBA', (16 * len(I), 16), (0, 0, 0, 0))
 for n, (k, f) in enumerate(I.items()):
     for y, l in enumerate(f):
@@ -29,4 +31,4 @@ for y in range(16):
         d = ((x - 7.5) ** 2 + (y - 7.5) ** 2) ** .5
         im.putpixel((112 + x, y), (255, 255, 255, max(0, int(255 * (1 - d / 8) ** 1.6)) if d < 8 else 0))
 f = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../src/main/resources/assets/axelismon/textures/gui/mapa.png'); im.save(f)
-im.resize((1536, 128), 0).save('/tmp/m/iconos.png')
+im.resize((1792, 128), 0).save('/tmp/m/iconos.png')

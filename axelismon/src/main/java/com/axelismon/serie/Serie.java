@@ -42,11 +42,13 @@ public final class Serie {
             Arreglos.tick(s);
             Mercado.tick(s);
             Torres.tick(s);
+            Vuelos.tick(s);
             Luz.tick(s);
             if (reloj % 20 == 0) {
                 Mina.segundo(s);
                 Tiempo.segundo(s);
                 Tiendas.segundo(s);
+                Vuelos.segundo(s);
                 Parcelas.segundo(s);
                 Zonas.segundo(s);
                 Lideres.segundo(s);
@@ -63,6 +65,7 @@ public final class Serie {
         ManoIsla.registrar();
         Cajas.registrar(); // antes que Parcelas: las cajas sí se usan en zona protegida
         Proteccion.registrar();
+        Vuelos.registrar();
         Botin.registrar(); // también antes: los cofres de la isla sí se abren
         Parcelas.registrar();
         Tiendas.registrar();
@@ -77,6 +80,7 @@ public final class Serie {
                 com.axelismon.compat.CobblemonNiveles.registrar();
                 com.axelismon.compat.CobblemonMisiones.registrar();
                 com.axelismon.compat.CobblemonLideres.registrar();
+                com.axelismon.compat.CobblemonVuelo.registrar();
                 Lideres.hay = true;
             } catch (Throwable t) {
                 Axelismon.LOG.error("[Axelismon] No se pudo conectar con Cobblemon: {}", t.toString());
@@ -191,6 +195,7 @@ public final class Serie {
         Lideres.comandos(d);
         Cajas.comandos(d);
         Torres.comandos(d);
+        Vuelos.comandos(d);
     }
 
     private static int listo(CommandSourceStack s) {
