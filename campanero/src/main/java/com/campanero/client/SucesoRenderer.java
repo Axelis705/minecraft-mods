@@ -76,7 +76,7 @@ public class SucesoRenderer extends EntityRenderer<Suceso> {
             m.scale(ancho * (2 - ap), ap, ancho * (2 - ap));
             parar(m, Suceso.CAMPANA_ESCALA);
             l.deshecho = Math.max(1 - suave(2, 20, e), suave(dura - 28, dura - 2, e));
-            l.fuego = 1.1F + 3.2F * (float) Math.exp(-k * 0.16F);
+            l.fuego = 0.8F + 2.0F * (float) Math.exp(-k * 0.16F);
         } else if (t == Suceso.SECTORES) {
             cual = "aguja";
             // da vueltas entre tanda y tanda, y al final señala el único lugar seguro

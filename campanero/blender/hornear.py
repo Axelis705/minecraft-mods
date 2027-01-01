@@ -29,7 +29,7 @@ def unir(partes, nombre):
     return o
 
 
-def desplegar(obs, margen=.0016, angulo=55):
+def desplegar(obs, margen=.0016, angulo=55, crece=None):
     bpy.ops.object.select_all(action="DESELECT")
     for o in obs:
         o.select_set(True)
@@ -42,6 +42,17 @@ def desplegar(obs, margen=.0016, angulo=55):
     bpy.ops.uv.smart_project(angle_limit=np.radians(angulo), island_margin=0, area_weight=0.3, correct_aspect=False, scale_to_bounds=False)
     bpy.ops.uv.select_all(action="SELECT")
     bpy.ops.uv.average_islands_scale()
+    if crece:                                                               # lo que se ve más de cerca lleva más textura
+        bpy.ops.object.mode_set(mode="OBJECT")
+        for o in obs:
+            k = crece.get(o.name, 1)
+            l = o.data.uv_layers["atlas"].data
+            u = np.empty(len(l) * 2, "f4")
+            l.foreach_get("uv", u)
+            l.foreach_set("uv", u * k)
+        bpy.ops.object.mode_set(mode="EDIT")
+        bpy.ops.mesh.select_all(action="SELECT")
+        bpy.ops.uv.select_all(action="SELECT")
     bpy.ops.uv.pack_islands(rotate=True, rotate_method="CARDINAL", margin_method="FRACTION", margin=margen, shape_method="AABB")
     bpy.ops.object.mode_set(mode="OBJECT")
 

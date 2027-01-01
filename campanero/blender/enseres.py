@@ -145,7 +145,7 @@ def aguja(M):
             x, y, z = v.co
             # arma: punta en z = -76 (Blender y = -76/16), centro x = -15.5, y = 17.4
             v.co = (x + 15.5 / 16, z - 17.4 / 16, y + 76 / 16)
-        o.data.flip_normals() if False else None
+        o.data.flip_normals()
         for gr in list(o.vertex_groups):
             gr.name = "todo"
 
@@ -379,7 +379,7 @@ if __name__ == "__main__":
         obs = [H.unir(v, k) for k, v in gr.items()]
         for o in obs:
             o.data.transform(Matrix.Identity(4))
-        H.desplegar(obs)
+        H.desplegar(obs, crece={"gran_campana": 2.3, "pendulo": 1.25, "aguja": 1.2})
         E.estudio(bake=True)
         s = bpy.context.scene
         s.cycles.use_denoising = False

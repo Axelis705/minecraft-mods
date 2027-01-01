@@ -58,6 +58,8 @@ public class Campanero extends Jefe {
     static final int ATRAS = 100;
     /** La parte de su vida que hay que quitarle para romper la última campanada. */
     static final float PARA_ROMPER = 0.04F;
+    /** Minecraft no deja pasar de 1024 de vida: con esto, sus 1000 aguantan como 1800. */
+    private static final float AGUANTE = 1000F / 1800F;
     private static final int CONGELA_EN = 40, CAE_EN = 220;
 
     private static Campanero c(Jefe j) {
@@ -287,7 +289,7 @@ public class Campanero extends Jefe {
     }
 
     public static AttributeSupplier.Builder atributos() {
-        return Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 1800).add(Attributes.ARMOR, 8).add(Attributes.KNOCKBACK_RESISTANCE, 1)
+        return Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 1000).add(Attributes.ARMOR, 8).add(Attributes.KNOCKBACK_RESISTANCE, 1)
                 .add(Attributes.MOVEMENT_SPEED, 0.25).add(Attributes.ATTACK_DAMAGE, 12).add(Attributes.FOLLOW_RANGE, 48);
     }
 
@@ -662,6 +664,9 @@ public class Campanero extends Jefe {
             return 0;
         }
         n = super.alRecibirDano(s, n);
+        if (!s.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+            n *= AGUANTE;
+        }
         Ataque a = ataqueActual();
         if (n > 0 && a == ROTO) {
             return n * 1.5F;

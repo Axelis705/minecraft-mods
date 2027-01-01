@@ -382,7 +382,7 @@ final class Escenario {
         for (int k = 0; k < 12; k++) {
             t.add("golpe de fase " + k, 120, () -> sv(j -> {
                 j.invulnerableTime = 0;
-                j.hurt(j.level().damageSources().playerAttack(yo()), 900);
+                j.hurt(j.level().damageSources().playerAttack(yo()), 2400);
             }));
         }
         t.add("fase completa", 300, () -> t.check(jefe() != null && jefe().fase() == 1 && Math.abs(jefe().getHealth() - jefe().getMaxHealth() * 0.66F) < 0.5F && jefe().vidaDeFase() > 0.999F,
@@ -413,7 +413,7 @@ final class Escenario {
                 t.cmd("gamemode survival @a");
                 t.cmd("effect clear @a");
                 t.cmd("effect give @a minecraft:instant_health 1 10 true");
-                t.cmd("tp @a 0.5 -60 " + (a[0].equals("molinete") ? "5.5" : "13.5") + " 180 -12");
+                t.cmd("tp @a 0.5 -60 " + (a[0].equals("molinete") ? "5.5" : a[0].equals("pendulo") ? "7.5" : "13.5") + " 180 -12");
             });
             t.add(a[0], Integer.parseInt(a[1]), () -> {
                 antes[0] = yo().getHealth();

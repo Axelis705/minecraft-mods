@@ -383,8 +383,8 @@ public final class Magia {
             }
             Vec3 d = Combate.adelante(s.planoPendulo(q));
             empezar();
-            tira(p.add(d.scale(17.5)).add(0, 0.065, 0), d.scale(-1), 35, 1.45);
-            terminar(CARRIL, t, 35 / 1.45F, 0.95F * a * f, q == n ? suave(-0.7F, 0.40F, k) : 0, 0, 0);
+            tira(p.add(d.scale(11.5)).add(0, 0.065, 0), d.scale(-1), 23, 1.45);
+            terminar(CARRIL, t, 23 / 1.45F, 0.95F * a * f, q == n ? suave(-0.7F, 0.40F, k) : 0, 0, 0);
         }
         if (k > 0.02F && e < fin) {
             empezar();

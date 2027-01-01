@@ -37,7 +37,7 @@ public class Suceso extends Entity {
     public static final int CUELGAN = 0, CAEN = 1, ROTAS = 2;
 
     /** El péndulo: a qué altura está su eje, cuánto mide, cuánto abre (grados), cuándo empieza a caer y cada cuánto pasa por el centro. */
-    public static final float EJE = 34F, BRAZO = 33.4F, ABRE = 64F, HOJA = 6.3F;
+    public static final float EJE = 34F, BRAZO = 33.4F, ABRE = 64F, HOJA = 6.3F, CARRIL = 11.2F;
     public static final int PENDULO_BAJA = 34, PENDULO_PASO = 38, PENDULO_PASES = 5;
     /** La Gran Campana: cuándo fija el sitio, cuándo cae y cada cuánto repica ya en el piso. */
     public static final int CAMPANA_FIJA = 24, CAMPANA_CAE = 40, CAMPANA_TOCA = 32, CAMPANA_TOQUES = 3;
@@ -248,7 +248,9 @@ public class Suceso extends Entity {
             for (ServerPlayer p : level().getEntitiesOfClass(ServerPlayer.class, getBoundingBox().inflate(34, 30, 34))) {
                 Vec3 d = p.position().subtract(position());
                 double x = d.x * f.x + d.z * f.z, z = Math.abs(d.x * f.z - d.z * f.x), y = d.y + 0.9;
-                if (z > 1.15 || Mth.square(x - lado) + Mth.square(y - alto) > HOJA * HOJA || !puede(p, 12)) {
+                // el carril marcado manda: por donde pasa el filo, corta (en las puntas va a dos palmos de la cabeza)
+                boolean carril = Math.abs(x) < CARRIL && Math.abs(x - lado) < 2.8 && y > 0 && y < 4;
+                if (z > 1.3 || !carril && Mth.square(x - lado) + Mth.square(y - alto) > HOJA * HOJA || !puede(p, 12)) {
                     continue;
                 }
                 tocados.put(p.getUUID(), tickCount);

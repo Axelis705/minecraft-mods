@@ -263,6 +263,8 @@ public final class Fisica {
                 }
             }
         }
+        // agachado o de cabeza, la espalda ya no es una pared: la tela solo cae
+        float pared = 0.5F * Mth.clamp(1.25F - 1.6F * Math.abs(atras.y), 0, 1);
         for (int k = 0; k < 7; k++) {
             for (int b = 0; b < NY; b++) {
                 for (int a = 0; a < NX; a++) {
@@ -290,10 +292,10 @@ public final class Fisica {
                 int o = i * 3;
                 // siempre detrás de la espalda
                 float d = (p[o] - cap[6]) * atras.x + (p[o + 1] - cap[7]) * atras.y + (p[o + 2] - cap[8]) * atras.z, falta = 2.5F * e - d;
-                if (falta > 0) {
-                    p[o] += atras.x * falta * 0.5F;
-                    p[o + 1] += atras.y * falta * 0.5F;
-                    p[o + 2] += atras.z * falta * 0.5F;
+                if (falta > 0 && pared > 0) {
+                    p[o] += atras.x * falta * pared;
+                    p[o + 1] += atras.y * falta * pared;
+                    p[o + 2] += atras.z * falta * pared;
                 }
                 if (p[o + 1] < 0.04F) {
                     p[o + 1] = 0.04F;

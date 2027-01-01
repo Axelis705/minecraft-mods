@@ -69,15 +69,22 @@ public class CampaneroRenderer extends JefeRenderer<Campanero> {
             return;
         }
         Malla malla = Malla.de("campanero");
-        int n = Math.min(m.length, geo.bones.length);
-        boolean[] oculto = new boolean[n];
-        for (int i = 0; i < n; i++) {
-            Geo.Bone b = geo.bones[i];
-            oculto[i] = s.host.pose().hidden[i] || b.parent >= 0 && oculto[b.parent];
-            if (oculto[i]) {
+        boolean[] oculto = new boolean[geo.bones.length];
+        for (int i = 0; i < oculto.length; i++) {
+            int b = i;
+            while (b >= 0 && !oculto[i]) {
+                oculto[i] = s.host.pose().hidden[b];
+                b = geo.bones[b].parent;
+            }
+        }
+        // el Core acomoda los huesos a su manera: se buscan por su nombre
+        for (int i = 0; i < malla.huesos.length && i < m.length; i++) {
+            int b = geo.bone(malla.huesos[i]);
+            if (b < 0 || oculto[b]) {
                 m[i].scaling(0F);
             } else {
-                m[i].set(f.mundo(i)).translate(-b.px / 16F, -b.py / 16F, -b.pz / 16F);
+                Geo.Bone h = geo.bones[b];
+                m[i].set(f.mundo(b)).translate(-h.px / 16F, -h.py / 16F, -h.pz / 16F);
             }
         }
         Malla.Luces l = new Malla.Luces();
@@ -102,7 +109,8 @@ public class CampaneroRenderer extends JefeRenderer<Campanero> {
         malla.dibujar(m, l, buf);
         int ca = geo.bone("capa");
         if (ca >= 0 && !oculto[ca]) {
-            Fisica.de(este).capa(este, malla, m[ca], base, pt, l, buf, geo, f);
+            Geo.Bone h = geo.bones[ca];
+            Fisica.de(este).capa(este, malla, new Matrix4f(f.mundo(ca)).translate(-h.px / 16F, -h.py / 16F, -h.pz / 16F), base, pt, l, buf, geo, f);
         }
     }
 
