@@ -99,6 +99,9 @@ final class Efectos {
                 double g = Math.PI * 2 * (i + z[0]) / n, rr = R - 1.6 * u + 0.5 * (z[3] - 0.5);
                 double x = c.centro.x + Math.cos(g) * rr, y = c.centro.z + Math.sin(g) * rr;
                 float f = k * (float) Math.sin(Math.PI * u) * (0.45F + 0.55F * z[4]);
+                // pegadas a la cámara no: se verían como un destello
+                Vec3 oj = net.minecraft.client.Minecraft.getInstance().gameRenderer.getMainCamera().getPosition();
+                f *= (float) Mth.clamp((Math.hypot(x - oj.x, y - oj.z) - 2.2) / 2.5, oj.y - c.piso(x, y) > 4 ? 1 : 0, 1);
                 double ta = 0.05 + 0.07 * z[5];
                 boolean ro = z[6] < 0.45F;
                 brillo(v, ps, new Vec3(x, c.piso(x, y) + 0.1 + (0.5 + 1.9 * z[7]) * u, y), der, arr, ta, ta, f, (ro ? 0.52F : 0.76F) * f, (ro ? 0.60F : 0.36F) * f);
