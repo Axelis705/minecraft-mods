@@ -1,0 +1,7 @@
+56	campanero:sounds/clavar.ogg	3.000	0.900	0.50	-60.00	0.50	false	LINEAR	-4.34	-49.00	19.91	-166.0	192.0	hostile
+61	campanero:sounds/marca_sector.ogg	2.500	0.900	0.50	-60.00	0.50	false	LINEAR	-3.99	-49.00	19.99	-166.6	160.0	hostile
+95	campanero:sounds/sector_2.ogg	5.000	1.000	0.50	-60.00	0.50	false	LINEAR	-1.20	-49.00	20.43	-175.1	360.0	hostile
+97	campanero:sounds/marca_sector.ogg	2.500	1.020	0.50	-60.00	0.50	false	LINEAR	-1.02	-49.00	20.44	-175.3	160.0	hostile
+131	campanero:sounds/sector_3.ogg	5.000	0.950	0.50	-60.00	0.50	false	LINEAR	2.11	-49.00	20.43	175.4	360.0	hostile
+133	campanero:sounds/marca_sector.ogg	2.500	1.140	0.50	-60.00	0.50	false	LINEAR	2.29	-49.00	20.42	174.0	160.0	hostile
+167	campanero:sounds/sector_1.ogg	5.000	0.900	0.50	-60.00	0.50	false	LINEAR	5.06	-49.00	19.97	166.8	360.0	hostile

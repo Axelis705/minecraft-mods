@@ -1,0 +1,11 @@
+39	campanero:sounds/mandoble_1.ogg	2.400	0.800	0.50	-60.00	0.50	false	LINEAR	15.70	-54.11	20.96	136.9	134.4	hostile
+62	campanero:sounds/engrane_sale.ogg	4.000	0.974	17.50	-60.00	11.38	false	LINEAR	14.63	-54.27	21.57	139.5	320.0	hostile
+62	campanero:sounds/engrane_sale.ogg	4.000	0.991	-16.50	-60.00	2.50	false	LINEAR	14.63	-54.27	21.57	139.5	320.0	hostile
+93	campanero:sounds/engranes_1.ogg	4.000	1.000	3.50	-60.00	11.38	false	LINEAR	12.88	-54.52	22.57	144.0	320.0	hostile
+93	campanero:sounds/engranes_2.ogg	4.000	0.993	-2.50	-60.00	2.38	false	LINEAR	12.88	-54.52	22.57	144.0	320.0	hostile
+107	campanero:sounds/engrane_sale.ogg	4.000	0.989	8.63	-60.00	17.50	false	LINEAR	12.08	-54.63	23.03	146.0	320.0	hostile
+107	campanero:sounds/engrane_sale.ogg	4.000	0.998	0.38	-60.00	-16.50	false	LINEAR	12.08	-54.63	23.03	146.0	320.0	hostile
+107	campanero:sounds/engrane_sale.ogg	4.000	1.017	-7.63	-60.00	17.50	false	LINEAR	12.08	-54.63	23.03	146.0	320.0	hostile
+138	campanero:sounds/engranes_1.ogg	4.000	0.975	8.63	-60.00	3.50	false	LINEAR	10.51	-54.86	23.92	150.4	320.0	hostile
+138	campanero:sounds/engranes_2.ogg	4.000	0.951	0.38	-60.00	-2.50	false	LINEAR	10.51	-54.86	23.92	150.4	320.0	hostile
+138	campanero:sounds/engranes_1.ogg	4.000	1.013	-7.63	-60.00	3.50	false	LINEAR	10.51	-54.86	23.92	150.4	320.0	hostile
