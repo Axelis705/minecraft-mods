@@ -6,6 +6,7 @@ import com.axeliscore.video.client.Grabadora;
 import com.axeliscore.video.client.Protagonista;
 import com.campanero.Arena;
 import com.campanero.Campanero;
+import com.campanero.Suceso;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;

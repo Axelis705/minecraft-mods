@@ -373,7 +373,7 @@ def caratula_f(M, pre, g, y):
         placa(f"{pre}m{a}", affinity.rotate(Polygon([(-.5, 0), (0, l), (.5, 0)]), a, origin=(0, 0)), .5, M["neon_m"], "todo", lambda u, v, w: np.stack([u, v + y, w], -1), 0, grupo=g)
 
 
-def rasca_c(M, g="rasca_c"):
+def rasca_d(M, g="rasca_d"):
     """Dos losas gemelas unidas por puentes, con una pantalla enorme."""
     SIM[g] = 2
     for i, (x0, x1, h, z) in enumerate(((-23, -6, 250, 9), (6, 23, 205, 9))):
@@ -523,7 +523,7 @@ def cristal(M, g="cristal"):
         placa(f"kr{k}", Polygon([(-.5, 0), (.5, 0), (0, 2.6)]), .5, M["oro"], "marco", lambda u, v, w, a=a: np.stack([math.sin(a) * (11.2 + v) + math.cos(a) * u, w, -math.cos(a) * (11.2 + v) + math.sin(a) * u], -1), 0, grupo=g)
 
 
-EPOCAS = {"pasado": (torre, aguja_g, viaducto, grua), "futuro": (rasca_a, rasca_b, rasca_c, nave, anillo), "caida": (aro, isla, escalera), "cristal": (cristal,)}
+EPOCAS = {"pasado": (torre, aguja_g, viaducto, grua), "futuro": (rasca_a, rasca_b, rasca_d, nave, anillo), "caida": (aro, isla, escalera), "cristal": (cristal,)}
 CRECE = {"nave": .8, "grua": .8, "torre_c": .6, "aguja_g": .9, "escalera": .8}
 
 
@@ -615,10 +615,15 @@ def hornear(ep):
             bpy.ops.object.bake(type=tipo, margin=5, use_clear=False)
             print("HORNO", ep, tipo, o.name, flush=True)
     H.solo_brillo(True, obs)
-    im = H.imagen("b", H.TAM)
-    horno(im, "EMIT", 4)
-    a = H.pixeles(im)[..., :3]
-    H.guardar(a, os.path.join(tex, ep + "_luz.png"), 128)
+    solo = os.environ.get("SOLO_MALLA")                                     # vuelve a sacar las mallas con las texturas que ya están
+    if solo:
+        from PIL import Image
+        a = np.asarray(Image.open(os.path.join(tex, ep + "_luz.png")).convert("RGB")) / 255
+    else:
+        im = H.imagen("b", H.TAM)
+        horno(im, "EMIT", 4)
+        a = H.pixeles(im)[..., :3]
+        H.guardar(a, os.path.join(tex, ep + "_luz.png"), 128)
     br = a.max(2)
     if ep == "cristal":
         viejo = Q.HUESOS
@@ -633,6 +638,8 @@ def hornear(ep):
             for q in todos:
                 q.vertex_groups.clear()
             H.exportar(todos, os.path.join(mm, o.name + ".malla"), con_huesos=False, brillo=br)
+    if solo:
+        return
     H.solo_brillo(False, obs)
     im = H.imagen("c", H.TAM)
     horno(im, "COMBINED", int(os.environ.get("MUESTRAS", 24)))

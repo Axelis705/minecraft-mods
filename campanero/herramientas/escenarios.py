@@ -46,17 +46,17 @@ def futuro():
     r = np.random.default_rng(11)
     L = []
     T = lambda m, *a, **k: L.append(p(m, "futuro", *a, **{"desde": 190, **k}))                    # noqa: E731
-    T("rasca_b", 180, 66, -92, 11.5, tarda=.05)
-    T("rasca_a", 160, 58, -96, 9.5, tarda=.12)
-    T("rasca_c", 202, 60, -94, 9.2, giro=8, tarda=.18)
-    tip = ["rasca_a", "rasca_b", "rasca_c"]
+    T("rasca_b", 180, 66, -92, 11.5, tarda=.05, br=1.7)
+    T("rasca_a", 160, 58, -96, 9.5, tarda=.12, br=1.6)
+    T("rasca_d", 202, 60, -94, 9.2, giro=8, tarda=.18)
+    tip = ["rasca_a", "rasca_b", "rasca_d"]
     k = 0
     for d0, n, s0 in ((62, 7, 8.6), (98, 11, 11.0), (150, 15, 14.0)):
         for i in range(n):
             az = (i + .5) / n * 360 + r.uniform(-9, 9) + (0 if d0 > 62 else 222)
             if d0 == 62:
                 az = 222 + (i + .5) / n * 276 + r.uniform(-6, 6)
-            T(tip[k % 3], az, d0 + r.uniform(-6, 12), -96 - r.uniform(0, 12), s0 * r.uniform(.82, 1.22), giro=float(r.uniform(0, 90)), tarda=float(r.uniform(.05, .6)), br=1.25)
+            T(tip[k % 3], az, d0 + r.uniform(-6, 12), -96 - r.uniform(0, 12), s0 * r.uniform(.82, 1.22), giro=float(r.uniform(0, 90)), tarda=float(r.uniform(.05, .6)), br=1.7)
             k += 1
     T("anillo", 0, 0, 24, 8.6, vel=5.0, incl=9, tarda=.5, desde=150, br=1.5)
     T("anillo", 0, 0, 58, 13.5, vel=-3.0, incl=-14, tarda=.65, desde=190, br=1.4)
@@ -82,7 +82,7 @@ def caida():
         suelto("escalera", "caida", r.uniform(33, 42), float(r.uniform(2.6, 3.6)), r.uniform(13, 22))
     for a, b in ((7.5, 11.6), (4.6, 8.4), (9.2, 16.5)):                    # pedazos de la torre del pasado...
         suelto("torre", "pasado", r.uniform(36, 43), float(r.uniform(3.6, 4.6)), r.uniform(11, 18), corte=[a, b, 1.5, 1.0], eje=(a + b) / 2, br=1.5)
-    for m, a, b in (("rasca_a", 5, 9.4), ("rasca_b", 8, 12.5), ("rasca_c", 9, 13.2), ("rasca_a", 9.5, 13)):  # ...y de la ciudad del futuro
+    for m, a, b in (("rasca_a", 5, 9.4), ("rasca_b", 8, 12.5), ("rasca_d", 9, 13.2), ("rasca_a", 9.5, 13)):  # ...y de la ciudad del futuro
         suelto(m, "futuro", r.uniform(36, 44), float(r.uniform(3.6, 4.8)), r.uniform(12, 20), corte=[a, b, 1.5, 1.0], eje=(a + b) / 2, br=1.7)
     suelto("viaducto", "pasado", 42, 3.4, 15, corte=[-2, 7, 1.2, 1.0], eje=3, br=1.5)
     for i in range(4):
