@@ -1,0 +1,2 @@
+C-02 126 cuadros a 30 fps 20M
+C-12 300 cuadros a 30 fps 41M

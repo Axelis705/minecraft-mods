@@ -1,0 +1,5 @@
+51	campanero:sounds/gran_campana_baja.ogg	5.000	0.950	0.50	-60.00	0.50	false	LINEAR	-13.75	-57.43	39.63	-148.5	480.0	hostile
+111	campanero:sounds/gran_campana.ogg	8.000	1.000	0.50	-60.00	34.50	false	LINEAR	-11.84	-56.01	42.48	-150.0	1024.0	hostile
+159	campanero:sounds/gran_toque_2.ogg	6.000	1.000	0.50	-60.00	34.50	false	LINEAR	-10.66	-55.12	44.25	-151.0	768.0	hostile
+207	campanero:sounds/gran_toque_1.ogg	6.000	1.000	0.50	-60.00	34.50	false	LINEAR	-10.50	-55.00	44.50	-151.2	768.0	hostile
+255	campanero:sounds/gran_toque_2.ogg	6.000	1.000	0.50	-60.00	34.50	false	LINEAR	-10.50	-55.00	44.50	-151.2	768.0	hostile
