@@ -55,7 +55,7 @@ public class EcoRenderer extends EntityRenderer<Eco> {
         ResourceLocation s = getTextureLocation(e);
         int llena = LightTexture.FULL_BRIGHT, ov = OverlayTexture.NO_OVERLAY;
         modelo.renderToBuffer(ps, buf.getBuffer(RenderType.entityTranslucent(s)), llena, ov, 0.13F, 0.13F, 0.26F, 0.94F * sale);
-        float late = (0.42F + 0.16F * Mth.sin(t * 0.35F)) * sale;
+        float late = (0.24F + 0.10F * Mth.sin(t * 0.35F)) * sale;
         modelo.renderToBuffer(ps, buf.getBuffer(RenderType.eyes(s)), llena, ov, late, late * 0.62F, late * 0.2F, 1F);
         ps.popPose();
     }

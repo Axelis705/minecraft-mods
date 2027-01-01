@@ -147,7 +147,7 @@ final class Escenario {
         });
         t.add("listo", 800, () -> Protagonista.get().mirarAdelante());
         toma(t, new Grabadora.Toma("C-09", 4F, viaje(p(5.5, 1.5, 14.5), p(4.5, 1.2, 14), p(-0.5, 2.6, 3), p(-0.5, 2.4, 3), 3.5F)).conJugador().fov(66).sinAvisos()
-                .en(0.3F, () -> ataque("campanada")).en(1.98F, () -> Protagonista.get().saltar()));
+                .en(0.3F, () -> ataque("campanada")).en(1.74F, () -> Protagonista.get().saltar()));
         nuevo(t, "eco", false, 1, 6, 5500);
         t.add("a correr", 1500, () -> {
             Protagonista.get().cortar();
@@ -189,6 +189,20 @@ final class Escenario {
             ataque("campanada");
         });
         t.add("la onda no pega arriba", 300, () -> t.check(yo().getHealth() >= antes[0], "la onda no le pega a quien está arriba de ella"));
+        t.add("bajar", 1500, () -> {
+            t.cmd("setblock 0 -58 9 minecraft:air");
+            t.cmd("tp @a 0.5 -60 9.5 180 0");
+        });
+        // la prueba que importa: saltar a tiempo la libra (la onda llega a 9 bloques unos 13 ticks después del golpe)
+        int[] salto = {-1};
+        t.add("campanada saltando", 0, () -> {
+            antes[0] = yo().getHealth();
+            salto[0] = Minecraft.getInstance().player.tickCount + 22 + 9;
+            ataque("campanada");
+        });
+        t.waitFor("salta", 8000, () -> Minecraft.getInstance().player.tickCount >= salto[0]);
+        t.add("salto", 2500, () -> Minecraft.getInstance().player.jumpFromGround());
+        t.add("el salto la libra", 300, () -> t.check(yo().getHealth() >= antes[0], "un salto a tiempo libra la onda (" + antes[0] + " → " + yo().getHealth() + ")"));
         t.add("quitar bloque", 500, () -> t.cmd("setblock 0 -58 9 minecraft:air"));
         nuevo(t, "romper", false, 0, 12, 1500);
         t.add("las doce", 4500, () -> {
