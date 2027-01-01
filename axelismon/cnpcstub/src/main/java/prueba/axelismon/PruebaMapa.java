@@ -1,0 +1,125 @@
+package prueba.axelismon;
+
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.Screenshot;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.level.ChunkPos;
+
+/** Una torre en un mundo normal, su vigía, y el mapa que se abre al vencerlo (fotos). */
+final class PruebaMapa {
+    private PruebaMapa() {
+    }
+
+    private static int ticks;
+    private static int abrio;
+
+    private static void orden(Minecraft mc, String... c) {
+        MinecraftServer s = mc.getSingleplayerServer();
+        s.execute(() -> {
+            for (String x : c) {
+                s.getCommands().performPrefixedCommand(s.createCommandSourceStack(), x);
+            }
+        });
+    }
+
+    private static void foto(Minecraft mc, String n) {
+        Screenshot.grab(mc.gameDirectory, n + ".png", mc.getMainRenderTarget(), c -> System.out.println("[PRUEBA] foto " + n));
+    }
+
+    static void registrar() {
+        ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+            mc.getToasts().clear();
+            if (mc.level == null) {
+                if (mc.getOverlay() == null && mc.screen != null && mc.screen.getClass().getSimpleName().equals("PantallaInicio") && ++ticks == 40) {
+                    ticks = 0;
+                    mc.createWorldOpenFlows().openWorld("prueba", () -> System.out.println("[PRUEBA] FALLA: no abrió el mundo"));
+                }
+                return;
+            }
+            if (mc.player == null || mc.getSingleplayerServer() == null || mc.getOverlay() != null) {
+                return;
+            }
+            ticks++;
+            if (ticks == 20) {
+                orden(mc, "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "time set 3000", "weather clear", "function axelismon:meridian", "serie iniciar", "gamemode spectator @a",
+                        "forceload add -250 720 150 1100", "tp @a -42 125 960 180 25");
+            }
+            if (ticks == 700) {
+                MinecraftServer s = mc.getSingleplayerServer();
+                s.execute(() -> {
+                    try {
+                        var f = Class.forName("com.axelismon.serie.Torres").getDeclaredField("DISENO");
+                        f.setAccessible(true);
+                        var m = f.get(null).getClass().getDeclaredMethod("poner", net.minecraft.server.level.ServerLevel.class, ChunkPos.class, boolean.class);
+                        m.setAccessible(true);
+                        int n = 0;
+                        for (int x = -4; x <= -2; x++) {
+                            for (int z = 56; z <= 58; z++) {
+                                n += (int) m.invoke(f.get(null), s.overworld(), new ChunkPos(x, z), true);
+                            }
+                        }
+                        System.out.println("[PRUEBA] torre " + n);
+                    } catch (ReflectiveOperationException e) {
+                        System.out.println("[PRUEBA] FALLA: " + e);
+                    }
+                });
+                mc.options.hideGui = true;
+                orden(mc, "tp @a -14 98 938 125 12");
+            }
+            if (ticks == 780) {
+                foto(mc, "torre_a");
+                orden(mc, "gamemode creative @a", "tp @a -41.5 89 920.5 -135 4");
+            }
+            if (ticks == 830) {
+                foto(mc, "torre_b_arriba");
+                orden(mc, "save-all flush");
+                for (var e : mc.level.entitiesForRendering()) {
+                    if (e.getName().getString().equals("Nico")) {
+                        mc.gameMode.interact(mc.player, e, InteractionHand.MAIN_HAND);
+                    }
+                }
+            }
+            if (ticks == 870) {
+                foto(mc, "torre_c_platica");
+                mc.setScreen(null);
+                mc.options.hideGui = false;
+            }
+            if (ticks == 880) {
+                orden(mc, "mapa dar @p 1");
+            }
+            if (abrio == 0 && ticks > 880 && mc.screen != null && mc.screen.getClass().getSimpleName().equals("PantallaMapa")) {
+                abrio = ticks;
+                System.out.println("[PRUEBA] el mapa se abrió solo a los " + (ticks - 880) + " ticks");
+            }
+            if (abrio > 0) {
+                int t = ticks - abrio;
+                for (int q : new int[]{8, 32, 50, 70, 110}) {
+                    if (t == q) {
+                        foto(mc, "mapa_" + (1000 + q));
+                    }
+                }
+                if (t >= 115 && t < 122) {
+                    mc.screen.mouseScrolled(mc.screen.width / 2.0, mc.screen.height / 2.0, 0, 1);
+                }
+                if (t == 145) {
+                    foto(mc, "mapa_1145_cerca");
+                }
+                if (t >= 150 && t < 170) {
+                    mc.screen.mouseScrolled(mc.screen.width / 2.0, mc.screen.height / 2.0, 0, -1);
+                }
+                if (t == 200) {
+                    foto(mc, "mapa_1200_lejos");
+                    System.out.println("[PRUEBA] mapa terminado");
+                    mc.stop();
+                }
+            }
+            if (ticks == 1900) {
+                System.out.println("[PRUEBA] FALLA: el mapa no se abrió");
+                foto(mc, "mapa_falla");
+                mc.stop();
+            }
+        });
+    }
+}

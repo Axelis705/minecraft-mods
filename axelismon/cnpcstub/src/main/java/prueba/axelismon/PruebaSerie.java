@@ -624,11 +624,16 @@ final class PruebaSerie {
         return m.invoke(o);
     }
 
+    private static java.util.Map<Long, java.util.List<?>> diseno(Class<?> k) throws Exception {
+        var f = k.getDeclaredField("DISENO");
+        f.setAccessible(true);
+        return (java.util.Map<Long, java.util.List<?>>) de(f.get(null), "cambios");
+    }
+
     private static void mercado(MinecraftServer s, ServerLevel w, BiConsumer<String, Object[]> igual) throws Exception {
         Class<?> k = Class.forName("com.axelismon.serie.Mercado");
-        Method cm = k.getDeclaredMethod("cambios");
-        cm.setAccessible(true);
-        var cambios = (java.util.Map<Long, java.util.List<?>>) cm.invoke(null);
+        var cambios = diseno(k);
+        igual.accept("las 9 torres se leen completas", new Object[]{true, diseno(Class.forName("com.axelismon.serie.Torres")).values().stream().mapToInt(java.util.List::size).sum() > 15000});
         int n = cambios.values().stream().mapToInt(java.util.List::size).sum();
         igual.accept("el diseño del centro comercial se lee completo: " + n, new Object[]{true, n > 30000});
         var c = new net.minecraft.world.level.ChunkPos(-173 >> 4, 505 >> 4);
@@ -665,6 +670,26 @@ final class PruebaSerie {
         w.setBlockAndUpdate(new BlockPos(-174, 94, 500), Blocks.AIR.defaultBlockState());
         seg.invoke(null, s);
         igual.accept("si la quitan, no regresa", new Object[]{true, w.getBlockState(new BlockPos(-174, 94, 500)).isAir()});
+
+        // torres: vigías con Pokémon que existen, y el mapa de cada quien
+        var todos = (java.util.Map<String, ?>) Class.forName("com.axelismon.serie.Entrenador").getMethod("todos").invoke(null);
+        int vig = 0;
+        StringBuilder mal = new StringBuilder();
+        for (Object t : todos.values()) {
+            vig += t.getClass().getField("torre").getBoolean(t) ? 1 : 0;
+            for (String q : (java.util.List<String>) t.getClass().getField("equipo").get(t)) {
+                var e = com.cobblemon.mod.common.api.pokemon.PokemonSpecies.INSTANCE.getByName(PokemonProperties.Companion.parse(q).getSpecies());
+                mal.append(e == null || !e.getImplemented() ? q + " " : "");
+            }
+        }
+        igual.accept("9 vigías con Pokémon que existen", new Object[]{"9 ", vig + " " + mal});
+        var puestos = (java.util.Map<String, ?>) d.getClass().getField("lideres").get(d);
+        Method tt = Class.forName("com.axelismon.serie.Torres").getDeclaredMethod("tick", MinecraftServer.class);
+        tt.setAccessible(true);
+        tt.invoke(null, s);
+        igual.accept("cada vigía tiene su lugar", new Object[]{true, puestos.containsKey("nico") && puestos.containsKey("aurora")});
+        byte[] b = (byte[]) Class.forName("com.axelismon.serie.Cartografo").getMethod("dibujar", ServerLevel.class, int.class).invoke(null, w, 1);
+        igual.accept("dibuja una zona aunque falten pedazos (" + b.length + " bytes)", new Object[]{true, b.length > 100});
 
         // la luz cortada entre dos pedazos
         w.getChunk(20, 20);

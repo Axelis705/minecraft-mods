@@ -30,6 +30,10 @@ public final class PruebaCliente implements ClientModInitializer {
             Estilos.registrar();
             return;
         }
+        if ("mapa".equals(fase)) {
+            PruebaMapa.registrar();
+            return;
+        }
         if ("mercado".equals(fase)) {
             PruebaMercado.registrar();
             return;
