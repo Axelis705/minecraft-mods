@@ -7,7 +7,7 @@ import numpy as np
 AQ = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../src/main/resources/data/axelismon')
 # x, z, altura del suelo
 # fuera de las ciudades, junto al camino por el que se llega (las de la 1.11.0 estaban adentro: ver torres_viejas.bin)
-SITIO = {1: (22, 738), 2: (-484, 716), 3: (-796, 202), 4: (-688, -470), 5: (-224, -852), 6: (462, -630), 7: (952, -162), 8: (560, 466), 9: (30, 198)}
+SITIO = {1: (22, 738), 2: (-484, 716), 3: (-952, 242), 4: (-688, -470), 5: (-224, -852), 6: (462, -630), 7: (952, -162), 8: (560, 466), 9: (30, 198)}
 # muro, muro 2, losa, escalón, madera/adorno, vidrio, luz, color fuerte, pilar
 TEMA = {
     1: ('stone_bricks', 'mossy_stone_bricks', 'spruce_slab', 'stone_brick_stairs', 'stripped_spruce_log', 'lime', 'verdant', 'moss_block', 'stone_brick_wall'),
@@ -198,7 +198,7 @@ def torre(n, puerta):
     return {(X + x, Y + y, W + z): b for (x, y, z), b in B.items()}
 
 
-CIUDAD = {3: (-985, 40)}  # no tiene camino: el sendero apunta a la ciudad
+CIUDAD = {3: (-955, 40)}  # no tiene camino: el sendero apunta a la ciudad
 SENDA = {}
 FLOR = {1: ('poppy', 'dandelion', 'azure_bluet'), 2: ('pink_tulip', 'allium', 'oxeye_daisy'), 3: ('dead_bush', 'orange_tulip', 'dandelion'), 4: ('blue_orchid', 'cornflower', 'white_tulip'),
         5: ('white_tulip', 'lily_of_the_valley', 'blue_orchid'), 6: ('allium', 'blue_orchid', 'fern'), 7: ('red_tulip', 'orange_tulip', 'dead_bush'), 8: ('dandelion', 'oxeye_daisy', 'orange_tulip'),
