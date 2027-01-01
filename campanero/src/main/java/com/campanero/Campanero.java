@@ -477,7 +477,7 @@ public class Campanero extends Jefe {
         return position().add(Combate.adelante(yBodyRot).scale(1.9)).add(0, 4.9, 0);
     }
 
-    void ponerCaratula() {
+    public void ponerCaratula() {
         if (caratula == null || caratula.isRemoved()) {
             caratula = Suceso.poner(level(), Suceso.CARATULA, centro == null ? position() : centro, 180F, 0, Suceso.RADIO, 0, 0).de(this);
         }
