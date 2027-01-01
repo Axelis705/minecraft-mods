@@ -1,0 +1,16 @@
+name: Estudio de mods de Pokémon
+on:
+  push:
+    branches: [wip-axelismon]
+    paths: ['pokemones/**', '.github/workflows/pokemones.yml']
+permissions:
+  contents: write
+jobs:
+  estudio:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cd pokemones && python3 estudio.py 2>&1 | tee estudio.txt
+      - run: |
+          mkdir s && cp pokemones/estudio.* s/ && cd s && git init -q -b salida-pokemones && git add . && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm estudio
+          git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} salida-pokemones
