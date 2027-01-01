@@ -46,6 +46,8 @@ import java.util.concurrent.CompletableFuture;
  * Lo que hay en cada una y cómo se mueve está en {@code assets/campanero/epocas/*.json} (lo acomoda {@code herramientas/escenarios.py}).
  */
 public final class Mundo {
+    /** (Pruebas) Sin escenarios. */
+    static boolean apagado;
     private static final String[] NOMBRES = {null, "pasado", "futuro", "caida"};
     /** Cuántos ticks tarda en llegar cada una. */
     private static final float[] TARDA = {70, 84, 84, 50};
@@ -268,7 +270,7 @@ public final class Mundo {
 
     /** ¿Hay algo de otra época que ver? */
     private static boolean hay(float pt) {
-        return cielo != null && epoca != null && (actual > 0 || anterior > 0 && llego(pt) < 1) && !com.axeliscore.rendimiento.client.ShadersAjenos.enUso();
+        return !apagado && cielo != null && epoca != null && (actual > 0 || anterior > 0 && llego(pt) < 1) && !com.axeliscore.rendimiento.client.ShadersAjenos.enUso();
     }
 
     static void dibujar(RenderLevelStageEvent e) {

@@ -627,7 +627,8 @@ public final class Magia {
         float vive = j.deathTime <= 0 ? 1 : 1 - suave(139, 141, j.deathTime + pt);
         if (luz != null && vive > 0) {
             float base = j.dormido() ? 0 : 0.20F + 0.05F * Mth.sin(t * 2.3F) + 0.07F * j.fase() + (j.detenido() ? 0.5F + 0.25F * Mth.sin(t * 9) : 0);
-            float f = (base + j.brillo) * vive;
+            // en su última escena, sin encandilar: lo que importa es verlo a él
+            float f = (base + j.brillo) * vive * (j.deathTime > 0 ? 0.38F : 1);
             if (f > 0.01F) {
                 RenderSystem.disableDepthTest();                                // el resplandor no se corta con la propia campana
                 boolean tapado = tapado(j, luz);

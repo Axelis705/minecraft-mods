@@ -1014,7 +1014,7 @@ public class Campanero extends Jefe {
             Fx.shakeNear(this, 40, 0.9F, 16);
         } else if (t == 88 || t == 106 || t == 120) {
             Combate.sonido(level(), position(), "campanero:romper", 3F, t == 88 ? 0.7F : t == 106 ? 0.8F : 0.92F);
-            Suceso.poner(level(), Suceso.DESTELLO, campana().add(0, -2.5, 0), 0, 14, 5F + (t - 88) * 0.12F, 0, 0);
+            Suceso.poner(level(), Suceso.DESTELLO, campana().add(0, -2.5, 0), 0, 9, 2.6F + (t - 88) * 0.04F, 0, 0);
             Fx.shakeNear(this, 40, 0.5F, 10);
         }
         // las horas corren al revés mientras sostiene su campana

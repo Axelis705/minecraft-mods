@@ -144,6 +144,13 @@ final class Escenario {
         };
     }
 
+    /** Le deja un poquito de vida de esta fase y le pega: pasa a la que sigue. */
+    private static void aLaQueSigue(Campanero j) {
+        j.setHealth(j.getMaxHealth() * (j.fase() == 0 ? 0.665F : 0.335F));
+        j.invulnerableTime = 0;
+        j.hurt(j.level().damageSources().playerAttack(yo()), 300);
+    }
+
     private static void golpeCristal() {
         sv(j -> {
             Suceso s = j.cristalListo();
@@ -190,9 +197,9 @@ final class Escenario {
         nuevo(t, "molinete", false, 1, 5, 5500);
         toma(t, new Grabadora.Toma("C-15", 5F, viaje(p(10, 3, 12), p(8, 2.4, 15), p(0, 3, 1), p(0, 3, 5), 4.5F)).fov(66).en(0.3F, () -> ataque("molinete")));
         nuevo(t, "al futuro", false, 0, 5, 9000);
-        toma(t, new Grabadora.Toma("C-16", 9F, cine("cambio", 0.4F)).fov(62).en(0.3F, () -> sv(j -> j.hurt(j.level().damageSources().playerAttack(yo()), 2400))));
+        toma(t, new Grabadora.Toma("C-16", 9F, cine("cambio", 0.4F)).fov(62).en(0.3F, () -> sv(Escenario::aLaQueSigue)));
         nuevo(t, "a la caida", false, 1, 5, 9000);
-        toma(t, new Grabadora.Toma("C-17", 10F, cine("cambio", 0.4F)).fov(62).en(0.3F, () -> sv(j -> j.hurt(j.level().damageSources().playerAttack(yo()), 2400))));
+        toma(t, new Grabadora.Toma("C-17", 10F, cine("cambio", 0.4F)).fov(62).en(0.3F, () -> sv(Escenario::aLaQueSigue)));
         nuevo(t, "cristales", false, 0, 12, 9000);
         toma(t, new Grabadora.Toma("C-18", 15F, orbita(17.5, 4.5, -50, 30, p(0, 3.5, 0), 15F)).fov(74).en(0.3F, () -> ataque("ultima"))
                 .en(4.6F, Escenario::golpeCristal).en(5.3F, Escenario::golpeCristal).en(6.0F, Escenario::golpeCristal).en(7.4F, Escenario::golpeCristal).en(8.0F, Escenario::golpeCristal).en(8.6F, Escenario::golpeCristal)
@@ -369,6 +376,7 @@ final class Escenario {
                 t.add("no lo deja", 300, () -> t.check(yo().position().distanceTo(CENTRO) < 22, "la barrera no deja salir (quedó a " + Math.round(yo().position().distanceTo(CENTRO)) + " bloques)"));
                 t.add("tratar de volar", 1500, () -> t.cmd("tp @a 0.5 -10 0.5"));
                 t.add("no lo deja 2", 300, () -> t.check(yo().getY() < -35, "tampoco por arriba (y=" + Math.round(yo().getY()) + ")"));
+                t.add("de vuelta a pelear", 300, () -> t.cmd("tp @a 0.5 -60 8.5 180 0"));
             }
             t.add("anotar " + f, 300, () -> t.log("fase=" + (jefe().fase() + 1) + " hora=" + jefe().hora() + " ataques=" + vistos + " lugar=" + jefe().position()));
             if (f < 3) {
@@ -392,6 +400,7 @@ final class Escenario {
 
     static void pelea(ClientTest.Script t) {
         preparar(t);
+        t.add("sin escenarios", 100, () -> Mundo.apagado = true);               // la nube dibuja lento: el salto se mide en ticks
         nuevo(t, "onda", false, 0, 0, 1500);
         t.add("supervivencia", 800, () -> {
             t.cmd("gamemode survival @a");
@@ -429,6 +438,7 @@ final class Escenario {
         t.waitFor("salta", 8000, () -> Minecraft.getInstance().player.tickCount >= salto[0]);
         t.add("salto", 2500, () -> Minecraft.getInstance().player.jumpFromGround());
         t.add("el salto la libra", 300, () -> t.check(yo().getHealth() >= antes[0], "un salto a tiempo libra la onda (" + antes[0] + " → " + yo().getHealth() + ")"));
+        t.add("con escenarios", 100, () -> Mundo.apagado = false);
         t.add("quitar bloque", 500, () -> t.cmd("setblock 0 -58 9 minecraft:air"));
         nuevo(t, "romper", false, 0, 12, 1500);
         t.add("las doce", 4500, () -> {
@@ -467,8 +477,12 @@ final class Escenario {
         nuevo(t, "fases", false, 0, 0, 2500);
         for (int k = 0; k < 4; k++) {
             t.add("golpe de fase " + k, 120, () -> sv(j -> {
-                j.invulnerableTime = 0;
-                j.hurt(j.level().damageSources().playerAttack(yo()), 2400);
+                if (j.fase() == 0 && !j.entrando()) {
+                    aLaQueSigue(j);
+                } else {
+                    j.invulnerableTime = 0;
+                    j.hurt(j.level().damageSources().playerAttack(yo()), 2400);
+                }
             }));
         }
         t.add("fase completa", 300, () -> t.check(jefe() != null && jefe().fase() == 1 && Math.abs(jefe().getHealth() - jefe().getMaxHealth() * 0.66F) < 0.5F && jefe().vidaDeFase() > 0.999F,
