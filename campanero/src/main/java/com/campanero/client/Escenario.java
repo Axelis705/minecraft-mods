@@ -248,7 +248,7 @@ final class Escenario {
                     }
                 }
             }
-            t.check(negros * 1000F / todos < LIMITE_NEGROS, "las luces brillan, sin cuadros negros (" + donde + ": " + negros * 1000F / todos + " de mil)");
+            t.check(negros * 1000F / todos < (donde.equals("dormido") ? 5 : LIMITE_NEGROS), "las luces brillan, sin cuadros negros (" + donde + ": " + negros * 1000F / todos + " de mil)");
         });
     }
 

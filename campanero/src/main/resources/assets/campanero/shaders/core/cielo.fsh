@@ -31,6 +31,18 @@ float nubes(vec2 p) {
     for (int i = 0; i < 5; i++) { s += a * ruido(p); p = mat2(1.6, 1.2, -1.2, 1.6) * p; a *= 0.5; }
     return s;
 }
+/** Nubes y de qué lado les da la luz ({@code hacia} = un pasito hacia el sol): para la luz bastan las formas grandes. */
+vec2 nubesConLuz(vec2 p, vec2 hacia) {
+    float s = 0.0, a = 0.5, l = 0.0;
+    mat2 g = mat2(1.6, 1.2, -1.2, 1.6);
+    for (int i = 0; i < 5; i++) {
+        float r = ruido(p);
+        s += a * r;
+        if (i < 3) l += a * (r - ruido(p + hacia));
+        p = g * p; hacia = g * hacia; a *= 0.5;
+    }
+    return vec2(s, l);
+}
 
 // ------------------------------------------------------------------ 1: el pasado. Atardecer sobre un mar de nubes
 vec3 tarde(vec3 d) {
@@ -62,13 +74,14 @@ vec3 pasado(vec3 d, float t) {
     }
     // rayos que se abren desde el sol
     float ab = atan(q.x, q.y);
-    c += vec3(1.0, 0.66, 0.30) * pow(s, 9.0) * smoothstep(0.35, 0.9, ruido(vec2(ab * 7.0, t * 0.08)) * 0.6 + ruido(vec2(ab * 17.0 + 4.0, t * 0.05)) * 0.5) * 0.42;
+    if (s > 0.55) c += vec3(1.0, 0.66, 0.30) * pow(s, 9.0) * smoothstep(0.35, 0.9, ruido(vec2(ab * 7.0, t * 0.08)) * 0.6 + ruido(vec2(ab * 17.0 + 4.0, t * 0.05)) * 0.5) * 0.42;
     // nubes altas, encendidas por debajo
     if (d.y > 0.015) {
         vec2 p = d.xz / (d.y + 0.11);
-        float n = nubes(p * 1.25 + vec2(t * 0.012, 0)), m = nubes(p * 1.25 + Sol.xz * 0.16 + vec2(t * 0.012, 0));
+        vec2 nl = nubesConLuz(p * 1.25 + vec2(t * 0.012, 0), Sol.xz * 0.16);
+        float n = nl.x;
         float k = smoothstep(0.50, 0.74, n) * smoothstep(0.015, 0.12, d.y);
-        vec3 nu = mix(vec3(0.42, 0.24, 0.40), vec3(1.0, 0.66, 0.42), clamp(0.5 + (n - m) * 4.5 + s * 0.45, 0.0, 1.0));
+        vec3 nu = mix(vec3(0.42, 0.24, 0.40), vec3(1.0, 0.66, 0.42), clamp(0.5 + nl.y * 4.5 + s * 0.45, 0.0, 1.0));
         c = mix(c, nu + vec3(1.0, 0.6, 0.25) * pow(s, 8.0) * 0.6, k * 0.85);
         c += vec3(0.9, 0.9, 1.0) * step(0.9975, azar(floor(d.xz / (d.y + 0.4) * 210.0))) * smoothstep(0.45, 0.9, d.y) * 0.5;
     }
@@ -78,8 +91,8 @@ vec3 pasado(vec3 d, float t) {
         float l2 = alto / -d.y;
         vec2 p = (Camara.xz + d.xz * l2) * 0.017;
         float lejos = exp(-l2 * 0.0026);
-        float n = nubes(p + vec2(t * 0.02, t * 0.008)), m = nubes(p + vec2(t * 0.02, t * 0.008) - Sol.xz * 0.30);
-        float luz = clamp(0.48 + (n - m) * 2.9, 0.0, 1.0);
+        vec2 nl = nubesConLuz(p + vec2(t * 0.02, t * 0.008), -Sol.xz * 0.30);
+        float n = nl.x, luz = clamp(0.48 + nl.y * 2.9, 0.0, 1.0);
         vec3 mar = mix(vec3(0.36, 0.22, 0.42), vec3(1.0, 0.72, 0.50), luz) * (0.62 + 0.62 * n);
         mar += vec3(1.0, 0.62, 0.28) * pow(max(0.0, dot(normalize(vec3(d.x, -d.y, d.z)), Sol.xyz)), 7.0) * 0.5 * luz;
         c = mix(tarde(normalize(vec3(d.x, 0.004, d.z))), mar, lejos);

@@ -625,13 +625,16 @@ public final class Magia {
         if (j.isInvisible()) {
             return;
         }
-        if (j.dormido()) {
+        if (j.dormido() || j.deathTime <= 0 && j.despiertoHace + pt < 24) {
             // bajo sus pies, el reloj parado: apenas se ve, y deja claro que cuelga en el aire
-            RenderSystem.setShaderColor(0.42F, 0.42F, 0.42F, 0.42F);
+            float q = j.dormido() ? 0.42F : 0.42F * (1 - suave(0, 24, j.despiertoHace + pt));
+            RenderSystem.setShaderColor(q, q, q, q);
             empezar();
             plano(j.getPosition(pt).add(0, 0.07, 0), 5.2, false);
             terminar(CARATULA, 0, 0, 1, 0, 0, 0);
             RenderSystem.setShaderColor(1, 1, 1, 1);
+        }
+        if (j.dormido()) {
             return;
         }
         Vec3 luz = Huesos.posicion(j, "luz", pt), mano = Huesos.posicion(j, "arma", pt), punta = Huesos.posicion(j, "punta", pt);
