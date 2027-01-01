@@ -1,0 +1,6 @@
+53	campanero:sounds/cae.ogg	4.000	1.000	0.50	171.00	0.50	false	LINEAR	0.50	175.70	17.49	-180.0	256.0	hostile
+92	campanero:sounds/romper_1.ogg	3.000	0.700	0.50	171.00	0.50	false	LINEAR	0.50	175.68	17.40	-180.0	288.0	hostile
+116	campanero:sounds/romper_2.ogg	3.000	0.800	0.50	171.00	0.50	false	LINEAR	0.50	175.66	17.31	-180.0	288.0	hostile
+135	campanero:sounds/romper_1.ogg	3.000	0.900	0.50	171.00	0.50	false	LINEAR	0.50	175.65	17.24	-180.0	288.0	hostile
+166	campanero:sounds/muerte.ogg	7.000	1.000	0.50	171.00	0.50	false	LINEAR	0.50	175.62	17.12	-180.0	672.0	hostile
+265	campanero:sounds/final.ogg	6.000	1.000	0.50	171.00	0.50	false	LINEAR	0.50	175.55	16.73	-180.0	576.0	hostile
