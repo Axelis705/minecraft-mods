@@ -28,6 +28,7 @@ final class Escenario {
     static void registrar() {
         ClientTest.scenario("campanero_video", Escenario::video);
         ClientTest.scenario("campanero", Escenario::pelea);
+        ClientTest.scenario("campanero_solo", Escenario::solo);
     }
 
     private static ServerLevel mundo() {
@@ -162,6 +163,50 @@ final class Escenario {
 
     private static ServerPlayer yo() {
         return Minecraft.getInstance().getSingleplayerServer().getPlayerList().getPlayers().get(0);
+    }
+
+    /** El jefe solo, con su propia IA: despierta al acercarse, elige sus ataques, el reloj avanza, cambia de fase y llega a las doce. */
+    static void solo(ClientTest.Script t) {
+        preparar(t);
+        java.util.Set<String> vistos = new java.util.TreeSet<>();
+        int[] max = {0};
+        t.add("aparece dormido", 1500, () -> mundo().getServer().execute(() -> {
+            mundo().getEntitiesOfClass(Campanero.class, new AABB(BlockPos.containing(CENTRO)).inflate(90)).forEach(net.minecraft.world.entity.Entity::discard);
+            Campanero.invocar(mundo(), CENTRO, 0, true);
+        }));
+        t.add("lejos sigue dormido", 300, () -> t.check(jefe() != null && jefe().dormido(), "de lejos sigue dormido"));
+        t.add("me acerco", 500, () -> {
+            t.cmd("gamemode survival @a");
+            t.cmd("effect give @a minecraft:resistance 900 4 true");
+            t.cmd("effect give @a minecraft:regeneration 900 4 true");
+            t.cmd("tp @a 0.5 -60 10.5 180 0");
+        });
+        t.waitFor("despierta al acercarse", 10000, () -> jefe() != null && !jefe().dormido());
+        long[] fin = {0};
+        for (int f = 1; f <= 3; f++) {
+            int fase = f;
+            t.add("pelea fase " + f, 0, () -> fin[0] = System.currentTimeMillis() + 50000);
+            t.waitFor("pelea solo, fase " + f, 60000, () -> {
+                Campanero j = jefe();
+                if (j != null && j.ataqueActual() != null) {
+                    vistos.add(j.ataqueActual().id);
+                    max[0] = Math.max(max[0], j.hora());
+                }
+                return System.currentTimeMillis() > fin[0];
+            });
+            t.shot2("solo_fase" + f);
+            t.add("anotar " + f, 300, () -> t.log("fase=" + (jefe().fase() + 1) + " hora=" + jefe().hora() + " ataques=" + vistos + " lugar=" + jefe().position()));
+            if (f < 3) {
+                t.add("a la otra fase", 500, () -> sv(j -> j.setHealth(j.getMaxHealth() * (fase == 1 ? 0.6F : 0.3F))));
+            }
+        }
+        t.add("el reloj", 300, () -> {
+            t.check(max[0] >= 6, "el reloj avanza solo (llegó a las " + max[0] + ")");
+            t.check(vistos.size() >= 6, "usa ataques distintos por su cuenta: " + vistos);
+            t.check(jefe().fase() == 2, "pasó por sus tres fases");
+        });
+        t.waitFor("llega a las doce por su cuenta", 150000, () -> jefe() != null && jefe().detenido());
+        t.shot2("solo_doce");
     }
 
     static void pelea(ClientTest.Script t) {
