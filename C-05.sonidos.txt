@@ -1,0 +1,16 @@
+16	minecraft:sounds/mob/slime/small1.ogg	0.400	1.212	0.75	-60.00	48.50	false	LINEAR	6.00	-50.50	14.99	159.2	16.0	neutral
+39	campanero:sounds/clavar.ogg	2.400	1.000	0.50	-60.00	0.50	false	LINEAR	6.94	-50.50	14.60	155.4	153.6	hostile
+79	campanero:sounds/tac.ogg	2.200	0.800	0.50	-60.00	0.50	false	LINEAR	9.75	-50.50	12.94	143.4	105.6	hostile
+96	minecraft:sounds/mob/slime/small2.ogg	0.400	1.313	0.88	-60.00	48.50	false	LINEAR	11.08	-50.50	11.83	136.9	16.0	neutral
+96	campanero:sounds/tic.ogg	2.200	0.800	0.50	-60.00	0.50	false	LINEAR	11.08	-50.50	11.83	136.9	105.6	hostile
+112	minecraft:sounds/step/grass1.ogg	0.150	1.000	0.75	-60.00	49.00	false	LINEAR	12.27	-50.50	10.59	130.6	16.0	neutral
+112	minecraft:sounds/mob/slime/small4.ogg	0.400	1.357	0.75	-60.00	49.00	false	LINEAR	12.27	-50.50	10.59	130.6	16.0	neutral
+112	campanero:sounds/tac.ogg	2.200	0.800	0.50	-60.00	0.50	false	LINEAR	12.27	-50.50	10.59	130.6	105.6	hostile
+129	campanero:sounds/tic.ogg	2.200	0.800	0.50	-60.00	0.50	false	LINEAR	13.37	-50.50	9.13	123.8	105.6	hostile
+145	campanero:sounds/tac.ogg	2.200	0.800	0.50	-60.00	0.50	false	LINEAR	14.22	-50.50	7.71	117.7	105.6	hostile
+162	campanero:sounds/tic.ogg	2.200	0.800	0.50	-60.00	0.50	false	LINEAR	14.89	-50.50	6.26	111.8	105.6	hostile
+178	campanero:sounds/tac.ogg	2.200	0.800	0.50	-60.00	0.50	false	LINEAR	15.32	-50.50	5.04	107.0	105.6	hostile
+183	minecraft:sounds/mob/slime/small2.ogg	0.400	1.226	0.75	-60.00	49.13	false	LINEAR	15.42	-50.50	4.70	105.7	16.0	neutral
+195	campanero:sounds/tic.ogg	2.200	0.800	0.50	-60.00	0.50	false	LINEAR	15.60	-50.50	4.01	103.1	105.6	hostile
+199	minecraft:sounds/mob/slime/small4.ogg	0.400	1.122	1.25	-60.00	48.88	false	LINEAR	15.64	-50.50	3.82	102.4	16.0	neutral
+211	campanero:sounds/tac.ogg	2.200	0.800	0.50	-60.00	0.50	false	LINEAR	15.73	-50.50	3.39	100.8	105.6	hostile
