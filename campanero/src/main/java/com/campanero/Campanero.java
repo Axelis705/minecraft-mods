@@ -598,6 +598,17 @@ public class Campanero extends Jefe {
         }
     }
 
+    /** El cambio de fase lo decide el Core en cuanto la vida llega al límite: aquí solo se recoge la arena. */
+    @Override
+    protected void cambiarFase(int n) {
+        aFase = false;
+        if (detenido()) {
+            romper();
+        }
+        limpiarArena();
+        super.cambiarFase(n);
+    }
+
     private void estallar() {
         fogonazo = 44;
         fijo = 0;
@@ -906,15 +917,6 @@ public class Campanero extends Jefe {
             fijo--;
             setYRot(rumbo);
             yBodyRot = yHeadRot = yBodyRotO = yRotO = rumbo;
-        }
-        if (aFase && !entrando()) {
-            aFase = false;
-            if (detenido()) {
-                romper();
-            }
-            limpiarArena();
-            cambiarFase(fase() + 1);
-            return;
         }
         if (!dormido()) {
             if (centro == null) {

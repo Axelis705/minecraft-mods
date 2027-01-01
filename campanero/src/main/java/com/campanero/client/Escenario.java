@@ -489,7 +489,7 @@ final class Escenario {
                 "entra a la fase 2 con esa vida completa (" + jefe().getHealth() + ", fase " + (jefe().fase() + 1) + ")"));
         t.add("llega el futuro", 7000, () -> {
         });
-        t.add("epoca", 200, () -> t.check(Mundo.epocaActual() == 2 && !Cinta.activa(), "con la fase 2 llega el futuro (época " + Mundo.epocaActual() + ") y la cámara regresa"));
+        t.add("epoca", 200, () -> t.check(Mundo.epocaActual() == 2 && jefe().fase() == 1 && !jefe().entrando() && !Cinta.activa(), "con la fase 2 llega el futuro (época " + Mundo.epocaActual() + "), la cámara regresa y se queda en la fase 2 (está en la " + (jefe().fase() + 1) + ")"));
         t.shot2("futuro");
         // lo que marca en el piso es por donde sale, aunque te quites
         nuevo(t, "rumbo", false, 0, 0, 2500);
