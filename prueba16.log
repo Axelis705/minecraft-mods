@@ -1,0 +1,552 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :
+Fabric Loom: 1.10.5
+
+> Configure project :cdstub
+Fabric Loom: 1.10.5
+
+> Configure project :cnpcstub
+Fabric Loom: 1.10.5
+
+> Task :cnpcstub:processResources UP-TO-DATE
+> Task :downloadAssets UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :processIncludeJars UP-TO-DATE
+> Task :cdstub:compileJava UP-TO-DATE
+> Task :cdstub:processResources UP-TO-DATE
+> Task :cdstub:classes UP-TO-DATE
+> Task :cdstub:jar UP-TO-DATE
+> Task :cnpcstub:compileJava UP-TO-DATE
+> Task :cnpcstub:classes UP-TO-DATE
+> Task :cnpcstub:jar UP-TO-DATE
+> Task :compileJava UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :compileTestJava NO-SOURCE
+> Task :jar UP-TO-DATE
+> Task :remapJar UP-TO-DATE
+
+> Task :clienteReal
+[12:43:52] [main/INFO]: Loading Minecraft 1.21.1 with Fabric Loader 0.20.1
+[12:43:52] [main/INFO]: Fabric is preparing JARs on first launch, this may take a few seconds...
+[12:43:53] [main/INFO]: Loading 81 mods:
+	- axelismon 1.16.0+mc1.21.1
+	- cnpc_cobblemon 1.0.3-stub
+	- cobblemon 1.8.4+1.21.1
+	   |-- com_ibm_icu_icu4j 71.1
+	   |-- org_graalvm_js_js 22.3.0
+	   |-- org_graalvm_regex_regex 22.3.0
+	   |-- org_graalvm_sdk_graal-sdk 22.3.0
+	   |-- org_graalvm_truffle_truffle-api 22.3.0
+	   |-- org_mongodb_mongodb-driver-core 4.10.2
+	   \-- org_mongodb_mongodb-driver-sync 4.10.2
+	- fabric-api 0.116.19+1.21.1
+	   |-- fabric-api-base 0.4.42+6573ed8c19
+	   |-- fabric-api-lookup-api-v1 1.6.72+7b3d111d19
+	   |-- fabric-biome-api-v1 13.0.31+d527f9fd19
+	   |-- fabric-block-api-v1 1.1.0+0bc3503219
+	   |-- fabric-block-view-api-v2 1.0.11+ebb2264e19
+	   |-- fabric-blockrenderlayer-v1 1.1.52+0af3f5a719
+	   |-- fabric-client-tags-api-v1 1.2.1+1eb36c0719
+	   |-- fabric-command-api-v1 1.2.49+f71b366f19
+	   |-- fabric-command-api-v2 2.2.28+6ced4dd919
+	   |-- fabric-commands-v0 0.2.66+df3654b319
+	   |-- fabric-content-registries-v0 8.0.20+b559734419
+	   |-- fabric-convention-tags-v1 2.1.7+7f945d5b19
+	   |-- fabric-convention-tags-v2 2.12.0+c3656daa19
+	   |-- fabric-crash-report-info-v1 0.2.29+0af3f5a719
+	   |-- fabric-data-attachment-api-v1 1.4.8+5b36e0f719
+	   |-- fabric-data-generation-api-v1 20.3.2+7439032a19
+	   |-- fabric-dimensions-v1 4.0.1+65213ef819
+	   |-- fabric-entity-events-v1 1.8.0+2b27e0a419
+	   |-- fabric-events-interaction-v0 0.7.14+ba9dae0619
+	   |-- fabric-game-rule-api-v1 1.0.53+6ced4dd919
+	   |-- fabric-item-api-v1 11.3.1+467044f319
+	   |-- fabric-item-group-api-v1 4.1.8+def88e3a19
+	   |-- fabric-key-binding-api-v1 1.0.47+0af3f5a719
+	   |-- fabric-keybindings-v0 0.2.45+df3654b319
+	   |-- fabric-lifecycle-events-v1 2.6.0+0865547519
+	   |-- fabric-loot-api-v2 3.0.16+3f89f5a519
+	   |-- fabric-loot-api-v3 1.0.4+3f89f5a519
+	   |-- fabric-message-api-v1 6.0.14+8aaf3aca19
+	   |-- fabric-model-loading-api-v1 2.1.0+b4d813fc19
+	   |-- fabric-networking-api-v1 4.3.1+d30f6a7919
+	   |-- fabric-object-builder-api-v1 15.2.2+40875a9319
+	   |-- fabric-particles-v1 4.0.2+6573ed8c19
+	   |-- fabric-recipe-api-v1 5.0.16+2475392c19
+	   |-- fabric-registry-sync-v0 5.3.2+e3eddc2119
+	   |-- fabric-renderer-api-v1 3.4.1+b4d813fc19
+	   |-- fabric-renderer-indigo 1.7.1+c705a49c19
+	   |-- fabric-renderer-registries-v1 3.2.71+df3654b319
+	   |-- fabric-rendering-data-attachment-v1 0.3.49+73761d2e19
+	   |-- fabric-rendering-fluids-v1 3.1.6+1daea21519
+	   |-- fabric-rendering-v0 1.1.74+df3654b319
+	   |-- fabric-rendering-v1 5.2.1+f44c2eea19
+	   |-- fabric-resource-conditions-api-v1 4.4.0+7439032a19
+	   |-- fabric-resource-loader-v0 1.3.2+c57a902519
+	   |-- fabric-screen-api-v1 2.0.26+639b4c0719
+	   |-- fabric-screen-handler-api-v1 1.3.91+b559734419
+	   |-- fabric-sound-api-v1 1.0.23+6573ed8c19
+	   |-- fabric-tag-api-v1 1.3.1+1eb36c0719
+	   |-- fabric-transfer-api-v1 5.4.5+9eaf054019
+	   \-- fabric-transitive-access-wideners-v1 6.2.0+45b9699719
+	- fabric-language-kotlin 1.14.4+kotlin.2.5.0
+	   |-- org_jetbrains_kotlin_kotlin-reflect 2.5.0
+	   |-- org_jetbrains_kotlin_kotlin-stdlib 2.5.0
+	   |-- org_jetbrains_kotlin_kotlin-stdlib-jdk7 2.5.0
+	   |-- org_jetbrains_kotlin_kotlin-stdlib-jdk8 2.5.0
+	   |-- org_jetbrains_kotlinx_atomicfu-jvm 0.33.0
+	   |-- org_jetbrains_kotlinx_kotlinx-coroutines-core-jvm 1.11.0
+	   |-- org_jetbrains_kotlinx_kotlinx-coroutines-jdk8 1.11.0
+	   |-- org_jetbrains_kotlinx_kotlinx-datetime-jvm 0.8.0
+	   |-- org_jetbrains_kotlinx_kotlinx-io-bytestring-jvm 0.9.3
+	   |-- org_jetbrains_kotlinx_kotlinx-io-core-jvm 0.9.3
+	   |-- org_jetbrains_kotlinx_kotlinx-serialization-cbor-jvm 1.13.0
+	   |-- org_jetbrains_kotlinx_kotlinx-serialization-core-jvm 1.13.0
+	   \-- org_jetbrains_kotlinx_kotlinx-serialization-json-jvm 1.13.0
+	- fabricloader 0.20.1
+	   \-- mixinextras 0.5.5
+	- java 21
+	- minecraft 1.21.1
+	- xaerominimap 26.6.0
+	   \-- xaerolib 1.7.3
+	- xaeroworldmap 1.47.0
+	   \-- xaerolib 1.7.3
+[12:43:53] [main/INFO]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.17.5+mixin.0.8.7/cef8519a91129d0c21fa03bb9378f0e8ca810e5/sponge-mixin-0.17.5+mixin.0.8.7.jar Service=Knot/Fabric Env=CLIENT
+[12:43:54] [main/WARN]: Error loading class: net/fai/mythicalmonstrosities/spawn/ModSpawnUtil (java.lang.ClassNotFoundException: net/fai/mythicalmonstrosities/spawn/ModSpawnUtil)
+[12:43:54] [main/WARN]: Error loading class: fr/harmex/cobbledollars/common/network/handlers/server/OpenBankHandler (java.lang.ClassNotFoundException: fr/harmex/cobbledollars/common/network/handlers/server/OpenBankHandler)
+[12:43:54] [main/WARN]: Error loading class: fr/harmex/cobbledollars/common/network/handlers/server/SellHandler (java.lang.ClassNotFoundException: fr/harmex/cobbledollars/common/network/handlers/server/SellHandler)
+[12:43:54] [main/WARN]: Error loading class: us/timinc/mc/cobblemon/spawnnotification/Broadcaster (java.lang.ClassNotFoundException: us/timinc/mc/cobblemon/spawnnotification/Broadcaster)
+[12:43:54] [main/WARN]: Error loading class: juuxel/adorn/block/variant/BlockVariantSets (java.lang.ClassNotFoundException: juuxel/adorn/block/variant/BlockVariantSets)
+[12:43:54] [main/WARN]: @Mixin target juuxel.adorn.block.variant.BlockVariantSets was not found mixins.cobblemon-common.json:invoker.AdornRegisterInvoker from mod cobblemon
+[12:43:55] [main/INFO]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[12:43:56] [Datafixer Bootstrap/INFO]: 226 Datafixer optimizations took 446 milliseconds
+[12:44:01] [Render thread/INFO]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[12:44:01] [Render thread/INFO]: Setting user: Player832
+[12:44:01] [Render thread/INFO]: [Axelismon] Conectado con Cobblemon: los niveles salvajes siguen el día de la serie
+[12:44:01] [Render thread/INFO]: [Axelismon] Conectado con CNPC Cobblemon Trainers (prioridad 100): sus NPCs usan Axelis Coin
+[12:44:01] [Render thread/INFO]: Booting LaxPermissionValidator, permissions will be checked using Minecrafts permission level system, see https://minecraft.wiki/w/Permission_level
+[12:44:02] [Render thread/INFO]: Launching Cobblemon 1.8.4 
+[12:44:03] [Render thread/ERROR]: No data fixer registered for cobblemon:pokemon
+[12:44:03] [Render thread/ERROR]: No data fixer registered for cobblemon:empty_pokeball
+[12:44:03] [Render thread/ERROR]: No data fixer registered for cobblemon:boat
+[12:44:03] [Render thread/ERROR]: No data fixer registered for cobblemon:chest_boat
+[12:44:03] [Render thread/ERROR]: No data fixer registered for cobblemon:poke_bobber
+[12:44:03] [Render thread/ERROR]: No data fixer registered for cobblemon:generic_bedrock
+[12:44:03] [Render thread/ERROR]: No data fixer registered for cobblemon:npc
+[12:44:04] [Render thread/INFO]: Starting the Best Spawner...
+[12:44:04] [Render thread/INFO]: Loaded 7 spawning condition types.
+[12:44:04] [Render thread/INFO]: Loaded 6 spawnable position types.
+[12:44:04] [Render thread/INFO]: Loaded 4 spawn detail types.
+[12:44:04] [Cobblemon Showdown/INFO]: Starting showdown service...
+[12:44:06] [Cobblemon Showdown/INFO]: Showdown has been started!
+[12:44:06] [Render thread/INFO]: Note: Cobblemon data registries are only loaded once per server instance as Pokémon species are not safe to reload.
+[12:44:06] [Render thread/INFO]: Registered the cobblemon:molang registry
+[12:44:06] [Render thread/INFO]: Registered the cobblemon:species_features registry
+[12:44:06] [Render thread/INFO]: Registered the cobblemon:global_species_features registry
+[12:44:06] [Render thread/INFO]: Registered the cobblemon:species_feature_assignments registry
+[12:44:06] [Render thread/INFO]: Registered the cobblemon:action_effects registry
+[12:44:06] [Render thread/INFO]: Registered the cobblemon:moves registry
+[12:44:06] [Render thread/INFO]: Registered the cobblemon:moveset_builders registry
+[12:44:06] [Render thread/INFO]: Registered the cobblemon:abilities registry
+[12:44:06] [Render thread/INFO]: Registered the cobblemon:behaviours registry
+[12:44:06] [Render thread/INFO]: Registered the cobblemon:marks registry
+[12:44:06] [Render thread/INFO]: Registered the cobblemon:species registry
+[12:44:06] [Render thread/INFO]: Registered the cobblemon:species_additions registry
+[12:44:06] [Render thread/INFO]: Registered the cobblemon:pokeballs registry
+[12:44:06] [Render thread/INFO]: Registered the cobblemon:properties_tab_completion registry
+[12:44:06] [Render thread/INFO]: Registered the cobblemon:party_pools registry
+[12:44:06] [Render thread/INFO]: Registered the cobblemon:party_compositions registry
+[12:44:06] [Render thread/INFO]: Registered the cobblemon:spawn_detail_presets registry
+[12:44:06] [Render thread/INFO]: Registered the cobblemon:spawn_rules registry
+[12:44:06] [Render thread/INFO]: Registered the cobblemon:mechanics registry
+[12:44:06] [Render thread/INFO]: Registered the cobblemon:bag_items registry
+[12:44:06] [Render thread/INFO]: Registered the cobblemon:held_items registry
+[12:44:06] [Render thread/INFO]: Registered the cobblemon:dialogues registry
+[12:44:06] [Render thread/INFO]: Registered the cobblemon:natural_materials registry
+[12:44:06] [Render thread/INFO]: Registered the cobblemon:fossils registry
+[12:44:06] [Render thread/INFO]: Registered the cobblemon:npc_preset registry
+[12:44:06] [Render thread/INFO]: Registered the cobblemon:npc registry
+[12:44:06] [Render thread/INFO]: Registered the cobblemon:dex_entries registry
+[12:44:06] [Render thread/INFO]: Registered the cobblemon:dex_entry_additions registry
+[12:44:06] [Render thread/INFO]: Registered the cobblemon:dexes registry
+[12:44:06] [Render thread/INFO]: Registered the cobblemon:dex_additions registry
+[12:44:06] [Render thread/INFO]: Registered the cobblemon:cosmetic_items registry
+[12:44:06] [Render thread/INFO]: Registered the cobblemon:callbacks registry
+[12:44:06] [Render thread/INFO]: Registered the cobblemon:unlockable_pc_box_wallpapers registry
+[12:44:06] [Render thread/INFO]: Registered the cobblemon:starters registry
+[12:44:06] [Render thread/INFO]: Registered the cobblemon:spawn_pool_world registry
+[12:44:06] [Render thread/INFO]: Registered the cobblemon:pokerods registry
+[12:44:06] [Render thread/INFO]: Registered the cobblemon:berries registry
+[12:44:06] [Render thread/INFO]: Registered the cobblemon:habitat_pools registry
+[12:44:06] [Render thread/INFO]: Registered the cobblemon:seasonings registry
+[12:44:06] [Render thread/INFO]: Registered the cobblemon:pokemon_interactions registry
+[12:44:06] [Render thread/INFO]: Registered the cobblemon:spawn_bait_effects registry
+[12:44:06] [Render thread/INFO]: Registered the cobblemon:ride_settings registry
+[12:44:06] [Render thread/INFO]: Registered the cobblemon:technical_machines registry
+[12:44:07] [Render thread/INFO]: Initializing Cobblemon client
+[12:44:07] [Render thread/INFO]: Registering Pokémon renderer
+[12:44:07] [Render thread/INFO]: Registering PokéBall renderer
+[12:44:07] [Render thread/INFO]: Registering Boat renderer
+[12:44:07] [Render thread/INFO]: Registering Boat with Chest renderer
+[12:44:07] [Render thread/INFO]: Registering Generic Bedrock renderer
+[12:44:07] [Render thread/INFO]: Registering Generic Bedrock Entity renderer
+[12:44:07] [Render thread/INFO]: Registering PokeRod Bobber renderer
+[12:44:07] [Render thread/INFO]: Registering NPC renderer
+[12:44:07] [Render thread/INFO]: Registering custom BuiltinItemRenderers
+[12:44:07] [Render thread/INFO]: [Indigo] Registering Indigo renderer!
+[12:44:07] [Render thread/INFO]: Registering common data for channel xaerolib:main!
+[12:44:07] [Render thread/INFO]: Registering client data for channel xaerolib:main!
+[12:44:07] [Render thread/INFO]: Loading primary common config for channel xaerolib:main!
+[12:44:07] [Render thread/INFO]: Loading server config profiles for channel xaerolib:main!
+[12:44:07] [Render thread/INFO]: Loading primary client config for channel xaerolib:main!
+[12:44:07] [Render thread/INFO]: Loading client config profiles for channel xaerolib:main!
+[12:44:07] [Render thread/INFO]: Loading XaeroLib common 1/2!
+[12:44:07] [Render thread/INFO]: Loading XaeroLib client 1/2!
+[12:44:08] [Render thread/INFO]: Xaero's Minimap: World Map found!
+[12:44:08] [Render thread/INFO]: No Optifine!
+[12:44:08] [Render thread/INFO]: Xaero's Minimap: No Vivecraft!
+[12:44:08] [Render thread/INFO]: Registering common data for channel xaerominimap:main!
+[12:44:08] [Render thread/INFO]: Registering client data for channel xaerominimap:main!
+[12:44:08] [Render thread/INFO]: Loading primary common config for channel xaerominimap:main!
+[12:44:08] [Render thread/INFO]: Loading server config profiles for channel xaerominimap:main!
+[12:44:08] [Render thread/INFO]: Loading primary client config for channel xaerominimap:main!
+[12:44:08] [Render thread/INFO]: Loading client config profiles for channel xaerominimap:main!
+[12:44:08] [Render thread/WARN]: Unknown value in config default for option info_display_config! Skipping.
+[12:44:08] [Render thread/INFO]: Loading Xaero's Minimap - Stage 1/2
+[12:44:09] [Render thread/INFO]: Registering common data for channel xaeroworldmap:main!
+[12:44:09] [Render thread/INFO]: Registering client data for channel xaeroworldmap:main!
+[12:44:09] [Render thread/INFO]: Loading primary common config for channel xaeroworldmap:main!
+[12:44:09] [Render thread/INFO]: Loading server config profiles for channel xaeroworldmap:main!
+[12:44:09] [Render thread/INFO]: Loading primary client config for channel xaeroworldmap:main!
+[12:44:09] [Render thread/INFO]: Loading client config profiles for channel xaeroworldmap:main!
+[12:44:09] [Render thread/INFO]: Loading Xaero's World Map - Stage 1/2
+[12:44:09] [Render thread/INFO]: Backend library: LWJGL version 3.3.3-snapshot
+[12:44:09] [Render thread/WARN]: Removed resource pack xaerolib from options because it is no longer compatible
+[12:44:09] [Render thread/WARN]: Removed resource pack xaerominimap from options because it is no longer compatible
+[12:44:09] [Render thread/WARN]: Removed resource pack xaeroworldmap from options because it is no longer compatible
+[12:44:10] [Render thread/ERROR]: Error while loading the narrator
+com.mojang.text2speech.Narrator$InitializeException: Failed to load library flite
+	at knot/com.mojang.text2speech.NarratorLinux$FliteLibrary.loadNative(NarratorLinux.java:69) ~[text2speech-1.17.9.jar:?]
+	at knot/com.mojang.text2speech.NarratorLinux.<init>(NarratorLinux.java:18) ~[text2speech-1.17.9.jar:?]
+	at knot/com.mojang.text2speech.Narrator.getNarrator(Narrator.java:41) [text2speech-1.17.9.jar:?]
+	at knot/net.minecraft.class_333.<init>(class_333.java:19) [client-intermediary.jar:?]
+	at knot/net.minecraft.class_310.<init>(class_310.java:675) [client-intermediary.jar:?]
+	at knot/net.minecraft.client.main.Main.main(Main.java:239) [client-intermediary.jar:?]
+	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:517) [fabric-loader-0.20.1.jar:?]
+	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72) [fabric-loader-0.20.1.jar:?]
+	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23) [fabric-loader-0.20.1.jar:?]
+Caused by: java.lang.UnsatisfiedLinkError: Unable to load library 'flite':
+libflite.so: cannot open shared object file: No such file or directory
+libflite.so: cannot open shared object file: No such file or directory
+Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/.gradle/caches/fabric-loom/1.21.1/minecraft-client.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/fabric-loader/0.20.1/7c7f9831e9f27b303d5d08decb5f4258a9f03296/fabric-loader-0.20.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/intermediary/1.21.1/4b96f58657aa282efa6bb8ae9369c2d42cf96e8c/intermediary-1.21.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm/9.10.1/ada2141c0cc52ee8f5c48cd5fa4ce0e794f22236/asm-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-analysis/9.10.1/8d49f14d51f632cb1d87c88d1ceaf50db0d8af1b/asm-analysis-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-commons/9.10.1/4229e4c55fd8e01c23f9fe9884075cc628aacc50/asm-commons-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-tree/9.10.1/e244332a17564c1d1572449399a842de35881be2/asm-tree-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-util/9.10.1/7bb9d450e8d4cbf9f9e04096c44bbfe7fba80b15/asm-util-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.17.5+mixin.0.8.7/cef8519a91129d0c21fa03bb9378f0e8ca810e5/sponge-mixin-0.17.5+mixin.0.8.7.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.github.llamalad7/mixinextras-fabric/0.5.5/d1055b99c0ab08a8403fe2da3d79ca28e6340a76/mixinextras-fabric-0.5.5.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.github.oshi/oshi-core/6.4.10/b1d8ab82d11d92fd639b56d639f8f46f739dd5fa/oshi-core-6.4.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.code.gson/gson/2.10.1/b3add478d4382b78ea20b1671390a858002feb6c/gson-2.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.guava/failureaccess/1.0.1/1dcf1de382a0bf95a3d8b0849546c88bac1292c9/failureaccess-1.0.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.guava/guava/32.1.2-jre/5e64ec7e056456bef3a4bc4c6fdaef71e8ab6318/guava-32.1.2-jre.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.ibm.icu/icu4j/73.2/61ad4ef7f9131fcf6d25c34b817f90d6da06c9e9/icu4j-73.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/authlib/6.0.54/de8bc95660e1b2fe8793fd427a7a10dcec5b3ea7/authlib-6.0.54.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/blocklist/1.0.10/5c685c5ffa94c4cd39496c7184c1d122e515ecef/blocklist-1.0.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/brigadier/1.3.10/d15b53a14cf20fdcaa98f731af5dda654452c010/brigadier-1.3.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/datafixerupper/8.0.16/67d4de6d7f95d89bcf5862995fb854ebaec02a34/datafixerupper-8.0.16.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/logging/1.2.7/24cb95ffb0e3433fd6e844c04e68009e504ca1c0/logging-1.2.7.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/patchy/2.2.10/da05971b07cbb379d002cf7eaec6a2048211fefc/patchy-2.2.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/text2speech/1.17.9/3cad216e3a7f0c19b4b394388bc9ffc446f13b14/text2speech-1.17.9.jar:/home/runner/.gradle/caches/modules-2/files-2.1/commons-codec/commons-codec/1.16.0/4e3eb3d79888d76b54e28b350915b5dc3919c9de/commons-codec-1.16.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/commons-io/commons-io/2.15.1/f11560da189ab563a5c8e351941415430e9304ea/commons-io-2.15.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/commons-logging/commons-logging/1.2/4bfc12adfe4842bf07b657f0369c4cb522955686/commons-logging-1.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-buffer/4.1.97.Final/f8f3d8644afa5e6e1a40a3a6aeb9d9aa970ecb4f/netty-buffer-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-codec/4.1.97.Final/384ba4d75670befbedb45c4d3b497a93639c206d/netty-codec-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-common/4.1.97.Final/7cceacaf11df8dc63f23d0fb58e9d4640fc88404/netty-common-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-handler/4.1.97.Final/abb86c6906bf512bf2b797a41cd7d2e8d3cd7c36/netty-handler-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-resolver/4.1.97.Final/cec8348108dc76c47cf87c669d514be52c922144/netty-resolver-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-classes-epoll/4.1.97.Final/795da37ded759e862457a82d9d92c4d39ce8ecee/netty-transport-classes-epoll-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-epoll/4.1.97.Final/5514744c588190ffda076b35a9b8c9f24946a960/netty-transport-native-epoll-4.1.97.Final-linux-aarch_64.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-epoll/4.1.97.Final/54188f271e388e7f313aea995e82f58ce2cdb809/netty-transport-native-epoll-4.1.97.Final-linux-x86_64.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-unix-common/4.1.97.Final/d469d84265ab70095b01b40886cabdd433b6e664/netty-transport-native-unix-common-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport/4.1.97.Final/f37380d23c9bb079bc702910833b2fd532c9abd0/netty-transport-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/it.unimi.dsi/fastutil/8.5.12/c24946d46824bd528054bface3231d2ecb7e95e8/fastutil-8.5.12.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.java.dev.jna/jna-platform/5.14.0/28934d48aed814f11e4c584da55c49fa7032b31b/jna-platform-5.14.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.java.dev.jna/jna/5.14.0/67bf3eaea4f0718cb376a181a629e5f88fa1c9dd/jna-5.14.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.sf.jopt-simple/jopt-simple/5.0.4/4fdac2fbe92dfad86aa6e9301736f6b4342a3f5c/jopt-simple-5.0.4.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.commons/commons-compress/1.26.0/659feffdd12280201c8aacb8f7be94f9a883c824/commons-compress-1.26.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.commons/commons-lang3/3.14.0/1ed471194b02f2c6cb734a0cd6f6f107c673afae/commons-lang3-3.14.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.httpcomponents/httpclient/4.5.13/e5f6cae5ca7ecaac1ec2827a9e2d65ae2869cada/httpclient-4.5.13.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.httpcomponents/httpcore/4.4.16/51cf043c87253c9f58b539c9f7e44c8894223850/httpcore-4.4.16.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-api/2.22.1/bea6fede6328fabafd7e68363161a7ea6605abd1/log4j-api-2.22.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-core/2.22.1/7183a25510a02ad00cc6a95d3b3d2a7d3c5a8dc4/log4j-core-2.22.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-slf4j2-impl/2.22.1/d7e6693c2606cb7e7335047d7bb96dec52db5665/log4j-slf4j2-impl-2.22.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.jcraft/jorbis/0.0.17/8872d22b293e8f5d7d56ff92be966e6dc28ebdc6/jorbis-0.0.17.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.joml/joml/1.10.5/22566d58af70ad3d72308bab63b8339906deb649/joml-1.10.5.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-freetype/3.3.3/a0db6c84a8becc8ca05f9dbfa985edc348a824c7/lwjgl-freetype-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-freetype/3.3.3/149070a5480900347071b7074779531f25a6e3dc/lwjgl-freetype-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-glfw/3.3.3/efa1eb78c5ccd840e9f329717109b5e892d72f8e/lwjgl-glfw-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-glfw/3.3.3/a03684c5e4b1b1dbbe0d29dbbdc27b985b6840f2/lwjgl-glfw-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-jemalloc/3.3.3/b543467b7ff3c6920539a88ee602d34098628be5/lwjgl-jemalloc-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-jemalloc/3.3.3/4f86728bf449b1dd61251c4e0ac01df1389cb51e/lwjgl-jemalloc-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-openal/3.3.3/daada81ceb5fc0c291fbfdd4433cb8d9423577f2/lwjgl-openal-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-openal/3.3.3/3037360cc4595079bea240af250b6d1a527e0905/lwjgl-openal-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-opengl/3.3.3/2f6b0147078396a58979125a4c947664e98293a/lwjgl-opengl-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-opengl/3.3.3/62c70a4b00ca5391882b0f4b787c1588d24f1c86/lwjgl-opengl-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-stb/3.3.3/25dd6161988d7e65f71d5065c99902402ee32746/lwjgl-stb-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-stb/3.3.3/fd1271ccd9d85eff2fa31f3fd543e02ccfaf5041/lwjgl-stb-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-tinyfd/3.3.3/82d755ca94b102e9ca77283b9e2dc46d1b15fbe5/lwjgl-tinyfd-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-tinyfd/3.3.3/d8d58daa0c3e5fd906fee96f5fddbcbc07cc308b/lwjgl-tinyfd-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl/3.3.3/29589b5f87ed335a6c7e7ee6a5775f81f97ecb84/lwjgl-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl/3.3.3/1713758e3660ba66e1e954396fd18126038b33c0/lwjgl-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lz4/lz4-java/1.8.0/4b986a99445e49ea5fbf5d149c4b63f6ed6c6780/lz4-java-1.8.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.slf4j/slf4j-api/2.0.9/7cf2726fdcfbc8610f9a71fb3ed639871f315340/slf4j-api-2.0.9.jar)
+	at knot/com.sun.jna.NativeLibrary.loadLibrary(NativeLibrary.java:325) ~[jna-5.14.0.jar:?]
+	at knot/com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:481) ~[jna-5.14.0.jar:?]
+	at knot/com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:423) ~[jna-5.14.0.jar:?]
+	at knot/com.mojang.text2speech.NarratorLinux$FliteLibrary.loadNative(NarratorLinux.java:67) ~[text2speech-1.17.9.jar:?]
+	... 8 more
+	Suppressed: java.lang.UnsatisfiedLinkError: libflite.so: cannot open shared object file: No such file or directory
+		at knot/com.sun.jna.Native.open(Native Method) ~[jna-5.14.0.jar:?]
+		at knot/com.sun.jna.NativeLibrary.loadLibrary(NativeLibrary.java:213) ~[jna-5.14.0.jar:?]
+		at knot/com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:481) ~[jna-5.14.0.jar:?]
+		at knot/com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:423) ~[jna-5.14.0.jar:?]
+		at knot/com.mojang.text2speech.NarratorLinux$FliteLibrary.loadNative(NarratorLinux.java:67) ~[text2speech-1.17.9.jar:?]
+		at knot/com.mojang.text2speech.NarratorLinux.<init>(NarratorLinux.java:18) ~[text2speech-1.17.9.jar:?]
+		at knot/com.mojang.text2speech.Narrator.getNarrator(Narrator.java:41) [text2speech-1.17.9.jar:?]
+		at knot/net.minecraft.class_333.<init>(class_333.java:19) [client-intermediary.jar:?]
+		at knot/net.minecraft.class_310.<init>(class_310.java:675) [client-intermediary.jar:?]
+		at knot/net.minecraft.client.main.Main.main(Main.java:239) [client-intermediary.jar:?]
+		at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:517) [fabric-loader-0.20.1.jar:?]
+		at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72) [fabric-loader-0.20.1.jar:?]
+		at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23) [fabric-loader-0.20.1.jar:?]
+	Suppressed: java.lang.UnsatisfiedLinkError: libflite.so: cannot open shared object file: No such file or directory
+		at knot/com.sun.jna.Native.open(Native Method) ~[jna-5.14.0.jar:?]
+		at knot/com.sun.jna.NativeLibrary.loadLibrary(NativeLibrary.java:226) ~[jna-5.14.0.jar:?]
+		at knot/com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:481) ~[jna-5.14.0.jar:?]
+		at knot/com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:423) ~[jna-5.14.0.jar:?]
+		at knot/com.mojang.text2speech.NarratorLinux$FliteLibrary.loadNative(NarratorLinux.java:67) ~[text2speech-1.17.9.jar:?]
+		at knot/com.mojang.text2speech.NarratorLinux.<init>(NarratorLinux.java:18) ~[text2speech-1.17.9.jar:?]
+		at knot/com.mojang.text2speech.Narrator.getNarrator(Narrator.java:41) [text2speech-1.17.9.jar:?]
+		at knot/net.minecraft.class_333.<init>(class_333.java:19) [client-intermediary.jar:?]
+		at knot/net.minecraft.class_310.<init>(class_310.java:675) [client-intermediary.jar:?]
+		at knot/net.minecraft.client.main.Main.main(Main.java:239) [client-intermediary.jar:?]
+		at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:517) [fabric-loader-0.20.1.jar:?]
+		at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72) [fabric-loader-0.20.1.jar:?]
+		at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23) [fabric-loader-0.20.1.jar:?]
+	Suppressed: java.io.IOException: Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/.gradle/caches/fabric-loom/1.21.1/minecraft-client.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/fabric-loader/0.20.1/7c7f9831e9f27b303d5d08decb5f4258a9f03296/fabric-loader-0.20.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/intermediary/1.21.1/4b96f58657aa282efa6bb8ae9369c2d42cf96e8c/intermediary-1.21.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm/9.10.1/ada2141c0cc52ee8f5c48cd5fa4ce0e794f22236/asm-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-analysis/9.10.1/8d49f14d51f632cb1d87c88d1ceaf50db0d8af1b/asm-analysis-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-commons/9.10.1/4229e4c55fd8e01c23f9fe9884075cc628aacc50/asm-commons-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-tree/9.10.1/e244332a17564c1d1572449399a842de35881be2/asm-tree-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-util/9.10.1/7bb9d450e8d4cbf9f9e04096c44bbfe7fba80b15/asm-util-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.17.5+mixin.0.8.7/cef8519a91129d0c21fa03bb9378f0e8ca810e5/sponge-mixin-0.17.5+mixin.0.8.7.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.github.llamalad7/mixinextras-fabric/0.5.5/d1055b99c0ab08a8403fe2da3d79ca28e6340a76/mixinextras-fabric-0.5.5.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.github.oshi/oshi-core/6.4.10/b1d8ab82d11d92fd639b56d639f8f46f739dd5fa/oshi-core-6.4.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.code.gson/gson/2.10.1/b3add478d4382b78ea20b1671390a858002feb6c/gson-2.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.guava/failureaccess/1.0.1/1dcf1de382a0bf95a3d8b0849546c88bac1292c9/failureaccess-1.0.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.guava/guava/32.1.2-jre/5e64ec7e056456bef3a4bc4c6fdaef71e8ab6318/guava-32.1.2-jre.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.ibm.icu/icu4j/73.2/61ad4ef7f9131fcf6d25c34b817f90d6da06c9e9/icu4j-73.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/authlib/6.0.54/de8bc95660e1b2fe8793fd427a7a10dcec5b3ea7/authlib-6.0.54.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/blocklist/1.0.10/5c685c5ffa94c4cd39496c7184c1d122e515ecef/blocklist-1.0.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/brigadier/1.3.10/d15b53a14cf20fdcaa98f731af5dda654452c010/brigadier-1.3.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/datafixerupper/8.0.16/67d4de6d7f95d89bcf5862995fb854ebaec02a34/datafixerupper-8.0.16.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/logging/1.2.7/24cb95ffb0e3433fd6e844c04e68009e504ca1c0/logging-1.2.7.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/patchy/2.2.10/da05971b07cbb379d002cf7eaec6a2048211fefc/patchy-2.2.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/text2speech/1.17.9/3cad216e3a7f0c19b4b394388bc9ffc446f13b14/text2speech-1.17.9.jar:/home/runner/.gradle/caches/modules-2/files-2.1/commons-codec/commons-codec/1.16.0/4e3eb3d79888d76b54e28b350915b5dc3919c9de/commons-codec-1.16.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/commons-io/commons-io/2.15.1/f11560da189ab563a5c8e351941415430e9304ea/commons-io-2.15.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/commons-logging/commons-logging/1.2/4bfc12adfe4842bf07b657f0369c4cb522955686/commons-logging-1.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-buffer/4.1.97.Final/f8f3d8644afa5e6e1a40a3a6aeb9d9aa970ecb4f/netty-buffer-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-codec/4.1.97.Final/384ba4d75670befbedb45c4d3b497a93639c206d/netty-codec-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-common/4.1.97.Final/7cceacaf11df8dc63f23d0fb58e9d4640fc88404/netty-common-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-handler/4.1.97.Final/abb86c6906bf512bf2b797a41cd7d2e8d3cd7c36/netty-handler-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-resolver/4.1.97.Final/cec8348108dc76c47cf87c669d514be52c922144/netty-resolver-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-classes-epoll/4.1.97.Final/795da37ded759e862457a82d9d92c4d39ce8ecee/netty-transport-classes-epoll-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-epoll/4.1.97.Final/5514744c588190ffda076b35a9b8c9f24946a960/netty-transport-native-epoll-4.1.97.Final-linux-aarch_64.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-epoll/4.1.97.Final/54188f271e388e7f313aea995e82f58ce2cdb809/netty-transport-native-epoll-4.1.97.Final-linux-x86_64.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-unix-common/4.1.97.Final/d469d84265ab70095b01b40886cabdd433b6e664/netty-transport-native-unix-common-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport/4.1.97.Final/f37380d23c9bb079bc702910833b2fd532c9abd0/netty-transport-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/it.unimi.dsi/fastutil/8.5.12/c24946d46824bd528054bface3231d2ecb7e95e8/fastutil-8.5.12.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.java.dev.jna/jna-platform/5.14.0/28934d48aed814f11e4c584da55c49fa7032b31b/jna-platform-5.14.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.java.dev.jna/jna/5.14.0/67bf3eaea4f0718cb376a181a629e5f88fa1c9dd/jna-5.14.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.sf.jopt-simple/jopt-simple/5.0.4/4fdac2fbe92dfad86aa6e9301736f6b4342a3f5c/jopt-simple-5.0.4.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.commons/commons-compress/1.26.0/659feffdd12280201c8aacb8f7be94f9a883c824/commons-compress-1.26.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.commons/commons-lang3/3.14.0/1ed471194b02f2c6cb734a0cd6f6f107c673afae/commons-lang3-3.14.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.httpcomponents/httpclient/4.5.13/e5f6cae5ca7ecaac1ec2827a9e2d65ae2869cada/httpclient-4.5.13.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.httpcomponents/httpcore/4.4.16/51cf043c87253c9f58b539c9f7e44c8894223850/httpcore-4.4.16.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-api/2.22.1/bea6fede6328fabafd7e68363161a7ea6605abd1/log4j-api-2.22.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-core/2.22.1/7183a25510a02ad00cc6a95d3b3d2a7d3c5a8dc4/log4j-core-2.22.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-slf4j2-impl/2.22.1/d7e6693c2606cb7e7335047d7bb96dec52db5665/log4j-slf4j2-impl-2.22.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.jcraft/jorbis/0.0.17/8872d22b293e8f5d7d56ff92be966e6dc28ebdc6/jorbis-0.0.17.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.joml/joml/1.10.5/22566d58af70ad3d72308bab63b8339906deb649/joml-1.10.5.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-freetype/3.3.3/a0db6c84a8becc8ca05f9dbfa985edc348a824c7/lwjgl-freetype-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-freetype/3.3.3/149070a5480900347071b7074779531f25a6e3dc/lwjgl-freetype-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-glfw/3.3.3/efa1eb78c5ccd840e9f329717109b5e892d72f8e/lwjgl-glfw-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-glfw/3.3.3/a03684c5e4b1b1dbbe0d29dbbdc27b985b6840f2/lwjgl-glfw-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-jemalloc/3.3.3/b543467b7ff3c6920539a88ee602d34098628be5/lwjgl-jemalloc-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-jemalloc/3.3.3/4f86728bf449b1dd61251c4e0ac01df1389cb51e/lwjgl-jemalloc-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-openal/3.3.3/daada81ceb5fc0c291fbfdd4433cb8d9423577f2/lwjgl-openal-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-openal/3.3.3/3037360cc4595079bea240af250b6d1a527e0905/lwjgl-openal-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-opengl/3.3.3/2f6b0147078396a58979125a4c947664e98293a/lwjgl-opengl-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-opengl/3.3.3/62c70a4b00ca5391882b0f4b787c1588d24f1c86/lwjgl-opengl-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-stb/3.3.3/25dd6161988d7e65f71d5065c99902402ee32746/lwjgl-stb-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-stb/3.3.3/fd1271ccd9d85eff2fa31f3fd543e02ccfaf5041/lwjgl-stb-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-tinyfd/3.3.3/82d755ca94b102e9ca77283b9e2dc46d1b15fbe5/lwjgl-tinyfd-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-tinyfd/3.3.3/d8d58daa0c3e5fd906fee96f5fddbcbc07cc308b/lwjgl-tinyfd-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl/3.3.3/29589b5f87ed335a6c7e7ee6a5775f81f97ecb84/lwjgl-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl/3.3.3/1713758e3660ba66e1e954396fd18126038b33c0/lwjgl-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lz4/lz4-java/1.8.0/4b986a99445e49ea5fbf5d149c4b63f6ed6c6780/lz4-java-1.8.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.slf4j/slf4j-api/2.0.9/7cf2726fdcfbc8610f9a71fb3ed639871f315340/slf4j-api-2.0.9.jar)
+		at knot/com.sun.jna.Native.extractFromResourcePath(Native.java:1141) ~[jna-5.14.0.jar:?]
+		at knot/com.sun.jna.NativeLibrary.loadLibrary(NativeLibrary.java:297) ~[jna-5.14.0.jar:?]
+		at knot/com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:481) ~[jna-5.14.0.jar:?]
+		at knot/com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:423) ~[jna-5.14.0.jar:?]
+		at knot/com.mojang.text2speech.NarratorLinux$FliteLibrary.loadNative(NarratorLinux.java:67) ~[text2speech-1.17.9.jar:?]
+		at knot/com.mojang.text2speech.NarratorLinux.<init>(NarratorLinux.java:18) ~[text2speech-1.17.9.jar:?]
+		at knot/com.mojang.text2speech.Narrator.getNarrator(Narrator.java:41) [text2speech-1.17.9.jar:?]
+		at knot/net.minecraft.class_333.<init>(class_333.java:19) [client-intermediary.jar:?]
+		at knot/net.minecraft.class_310.<init>(class_310.java:675) [client-intermediary.jar:?]
+		at knot/net.minecraft.client.main.Main.main(Main.java:239) [client-intermediary.jar:?]
+		at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:517) [fabric-loader-0.20.1.jar:?]
+		at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72) [fabric-loader-0.20.1.jar:?]
+		at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23) [fabric-loader-0.20.1.jar:?]
+[12:44:10] [Render thread/INFO]: Reloading ResourceManager: vanilla, fabric, axelismon, cnpc_cobblemon, cobblemon, fabric-api, fabric-api-base, fabric-api-lookup-api-v1, fabric-biome-api-v1, fabric-block-api-v1, fabric-block-view-api-v2, fabric-blockrenderlayer-v1, fabric-client-tags-api-v1, fabric-command-api-v1, fabric-command-api-v2, fabric-commands-v0, fabric-content-registries-v0, fabric-convention-tags-v1, fabric-convention-tags-v2, fabric-crash-report-info-v1, fabric-data-attachment-api-v1, fabric-data-generation-api-v1, fabric-dimensions-v1, fabric-entity-events-v1, fabric-events-interaction-v0, fabric-game-rule-api-v1, fabric-item-api-v1, fabric-item-group-api-v1, fabric-key-binding-api-v1, fabric-keybindings-v0, fabric-language-kotlin, fabric-lifecycle-events-v1, fabric-loot-api-v2, fabric-loot-api-v3, fabric-message-api-v1, fabric-model-loading-api-v1, fabric-networking-api-v1, fabric-object-builder-api-v1, fabric-particles-v1, fabric-recipe-api-v1, fabric-registry-sync-v0, fabric-renderer-api-v1, fabric-renderer-indigo, fabric-renderer-registries-v1, fabric-rendering-data-attachment-v1, fabric-rendering-fluids-v1, fabric-rendering-v0, fabric-rendering-v1, fabric-resource-conditions-api-v1, fabric-resource-loader-v0, fabric-screen-api-v1, fabric-screen-handler-api-v1, fabric-sound-api-v1, fabric-tag-api-v1, fabric-transfer-api-v1, fabric-transitive-access-wideners-v1, fabricloader, xaerolib, xaerominimap, xaeroworldmap, cobblemon:gyaradosjump, cobblemon:regionbiasforms
+[12:44:10] [Render thread/INFO]: [Axelismon] Tecla quitada: key.socialInteractions (key.keyboard.p)
+[12:44:10] [Render thread/INFO]: [Axelismon] Tecla quitada: key.saveToolbarActivator (key.keyboard.c)
+[12:44:10] [Render thread/INFO]: [Axelismon] Tecla quitada: key.loadToolbarActivator (key.keyboard.x)
+[12:44:10] [Render thread/INFO]: [Axelismon] Tecla quitada: key.advancements (key.keyboard.l)
+[12:44:10] [Render thread/INFO]: [Axelismon] Tecla quitada: key.cobblemon.hideparty (key.keyboard.o)
+[12:44:10] [Render thread/INFO]: [Axelismon] Tecla quitada: gui.xaero_minimap_settings (key.keyboard.y)
+[12:44:10] [Render thread/INFO]: [Axelismon] Tecla quitada: gui.xaero_new_waypoint (key.keyboard.b)
+[12:44:10] [Render thread/INFO]: [Axelismon] Tecla quitada: gui.xaero_waypoints_key (key.keyboard.u)
+[12:44:10] [Render thread/INFO]: [Axelismon] Tecla quitada: gui.xaero_enlarge_map (key.keyboard.z)
+[12:44:10] [Render thread/INFO]: [Axelismon] Tecla quitada: gui.xaero_instant_waypoint (key.keyboard.keypad.add)
+[12:44:10] [Render thread/INFO]: [Axelismon] Tecla quitada: gui.xaero_open_settings (key.keyboard.right.bracket)
+[12:44:10] [Render thread/INFO]: [Axelismon] Tecla quitada: gui.xaero_quick_confirm (key.keyboard.right.shift)
+[12:44:10] [Render thread/INFO]: Loading Xaero's World Map - Stage 2/2
+[12:44:10] [Render thread/INFO]: New world map region cache hash code: 1556860492
+[12:44:10] [Worker-Main-3/INFO]: Found unifont_all_no_pua-15.1.05.hex, loading
+[12:44:11] [Worker-Main-3/INFO]: Found unifont_jp_patch-15.1.05.hex, loading
+[12:44:11] [Render thread/INFO]: Registered player tracker system: map_synced
+[12:44:11] [Render thread/INFO]: Xaero's WorldMap Mod: Xaero's minimap found!
+[12:44:11] [Render thread/INFO]: Registered player tracker system: minimap_synced
+[12:44:11] [Render thread/INFO]: No Optifine!
+[12:44:11] [Render thread/INFO]: Xaero's World Map: No Vivecraft!
+[12:44:11] [Render thread/INFO]: Loading Xaero's Minimap - Stage 2/2
+[12:44:11] [Worker-Main-1/WARN]: Texture cobblemon:item/fishing/bobber_hook with size 8x8 limits mip level from 4 to 3
+[12:44:11] [Worker-Main-1/WARN]: minecraft:textures/atlas/blocks.png: dropping miplevel from 4 to 3, because of minimum power of two: 8
+[12:44:12] [Render thread/INFO]: Registered player tracker system: minimap_synced
+[12:44:12] [Render thread/INFO]: Loading XaeroLib common 2/2!
+[12:44:12] [Render thread/INFO]: Loading XaeroLib client 2/2!
+[12:44:14] [Render thread/WARN]: Missing sound for event: minecraft:item.goat_horn.play
+[12:44:14] [Render thread/WARN]: Missing sound for event: minecraft:entity.goat.screaming.horn_break
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+[12:44:14] [Render thread/ERROR]: Error starting SoundSystem. Turning off sounds & music
+java.lang.IllegalStateException: Failed to open OpenAL device
+	at knot/net.minecraft.class_4225.method_38501(class_4225.java:302) ~[client-intermediary.jar:?]
+	at knot/net.minecraft.class_4225.method_19661(class_4225.java:154) ~[client-intermediary.jar:?]
+	at knot/net.minecraft.class_1140.method_4846(class_1140.java:116) ~[client-intermediary.jar:?]
+	at knot/net.minecraft.class_1140.method_4837(class_1140.java:106) ~[client-intermediary.jar:?]
+	at knot/net.minecraft.class_1144.method_18182(class_1144.java:128) ~[client-intermediary.jar:?]
+	at knot/net.minecraft.class_1144.method_18788(class_1144.java:42) ~[client-intermediary.jar:?]
+	at knot/net.minecraft.class_4080.method_18790(class_4080.java:13) ~[client-intermediary.jar:?]
+	at java.base/java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:718) ~[?:?]
+	at java.base/java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:482) ~[?:?]
+	at knot/net.minecraft.class_4014.method_18365(class_4014.java:69) ~[client-intermediary.jar:?]
+	at knot/net.minecraft.class_1255.method_18859(class_1255.java:162) [client-intermediary.jar:?]
+	at knot/net.minecraft.class_4093.method_18859(class_4093.java:23) [client-intermediary.jar:?]
+	at knot/net.minecraft.class_1255.method_16075(class_1255.java:136) [client-intermediary.jar:?]
+	at knot/net.minecraft.class_1255.method_5383(class_1255.java:121) [client-intermediary.jar:?]
+	at knot/net.minecraft.class_310.method_1523(class_310.java:1240) [client-intermediary.jar:?]
+	at knot/net.minecraft.class_310.method_1514(class_310.java:882) [client-intermediary.jar:?]
+	at knot/net.minecraft.client.main.Main.main(Main.java:256) [client-intermediary.jar:?]
+	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:517) [fabric-loader-0.20.1.jar:?]
+	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72) [fabric-loader-0.20.1.jar:?]
+	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23) [fabric-loader-0.20.1.jar:?]
+[12:44:14] [Render thread/INFO]: Created: 2048x1024x3 minecraft:textures/atlas/blocks.png-atlas
+[12:44:14] [Render thread/INFO]: Created: 256x256x4 minecraft:textures/atlas/signs.png-atlas
+[12:44:14] [Render thread/INFO]: Created: 512x512x4 minecraft:textures/atlas/banner_patterns.png-atlas
+[12:44:14] [Render thread/INFO]: Created: 512x512x4 minecraft:textures/atlas/shield_patterns.png-atlas
+[12:44:14] [Render thread/INFO]: Created: 2048x1024x4 minecraft:textures/atlas/armor_trims.png-atlas
+[12:44:14] [Render thread/INFO]: Created: 256x256x4 minecraft:textures/atlas/chest.png-atlas
+[12:44:14] [Render thread/INFO]: Created: 128x128x4 minecraft:textures/atlas/decorated_pot.png-atlas
+[12:44:14] [Render thread/INFO]: Created: 512x256x4 minecraft:textures/atlas/beds.png-atlas
+[12:44:14] [Render thread/INFO]: Created: 512x256x4 minecraft:textures/atlas/shulker_boxes.png-atlas
+[12:44:14] [Render thread/INFO]: Created: 4096x2048x0 minecraft:textures/atlas/particles.png-atlas
+[12:44:14] [Render thread/INFO]: Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[12:44:14] [Render thread/INFO]: Created: 256x128x0 minecraft:textures/atlas/mob_effects.png-atlas
+[12:44:14] [Render thread/INFO]: Created: 64x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[12:44:14] [Render thread/INFO]: Created: 1024x512x0 minecraft:textures/atlas/gui.png-atlas
+[12:44:14] [Render thread/WARN]: Shader cobblemon:particle_add could not find sampler named Sampler2 in the specified shader program.
+[12:44:14] [Render thread/WARN]: Shader cobblemon:particle_cutout could not find sampler named Sampler2 in the specified shader program.
+[12:44:14] [Render thread/WARN]: Shader rendertype_entity_cutout could not find uniform named IViewRotMat in the specified shader program.
+[12:44:14] [Render thread/WARN]: Shader rendertype_entity_translucent could not find uniform named IViewRotMat in the specified shader program.
+[12:44:14] [Render thread/WARN]: Shader rendertype_entity_translucent_emissive could not find sampler named Sampler2 in the specified shader program.
+[12:44:14] [Render thread/INFO]: Created: 128x128x0 cobblemon:textures/atlas/berries.png-atlas
+[12:44:14] [Render thread/INFO]: Loading assets...
+[12:44:14] [Render thread/INFO]: Loading particle effects...
+[12:44:15] [Render thread/INFO]: Loaded 1111 particle effects
+[12:44:15] [Render thread/INFO]: Loading animations...
+[12:44:19] [Render thread/INFO]: Loaded 10287 animations from 1056 animation groups
+[12:44:19] [Render thread/INFO]: Loading varying Bedrock assets...
+[12:44:20] [Render thread/INFO]: Loaded 1228 models.
+[12:44:20] [Render thread/INFO]: Loaded 1120 posers.
+[12:44:21] [Render thread/INFO]: Loaded 3928 variations.
+[12:44:21] [Render thread/INFO]: Loaded 72 berry models
+[12:44:21] [Render thread/INFO]: Loaded 6 misc models
+[12:44:21] [Render thread/INFO]: Loaded assets
+[12:44:21] [Render thread/INFO]: Successfully reloaded the XaeroLib shaders!
+[12:44:27] [Render thread/INFO]: [Axelismon] Recetas que no existen aquí: 18
+[12:44:27] [Render thread/INFO]: Loaded 2061 recipes
+[12:44:27] [Render thread/INFO]: Loaded 2210 advancements
+[12:44:27] [Render thread/INFO]: Loaded 11 server scripts and 1 client scripts
+[12:44:30] [Render thread/INFO]: Loaded 936 moves
+[12:44:30] [Render thread/INFO]: Loaded 314 abilities
+[12:44:30] [Render thread/INFO]: Loaded 49 entity behaviours
+[12:44:30] [Render thread/INFO]: Loaded 168 marks
+[12:44:31] [Render thread/INFO]: Finished additions
+[12:44:31] [cobblemon Datafixer Bootstrap/INFO]: 6 Datafixer optimizations took 5 milliseconds
+[12:44:32] [Render thread/INFO]: Loaded 1025 Pokémon species
+[12:44:32] [Render thread/INFO]: Loaded 0 party compositions.
+[12:44:32] [Render thread/INFO]: Loaded 22 spawn detail presets.
+[12:44:32] [Render thread/INFO]: Starting dummy Showdown battle to force it to pre-load data.
+[12:44:33] [Render thread/INFO]: Imported 266 held item IDs from showdown
+[12:44:33] [Render thread/INFO]: Loaded 15 fossils
+[12:44:34] [Render thread/INFO]: Loaded 8 callbacks and 0 client callbacks
+[12:44:36] [Render thread/INFO]: Loaded 70 berries
+[12:44:36] [Render thread/INFO]: Loaded 167 Pokémon interaction sets
+[12:44:38] [Render thread/INFO]: Applied 985 biome modifications to 64 of 64 new biomes in 21.58 ms
+[12:44:38] [Server thread/INFO]: [Axelismon] 0 cuentas cargadas de /home/runner/work/minecraft-mods/minecraft-mods/axelismon/real16/saves/prueba/./axelismon/saldos.json
+[12:44:38] [Server thread/INFO]: Starting integrated minecraft server version 1.21.1
+[12:44:38] [Server thread/INFO]: Generating keypair
+[12:44:43] [Server thread/INFO]: Preparing start region for dimension minecraft:overworld
+[12:44:44] [Render thread/INFO]: Preparando área de aparición: 0 %
+[12:44:44] [Render thread/INFO]: Preparando área de aparición: 0 %
+[12:44:44] [Server thread/INFO]: [Axelismon] Pokémon con modelo: 905 de 1025
+[12:44:44] [Server thread/INFO]: Optimizing spawn pools...
+[12:44:44] [Render thread/INFO]: Time elapsed: 1136 ms
+[12:44:44] [Server thread/INFO]: Changing view distance to 12, from 10
+[12:44:44] [Server thread/INFO]: Changing simulation distance to 12, from 0
+[12:44:45] [Server thread/INFO]: Player832[local:E:71af39a5] logged in with entity id 17 at (-71.5, 72.0, -88.5)
+[12:44:45] [Server thread/ERROR]: .old File tm_moves for 792573f3-7356-38b9-b291-6ba6c7176e80 is corrupt or missing. Data is lost
+[12:44:45] [Server thread/ERROR]: .old File pokedex for 792573f3-7356-38b9-b291-6ba6c7176e80 is corrupt or missing. Data is lost
+[12:44:45] [Server thread/ERROR]: .old File cobblemonplayerdata for 792573f3-7356-38b9-b291-6ba6c7176e80 is corrupt or missing. Data is lost
+[12:44:45] [Render thread/INFO]: Minimap required item set to nothing.
+[12:44:45] [Render thread/INFO]: New Xaero hud session initialized!
+[12:44:45] [Server thread/INFO]: Player832 se conectó
+[12:44:45] [Render thread/INFO]: Fullscreen map required item set to nothing.
+[12:44:45] [Render thread/INFO]: New world map session initialized!
+[12:44:46] [Server thread/INFO]: [Axelismon] Cuenta nueva para Player832 con 100 Ⓐ
+[12:44:46] [Render thread/INFO]: Minimap updated server level id: 418586219 for world ResourceKey[minecraft:dimension / minecraft:overworld]
+[12:44:46] [Render thread/INFO]: Loaded 2 advancements
+[12:44:47] [Render thread/INFO]: Reloading radar icon resources...
+[12:44:47] [Render thread/INFO]: Reloaded radar icon resources!
+[12:44:47] [Server thread/INFO]: La regla doDaylightCycle cambió a "false"
+[12:44:47] [Server thread/INFO]: La regla doMobSpawning cambió a "false"
+[12:44:47] [Server thread/INFO]: Tiempo ajustado a 3000
+[12:44:47] [Server thread/INFO]: Cambiando el tiempo a soleado
+[12:44:47] [Server thread/INFO]: Función en ejecución axelismon:meridian
+[12:44:48] [Server thread/INFO]: Día 1: salvajes del nivel 1 al 5.
+[12:44:48] [Server thread/INFO]: Modo de juego de Player832 cambiado a Espectador
+[12:44:48] [Render thread/INFO]: [System] [CHAT] Modo de juego cambiado a Espectador
+[12:45:14] [Server thread/INFO]: Carga forzosa activada para 225 chunks en minecraft:overworld (de [10, 60] a [24, 74])
+[12:45:14] [Server thread/INFO]: Player832 teletransportado a 317.500000, 150.000000, 1108.500000
+[12:45:14] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 26276ms or 525 ticks behind
+[12:45:14] [Server thread/INFO]: [Axelismon] Torre: 10 bloques en el pedazo [12, 58]
+[12:45:14] [Server thread/INFO]: [Axelismon] Torre: 1 bloques en el pedazo [12, 59]
+[12:45:14] [Server thread/INFO]: [Axelismon] Torre: 4 bloques en el pedazo [12, 60]
+[12:45:14] [Server thread/INFO]: [Axelismon] Torre: 4 bloques en el pedazo [13, 61]
+[12:45:14] [Server thread/INFO]: [Axelismon] Torre: 8 bloques en el pedazo [13, 62]
+[12:45:14] [Server thread/INFO]: [Axelismon] Torre: 0 bloques en el pedazo [13, 60]
+[12:45:15] [Server thread/INFO]: [Axelismon] Campamentos y ruinas: 178 bloques en el pedazo [24, 72]
+[12:45:15] [Server thread/INFO]: [Axelismon] Torre: 4 bloques en el pedazo [13, 59]
+[12:45:15] [Server thread/INFO]: [Axelismon] Campamentos y ruinas: 3 bloques en el pedazo [24, 71]
+[12:45:15] [Server thread/INFO]: [Axelismon] Torre: 2 bloques en el pedazo [13, 63]
+[12:45:15] [Server thread/INFO]: [Axelismon] Torre: 0 bloques en el pedazo [14, 62]
+[12:45:15] [Server thread/INFO]: [Axelismon] Campamentos y ruinas: 2 bloques en el pedazo [25, 71]
+[12:45:15] [Server thread/INFO]: [Axelismon] Torre: 6 bloques en el pedazo [14, 63]
+[12:45:15] [Server thread/INFO]: [Axelismon] Torre: 0 bloques en el pedazo [14, 64]
+[12:45:15] [Server thread/INFO]: [Axelismon] Torre: 0 bloques en el pedazo [15, 65]
+[12:45:15] [Server thread/INFO]: [Axelismon] Torre: 5 bloques en el pedazo [15, 64]
+[12:45:15] [Server thread/INFO]: [Axelismon] Torre: 6 bloques en el pedazo [16, 65]
+[12:45:15] [Server thread/INFO]: [Axelismon] Torre: 4 bloques en el pedazo [16, 66]
+[12:45:15] [Server thread/INFO]: [Axelismon] Torre: 166 bloques en el pedazo [16, 67]
+[12:45:15] [Server thread/INFO]: [Axelismon] Torre: 32 bloques en el pedazo [16, 68]
+[12:45:15] [Server thread/INFO]: [Axelismon] Torre: 3 bloques en el pedazo [17, 66]
+[12:45:15] [Server thread/INFO]: [Axelismon] Torre: 1360 bloques en el pedazo [17, 67]
+[12:45:15] [Server thread/INFO]: [Axelismon] Torre: 20 bloques en el pedazo [17, 68]
+[12:45:15] [Server thread/INFO]: [Axelismon] Torre: 0 bloques en el pedazo [18, 66]
+[12:45:15] [Server thread/INFO]: [Axelismon] Torre: 12 bloques en el pedazo [18, 67]
+[12:45:15] [Server thread/INFO]: [Axelismon] Torre: 3 bloques en el pedazo [18, 68]
+[12:45:15] [Server thread/INFO]: [Axelismon] Repaso del pedazo [16, 67]: 5 cercas, 0 hojas, 0 de suelo, 0 de árboles crecidos, 0 del faro
+[12:45:15] [Server thread/INFO]: [Axelismon] Repaso del pedazo [17, 67]: 28 cercas, 0 hojas, 0 de suelo, 0 de árboles crecidos, 0 del faro
+[12:45:16] [Server thread/INFO]: [Axelismon] Campamentos y ruinas: 33 bloques en el pedazo [25, 72]
+[12:45:19] [Server thread/INFO]: [Axelismon] Repaso del pedazo [24, 59]: 1 cercas, 0 hojas, 0 de suelo, 0 de árboles crecidos, 0 del faro
+[12:45:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] torre 3209
+[12:45:21] [Server thread/INFO]: Player832 teletransportado a 305.500000, 106.000000, 1106.500000
+[12:45:25] [Server thread/INFO]: Modo de juego de Player832 cambiado a Creativo
+[12:45:25] [Server thread/INFO]: Player832 teletransportado a 282.500000, 101.000000, 1080.500000
+[12:45:26] [Render thread/INFO]: [System] [CHAT] Modo de juego cambiado a Creativo
+[12:45:26] [IO-Worker-5/INFO]: [STDOUT]: [PRUEBA] foto torre_a
+[12:45:27] [Server thread/INFO]: [Axelismon] Torre: 3 bloques en el pedazo [12, 57]
+[12:45:28] [Server thread/INFO]: Comando desconocido o incompleto. Revisa el error a continuación
+[12:45:28] [Server thread/INFO]: save-all flush<--[AQUÍ]
+[12:45:28] [IO-Worker-1/INFO]: [STDOUT]: [PRUEBA] foto torre_b_arriba
+[12:45:29] [Server thread/INFO]: [STDOUT]: Force set a cluster to FULL at size 2
+[12:45:30] [IO-Worker-2/INFO]: [STDOUT]: [PRUEBA] foto torre_c_platica
+[12:45:30] [Server thread/INFO]: Listo.
+[12:45:32] [Server thread/INFO]: [Axelismon] Torre: 0 bloques en el pedazo [12, 56]
+[12:45:35] [IO-Worker-5/INFO]: [Axelismon] Mapa de Pueblo Raíz dibujado en 4439 ms (55 KB)
+[12:45:36] [Render thread/INFO]: [Axelismon] Mapa de Pueblo Raíz listo (1152 x 1072)
+[12:45:37] [Render thread/INFO]: [STDOUT]: [PRUEBA] el mapa se abrió solo a los 125 ticks
+[12:45:37] [IO-Worker-3/INFO]: [STDOUT]: [PRUEBA] foto mapa_1008
+[12:45:39] [IO-Worker-3/INFO]: [STDOUT]: [PRUEBA] foto mapa_1032
+[12:45:39] [IO-Worker-6/INFO]: [STDOUT]: [PRUEBA] foto mapa_1050
+[12:45:39] [Server thread/INFO]: [Axelismon] Repaso del pedazo [22, 56]: 1 cercas, 0 hojas, 0 de suelo, 0 de árboles crecidos, 0 del faro
+[12:45:40] [IO-Worker-2/INFO]: [STDOUT]: [PRUEBA] foto mapa_1070
+[12:45:41] [Server thread/INFO]: [Axelismon] Repaso del pedazo [6, 68]: 0 cercas, 0 hojas, 0 de suelo, 0 de árboles crecidos, 6 del faro
+[12:45:41] [Server thread/INFO]: [Axelismon] Repaso del pedazo [6, 67]: 0 cercas, 0 hojas, 0 de suelo, 0 de árboles crecidos, 10 del faro
+[12:45:42] [IO-Worker-3/INFO]: [STDOUT]: [PRUEBA] foto mapa_1110
+[12:45:44] [Server thread/INFO]: [Axelismon] Parada de vuelo: 25 bloques en el pedazo [5, 56]
+[12:45:44] [IO-Worker-1/INFO]: [STDOUT]: [PRUEBA] foto mapa_1145_cerca
+[12:45:47] [Server thread/INFO]: Player832 teletransportado a 1470.500000, 90.000000, 0.500000
+[12:45:47] [IO-Worker-3/INFO]: [STDOUT]: [PRUEBA] foto mapa_1200_lejos
+[12:45:51] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 4826ms or 96 ticks behind
+[12:45:58] [Server thread/INFO]: Player832 teletransportado a 1490.500000, 78.000000, 20.500000
+[12:45:58] [IO-Worker-3/INFO]: [STDOUT]: [PRUEBA] foto nubes_a
+[12:46:02] [Render thread/INFO]: [STDOUT]: [PRUEBA] se detuvo en 1490.699999988079
+[12:46:02] [Server thread/INFO]: Player832 teletransportado a 1300.500000, 120.000000, 200.500000
+[12:46:02] [IO-Worker-3/INFO]: [STDOUT]: [PRUEBA] foto nubes_b_pared
+[12:46:09] [Server thread/INFO]: Tiempo ajustado a 13000
+[12:46:09] [Server thread/INFO]: Player832 teletransportado a 1400.500000, 75.000000, 1300.500000
+[12:46:09] [IO-Worker-1/INFO]: [STDOUT]: [PRUEBA] foto nubes_c_lejos
+[12:46:17] [Server thread/INFO]: Tiempo ajustado a 3000
+[12:46:17] [Server thread/INFO]: Modo de juego de Player832 cambiado a Espectador
+[12:46:17] [Server thread/INFO]: Player832 teletransportado a 1650.500000, 130.000000, 0.500000
+[12:46:17] [Render thread/INFO]: [System] [CHAT] Modo de juego cambiado a Espectador
+[12:46:17] [IO-Worker-1/INFO]: [STDOUT]: [PRUEBA] foto nubes_d_esquina
+[12:46:27] [Server thread/INFO]: Modo de juego de Player832 cambiado a Creativo
+[12:46:27] [IO-Worker-2/INFO]: [STDOUT]: [PRUEBA] foto nubes_e_mar_de_afuera
+[12:46:27] [Render thread/INFO]: [System] [CHAT] Modo de juego cambiado a Creativo
+[12:46:27] [Render thread/INFO]: [Axelismon] Estilo de ventanas activo
+[12:46:28] [Server thread/INFO]: Modo de juego de Player832 cambiado a Supervivencia
+[12:46:28] [Render thread/INFO]: [System] [CHAT] Modo de juego cambiado a Supervivencia
+[12:46:28] [IO-Worker-6/INFO]: [STDOUT]: [PRUEBA] foto reloj_creativo
+[12:46:29] [IO-Worker-5/INFO]: [STDOUT]: [PRUEBA] foto reloj_inventario
+[12:46:29] [Render thread/INFO]: [STDOUT]: [PRUEBA] mapa terminado
+[12:46:30] [IO-Worker-5/INFO]: [STDOUT]: [PRUEBA] foto reloj_jugador
+[12:46:30] [Render thread/INFO]: Stopping!
+[12:46:30] [Render thread/INFO]: Xaero hud session finalized.
+[12:46:30] [Render thread/INFO]: Finalizing world map session...
+[12:46:30] [Thread-4/INFO]: World map force-cleaned!
+[12:46:30] [Server thread/INFO]: Player832 lost connection: Internal Exception: java.nio.channels.ClosedChannelException
+[12:46:30] [Server thread/INFO]: Player832 se desconectó
+[12:46:30] [Server thread/INFO]: Stopping singleplayer server as player logged out
+[12:46:30] [Render thread/INFO]: World map session finalized.
+[12:46:30] [Server thread/INFO]: Stopping server
+[12:46:30] [Server thread/INFO]: Saving players
+[12:46:30] [Server thread/INFO]: Saving worlds
+[12:46:32] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[12:46:32] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[12:46:32] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[12:46:32] [Server thread/INFO]: ThreadedAnvilChunkStorage (prueba): All chunks are saved
+[12:46:32] [Server thread/INFO]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[12:46:32] [Server thread/INFO]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[12:46:32] [Server thread/INFO]: ThreadedAnvilChunkStorage: All dimensions are saved
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_12-1798807418726.json
+
+BUILD SUCCESSFUL in 2m 59s
+13 actionable tasks: 1 executed, 12 up-to-date

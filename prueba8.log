@@ -1,0 +1,912 @@
+Downloading Minecraft server
+Installing Fabric Loader 0.20.1(1.21.1) on the server
+Downloading required files
+Downloading library org.ow2.asm:asm:9.10.1
+Downloading library org.ow2.asm:asm-analysis:9.10.1
+Downloading library org.ow2.asm:asm-commons:9.10.1
+Downloading library org.ow2.asm:asm-tree:9.10.1
+Downloading library org.ow2.asm:asm-util:9.10.1
+Downloading library net.fabricmc:sponge-mixin:0.17.5+mixin.0.8.7
+Downloading library net.fabricmc:intermediary:1.21.1
+Downloading library net.fabricmc:fabric-loader:0.20.1
+Generating server launch JAR
+Unpacking 1.21.1/server-1.21.1.jar (versions:1.21.1) to versions/1.21.1/server-1.21.1.jar
+Unpacking com/github/oshi/oshi-core/6.4.10/oshi-core-6.4.10.jar (libraries:com.github.oshi:oshi-core:6.4.10) to libraries/com/github/oshi/oshi-core/6.4.10/oshi-core-6.4.10.jar
+Unpacking com/google/code/gson/gson/2.10.1/gson-2.10.1.jar (libraries:com.google.code.gson:gson:2.10.1) to libraries/com/google/code/gson/gson/2.10.1/gson-2.10.1.jar
+Unpacking com/google/guava/failureaccess/1.0.1/failureaccess-1.0.1.jar (libraries:com.google.guava:failureaccess:1.0.1) to libraries/com/google/guava/failureaccess/1.0.1/failureaccess-1.0.1.jar
+Unpacking com/google/guava/guava/32.1.2-jre/guava-32.1.2-jre.jar (libraries:com.google.guava:guava:32.1.2-jre) to libraries/com/google/guava/guava/32.1.2-jre/guava-32.1.2-jre.jar
+Unpacking com/mojang/authlib/6.0.54/authlib-6.0.54.jar (libraries:com.mojang:authlib:6.0.54) to libraries/com/mojang/authlib/6.0.54/authlib-6.0.54.jar
+Unpacking com/mojang/brigadier/1.3.10/brigadier-1.3.10.jar (libraries:com.mojang:brigadier:1.3.10) to libraries/com/mojang/brigadier/1.3.10/brigadier-1.3.10.jar
+Unpacking com/mojang/datafixerupper/8.0.16/datafixerupper-8.0.16.jar (libraries:com.mojang:datafixerupper:8.0.16) to libraries/com/mojang/datafixerupper/8.0.16/datafixerupper-8.0.16.jar
+Unpacking com/mojang/logging/1.2.7/logging-1.2.7.jar (libraries:com.mojang:logging:1.2.7) to libraries/com/mojang/logging/1.2.7/logging-1.2.7.jar
+Unpacking commons-io/commons-io/2.15.1/commons-io-2.15.1.jar (libraries:commons-io:commons-io:2.15.1) to libraries/commons-io/commons-io/2.15.1/commons-io-2.15.1.jar
+Unpacking io/netty/netty-buffer/4.1.97.Final/netty-buffer-4.1.97.Final.jar (libraries:io.netty:netty-buffer:4.1.97.Final) to libraries/io/netty/netty-buffer/4.1.97.Final/netty-buffer-4.1.97.Final.jar
+Unpacking io/netty/netty-codec/4.1.97.Final/netty-codec-4.1.97.Final.jar (libraries:io.netty:netty-codec:4.1.97.Final) to libraries/io/netty/netty-codec/4.1.97.Final/netty-codec-4.1.97.Final.jar
+Unpacking io/netty/netty-common/4.1.97.Final/netty-common-4.1.97.Final.jar (libraries:io.netty:netty-common:4.1.97.Final) to libraries/io/netty/netty-common/4.1.97.Final/netty-common-4.1.97.Final.jar
+Unpacking io/netty/netty-handler/4.1.97.Final/netty-handler-4.1.97.Final.jar (libraries:io.netty:netty-handler:4.1.97.Final) to libraries/io/netty/netty-handler/4.1.97.Final/netty-handler-4.1.97.Final.jar
+Unpacking io/netty/netty-resolver/4.1.97.Final/netty-resolver-4.1.97.Final.jar (libraries:io.netty:netty-resolver:4.1.97.Final) to libraries/io/netty/netty-resolver/4.1.97.Final/netty-resolver-4.1.97.Final.jar
+Unpacking io/netty/netty-transport/4.1.97.Final/netty-transport-4.1.97.Final.jar (libraries:io.netty:netty-transport:4.1.97.Final) to libraries/io/netty/netty-transport/4.1.97.Final/netty-transport-4.1.97.Final.jar
+Unpacking io/netty/netty-transport-classes-epoll/4.1.97.Final/netty-transport-classes-epoll-4.1.97.Final.jar (libraries:io.netty:netty-transport-classes-epoll:4.1.97.Final) to libraries/io/netty/netty-transport-classes-epoll/4.1.97.Final/netty-transport-classes-epoll-4.1.97.Final.jar
+Unpacking io/netty/netty-transport-native-epoll/4.1.97.Final/netty-transport-native-epoll-4.1.97.Final-linux-x86_64.jar (libraries:io.netty:netty-transport-native-epoll:4.1.97.Final:linux-x86_64) to libraries/io/netty/netty-transport-native-epoll/4.1.97.Final/netty-transport-native-epoll-4.1.97.Final-linux-x86_64.jar
+Unpacking io/netty/netty-transport-native-epoll/4.1.97.Final/netty-transport-native-epoll-4.1.97.Final-linux-aarch_64.jar (libraries:io.netty:netty-transport-native-epoll:4.1.97.Final:linux-aarch_64) to libraries/io/netty/netty-transport-native-epoll/4.1.97.Final/netty-transport-native-epoll-4.1.97.Final-linux-aarch_64.jar
+Unpacking io/netty/netty-transport-native-unix-common/4.1.97.Final/netty-transport-native-unix-common-4.1.97.Final.jar (libraries:io.netty:netty-transport-native-unix-common:4.1.97.Final) to libraries/io/netty/netty-transport-native-unix-common/4.1.97.Final/netty-transport-native-unix-common-4.1.97.Final.jar
+Unpacking it/unimi/dsi/fastutil/8.5.12/fastutil-8.5.12.jar (libraries:it.unimi.dsi:fastutil:8.5.12) to libraries/it/unimi/dsi/fastutil/8.5.12/fastutil-8.5.12.jar
+Unpacking net/java/dev/jna/jna/5.14.0/jna-5.14.0.jar (libraries:net.java.dev.jna:jna:5.14.0) to libraries/net/java/dev/jna/jna/5.14.0/jna-5.14.0.jar
+Unpacking net/java/dev/jna/jna-platform/5.14.0/jna-platform-5.14.0.jar (libraries:net.java.dev.jna:jna-platform:5.14.0) to libraries/net/java/dev/jna/jna-platform/5.14.0/jna-platform-5.14.0.jar
+Unpacking net/sf/jopt-simple/jopt-simple/5.0.4/jopt-simple-5.0.4.jar (libraries:net.sf.jopt-simple:jopt-simple:5.0.4) to libraries/net/sf/jopt-simple/jopt-simple/5.0.4/jopt-simple-5.0.4.jar
+Unpacking org/apache/commons/commons-lang3/3.14.0/commons-lang3-3.14.0.jar (libraries:org.apache.commons:commons-lang3:3.14.0) to libraries/org/apache/commons/commons-lang3/3.14.0/commons-lang3-3.14.0.jar
+Unpacking org/apache/logging/log4j/log4j-api/2.22.1/log4j-api-2.22.1.jar (libraries:org.apache.logging.log4j:log4j-api:2.22.1) to libraries/org/apache/logging/log4j/log4j-api/2.22.1/log4j-api-2.22.1.jar
+Unpacking org/apache/logging/log4j/log4j-core/2.22.1/log4j-core-2.22.1.jar (libraries:org.apache.logging.log4j:log4j-core:2.22.1) to libraries/org/apache/logging/log4j/log4j-core/2.22.1/log4j-core-2.22.1.jar
+Unpacking org/apache/logging/log4j/log4j-slf4j2-impl/2.22.1/log4j-slf4j2-impl-2.22.1.jar (libraries:org.apache.logging.log4j:log4j-slf4j2-impl:2.22.1) to libraries/org/apache/logging/log4j/log4j-slf4j2-impl/2.22.1/log4j-slf4j2-impl-2.22.1.jar
+Unpacking org/joml/joml/1.10.5/joml-1.10.5.jar (libraries:org.joml:joml:1.10.5) to libraries/org/joml/joml/1.10.5/joml-1.10.5.jar
+Unpacking org/lz4/lz4-java/1.8.0/lz4-java-1.8.0.jar (libraries:org.lz4:lz4-java:1.8.0) to libraries/org/lz4/lz4-java/1.8.0/lz4-java-1.8.0.jar
+Unpacking org/slf4j/slf4j-api/2.0.9/slf4j-api-2.0.9.jar (libraries:org.slf4j:slf4j-api:2.0.9) to libraries/org/slf4j/slf4j-api/2.0.9/slf4j-api-2.0.9.jar
+Starting net.fabricmc.loader.impl.game.minecraft.BundlerClassPathCapture
+[12:35:52] [main/INFO]: Loading Minecraft 1.21.1 with Fabric Loader 0.20.1
+[12:35:52] [main/INFO]: Fabric is preparing JARs on first launch, this may take a few seconds...
+[12:35:53] [main/INFO]: Loading 66 mods:
+	- axelismon 1.16.0+mc1.21.1
+	- cnpc_cobblemon 1.0.3-stub
+	- cobblemon 1.8.4+1.21.1
+	   |-- com_ibm_icu_icu4j 71.1
+	   |-- org_graalvm_js_js 22.3.0
+	   |-- org_graalvm_regex_regex 22.3.0
+	   |-- org_graalvm_sdk_graal-sdk 22.3.0
+	   |-- org_graalvm_truffle_truffle-api 22.3.0
+	   |-- org_mongodb_mongodb-driver-core 4.10.2
+	   \-- org_mongodb_mongodb-driver-sync 4.10.2
+	- fabric-api 0.116.19+1.21.1
+	   |-- fabric-api-base 0.4.42+6573ed8c19
+	   |-- fabric-api-lookup-api-v1 1.6.72+7b3d111d19
+	   |-- fabric-biome-api-v1 13.0.31+d527f9fd19
+	   |-- fabric-block-api-v1 1.1.0+0bc3503219
+	   |-- fabric-block-view-api-v2 1.0.11+ebb2264e19
+	   |-- fabric-command-api-v1 1.2.49+f71b366f19
+	   |-- fabric-command-api-v2 2.2.28+6ced4dd919
+	   |-- fabric-commands-v0 0.2.66+df3654b319
+	   |-- fabric-content-registries-v0 8.0.20+b559734419
+	   |-- fabric-convention-tags-v1 2.1.7+7f945d5b19
+	   |-- fabric-convention-tags-v2 2.12.0+c3656daa19
+	   |-- fabric-crash-report-info-v1 0.2.29+0af3f5a719
+	   |-- fabric-data-attachment-api-v1 1.4.8+5b36e0f719
+	   |-- fabric-data-generation-api-v1 20.3.2+7439032a19
+	   |-- fabric-dimensions-v1 4.0.1+65213ef819
+	   |-- fabric-entity-events-v1 1.8.0+2b27e0a419
+	   |-- fabric-events-interaction-v0 0.7.14+ba9dae0619
+	   |-- fabric-game-rule-api-v1 1.0.53+6ced4dd919
+	   |-- fabric-item-api-v1 11.3.1+467044f319
+	   |-- fabric-item-group-api-v1 4.1.8+def88e3a19
+	   |-- fabric-lifecycle-events-v1 2.6.0+0865547519
+	   |-- fabric-loot-api-v2 3.0.16+3f89f5a519
+	   |-- fabric-loot-api-v3 1.0.4+3f89f5a519
+	   |-- fabric-message-api-v1 6.0.14+8aaf3aca19
+	   |-- fabric-networking-api-v1 4.3.1+d30f6a7919
+	   |-- fabric-object-builder-api-v1 15.2.2+40875a9319
+	   |-- fabric-particles-v1 4.0.2+6573ed8c19
+	   |-- fabric-recipe-api-v1 5.0.16+2475392c19
+	   |-- fabric-registry-sync-v0 5.3.2+e3eddc2119
+	   |-- fabric-rendering-data-attachment-v1 0.3.49+73761d2e19
+	   |-- fabric-rendering-fluids-v1 3.1.6+1daea21519
+	   |-- fabric-resource-conditions-api-v1 4.4.0+7439032a19
+	   |-- fabric-resource-loader-v0 1.3.2+c57a902519
+	   |-- fabric-screen-handler-api-v1 1.3.91+b559734419
+	   |-- fabric-tag-api-v1 1.3.1+1eb36c0719
+	   |-- fabric-transfer-api-v1 5.4.5+9eaf054019
+	   \-- fabric-transitive-access-wideners-v1 6.2.0+45b9699719
+	- fabric-language-kotlin 1.14.4+kotlin.2.5.0
+	   |-- org_jetbrains_kotlin_kotlin-reflect 2.5.0
+	   |-- org_jetbrains_kotlin_kotlin-stdlib 2.5.0
+	   |-- org_jetbrains_kotlin_kotlin-stdlib-jdk7 2.5.0
+	   |-- org_jetbrains_kotlin_kotlin-stdlib-jdk8 2.5.0
+	   |-- org_jetbrains_kotlinx_atomicfu-jvm 0.33.0
+	   |-- org_jetbrains_kotlinx_kotlinx-coroutines-core-jvm 1.11.0
+	   |-- org_jetbrains_kotlinx_kotlinx-coroutines-jdk8 1.11.0
+	   |-- org_jetbrains_kotlinx_kotlinx-datetime-jvm 0.8.0
+	   |-- org_jetbrains_kotlinx_kotlinx-io-bytestring-jvm 0.9.3
+	   |-- org_jetbrains_kotlinx_kotlinx-io-core-jvm 0.9.3
+	   |-- org_jetbrains_kotlinx_kotlinx-serialization-cbor-jvm 1.13.0
+	   |-- org_jetbrains_kotlinx_kotlinx-serialization-core-jvm 1.13.0
+	   \-- org_jetbrains_kotlinx_kotlinx-serialization-json-jvm 1.13.0
+	- fabricloader 0.20.1
+	   \-- mixinextras 0.5.5
+	- java 21
+	- minecraft 1.21.1
+[12:35:53] [main/INFO]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/runner/work/minecraft-mods/minecraft-mods/axelismon/real8/libraries/net/fabricmc/sponge-mixin/0.17.5+mixin.0.8.7/sponge-mixin-0.17.5+mixin.0.8.7.jar Service=Knot/Fabric Env=SERVER
+[12:35:53] [main/WARN]: Error loading class: net/fai/mythicalmonstrosities/spawn/ModSpawnUtil (java.lang.ClassNotFoundException: net/fai/mythicalmonstrosities/spawn/ModSpawnUtil)
+[12:35:53] [main/WARN]: Error loading class: fr/harmex/cobbledollars/common/network/handlers/server/OpenBankHandler (java.lang.ClassNotFoundException: fr/harmex/cobbledollars/common/network/handlers/server/OpenBankHandler)
+[12:35:53] [main/WARN]: Error loading class: fr/harmex/cobbledollars/common/network/handlers/server/SellHandler (java.lang.ClassNotFoundException: fr/harmex/cobbledollars/common/network/handlers/server/SellHandler)
+[12:35:53] [main/WARN]: Error loading class: us/timinc/mc/cobblemon/spawnnotification/Broadcaster (java.lang.ClassNotFoundException: us/timinc/mc/cobblemon/spawnnotification/Broadcaster)
+[12:35:53] [main/WARN]: Error loading class: juuxel/adorn/block/variant/BlockVariantSets (java.lang.ClassNotFoundException: juuxel/adorn/block/variant/BlockVariantSets)
+[12:35:53] [main/WARN]: @Mixin target juuxel.adorn.block.variant.BlockVariantSets was not found mixins.cobblemon-common.json:invoker.AdornRegisterInvoker from mod cobblemon
+[12:35:53] [main/WARN]: Error loading class: net/minecraft/class_1140 (java.lang.ClassNotFoundException: net/minecraft/class_1140)
+[12:35:53] [main/WARN]: @Mixin target net.minecraft.class_1140 was not found mixins.cobblemon-fabric.json:FabricSoundEngineMixin from mod cobblemon
+[12:35:53] [main/INFO]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[12:36:00] [main/INFO]: [Axelismon] Conectado con Cobblemon: los niveles salvajes siguen el día de la serie
+[12:36:00] [main/INFO]: [Axelismon] Conectado con CNPC Cobblemon Trainers (prioridad 100): sus NPCs usan Axelis Coin
+[12:36:00] [main/INFO]: Booting LaxPermissionValidator, permissions will be checked using Minecrafts permission level system, see https://minecraft.wiki/w/Permission_level
+[12:36:00] [main/INFO]: Launching Cobblemon 1.8.4 
+[12:36:01] [main/ERROR]: No data fixer registered for cobblemon:pokemon
+[12:36:01] [main/ERROR]: No data fixer registered for cobblemon:empty_pokeball
+[12:36:01] [main/ERROR]: No data fixer registered for cobblemon:boat
+[12:36:01] [main/ERROR]: No data fixer registered for cobblemon:chest_boat
+[12:36:01] [main/ERROR]: No data fixer registered for cobblemon:poke_bobber
+[12:36:01] [main/ERROR]: No data fixer registered for cobblemon:generic_bedrock
+[12:36:01] [main/ERROR]: No data fixer registered for cobblemon:npc
+[12:36:02] [main/INFO]: Starting the Best Spawner...
+[12:36:02] [main/INFO]: Loaded 7 spawning condition types.
+[12:36:02] [main/INFO]: Loaded 6 spawnable position types.
+[12:36:02] [main/INFO]: Loaded 4 spawn detail types.
+[12:36:02] [Cobblemon Showdown/INFO]: Starting showdown service...
+[12:36:04] [Cobblemon Showdown/INFO]: Showdown has been started!
+[12:36:04] [main/INFO]: Note: Cobblemon data registries are only loaded once per server instance as Pokémon species are not safe to reload.
+[12:36:04] [main/INFO]: Registered the cobblemon:molang registry
+[12:36:04] [main/INFO]: Registered the cobblemon:species_features registry
+[12:36:04] [main/INFO]: Registered the cobblemon:global_species_features registry
+[12:36:04] [main/INFO]: Registered the cobblemon:species_feature_assignments registry
+[12:36:04] [main/INFO]: Registered the cobblemon:action_effects registry
+[12:36:04] [main/INFO]: Registered the cobblemon:moves registry
+[12:36:04] [main/INFO]: Registered the cobblemon:moveset_builders registry
+[12:36:04] [main/INFO]: Registered the cobblemon:abilities registry
+[12:36:04] [main/INFO]: Registered the cobblemon:behaviours registry
+[12:36:04] [main/INFO]: Registered the cobblemon:marks registry
+[12:36:04] [main/INFO]: Registered the cobblemon:species registry
+[12:36:04] [main/INFO]: Registered the cobblemon:species_additions registry
+[12:36:04] [main/INFO]: Registered the cobblemon:pokeballs registry
+[12:36:04] [main/INFO]: Registered the cobblemon:properties_tab_completion registry
+[12:36:04] [main/INFO]: Registered the cobblemon:party_pools registry
+[12:36:04] [main/INFO]: Registered the cobblemon:party_compositions registry
+[12:36:04] [main/INFO]: Registered the cobblemon:spawn_detail_presets registry
+[12:36:04] [main/INFO]: Registered the cobblemon:spawn_rules registry
+[12:36:04] [main/INFO]: Registered the cobblemon:mechanics registry
+[12:36:04] [main/INFO]: Registered the cobblemon:bag_items registry
+[12:36:04] [main/INFO]: Registered the cobblemon:held_items registry
+[12:36:04] [main/INFO]: Registered the cobblemon:dialogues registry
+[12:36:04] [main/INFO]: Registered the cobblemon:natural_materials registry
+[12:36:04] [main/INFO]: Registered the cobblemon:fossils registry
+[12:36:04] [main/INFO]: Registered the cobblemon:npc_preset registry
+[12:36:04] [main/INFO]: Registered the cobblemon:npc registry
+[12:36:04] [main/INFO]: Registered the cobblemon:dex_entries registry
+[12:36:04] [main/INFO]: Registered the cobblemon:dex_entry_additions registry
+[12:36:04] [main/INFO]: Registered the cobblemon:dexes registry
+[12:36:04] [main/INFO]: Registered the cobblemon:dex_additions registry
+[12:36:04] [main/INFO]: Registered the cobblemon:cosmetic_items registry
+[12:36:04] [main/INFO]: Registered the cobblemon:callbacks registry
+[12:36:04] [main/INFO]: Registered the cobblemon:unlockable_pc_box_wallpapers registry
+[12:36:04] [main/INFO]: Registered the cobblemon:starters registry
+[12:36:04] [main/INFO]: Registered the cobblemon:spawn_pool_world registry
+[12:36:04] [main/INFO]: Registered the cobblemon:pokerods registry
+[12:36:04] [main/INFO]: Registered the cobblemon:berries registry
+[12:36:04] [main/INFO]: Registered the cobblemon:habitat_pools registry
+[12:36:04] [main/INFO]: Registered the cobblemon:seasonings registry
+[12:36:04] [main/INFO]: Registered the cobblemon:pokemon_interactions registry
+[12:36:04] [main/INFO]: Registered the cobblemon:spawn_bait_effects registry
+[12:36:04] [main/INFO]: Registered the cobblemon:ride_settings registry
+[12:36:04] [main/INFO]: Registered the cobblemon:technical_machines registry
+[12:36:05] [main/INFO]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[12:36:06] [main/INFO]: No existing world data, creating new world
+[12:36:06] [main/ERROR]: No key layers in MapLike[{}]
+[12:36:06] [main/INFO]: [Axelismon] Recetas que no existen aquí: 18
+[12:36:06] [main/INFO]: Loaded 2061 recipes
+[12:36:07] [main/INFO]: Loaded 2210 advancements
+[12:36:07] [main/INFO]: Loaded 11 server scripts and 1 client scripts
+[12:36:10] [main/INFO]: Loaded 936 moves
+[12:36:10] [main/INFO]: Loaded 314 abilities
+[12:36:10] [main/INFO]: Loaded 49 entity behaviours
+[12:36:10] [main/INFO]: Loaded 168 marks
+[12:36:11] [main/INFO]: Finished additions
+[12:36:12] [cobblemon Datafixer Bootstrap/INFO]: 6 Datafixer optimizations took 30 milliseconds
+[12:36:13] [main/INFO]: Loaded 1025 Pokémon species
+[12:36:13] [main/INFO]: Loaded 0 party compositions.
+[12:36:13] [main/INFO]: Loaded 22 spawn detail presets.
+[12:36:13] [main/INFO]: Starting dummy Showdown battle to force it to pre-load data.
+[12:36:14] [main/INFO]: Imported 266 held item IDs from showdown
+[12:36:14] [main/INFO]: Loaded 15 fossils
+[12:36:14] [main/INFO]: Loaded 8 callbacks and 0 client callbacks
+[12:36:16] [main/INFO]: Loaded 70 berries
+[12:36:16] [main/INFO]: Loaded 167 Pokémon interaction sets
+[12:36:18] [main/INFO]: Applied 985 biome modifications to 64 of 64 new biomes in 24.15 ms
+[12:36:18] [Server thread/INFO]: [Axelismon] Banco nuevo en ./world/./axelismon/saldos.json
+[12:36:18] [Server thread/INFO]: Starting minecraft server version 1.21.1
+[12:36:18] [Server thread/INFO]: Loading properties
+[12:36:18] [Server thread/INFO]: Default game type: SURVIVAL
+[12:36:18] [Server thread/INFO]: Generating keypair
+[12:36:18] [Server thread/INFO]: Starting Minecraft server on *:25565
+[12:36:18] [Server thread/INFO]: Using epoll channel type
+[12:36:19] [Server thread/WARN]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[12:36:19] [Server thread/WARN]: The server will make no attempt to authenticate usernames. Beware.
+[12:36:19] [Server thread/WARN]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[12:36:19] [Server thread/WARN]: To change this, set "online-mode" to "true" in the server.properties file.
+[12:36:19] [Server thread/INFO]: Preparing level "world"
+[12:36:19] [Server thread/INFO]: Preparing start region for dimension minecraft:overworld
+[12:36:19] [Worker-Main-1/INFO]: Preparing spawn area: 2%
+[12:36:19] [Server thread/INFO]: Time elapsed: 242 ms
+[12:36:19] [Server thread/INFO]: Done (0.768s)! For help, type "help"
+[12:36:19] [Server thread/INFO]: [Axelismon] Pokémon con modelo: 905 de 1025
+[12:36:19] [Server thread/INFO]: La serie no ha empezado (un admin usa /serie iniciar).
+[12:36:19] [Server thread/INFO]: [STDOUT]: [PRUEBA] /serie → 0
+[12:36:19] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: antes de empezar = 0
+[12:36:19] [Server thread/INFO]: Día 1: salvajes del nivel 1 al 5.
+[12:36:19] [Server thread/INFO]: [STDOUT]: [PRUEBA] /serie iniciar → 1
+[12:36:19] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: iniciar = 1
+[12:36:19] [Server thread/INFO]: Día 1: salvajes del nivel 1 al 5.
+[12:36:19] [Server thread/INFO]: [STDOUT]: [PRUEBA] /serie dia 1 → 1
+[12:36:19] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: poner el día 1 = 1
+[12:36:19] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: máximo del día 1 = 5
+[12:36:19] [Server thread/INFO]: [STDOUT]: [PRUEBA] día 1, de cada 1000: nivel 1 = 395, nivel 5 = 35.275
+[12:36:19] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: día 1: mientras más nivel, más raro = true
+[12:36:20] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: día 1: pidgey del nivel 1 al 5 = true
+[12:36:20] [Server thread/INFO]: Día 2: salvajes del nivel 1 al 15.
+[12:36:20] [Server thread/INFO]: [STDOUT]: [PRUEBA] /serie dia 2 → 2
+[12:36:20] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: poner el día 2 = 2
+[12:36:20] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: máximo del día 2 = 15
+[12:36:20] [Server thread/INFO]: [STDOUT]: [PRUEBA] día 2, de cada 1000: nivel 1 = 153, nivel 15 = 2.585
+[12:36:20] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: día 2: mientras más nivel, más raro = true
+[12:36:20] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: día 2: pidgey del nivel 1 al 15 = true
+[12:36:20] [Server thread/INFO]: Día 3: salvajes del nivel 1 al 30.
+[12:36:20] [Server thread/INFO]: [STDOUT]: [PRUEBA] /serie dia 3 → 3
+[12:36:20] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: poner el día 3 = 3
+[12:36:20] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: máximo del día 3 = 30
+[12:36:20] [Server thread/INFO]: [STDOUT]: [PRUEBA] día 3, de cada 1000: nivel 1 = 80, nivel 30 = 0.445
+[12:36:20] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: día 3: mientras más nivel, más raro = true
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: día 3: pidgey del nivel 1 al 30 = true
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: pidgeot no sale con máximo 30 = false
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: pidgeotto sí sale con máximo 30 = true
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: pidgeotto de nivel 18 o más = true
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: mewtwo no sale el día 3 = false
+[12:36:21] [Server thread/INFO]: Día 3 (en pausa): salvajes del nivel 1 al 30.
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] /serie pausar → 3
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: pausar = 3
+[12:36:21] [Server thread/INFO]: Día 3: salvajes del nivel 1 al 30.
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] /serie seguir → 3
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: seguir = 3
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: el inicial empieza en 5 = 5
+[12:36:21] [Server thread/INFO]: A PruebaUno le quedan 5 h 0 min hoy.
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] /tiempo ver PruebaUno → 300
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: empieza con 5 horas = 300
+[12:36:21] [Server thread/INFO]: A PruebaUno le quedan 6 h 0 min hoy.
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] /tiempo dar PruebaUno 60 → 360
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: dar 60 minutos = 360
+[12:36:21] [Server thread/INFO]: A PruebaUno le quedan 4 h 30 min hoy.
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] /tiempo quitar PruebaUno 90 → 270
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: quitar 90 minutos = 270
+[12:36:21] [Server thread/INFO]: A PruebaUno le quedan 5 h 0 min hoy.
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] /tiempo reiniciar PruebaUno → 300
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: reiniciar = 300
+[12:36:21] [Server thread/INFO]: Mina "prueba" lista. Para ponerle minerales: /mina llenar prueba 15
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] /mina crear prueba 0 100 0 6 104 6 → 1
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: crear mina = 1
+[12:36:21] [Server thread/INFO]: Puse 206 minerales en las paredes.
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] /mina llenar prueba 100 → 206
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: minerales en las paredes de adentro = true
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: la pared es mineral = true
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: al picar queda piedra = true
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: la piedra no se puede picar = true
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: espera para volver = 1
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: el mineral volvió = true
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: vender 2 diamantes y 10 hierros = 1500
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: primer giro = 1
+[12:36:21] [Server thread/INFO]: [Axelismon] Ruleta: PruebaUno ganó 3000
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: el premio llegó = true
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: no se entrega dos veces = 0
+[12:36:21] [Server thread/INFO]: La isla está protegida: solo se construye en parcelas y se pica en minas.
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] /isla proteger true → 1
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: proteger la isla = 1
+[12:36:21] [Server thread/INFO]: Parcela "casa1" lista.
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] /parcela crear casa1 18 90 18 24 120 24 500 → 1
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: crear parcela = 1
+[12:36:21] [Server thread/INFO]: No se puede: ya existe o se encima con casa1.
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] /parcela crear casa2 20 90 20 30 120 30 500 → 0
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: no se enciman = 0
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: fuera de parcela no se rompe = true
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: fuera de parcela no se pone = true
+[12:36:21] [Server thread/INFO]: El saldo de PruebaUno ahora es 600 Ⓐ
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] /monedas fijar PruebaUno 600 → 600
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: en parcela sin comprar no se pone = true
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] /parcela comprar → 1
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: comprar = 1
+[12:36:21] [Server thread/INFO]: Saldo de PruebaUno: 100 Ⓐ
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] /monedas ver PruebaUno → 100
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: cobró 500 = 100
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: en mi parcela sí se pone = true
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: en mi parcela sí se rompe = true
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] /parcela dejar → 1
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: dejarla regresa la mitad = 1
+[12:36:21] [Server thread/INFO]: Saldo de PruebaUno: 350 Ⓐ
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] /monedas ver PruebaUno → 350
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: quedó con 350 = 350
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: etiqueta para CobbleLvlCap = true
+[12:36:21] [Server thread/INFO]: Lugar "Cueva Oculta" listo.
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] /lugar crear Cueva_Oculta 60 90 60 70 110 70 400 true → 1
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: crear lugar secreto = 1
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: afuera no descubre = false
+[12:36:21] [Server thread/INFO]: Saldo de PruebaUno: 350 Ⓐ
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] /monedas ver PruebaUno → 350
+[12:36:21] [Server thread/INFO]: [Axelismon] PruebaUno descubrió Cueva_Oculta
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: adentro sí = true
+[12:36:21] [Server thread/INFO]: Saldo de PruebaUno: 750 Ⓐ
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] /monedas ver PruebaUno → 750
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: premio del lugar = 750
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: solo una vez = false
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] /lugares → 1
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: /lugares = 1
+[12:36:21] [Server thread/INFO]: Running function axelismon:meridian
+[12:36:21] [Server thread/INFO]: Cueva_Oculta (secreto): [60, 90, 60] a [70, 110, 70], premio 400 Ⓐ
+[12:36:21] [Server thread/INFO]: zona1 · Pueblo Raíz: [-130, -60, 790] a [130, 310, 1050], premio 0 Ⓐ
+[12:36:21] [Server thread/INFO]: zona2 · Ciudad Pétalo: [-805, -60, 545] a [-545, 310, 805], premio 0 Ⓐ
+[12:36:21] [Server thread/INFO]: zona3 · Pueblo Cobre: [-1130, -60, -130] a [-870, 310, 130], premio 0 Ⓐ
+[12:36:21] [Server thread/INFO]: zona4 · Bahía Azul: [-830, -60, -810] a [-570, 310, -550], premio 0 Ⓐ
+[12:36:21] [Server thread/INFO]: zona5 · Ciudad Nevada: [-130, -60, -1075] a [130, 310, -815], premio 0 Ⓐ
+[12:36:21] [Server thread/INFO]: zona6 · Bosque Sombrío: [550, -60, -820] a [810, 310, -560], premio 0 Ⓐ
+[12:36:21] [Server thread/INFO]: zona7 · Puerto Volcán: [867, -60, -105] a [1127, 310, 155], premio 0 Ⓐ
+[12:36:21] [Server thread/INFO]: zona8 · Pradera Alta: [540, -60, 537] a [800, 310, 797], premio 0 Ⓐ
+[12:36:21] [Server thread/INFO]: zona9 · Ciudad Corona: [-130, -60, -130] a [130, 310, 130], premio 0 Ⓐ
+[12:36:21] [Server thread/INFO]: mercado · Centro Comercial: [-234, 60, 440] a [-94, 200, 580], premio 0 Ⓐ
+[12:36:21] [Server thread/INFO]: Santuario_de_la_Lluvia (secreto): [-413, 95, 273] a [-377, 137, 309], premio 0 Ⓐ
+[12:36:21] [Server thread/INFO]: Santuario_del_Sol (secreto): [-410, 105, -372] a [-374, 147, -336], premio 0 Ⓐ
+[12:36:21] [Server thread/INFO]: Santuario_de_la_Luna (secreto): [348, 109, -392] a [384, 151, -356], premio 0 Ⓐ
+[12:36:21] [Server thread/INFO]: Santuario_del_Vendaval (secreto): [371, 106, 323] a [407, 148, 359], premio 0 Ⓐ
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] /lugar lista → 15
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: la función de la isla puso 14 lugares más = 15
+[12:36:21] [Server thread/INFO]: La isla ya no está protegida.
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] /isla proteger false → 1
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: el banco y el faro están en la ciudad = true
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: las 9 ciudades están protegidas = 9
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: en la ciudad no se rompe = true
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: en la ciudad no se pone = true
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: afuera sí se pone = true
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: lo que puso un jugador sí se rompe = true
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: la piedra de junto también = true
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: se rompieron los dos = true
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: una construcción de afuera no = true
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: las dos mitades de una puerta puesta = true
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: el tronco de un árbol sí = true
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: aunque ya no tenga hojas = true
+[12:36:21] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: la viga de una cabaña no = false
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: una explosión en la ciudad no rompe nada = true
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: afuera, la tierra sí = true
+[12:36:22] [Server thread/INFO]: Las construcciones de la isla ya se pueden romper.
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] /isla construcciones false → 1
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: apagar la protección = 1
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: apagada, sí se rompe = true
+[12:36:22] [Server thread/INFO]: Las construcciones de la isla no se pueden romper.
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] /isla construcciones true → 1
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: es un cofre de la isla = true
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: el botín no está vacío = false
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: lo que tomé ya no vuelve = true
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: el otro jugador encuentra lo suyo = false
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: el cofre de la isla sigue igual = true
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: todo lo del botín existe = true
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] en 1000 cofres de la zona 1: {axelismon:llave_comun=4, cobblemon:antidote=26, cobblemon:cheri_berry=65, cobblemon:oran_berry=216, cobblemon:pecha_berry=54, cobblemon:poke_ball=106, cobblemon:potion=57, cobblemon:rawst_berry=65, minecraft:apple=560, minecraft:book=50, minecraft:bread=543, minecraft:carrot=324, minecraft:coal=151, minecraft:paper=197, minecraft:potato=305, minecraft:stick=363, minecraft:string=195, minecraft:torch=546}
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: quita 2 bolas de la tienda = 2
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: deja la normal y la medicina = true
+[12:36:22] [Server thread/INFO]: La isla está protegida: solo se construye en parcelas y se pica en minas.
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] /isla proteger true → 1
+[12:36:22] [Server thread/INFO]: gimnasio1: día 1  [-54, 778 a 55, 885]
+[12:36:22] [Server thread/INFO]: zona2 · Ciudad Pétalo: día 1, medalla 1  [-840, 508 a -507, 841]
+[12:36:22] [Server thread/INFO]: zona3 · Pueblo Cobre: día 1, medalla 2  [-1162, -234 a -805, 207]
+[12:36:22] [Server thread/INFO]: mercado · Centro Comercial: día 1  [-272, 402 a -53, 619]
+[12:36:22] [Server thread/INFO]: zona4 · Bahía Azul: día 1, medalla 3  [-932, -820 a -495, -499]
+[12:36:22] [Server thread/INFO]: zona5 · Ciudad Nevada: día 1, medalla 4  [-166, -1112 a 167, -779]
+[12:36:22] [Server thread/INFO]: zona6 · Bosque Sombrío: día 1, medalla 5  [512, -852 a 845, -519]
+[12:36:22] [Server thread/INFO]: zona7 · Puerto Volcán: día 1, medalla 6  [830, -140 a 1167, 193]
+[12:36:22] [Server thread/INFO]: zona8 · Pradera Alta: día 1, medalla 7  [502, 504 a 837, 837]
+[12:36:22] [Server thread/INFO]: zona9 · Ciudad Corona: día 1, medalla 8  [-166, -166 a 167, 167]
+[12:36:22] [Server thread/INFO]: gimnasio2: día 2  [-727, 529 a -622, 632]
+[12:36:22] [Server thread/INFO]: gimnasio3: día 3  [-912, 66 a -805, 163]
+[12:36:22] [Server thread/INFO]: gimnasio4: día 4  [-794, -796 a -707, -705]
+[12:36:22] [Server thread/INFO]: gimnasio5: día 5  [-52, -1091 a 53, -988]
+[12:36:22] [Server thread/INFO]: gimnasio6: día 6  [626, -832 a 731, -729]
+[12:36:22] [Server thread/INFO]: gimnasio7: día 7  [945, -120 a 1050, -17]
+[12:36:22] [Server thread/INFO]: gimnasio8: día 8  [617, 523 a 722, 626]
+[12:36:22] [Server thread/INFO]: gimnasio9: día 9  [-52, -146 a 53, -39]
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] /cupula lista → 18
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: la función puso 18 cúpulas = 18
+[12:36:22] [Server thread/INFO]: Día 1: salvajes del nivel 1 al 5.
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] /serie dia 1 → 1
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: día 1: gimnasio 1 abierto, el 2 mañana y zona 2 cerrada = true
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: lejos no pasa nada = false
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno salió de una zona cerrada
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: adentro lo saca = true
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: lo regresa a donde estaba = -674 400
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: con la medalla, el mismo día: zona 2 abierta, su gimnasio no = true
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: ya pasea por la ciudad 2 = false
+[12:36:22] [Server thread/INFO]: Día 2: salvajes del nivel 1 al 15.
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] /serie dia 2 → 2
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: día 2: gimnasio 2 abierto = false
+[12:36:22] [Server thread/INFO]: Día 20: salvajes del nivel 1 al 100.
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] /serie dia 20 → 20
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: aunque pasen los días, sin vencer a Kiro no hay zona 3 = true
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: cada día se anuncia solo su gimnasio, sin decir quién es si no le toca = [Gimnasio de Rafa] [Gimnasio de Kiro] [Gimnasio 9] []
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: la zona 5 no dice el líder = true
+[12:36:22] [Server thread/INFO]: zona3: abierta para todos.
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] /cupula abrir zona3 → 1
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: abrir a mano = 1
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: queda abierta = false
+[12:36:22] [Server thread/INFO]: zona3: otra vez según el día y la medalla.
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] /cupula auto zona3 → 1
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: nadie atraviesa la cúpula = true
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: en diagonal resbala = 1.0 0.0
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: la orilla de la cúpula cuadra = true
+[12:36:22] [Server thread/INFO]: [Axelismon] Máquina de curar en 292, 100, 292 (en lugar del cartel)
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: quita los 3 carteles = 3
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: ya no están = true
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: el de curar deja una máquina = cobblemon:healing_machine
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: los de los jugadores se quedan = 0
+[12:36:22] [Server thread/INFO]: Vuelven 3 carteles.
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] /carteles devolver → 3
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: devolver = 3
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: vuelve con su texto = Tidemark Mall
+[12:36:22] [Server thread/INFO]: [Axelismon] La isla quedó al día: nombres en español, sin premio por llegar y sin carteles
+[12:36:22] [Server thread/INFO]: [Axelismon] Cada ciudad se abre con la medalla anterior y su gimnasio con su día
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: nombres nuevos y sin dinero = true
+[12:36:22] [Server thread/INFO]: [Axelismon] La mano de la isla va por un portal en 200, 100, 200
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: el portal se prende = true
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: pero no lleva a ningún lado = null
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: antes del golpe sigue ahí = true
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: el golpe quita todo el portal = 0
+[12:36:22] [Server thread/INFO]: [Axelismon] La mano de la isla va por un portal en 238, 100, 198
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: el portal del End también llama a la mano = true 2
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] misiones sorteadas: {electrico=0, planta=0, volador=0}
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: tocan 3 misiones = 3
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: palabras de charizard = charizard fire flying
+[12:36:22] [Server thread/INFO]: Saldo de PruebaUno: 750 Ⓐ
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] /monedas ver PruebaUno → 750
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: van 1 de fuego y 2 en total = {fuego=1, capturar5=2}
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: fuego cumplida = {fuego=-1, capturar5=3}
+[12:36:22] [Server thread/INFO]: Saldo de PruebaUno: 1,650 Ⓐ
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] /monedas ver PruebaUno → 1650
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: pagó 900 una vez = 1650
+[12:36:22] [Server thread/INFO]: Saldo de PruebaUno: 1,650 Ⓐ
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] /monedas ver PruebaUno → 1650
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: no vuelve a pagar = 1650
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] /misiones → 1
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: /misiones = 1
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: la isla ya trae a los 3 en su piso = [beto, rocio, rafa]
+[12:36:22] [Server thread/INFO]: Día 4: salvajes del nivel 1 al 40.
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] /serie dia 4 → 4
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: salvajes del día 4 = 40
+[12:36:22] [Server thread/INFO]: Día 5: salvajes del nivel 1 al 50.
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] /serie dia 5 → 5
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: salvajes del día 5 = 50
+[12:36:22] [Server thread/INFO]: Día 6: salvajes del nivel 1 al 60.
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] /serie dia 6 → 6
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: salvajes del día 6 = 60
+[12:36:22] [Server thread/INFO]: Día 7: salvajes del nivel 1 al 70.
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] /serie dia 7 → 7
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: salvajes del día 7 = 70
+[12:36:22] [Server thread/INFO]: Día 8: salvajes del nivel 1 al 80.
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] /serie dia 8 → 8
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: salvajes del día 8 = 80
+[12:36:22] [Server thread/INFO]: Día 9: salvajes del nivel 1 al 90.
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] /serie dia 9 → 9
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: salvajes del día 9 = 90
+[12:36:22] [Server thread/INFO]: Día 10: salvajes del nivel 1 al 100.
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] /serie dia 10 → 10
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: salvajes del día 10 = 100
+[12:36:22] [Server thread/INFO]: Día 11: salvajes del nivel 1 al 100.
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] /serie dia 11 → 11
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: salvajes del día 11 = 100
+[12:36:22] [Server thread/INFO]: Día 1: salvajes del nivel 1 al 5.
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] /serie dia 1 → 1
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: sin vencer a nadie, Rafa no pelea = falta hola falta
+[12:36:22] [Server thread/INFO]: Saldo de PruebaUno: 1,650 Ⓐ
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] /monedas ver PruebaUno → 1650
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Beto (pierde): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: sigue Rocío, y Rafa todavía no = falta hola
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rocío (pierde): [moneda|200|200 Ⓐ, cobblemon:potion|2|]
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: ya puede con Rafa = hola
+[12:36:22] [Server thread/INFO]: Saldo de PruebaUno: 2,000 Ⓐ
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] /monedas ver PruebaUno → 2000
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: los ayudantes pagan 350 entre los dos = 2000
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Beto (pierde_otra): []
+[12:36:22] [Server thread/INFO]: Saldo de PruebaUno: 2,000 Ⓐ
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] /monedas ver PruebaUno → 2000
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: pero solo una vez = 2000
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: perder no da nada = false
+[12:36:22] [Server thread/INFO]: Saldo de PruebaUno: 2,000 Ⓐ
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] /monedas ver PruebaUno → 2000
+[12:36:22] [Server thread/INFO]: ★ PruebaUno venció a Rafa y ganó la medalla 1. ¡Felicidades!
+[12:36:22] [Server thread/INFO]:    Sus Pokémon ya pueden llegar al nivel 15 y su próximo destino es Ciudad Pétalo.
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde): [moneda|1500|1,500 Ⓐ, axelismon:llave_comun|3|, cobblemon:poke_ball|5|, axelismon:trofeo_rafa|1|]
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: medalla 1 y tope 15 = true
+[12:36:22] [Server thread/INFO]: Saldo de PruebaUno: 3,500 Ⓐ
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] /monedas ver PruebaUno → 3500
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: premio grande = 1500 3 5 1
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: el mismo día solo se practica = practica
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_practica): []
+[12:36:22] [Server thread/INFO]: Saldo de PruebaUno: 3,500 Ⓐ
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] /monedas ver PruebaUno → 3500
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: y no paga = 1500 3
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ, axelismon:llave_comun|1|]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ, axelismon:llave_comun|1|]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ, axelismon:llave_comun|1|]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ, axelismon:llave_comun|1|]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ, axelismon:llave_comun|1|]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ, axelismon:llave_comun|1|]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ, axelismon:llave_comun|1|]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ, axelismon:llave_comun|1|]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ, axelismon:llave_comun|1|]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ, axelismon:llave_comun|1|]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ, axelismon:llave_comun|1|]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ, axelismon:llave_comun|1|]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ, axelismon:llave_comun|1|]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ, axelismon:llave_comun|1|]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ, axelismon:llave_comun|1|]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ, axelismon:llave_comun|1|]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ, axelismon:llave_comun|1|]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ, axelismon:llave_comun|1|]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ, axelismon:llave_comun|1|]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ, axelismon:llave_comun|1|]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ, axelismon:llave_comun|1|]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ, axelismon:llave_comun|1|]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ, axelismon:llave_comun|1|]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ, axelismon:llave_comun|1|]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ, axelismon:llave_comun|1|]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ, axelismon:llave_comun|1|]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ, axelismon:llave_comun|1|]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ, axelismon:llave_comun|1|]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ, axelismon:llave_comun|1|]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ, axelismon:llave_comun|1|]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ, axelismon:llave_comun|1|]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ, axelismon:llave_comun|1|]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ, axelismon:llave_comun|1|]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: [Axelismon] PruebaUno venció a Rafa (pierde_otra): [moneda|150|150 Ⓐ]
+[12:36:22] [Server thread/INFO]: Saldo de PruebaUno: 33,500 Ⓐ
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] /monedas ver PruebaUno → 33500
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: otro día paga 150 = 31500
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: y a veces una llave (33 de 200) = true
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: sin trofeos ni Poké Balls de más = 5 1
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: 5 Poké Balls al empezar, una sola vez = 5
+[12:36:22] [Server thread/INFO]: [Axelismon] 2 arreglos en el pedazo [0, 0]
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: 2 lámparas arregladas = 2 0
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: la cadena llega al techo y la losa se completa = true
+[12:36:22] [Server thread/INFO]: [Axelismon] 1 arreglos en el pedazo [-54, -9]
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: un puesto baja un bloque con lo que tiene dentro = 1 7
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: no hay receta de la máquina de curar = false
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: sí hay receta de Poké Ball = true
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: no se curan solos = 0.0 0.0
+[12:36:22] [Server thread/ERROR]: .old File pokedex for 1f2bb9f2-5a39-3976-819e-1f4df11cdc63 is corrupt or missing. Data is lost
+[12:36:22] [Server thread/ERROR]: .old File tm_moves for 1f2bb9f2-5a39-3976-819e-1f4df11cdc63 is corrupt or missing. Data is lost
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: ni durmiendo = 3
+[12:36:22] [Server thread/INFO]: Rafa se queda aquí.
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] /lider poner rafa 3.5 110 3.5 0 → 1
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: aparece Rafa = Rafa
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: su equipo = Geodude 5 Roggenrola 5 Onix 6 
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: cada batalla usa un equipo nuevo = false
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: su skin = [model-default]
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: si lo mueven, regresa = true
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: si desaparece, vuelve = true
+[12:36:22] [Server thread/INFO]: Listo, ya no está.
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] /lider quitar rafa → 1
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: quitar = 1
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: ya no está = true
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: 5 cajas = [comun, rara, epica, evento, legendaria]
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] caja legendaria: {articuno=8.28, eternatus=1.23, hooh=1.46, latias=5.86, latios=5.86, lugia=1.46, mew=5.86, mewtwo=1.46, moltres=8.28, rayquaza=1.46, regice=8.28, regidrago=8.28, regieleki=8.28, regigigas=1.74, regirock=8.28, registeel=8.28, xerneas=1.46, zapdos=8.28, zarude=5.86}
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: la caja legendaria suma 100 = true
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: los más fuertes son más difíciles = true
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] comun: 146 premios distintos
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: suman 100 en comun = true
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] rara: 162 premios distintos
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: suman 100 en rara = true
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] epica: 129 premios distintos
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: suman 100 en epica = true
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] evento: 119 premios distintos
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: suman 100 en evento = true
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] legendaria: 19 premios distintos
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: suman 100 en legendaria = true
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: todos los premios existen = 
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: sin llave no abre = false
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: con otra llave tampoco = false
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: con su llave sí = true
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: se gastó una y el premio quedó anotado = 1 1
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: dos veces a la vez, no = false
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: si se desconecta, el premio lo espera = 1
+[12:36:22] [Server thread/INFO]: Saldo de PruebaUno: 33,500 Ⓐ
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] /monedas ver PruebaUno → 33500
+[12:36:22] [Server thread/INFO]: [Axelismon] Premio pendiente: PruebaUno ganó Despertador ×2 (comun)
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: y al volver lo recibe = 0 true
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: la caja queda libre = true
+[12:36:22] [Server thread/INFO]: [Axelismon] Premio pendiente: PruebaUno ganó Honor Ball ×3 (comun)
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: de lejos no = false
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: salen según su porcentaje {comun=12687, epico=1271, legendario=99, raro=5943} = true
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: con la garantía en 8, nunca pasa de 7 sin épico = 7
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: regalar un Pokémon = true
+[12:36:22] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: sin pasar del tope del jugador = 5
+[12:36:23] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: salen muchos Pokémon distintos: 33 = true
+[12:36:23] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: los premios se dicen en español = Restos
+[12:36:23] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: las 9 torres se leen completas = true
+[12:36:23] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: el diseño del centro comercial se lee completo: 32124 = true
+[12:36:23] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: pone todo el pedazo, menos lo que alguien cambió = 522 522 true
+[12:36:23] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: si se repite, no cambia nada = 0
+[12:36:23] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: la orilla cuadra en toda la vuelta = true
+[12:36:23] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: no se cruza, pero se puede caminar a lo largo = 13 2
+[12:36:23] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: se entra sin medalla = 0
+[12:36:23] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: 16 locales en venta = 16
+[12:36:23] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: la caja común está en la plaza y la vieja se quitó = caja_comun true
+[12:36:23] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: si la quitan, no regresa = true
+[12:36:23] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: 9 vigías con Pokémon que existen = 9 
+[12:36:23] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: sin mods nuevos, las listas no cambian = []
+[12:36:23] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: los Pokémon de otros mods se acomodan solos = [pokemon:mewtwo] [pokemon:pidgey] [pokemon:lapras] [pokemon:kadabra, pokemon:tyranitar] [pokemon:tyranitar]
+[12:36:23] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: cada vigía tiene su lugar = true
+[12:36:23] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: las 9 torres están a más de 100 bloques de toda ciudad, y protegidas = 9
+[12:36:23] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: al quitar V1 queda como estaba = 9
+[12:36:23] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: al quitar ARBOLES_V1 queda como estaba = 4
+[12:36:23] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: al quitar V2 queda como estaba = 217
+[12:36:23] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: al quitar ARBOLES_V2 queda como estaba = 2
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: dibuja una zona aunque falten pedazos (7148 bytes) = true
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: las paradas se leen completas: 2688 = true
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: un poste en cada parada = 18
+[12:36:24] [Server thread/INFO]: El saldo de PruebaVuelo ahora es 500 Ⓐ
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] /monedas fijar PruebaVuelo 500 → 500
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: el nombre del volcán = Volcán del Oeste
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: sin reclamar no se vuela = false
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: reclama la de la zona 1 = 1
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: a una no reclamada tampoco = false
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: reclama la de la zona 2 = 2
+[12:36:24] [Server thread/INFO]: zona2: cerrada para todos.
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] /cupula cerrar zona2 → 1
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: a una ciudad cerrada no = false
+[12:36:24] [Server thread/INFO]: zona2: otra vez según el día y la medalla.
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] /cupula auto zona2 → 1
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: reclama la del volcán = 11
+[12:36:24] [Server thread/INFO]: Saldo de PruebaVuelo: 500 Ⓐ
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] /monedas ver PruebaVuelo → 500
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: nada de esto cobró = 500
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: lejos de la parada no = false
+[12:36:24] [Server thread/INFO]: El saldo de PruebaVuelo ahora es 199 Ⓐ
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] /monedas fijar PruebaVuelo 199 → 199
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: con 199 no alcanza = false
+[12:36:24] [Server thread/INFO]: El saldo de PruebaVuelo ahora es 500 Ⓐ
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] /monedas fijar PruebaVuelo 500 → 500
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: volar = true
+[12:36:24] [Server thread/INFO]: Saldo de PruebaVuelo: 300 Ⓐ
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] /monedas ver PruebaVuelo → 300
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: cobró 200 = 300
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: sin permisos no monta nada = TIERRA AGUA VUELO VUELO TIERRA
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: en la parada ya no se venden = false
+[12:36:24] [Server thread/INFO]: El saldo de PruebaVuelo ahora es 31,500 Ⓐ
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] /monedas fijar PruebaVuelo 31500 → 31500
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: lejos del ayuntamiento no se compran = false
+[12:36:24] [Server thread/INFO]: El saldo de PruebaVuelo ahora es 300 Ⓐ
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] /monedas fijar PruebaVuelo 300 → 300
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: no le alcanza para el permiso = false
+[12:36:24] [Server thread/INFO]: El saldo de PruebaVuelo ahora es 31,500 Ⓐ
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] /monedas fijar PruebaVuelo 31500 → 31500
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: compra el de tierra = true
+[12:36:24] [Server thread/INFO]: Saldo de PruebaVuelo: 28,500 Ⓐ
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] /monedas ver PruebaVuelo → 28500
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: cobró 3,000 = 28500
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: con el de tierra, solo los que corren = null AGUA VUELO VUELO null
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: y si entra al agua, se baja = null AGUA
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: no se cobra dos veces = false
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: compra el de vuelo = true
+[12:36:24] [Server thread/INFO]: Saldo de PruebaVuelo: 8,500 Ⓐ
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] /monedas ver PruebaVuelo → 8500
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: cobró 20,000 = 8500
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: ya puede con los que vuelan = null null
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: compra el de agua = true
+[12:36:24] [Server thread/INFO]: Saldo de PruebaVuelo: 500 Ⓐ
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] /monedas ver PruebaVuelo → 500
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: cobró 8,000 = 500
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: solo con el de agua: camina un poco hasta el agua = null null TIERRA
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: tiene el de vuelo = true
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: el permiso está puesto en las monturas de Cobblemon = true
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] pidgeot se monta por: [AIR, LAND]
+[12:36:24] [Server thread/INFO]: [Axelismon] Repaso del pedazo [27, 75]: 2 cercas, 0 hojas, 0 de suelo, 0 de árboles crecidos, 0 del faro
+[12:36:24] [Server thread/INFO]: [Axelismon] Repaso del pedazo [27, 76]: 4 cercas, 0 hojas, 0 de suelo, 0 de árboles crecidos, 0 del faro
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: las cercas sueltas se unen = false true true true true false
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: los muros también = true
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: un poste pegado a una pared se queda igual = false
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: solo se hace una vez = 0
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: retoños del mapa = 1679
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: el retoño de adorno no crece = true
+[12:36:24] [Server thread/INFO]: [Axelismon] Repaso del pedazo [-10, 47]: 0 cercas, 0 hojas, 0 de suelo, 10 de árboles crecidos, 0 del faro
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: el que ya creció se quita y vuelve a ser retoño = true
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: las hojas puestas a propósito se quedan = true
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: el faro se lee = true
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: un pedazo sin alturas también sale en el mapa = true
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: campamentos, ayuntamiento y ruinas = 10 17
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: cada ruina tiene su cofre = 17
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: el cofre de la ruina da botín = true
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] ruina: [1 cobblemon:leaf_stone, 1 cobblemon:shiny_stone, 1 axelismon:llave_comun, 3 cobblemon:potion, 1 cobblemon:lum_berry, 5 cobblemon:poke_ball] / [3 cobblemon:super_potion, 1 cobblemon:fire_stone, 1 cobblemon:rare_candy, 1 cobblemon:moon_stone, 1 cobblemon:dawn_stone]
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: trae de 5 a 7 cosas = true
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: a cada quien lo suyo = false
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: una sola vez = true
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: y el del otro sigue ahí = false
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: 18 campistas = 18
+[12:36:24] [Server thread/INFO]: El saldo de PruebaRuinaA ahora es 0 Ⓐ
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] /monedas fijar PruebaRuinaA 0 → 0
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: al de la zona 9 se le habla desde el primer día = hola
+[12:36:24] [Server thread/INFO]: [Axelismon] PruebaRuinaA venció a Tomás (pierde): [moneda|220|220 Ⓐ, axelismon:llave_comun|1|, cobblemon:poke_ball|3|]
+[12:36:24] [Server thread/INFO]: Saldo de PruebaRuinaA: 220 Ⓐ
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] /monedas ver PruebaRuinaA → 220
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: la primera vez paga doble = 220
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: hoy ya pagó = practica
+[12:36:24] [Server thread/INFO]: [Axelismon] PruebaRuinaA venció a Tomás (pierde_practica): []
+[12:36:24] [Server thread/INFO]: Saldo de PruebaRuinaA: 220 Ⓐ
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] /monedas ver PruebaRuinaA → 220
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: dos veces el mismo día no = 220
+[12:36:24] [Server thread/INFO]: [Axelismon] PruebaRuinaA venció a Tomás (pierde_otra): [moneda|110|110 Ⓐ]
+[12:36:24] [Server thread/INFO]: Saldo de PruebaRuinaA: 330 Ⓐ
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] /monedas ver PruebaRuinaA → 330
+[12:36:24] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: al otro día vuelve a pagar = 330
+[12:36:26] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: la luz cortada se repara (220) = 10 0 10 true
+[12:36:26] [Server thread/INFO]: [STDOUT]: [PRUEBA] bien: y luego ya no encuentra nada = 0
+[12:36:26] [Server thread/INFO]: [STDOUT]: [PRUEBA] PRUEBA OK fase serie (254 revisiones)
+[12:36:26] [Server thread/INFO]: Optimizing spawn pools...
+[12:36:26] [Server thread/INFO]: Stopping server
+[12:36:26] [Server thread/INFO]: Saving players
+[12:36:26] [Server thread/INFO]: Saving worlds
+[12:36:28] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[12:36:30] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[12:36:30] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[12:36:30] [Server thread/INFO]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[12:36:30] [Server thread/INFO]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[12:36:30] [Server thread/INFO]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[12:36:30] [Server thread/INFO]: ThreadedAnvilChunkStorage: All dimensions are saved
