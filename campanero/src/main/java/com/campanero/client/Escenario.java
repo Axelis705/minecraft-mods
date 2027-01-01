@@ -26,6 +26,9 @@ final class Escenario {
     }
 
     static void registrar() {
+        if (ClientTest.enabled()) {
+            net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(Escenario::mirar);
+        }
         ClientTest.scenario("campanero_video", Escenario::video);
         ClientTest.scenario("campanero", Escenario::pelea);
         ClientTest.scenario("campanero_solo", Escenario::solo);
@@ -36,13 +39,28 @@ final class Escenario {
         return Minecraft.getInstance().getSingleplayerServer().overworld();
     }
 
-    private static Campanero jefe() {
-        for (Campanero j : mundo().getEntitiesOfClass(Campanero.class, new AABB(BlockPos.containing(CENTRO)).inflate(90))) {
-            if (j.isAlive()) {
-                return j;
-            }
+    /** El jefe vivo y cuántos hay, mirados por el propio servidor en cada tick (leer sus entidades desde el cliente lo puede cerrar). */
+    private static volatile Campanero visto;
+    private static volatile int cuantosHay;
+
+    private static void mirar(net.minecraftforge.event.TickEvent.ServerTickEvent e) {
+        if (e.phase != net.minecraftforge.event.TickEvent.Phase.END) {
+            return;
         }
-        return null;
+        Campanero j = null;
+        int n = 0;
+        for (var x : e.getServer().overworld().getAllEntities()) {
+            if (x instanceof Campanero c && c.isAlive()) {
+                j = c;
+            }
+            n += x instanceof Campanero ? 1 : 0;
+        }
+        visto = j;
+        cuantosHay = n;
+    }
+
+    private static Campanero jefe() {
+        return visto;
     }
 
     private static void sv(Consumer<Campanero> c) {
@@ -167,15 +185,6 @@ final class Escenario {
         return Minecraft.getInstance().getSingleplayerServer().getPlayerList().getPlayers().get(0);
     }
 
-    private static Campanero delMundo() {
-        for (var e : mundo().getAllEntities()) {
-            if (e instanceof Campanero j && j.isAlive()) {
-                return j;
-            }
-        }
-        return null;
-    }
-
     private static int cuantos(net.minecraft.world.item.Item i) {
         return yo().getInventory().countItem(i);
     }
@@ -194,8 +203,8 @@ final class Escenario {
         t.add("probar", 7000, () -> t.cmd("execute as @p at @s run campanero probar"));
         t.add("todo listo", 300, () -> {
             var p = yo();
-            t.check(delMundo() != null && delMundo().dormido(), "el jefe aparece dormido");
-            t.check(Math.abs(p.distanceTo(delMundo()) - 17) < 2, "a 17 bloques del jugador (" + p.distanceTo(delMundo()) + ")");
+            t.check(jefe() != null && jefe().dormido(), "el jefe aparece dormido");
+            t.check(Math.abs(p.distanceTo(jefe()) - 17) < 2, "a 17 bloques del jugador (" + p.distanceTo(jefe()) + ")");
             t.check(p.onGround() && p.getY() > 150, "de pie en la arena del cielo (y=" + p.getY() + ")");
             t.check(!p.isCreative() && mundo().getDifficulty() != net.minecraft.world.Difficulty.PEACEFUL, "en supervivencia y no en pacífico");
             t.check(p.getArmorValue() == 20 && p.getMainHandItem().is(net.minecraft.world.item.Items.DIAMOND_SWORD), "con el kit de diamante puesto (armadura " + p.getArmorValue() + ")");
@@ -206,21 +215,21 @@ final class Escenario {
         t.add("sin duplicar", 300, () -> t.check(cuantos(net.minecraft.world.item.Items.DIAMOND_SWORD) == 1 && cuantos(net.minecraft.world.item.Items.GOLDEN_APPLE) == 8
                 && cuantos(net.minecraft.world.item.Items.ELYTRA) == 1, "pedir el kit otra vez no lo duplica"));
         t.add("acercarse", 9000, () -> t.cmd("execute as @p at @s run tp @s ~ ~ ~-7"));
-        t.add("despierta", 300, () -> t.check(!delMundo().dormido(), "despierta al acercarse"));
+        t.add("despierta", 300, () -> t.check(!jefe().dormido(), "despierta al acercarse"));
         float[] v = {0};
         t.add("pegarle", 500, () -> mundo().getServer().execute(() -> {
-            v[0] = delMundo().getHealth();
-            delMundo().invulnerableTime = 0;
+            v[0] = jefe().getHealth();
+            jefe().invulnerableTime = 0;
             yo().resetAttackStrengthTicker();
-            delMundo().hurt(mundo().damageSources().playerAttack(yo()), 9.5F);
+            jefe().hurt(mundo().damageSources().playerAttack(yo()), 9.5F);
         }));
-        t.add("le duele", 300, () -> t.check(delMundo().getHealth() < v[0], "se le puede pegar (" + v[0] + " → " + delMundo().getHealth() + ")"));
+        t.add("le duele", 300, () -> t.check(jefe().getHealth() < v[0], "se le puede pegar (" + v[0] + " → " + jefe().getHealth() + ")"));
         t.add("que dure", 300, () -> {
             t.cmd("effect give @a minecraft:resistance 900 4 true");
             t.cmd("effect give @a minecraft:regeneration 900 4 true");
         });
         for (String modo : new String[] {"elegante", "fabuloso", "ultra"}) {
-            t.add("graficos " + modo, 5000, () -> {
+            t.add("graficos " + modo, modo.equals("ultra") ? 20000 : 9000, () -> {
                 try {
                     mc.options.graphicsMode().set(modo.equals("fabuloso") ? net.minecraft.client.GraphicsStatus.FABULOUS : net.minecraft.client.GraphicsStatus.FANCY);
                     mc.levelRenderer.allChanged();
@@ -232,33 +241,30 @@ final class Escenario {
                     t.log("no se pudo poner " + modo + ": " + ex);
                 }
             });
+            t.add("mirar " + modo, 300, () -> t.cmd("execute as @p at @s run tp @s ~ ~ ~ facing entity @e[type=campanero:campanero,limit=1,sort=nearest] eyes"));
             t.add("onda " + modo, 1500, () -> mundo().getServer().execute(() -> {
-                Campanero j = delMundo();
+                Campanero j = jefe();
                 j.conIA = false;
                 j.empezar(j.buscarAtaque("campanada"), yo());
             }));
             t.shot2(modo + "_onda");
             t.add("doce " + modo, 5200, () -> mundo().getServer().execute(() -> {
-                Campanero j = delMundo();
+                Campanero j = jefe();
                 j.empezar(j.buscarAtaque("ultima"), yo());
             }));
             t.shot2(modo + "_doce");
-            t.add("romper " + modo, 2500, () -> mundo().getServer().execute(() -> delMundo().hurt(mundo().damageSources().playerAttack(yo()), 400)));
+            t.add("romper " + modo, 2500, () -> mundo().getServer().execute(() -> jefe().hurt(mundo().damageSources().playerAttack(yo()), 400)));
         }
         t.add("apagar shaders", 1500, () -> com.axeliscore.shaders.client.ShadersCore.prender(false));
         t.add("otra vez", 6000, () -> t.cmd("execute as @p at @s run campanero probar"));
         t.add("empezar de nuevo", 300, () -> {
-            int n = 0;
-            for (var e : mundo().getAllEntities()) {
-                n += e instanceof Campanero ? 1 : 0;
-            }
-            t.check(n == 1 && delMundo().dormido() && delMundo().getHealth() == delMundo().getMaxHealth(), "otra vez el comando = un solo jefe, dormido y con la vida llena");
+            t.check(cuantosHay == 1 && jefe().dormido() && jefe().getHealth() == jefe().getMaxHealth(), "otra vez el comando = un solo jefe, dormido y con la vida llena");
         });
+        t.add("despertarlo", 7000, () -> mundo().getServer().execute(() -> jefe().despertarAhora()));
         t.add("matarlo", 2000, () -> mundo().getServer().execute(() -> {
-            delMundo().despertarAhora();
-            delMundo().hurt(mundo().damageSources().fellOutOfWorld(), 99999);
+            jefe().hurt(mundo().damageSources().fellOutOfWorld(), 99999);
         }));
-        t.waitFor("muere", 30000, () -> delMundo() == null);
+        t.waitFor("muere", 30000, () -> cuantosHay == 0);
         t.add("fin", 2500, () -> t.log("listo"));
     }
 
@@ -381,6 +387,6 @@ final class Escenario {
             t.shot2(a + "_2");
         }
         t.add("matar", 2000, () -> sv(j -> j.hurt(j.level().damageSources().fellOutOfWorld(), 99999)));
-        t.waitFor("desaparece al terminar de morir", 30000, () -> mundo().getEntitiesOfClass(Campanero.class, new AABB(BlockPos.containing(CENTRO)).inflate(90)).isEmpty());
+        t.waitFor("desaparece al terminar de morir", 30000, () -> cuantosHay == 0);
     }
 }
