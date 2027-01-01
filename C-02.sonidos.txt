@@ -1,0 +1,3 @@
+24	campanero:sounds/paso.ogg	0.900	0.995	0.50	-60.00	1.11	false	LINEAR	9.93	-57.63	10.07	126.0	32.0	hostile
+38	campanero:sounds/paso.ogg	0.900	1.078	0.50	-60.00	2.31	false	LINEAR	10.43	-57.43	9.57	121.6	32.0	hostile
+55	campanero:sounds/mandoble.ogg	2.000	1.000	0.50	-60.00	2.88	false	LINEAR	11.00	-57.20	9.00	116.5	64.0	hostile
