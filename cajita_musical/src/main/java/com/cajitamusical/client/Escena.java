@@ -166,7 +166,9 @@ final class Escena {
         switch (p.tipo) {
             case Pieza.BRINCO -> {
                 // sube y baja; la nieve se va adelgazando encima del pasto
-                float alto = (0.16F + 0.12F * p.azar) * (float) Math.sin(Math.PI * Tiempos.suave(0, 1, k)), nieve = 0.125F * (1 - Tiempos.suave(0.05F, 0.75F, k));
+                // (junto a la cajita brincan menos: ahí están arrodillados)
+                float cerca = (float) Math.min(1, 0.2 + 0.2 * Math.hypot(p.pos.getX() - c.caja.getX(), p.pos.getZ() - c.caja.getZ()));
+                float alto = cerca * (0.16F + 0.12F * p.azar) * (float) Math.sin(Math.PI * Tiempos.suave(0, 1, k)), nieve = 0.125F * (1 - Tiempos.suave(0.05F, 0.85F, k));
                 float e = 1.002F;
                 ps.translate(0.5, alto - nieve + 0.002, 0.5);
                 ps.scale(e, 1, e);
@@ -174,7 +176,11 @@ final class Escena {
                 suelto(p.despues, p.pos, c.nivel, ps, buf);
                 if (nieve > 0.003F) {
                     ps.translate(0, 1, 0);
-                    ps.scale(1, nieve / 0.125F, 1);
+                    // se derrite de las orillas hacia el centro
+                    float ancho = 1 - Tiempos.suave(0.22F, 0.85F, k);
+                    ps.translate(0.5, 0, 0.5);
+                    ps.scale(ancho, nieve / 0.125F, ancho);
+                    ps.translate(-0.5, 0, -0.5);
                     bloque(CAPA, p.pos.above(), c.nivel, ps, buf);
                 }
             }
