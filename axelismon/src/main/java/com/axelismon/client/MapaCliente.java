@@ -302,6 +302,10 @@ public final class MapaCliente {
         ResourceLocation r = ResourceLocation.fromNamespaceAndPath(Axelismon.ID, "mapa/" + n);
         DynamicTexture t = new DynamicTexture(i);
         t.setFilter(suave, false);
+        // que la orilla no se mezcle con la del lado contrario
+        t.bind();
+        com.mojang.blaze3d.systems.RenderSystem.texParameter(org.lwjgl.opengl.GL11.GL_TEXTURE_2D, org.lwjgl.opengl.GL11.GL_TEXTURE_WRAP_S, org.lwjgl.opengl.GL12.GL_CLAMP_TO_EDGE);
+        com.mojang.blaze3d.systems.RenderSystem.texParameter(org.lwjgl.opengl.GL11.GL_TEXTURE_2D, org.lwjgl.opengl.GL11.GL_TEXTURE_WRAP_T, org.lwjgl.opengl.GL12.GL_CLAMP_TO_EDGE);
         Minecraft.getInstance().getTextureManager().register(r, t);
         return r;
     }
