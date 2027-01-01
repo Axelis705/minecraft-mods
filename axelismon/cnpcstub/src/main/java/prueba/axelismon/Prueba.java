@@ -46,7 +46,7 @@ public final class Prueba implements ModInitializer {
         if (fase.equals("0")) {
             return;
         }
-        if (fase.equals("mano") || fase.equals("lider") || fase.equals("cajas") || fase.equals("mercado") || fase.equals("mapa") || fase.equals("viaje") || fase.equals("estilos") || fase.equals("paisajes") || fase.equals("menu")) {
+        if (fase.equals("mano") || fase.equals("lider") || fase.equals("cajas") || fase.equals("mercado") || fase.equals("mapa") || fase.equals("viaje") || fase.equals("pokes") || fase.equals("estilos") || fase.equals("paisajes") || fase.equals("menu")) {
             return;
         }
         if (fase.equals("cliente") || fase.equals("clientecd")) {

@@ -30,6 +30,10 @@ public final class PruebaCliente implements ClientModInitializer {
             Estilos.registrar();
             return;
         }
+        if ("pokes".equals(fase)) {
+            PruebaPokes.registrar();
+            return;
+        }
         if ("viaje".equals(fase)) {
             PruebaViaje.registrar();
             return;
