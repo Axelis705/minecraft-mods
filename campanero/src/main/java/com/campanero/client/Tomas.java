@@ -122,10 +122,10 @@ final class Tomas {
         // C-01: de espaldas, chiquito, frente al gigante quieto
         jefe(t, true, 0, 3000);
         jugador(t, 7, 5.5);
-        for (String[] h : new String[][] {{"C-01", "18000"}, {"P-01a", "13100"}, {"P-01b", "12700"}, {"P-01c", "23300"}}) {
+        for (String[] h : new String[][] {{"C-01", "13000"}}) {
             if (Grabadora.quiere(h[0])) {
                 t.add("hora " + h[0], 1500, () -> t.cmd("time set " + h[1]));
-                toma(t, new Grabadora.Toma(h[0], h[0].startsWith("P") ? 0.2F : 5F, riel(p(0, 2.8, 16.2), p(0, 2.5, 13.8), p(0, 4.7, 0), p(0, 4.9, 0), 0, 5)).conJugador().fov(60).sinAvisos().sinDestellos());
+                toma(t, new Grabadora.Toma(h[0], 5F, riel(p(0, 2.9, 17.4), p(0, 2.6, 14.7), p(0, 4.5, 0), p(0, 4.5, 0), 0, 5)).conJugador().fov(60).sinAvisos().sinDestellos());
             }
         }
         t.add("noche", 800, () -> t.cmd("time set 18000"));
