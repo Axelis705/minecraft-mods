@@ -23,7 +23,14 @@ public final class CobblemonNuevos {
     }
 
     private static final Set<String> ESPECIALES = Set.of("legendary", "mythical", "ultra_beast", "paradox", "restricted");
+    /** Los que sus mods agregan sin modelo o sin textura: ni en las cajas ni salvajes. */
+    static final Set<String> SIN_DIBUJO = Set.of("fungalith", "coppler", "venobrine", "kotora");
     private static Map<String, List<String>> grupos;
+
+    /** Legendarios, míticos, ultraentes y paradojas, también los de otros mods. */
+    static boolean especial(Species s) {
+        return s.getLabels().stream().anyMatch(ESPECIALES::contains);
+    }
 
     public static void olvidar() {
         grupos = null;
@@ -66,9 +73,12 @@ public final class CobblemonNuevos {
             if (id.getNamespace().equals("cobblemon") && base.contains(id.getPath())) {
                 continue;
             }
+            if (SIN_DIBUJO.contains(id.getPath())) {
+                continue;
+            }
             int fuerza = fuerza(s);
             List<String> van = new ArrayList<>();
-            if (s.getLabels().stream().anyMatch(ESPECIALES::contains)) {
+            if (especial(s)) {
                 van.add("pokemon_legendaria");
             } else if (s.getPreEvolution() == null && fuerza < 350) {
                 van.add("pokemon_comun");

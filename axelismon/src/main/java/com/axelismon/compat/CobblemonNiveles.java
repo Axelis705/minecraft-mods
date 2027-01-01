@@ -66,7 +66,8 @@ public final class CobblemonNiveles {
     /** Devuelve false si ese Pokémon no debe salir hoy (un evolucionado o legendario que no cabe en el nivel del día). */
     public static boolean ajustar(PokemonEntity entidad, int max) {
         Pokemon p = entidad.getPokemon();
-        if (p.isLegendary() && max < Config.actual.legendariosDesde) {
+        if (CobblemonNuevos.SIN_DIBUJO.contains(p.getSpecies().getResourceIdentifier().getPath())
+                || (p.isLegendary() || CobblemonNuevos.especial(p.getSpecies())) && max < Config.actual.legendariosDesde) {
             return false;
         }
         int min = nivelDeEvolucion(p.getSpecies(), 0);
