@@ -154,12 +154,15 @@ final class Efectos {
         int n = Mth.clamp((int) (R * 9), 48, 300);
         VertexConsumer v = buf.getBuffer(LCORTINA);
         double[][] p = new double[n + 1][];
+        Vec3 ojo = net.minecraft.client.Minecraft.getInstance().gameRenderer.getMainCamera().getPosition();
         for (int i = 0; i <= n; i++) {
             double g = Math.PI * 2 * i / n, rr = R + 0.16 * Math.sin(g * 9 + t * 1.7) + 0.10 * Math.sin(g * 23 - t * 2.3);
             double x = c.centro.x + Math.cos(g) * rr, z = c.centro.z + Math.sin(g) * rr;
             // de dorado a rosa, dando la vuelta despacio; y no toda la orilla brilla igual
             double m = 0.5 + 0.5 * Math.sin(g * 5 + t * 0.8 + Math.sin(g * 11)), f = 0.72 + 0.28 * Math.sin(g * 17 + t * 2.1) * Math.sin(g * 6 - t);
-            p[i] = new double[]{x, z, Math.cos(g), Math.sin(g), m, f, 0};
+            // las cortinas se desvanecen al pasar por la cámara (si no, pintaban toda la pantalla y se cortaban de golpe)
+            double cd = Mth.clamp((Math.hypot(x - ojo.x, z - ojo.z) - 1.7) / 3.2, 0, 1);
+            p[i] = new double[]{x, z, Math.cos(g), Math.sin(g), m, f, 0, ojo.y - c.piso(x, z) > 2.5 ? 1 : cd * cd * (3 - 2 * cd)};
         }
         // el alto sigue al suelo, sin escalones bruscos
         for (int i = 0; i <= n; i++) {
@@ -177,7 +180,7 @@ final class Efectos {
             for (int j = 0; j < 4; j++) {
                 double at = j * 0.5, h = (j == 0 ? 0.42 : 1.55 - j * 0.22) * alza;
                 float q = k * (j == 0 ? 0.42F : 0.24F - 0.05F * j);
-                float[] ca = color(a[4], q * (float) a[5]), cb = color(b[4], q * (float) b[5]);
+                float[] ca = color(a[4], q * (float) (a[5] * a[7])), cb = color(b[4], q * (float) (b[5] * b[7]));
                 punto(v, ps, a[0] - a[2] * at, a[6] + 0.02, a[1] - a[3] * at, 0, 1, ca[0], ca[1], ca[2]);
                 punto(v, ps, b[0] - b[2] * at, b[6] + 0.02, b[1] - b[3] * at, 1, 1, cb[0], cb[1], cb[2]);
                 punto(v, ps, b[0] - b[2] * at, b[6] + h, b[1] - b[3] * at, 1, 0, cb[0], cb[1], cb[2]);
@@ -202,7 +205,7 @@ final class Efectos {
                     double[] z = q[0] == 0 ? a : b;
                     boolean lejos = q[1] == 1;
                     double se = o[1] == 0 ? lejos ? o[2] : o[0] : o[0], y = o[1] == 0 ? 0.045 : lejos ? o[1] : 0.02;
-                    float f = Mth.clamp(tinte * (float) (o[4] * z[5]), 0, 1), m = (float) z[4];
+                    float f = Mth.clamp(tinte * (float) (o[4] * z[5] * (o[1] == 0 ? 1 : z[7])), 0, 1), m = (float) z[4];
                     v.vertex(ps.last().pose(), (float) (z[0] + z[2] * se), (float) (z[6] + y), (float) (z[1] + z[3] * se)).color(1F, 0.74F - 0.24F * m, 0.42F + 0.30F * m, f).uv((float) q[0], lejos ? 0 : 1).endVertex();
                 }
             }
