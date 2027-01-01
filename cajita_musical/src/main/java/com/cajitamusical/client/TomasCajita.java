@@ -517,7 +517,7 @@ final class TomasCajita {
 
     /** Ella se detiene, señala la banca, voltea con él; la banca se arma. */
     private static Toma c08(String n, boolean a) {
-        Persona ella = camina(0, 6.2, 8.6, -0.9F, 2.4F, 0.50), el = camina(1, 4.7, 7.0, -0.7F, 2.9F, -1.25);
+        Persona ella = camina(0, 6.2, 8.6, -0.9F, 2.4F, 0.50), el = camina(1, a ? 4.7 : 6.0, a ? 7.0 : 8.3, -0.7F, 2.9F, a ? -1.25 : -0.80);
         for (Persona p : GENTE) {
             Persona.Camino k = p.camino;
             float t0 = p.quien == 0 ? 2.1F : 3.0F;
@@ -538,7 +538,7 @@ final class TomasCajita {
         Cuento.DESPEJAR.add(new double[]{a ? 3.4 : 13.0, a ? -1.6 : 5.0, 1.7});
         Cuento.DESPEJAR.add(new double[]{8.4, 3.8, 1.9});
         return a ? new Toma(n, 13, cam(v(3.0, -1.9, 1.95), v(3.5, -1.6, 1.85), v(9.4, 2.3, 1.35), v(9.6, 2.5, 1.45), 13)).fov(60)
-                : new Toma(n, 13, cam(v(14.3, 5.75, 1.45), v(13.8, 5.5, 1.5), v(9.5, 3.4, 1.15), v(9.5, 3.4, 1.2), 13)).fov(62);
+                : new Toma(n, 13, cam(v(14.3, 5.75, 1.45), v(13.8, 5.5, 1.5), v(9.6, 3.2, 1.15), v(9.6, 3.2, 1.2), 13)).fov(62);
     }
 
     /** El perrito: por dónde anda en cada segundo. */
