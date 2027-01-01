@@ -12,5 +12,8 @@
  "item.axelismon.llave_epica.que": "Abre una Caja Épica",
  "block.axelismon.caja_evento": "Caja de Evento",
  "item.axelismon.llave_evento": "Llave de Evento",
- "item.axelismon.llave_evento.que": "Abre una Caja de Evento"
+ "item.axelismon.llave_evento.que": "Abre una Caja de Evento",
+ "block.axelismon.caja_legendaria": "Caja Legendaria",
+ "item.axelismon.llave_legendaria": "Llave Legendaria",
+ "item.axelismon.llave_legendaria.que": "Abre una Caja Legendaria"
 }

@@ -35,7 +35,9 @@ public final class PantallaCaja extends Screen {
         super(Component.literal(p.nombre()));
         this.p = p;
         this.todos = p.premios().stream().map(IconoPremio::leer).toList();
-        this.premios = todos;
+        // si la caja es de un solo grupo (la legendaria), se ve la lista de una vez
+        this.premios = todos.size() == 1 && !todos.get(0).grupo().isEmpty() ? todos.get(0).grupo() : todos;
+        this.columnas = premios.size() > 20 ? 3 : 2;
         Sonidos.tocar("abre", 1f, 0.5f);
     }
 

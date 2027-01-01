@@ -104,6 +104,8 @@ public final class Config {
     public double horasDiarias = 5;
     public boolean adminsSinLimite = true;
     public int parcelasPorJugador = 2;
+    /** Lo que cuesta cada local del centro comercial (se compra una vez). */
+    public long precioLocal = 2500;
     /** A qué nivel pueden llegar los Pokémon con cada medalla (CobbleLvlCap lee la etiqueta cap_NIVEL). */
     public int[] medallasTope = {15, 30, 40, 50, 60, 70, 80, 100, 100};
     public String[] medallasNombres = {"Rafa", "Kiro", "Ushio", "Hnamiya", "Marizux", "Scardax", "Chafet", "Pavi223", "Odette"};

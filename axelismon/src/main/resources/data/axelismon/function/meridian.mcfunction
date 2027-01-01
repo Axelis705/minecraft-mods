@@ -19,7 +19,7 @@ lugar crear Santuario_del_Vendaval 371 106 323 407 148 359 0 true
 cupula crear gimnasio1 -54 778 54 884 1 0 69
 cupula crear zona2 -840 508 -508 840 1 1 88
 cupula crear zona3 -1162 -234 -806 206 1 2 108
-cupula crear mercado -272 402 -54 618 1 2 93
+cupula crear mercado -272 402 -54 618 1 0 93
 cupula crear zona4 -932 -820 -496 -500 1 3 80
 cupula crear zona5 -166 -1112 166 -780 1 4 123
 cupula crear zona6 512 -852 844 -520 1 5 94

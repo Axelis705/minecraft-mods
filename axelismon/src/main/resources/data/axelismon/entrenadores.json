@@ -13,9 +13,10 @@
   },
   {
     "id": "rocio", "nombre": "Rocío", "rango": "Ayudante de Rafa", "color": "4FC3B0", "gimnasio": 1, "tono": 1.35, "delgado": true,
-    "equipo": ["dwebble level=4"], "habilidad": 1, "puesto": [0.5, 81, 832.5, 0],
+    "equipo": ["dwebble level=4"], "habilidad": 1, "puesto": [0.5, 81, 832.5, 0], "necesita": ["beto"],
     "textos": {
       "hola": ["¿Subiste por las escaleras? Qué aburrido. Yo trepo por la pared.", "Si quieres ver a Rafa, primero tienes que pasar por mí."],
+      "falta": ["¿Te saltaste a {faltan}? Aquí vamos en orden.", "Gánale primero. Está abajo, en la entrada. Yo te espero aquí colgada."],
       "otra": ["¿Revancha? Va. Pero esta vez me amarro bien la cuerda."],
       "pierde": ["Me resbalé. No cuenta... Bueno, sí cuenta.", "Rafa está en el último piso. No le digas que perdí tan rápido."],
       "pierde_otra": ["Ya, ya entendí. Eres mejor que yo. Pero yo trepo mejor."],

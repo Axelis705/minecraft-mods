@@ -136,12 +136,15 @@ public final class Cajas {
         int y;
         int z;
         String mira = "north";
+        boolean girada;
     }
 
     private static final class Lista {
         Map<String, Tipo> cajas = new LinkedHashMap<>();
         Map<String, List<String>> grupos = new HashMap<>();
         List<Lugar> lugares = new ArrayList<>();
+        /** Donde había cajas de fábrica en versiones anteriores: se quitan. */
+        List<int[]> viejos = new ArrayList<>();
     }
 
     /** Cuánto dura el espectáculo, en ticks: a los ENTREGA el premio llega al jugador y a los FIN la caja queda libre. */
@@ -410,16 +413,28 @@ public final class Cajas {
             return;
         }
         ServerLevel w = s.overworld();
+        for (int[] v : lista().viejos) {
+            BlockPos p = new BlockPos(v[0], v[1], v[2]);
+            if (w.isLoaded(p) && d.cajasPuestas.add("fuera " + p.toShortString())) {
+                if (w.getBlockState(p).getBlock() instanceof Cosas.Caja) {
+                    w.setBlock(p, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+                }
+                Datos.cambio();
+            }
+        }
         for (Lugar q : lista().lugares) {
             BlockPos p = new BlockPos(q.x, q.y, q.z);
             String k = q.tipo + " " + p.toShortString();
-            if (d.cajasPuestas.contains(k) || !w.isLoaded(p)) {
+            if (d.cajasPuestas.contains(k) || !w.isLoaded(p) || Mercado.falta(p)) {
                 continue;
             }
             d.cajasPuestas.add(k);
             Datos.cambio();
             if (w.getBlockState(p).canBeReplaced()) {
                 poner(w, p, q.tipo, q.zona, Direction.byName(q.mira));
+                if (q.girada) {
+                    w.setBlock(p, w.getBlockState(p).setValue(Cosas.Caja.GIRADA, true), Block.UPDATE_ALL);
+                }
             } else {
                 Axelismon.LOG.warn("[Axelismon] No cupo la caja {} en {}", q.tipo, p.toShortString());
             }

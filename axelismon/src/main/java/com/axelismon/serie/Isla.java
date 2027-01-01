@@ -11,7 +11,7 @@ final class Isla {
     private Isla() {
     }
 
-    private static final int VERSION = 4;
+    private static final int VERSION = 5;
 
     /** Nombre viejo → clave nueva, nombre para los jugadores y altura del suelo. */
     private record Cambio(String clave, String titulo, int suelo) {
@@ -43,6 +43,9 @@ final class Isla {
         }
         if (d.version < 3) {
             gimnasios(d);
+        }
+        if (d.version < 5) {
+            Mercado.preparar(d);
         }
         if (d.cupulas.containsKey("gimnasio1") && d.cupulas.containsKey("zona2")) {
             Lideres.colocar(d);

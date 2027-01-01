@@ -92,7 +92,7 @@ public final class Lideres {
     }
 
     /** Qué entrenador es ese personaje, o null. */
-    static Entrenador de(Entity e) {
+    public static Entrenador de(Entity e) {
         for (String m : e.getTags()) {
             if (m.startsWith(MARCA)) {
                 return Entrenador.todos().get(m.substring(MARCA.length()));
@@ -197,7 +197,7 @@ public final class Lideres {
         return t.diario != null && v.get(t.id).equals(Serie.hoy().toString()) && t.textos.containsKey("practica") ? "practica" : "otra";
     }
 
-    static void hablar(ServerPlayer p, Entity e, Entrenador t) {
+    public static void hablar(ServerPlayer p, Entity e, Entrenador t) {
         if (CobblemonLideres.enBatalla(p)) {
             return;
         }

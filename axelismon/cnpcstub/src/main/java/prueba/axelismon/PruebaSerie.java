@@ -502,7 +502,15 @@ final class PruebaSerie {
         Class<?> k = Class.forName("com.axelismon.serie.Cajas");
         Class<?> cp = Class.forName("com.axelismon.serie.Cajas$Premio");
         java.util.Map<String, Object> tipos = (java.util.Map<String, Object>) k.getMethod("tipos").invoke(null);
-        igual.accept("4 cajas", new Object[]{"[comun, rara, epica, evento]", tipos.keySet().toString()});
+        igual.accept("5 cajas", new Object[]{"[comun, rara, epica, evento, legendaria]", tipos.keySet().toString()});
+        for (int i = 0; i < 40; i++) {
+            Object x = k.getMethod("decidir", ServerPlayer.class, String.class).invoke(null, p, "legendaria");
+            String q = (String) cp.getField("pokemon").get(x);
+            var e = com.cobblemon.mod.common.api.pokemon.PokemonSpecies.INSTANCE.getByName(PokemonProperties.Companion.parse(q).getSpecies());
+            if (!(e.getLabels().contains("legendary") || e.getLabels().contains("mythical"))) {
+                igual.accept("la legendaria solo da legendarios", new Object[]{"", q});
+            }
+        }
         StringBuilder mal = new StringBuilder();
         for (var e : tipos.entrySet()) {
             double t = 0;
@@ -607,15 +615,76 @@ final class PruebaSerie {
         nom.setAccessible(true);
         igual.accept("los premios se dicen en español", new Object[]{"Restos", nom.invoke(null, "cobblemon:leftovers")});
 
-        w.getChunk(-16 >> 4, 1007 >> 4);
-        Method seg = k.getDeclaredMethod("segundo", MinecraftServer.class);
+        mercado(s, w, igual);
+    }
+
+    private static Object de(Object o, String campo) throws Exception {
+        var m = o.getClass().getDeclaredMethod(campo);
+        m.setAccessible(true);
+        return m.invoke(o);
+    }
+
+    private static void mercado(MinecraftServer s, ServerLevel w, BiConsumer<String, Object[]> igual) throws Exception {
+        Class<?> k = Class.forName("com.axelismon.serie.Mercado");
+        Method cm = k.getDeclaredMethod("cambios");
+        cm.setAccessible(true);
+        var cambios = (java.util.Map<Long, java.util.List<?>>) cm.invoke(null);
+        int n = cambios.values().stream().mapToInt(java.util.List::size).sum();
+        igual.accept("el diseño del centro comercial se lee completo: " + n, new Object[]{true, n > 30000});
+        var c = new net.minecraft.world.level.ChunkPos(-173 >> 4, 505 >> 4);
+        w.getChunk(c.x, c.z);
+        var l = cambios.get(c.toLong());
+        for (Object q : l) {
+            w.setBlock((BlockPos) de(q, "p"), (net.minecraft.world.level.block.state.BlockState) de(q, "antes"), 18);
+        }
+        BlockPos tocado = (BlockPos) de(l.get(0), "p");
+        w.setBlock(tocado, Blocks.EMERALD_BLOCK.defaultBlockState(), 18);
+        int puso = (int) k.getMethod("poner", ServerLevel.class, net.minecraft.world.level.ChunkPos.class, boolean.class).invoke(null, w, c, false);
+        int bien = 0;
+        for (Object q : l) {
+            bien += w.getBlockState((BlockPos) de(q, "p")) == de(q, "nuevo") ? 1 : 0;
+        }
+        igual.accept("pone todo el pedazo, menos lo que alguien cambió", new Object[]{(l.size() - 1) + " " + (l.size() - 1) + " true", puso + " " + bien + " " + w.getBlockState(tocado).is(Blocks.EMERALD_BLOCK)});
+        Object d = Class.forName("com.axelismon.serie.Datos").getMethod("get").invoke(null);
+        var cup = ((java.util.Map<String, ?>) d.getClass().getField("cupulas").get(d)).get("mercado");
+        igual.accept("se entra sin medalla", new Object[]{0, cup.getClass().getField("medalla").get(cup)});
+        long loc = ((java.util.Map<String, ?>) d.getClass().getField("parcelas").get(d)).keySet().stream().filter(x -> x.startsWith("Local_")).count();
+        igual.accept("16 locales en venta", new Object[]{16L, loc});
+        Method seg = Class.forName("com.axelismon.serie.Cajas").getDeclaredMethod("segundo", MinecraftServer.class);
         seg.setAccessible(true);
-        w.setBlockAndUpdate(new BlockPos(-16, 69, 1007), Blocks.AIR.defaultBlockState());
+        ((java.util.Set<Long>) d.getClass().getField("mercado").get(d)).add(c.toLong());
+        ((java.util.Set<String>) d.getClass().getField("cajasPuestas").get(d)).clear();
+        w.getChunk(-16 >> 4, 1007 >> 4);
+        w.setBlockAndUpdate(new BlockPos(-16, 69, 1007), net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(net.minecraft.resources.ResourceLocation.parse("axelismon:caja_comun")).defaultBlockState());
         seg.invoke(null, s);
-        igual.accept("la caja de Pueblo Raíz está en su lugar", new Object[]{"caja_comun", net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(w.getBlockState(new BlockPos(-16, 69, 1007)).getBlock()).getPath()});
-        w.setBlockAndUpdate(new BlockPos(-16, 69, 1007), Blocks.AIR.defaultBlockState());
+        var caja = w.getBlockState(new BlockPos(-174, 94, 500));
+        igual.accept("la caja común está en la plaza y la vieja se quitó", new Object[]{"caja_comun true", net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(caja.getBlock()).getPath() + " " + w.getBlockState(new BlockPos(-16, 69, 1007)).isAir()});
+        w.setBlockAndUpdate(new BlockPos(-174, 94, 500), Blocks.AIR.defaultBlockState());
         seg.invoke(null, s);
-        igual.accept("si la quitan, no regresa", new Object[]{true, w.getBlockState(new BlockPos(-16, 69, 1007)).isAir()});
+        igual.accept("si la quitan, no regresa", new Object[]{true, w.getBlockState(new BlockPos(-174, 94, 500)).isAir()});
+
+        // la luz cortada entre dos pedazos
+        w.getChunk(20, 20);
+        w.getChunk(21, 20);
+        BlockPos lampara = new BlockPos(335, 180, 328);
+        w.setBlockAndUpdate(lampara, Blocks.SEA_LANTERN.defaultBlockState());
+        var luz = (net.minecraft.server.level.ThreadedLevelLightEngine) w.getLightEngine();
+        espera(luz);
+        int antes = w.getBrightness(net.minecraft.world.level.LightLayer.BLOCK, lampara.east(5));
+        luz.queueSectionData(net.minecraft.world.level.LightLayer.BLOCK, net.minecraft.core.SectionPos.of(lampara.east()), new net.minecraft.world.level.chunk.DataLayer(0));
+        espera(luz);
+        int rota = w.getBrightness(net.minecraft.world.level.LightLayer.BLOCK, lampara.east(5));
+        int arregla = (int) Class.forName("com.axelismon.serie.Luz").getMethod("revisar", ServerLevel.class, net.minecraft.world.level.ChunkPos.class).invoke(null, w, new net.minecraft.world.level.ChunkPos(20, 20));
+        espera(luz);
+        igual.accept("la luz cortada se repara (" + arregla + ")", new Object[]{"10 0 10 true", antes + " " + rota + " " + w.getBrightness(net.minecraft.world.level.LightLayer.BLOCK, lampara.east(5)) + " " + (arregla > 0)});
+        igual.accept("y luego ya no encuentra nada", new Object[]{0, Class.forName("com.axelismon.serie.Luz").getMethod("revisar", ServerLevel.class, net.minecraft.world.level.ChunkPos.class).invoke(null, w, new net.minecraft.world.level.ChunkPos(20, 20))});
+    }
+
+    private static void espera(net.minecraft.server.level.ThreadedLevelLightEngine luz) throws Exception {
+        for (int i = 0; i < 6; i++) {
+            luz.tryScheduleUpdate();
+            Thread.sleep(60);
+        }
     }
 
     private static ItemStack llave(String t, int n) {

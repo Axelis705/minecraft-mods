@@ -495,6 +495,19 @@
      "rareza": "legendario"
     }
    ]
+  },
+  "legendaria": {
+   "nombre": "Caja Legendaria",
+   "color": "3DF0D0",
+   "premios": [
+    {
+     "grupo": "pokemon_legendaria",
+     "pokemon": "level=70",
+     "nombre": "Pokémon legendario",
+     "peso": 100,
+     "rareza": "legendario"
+    }
+   ]
   }
  },
  "grupos": {
@@ -682,6 +695,27 @@
    "pokemon:blastoise",
    "pokemon:venusaur"
   ],
+  "pokemon_legendaria": [
+   "pokemon:articuno",
+   "pokemon:zapdos",
+   "pokemon:moltres",
+   "pokemon:mewtwo",
+   "pokemon:mew",
+   "pokemon:lugia",
+   "pokemon:hooh",
+   "pokemon:regirock",
+   "pokemon:regice",
+   "pokemon:registeel",
+   "pokemon:latias",
+   "pokemon:latios",
+   "pokemon:rayquaza",
+   "pokemon:regigigas",
+   "pokemon:xerneas",
+   "pokemon:eternatus",
+   "pokemon:zarude",
+   "pokemon:regieleki",
+   "pokemon:regidrago"
+  ],
   "balls": [
    "cobblemon:net_ball",
    "cobblemon:nest_ball",
@@ -852,84 +886,101 @@
  },
  "lugares": [
   {
+   "tipo": "legendaria",
+   "zona": 0,
+   "x": -164,
+   "y": 94,
+   "z": 510,
+   "mira": "south",
+   "girada": false
+  },
+  {
    "tipo": "comun",
-   "zona": 1,
-   "x": -16,
-   "y": 69,
-   "z": 1007,
-   "mira": "south"
+   "zona": 0,
+   "x": -174,
+   "y": 94,
+   "z": 500,
+   "mira": "east",
+   "girada": true
+  },
+  {
+   "tipo": "rara",
+   "zona": 0,
+   "x": -154,
+   "y": 94,
+   "z": 500,
+   "mira": "south",
+   "girada": true
+  },
+  {
+   "tipo": "epica",
+   "zona": 0,
+   "x": -154,
+   "y": 94,
+   "z": 520,
+   "mira": "west",
+   "girada": true
   },
   {
    "tipo": "evento",
    "zona": 0,
-   "x": -18,
-   "y": 69,
-   "z": 1007,
-   "mira": "south"
-  },
-  {
-   "tipo": "comun",
-   "zona": 2,
-   "x": -749,
-   "y": 88,
-   "z": 681,
-   "mira": "east"
-  },
-  {
-   "tipo": "comun",
-   "zona": 3,
-   "x": -1117,
-   "y": 96,
-   "z": 43,
-   "mira": "south"
-  },
-  {
-   "tipo": "rara",
-   "zona": 4,
-   "x": -629,
-   "y": 80,
-   "z": -648,
-   "mira": "east"
-  },
-  {
-   "tipo": "rara",
-   "zona": 5,
-   "x": -74,
-   "y": 124,
-   "z": -940,
-   "mira": "east"
-  },
-  {
-   "tipo": "rara",
-   "zona": 6,
-   "x": 606,
-   "y": 95,
-   "z": -681,
-   "mira": "east"
-  },
-  {
-   "tipo": "epica",
-   "zona": 7,
-   "x": 923,
-   "y": 73,
-   "z": 30,
-   "mira": "east"
-  },
-  {
-   "tipo": "epica",
-   "zona": 8,
-   "x": 596,
-   "y": 89,
-   "z": 672,
-   "mira": "east"
-  },
-  {
-   "tipo": "epica",
-   "zona": 9,
-   "x": -74,
-   "y": 139,
-   "z": 5,
-   "mira": "east"
+   "x": -174,
+   "y": 94,
+   "z": 520,
+   "mira": "north",
+   "girada": true
   }
+ ],
+ "viejos": [
+  [
+   -16,
+   69,
+   1007
+  ],
+  [
+   -18,
+   69,
+   1007
+  ],
+  [
+   -749,
+   88,
+   681
+  ],
+  [
+   -1117,
+   96,
+   43
+  ],
+  [
+   -629,
+   80,
+   -648
+  ],
+  [
+   -74,
+   124,
+   -940
+  ],
+  [
+   606,
+   95,
+   -681
+  ],
+  [
+   923,
+   73,
+   30
+  ],
+  [
+   596,
+   89,
+   672
+  ],
+  [
+   -74,
+   139,
+   5
+  ]
  ]
 }

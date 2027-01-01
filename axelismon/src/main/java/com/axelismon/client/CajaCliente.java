@@ -50,7 +50,7 @@ import java.util.Map;
 public final class CajaCliente implements BlockEntityRenderer<Cosas.CajaEntidad> {
     /** Del color de cada ciudad; el 0 (sin ciudad) usa el de la caja. */
     static final int[] ZONAS = {0, 0x6FBF5A, 0xF58FB9, 0xD9824A, 0x3FA9E0, 0xCDEBF7, 0x7A6AC9, 0xE8502E, 0xA6D94A, 0xF2C230};
-    private static final Map<String, Integer> PROPIO = Map.of("comun", 0xE08A4A, "rara", 0x4FA3FF, "epica", 0xB05CFF, "evento", 0xFFD257);
+    private static final Map<String, Integer> PROPIO = Map.of("comun", 0xE08A4A, "rara", 0x4FA3FF, "epica", 0xB05CFF, "evento", 0xFFD257, "legendaria", 0x3DF0D0);
 
     // los tiempos, en segundos (el servidor entrega a los 5.2 y la libera a los 6.1)
     private static final float LLAVE = 0.75f;
@@ -63,15 +63,22 @@ public final class CajaCliente implements BlockEntityRenderer<Cosas.CajaEntidad>
     private static final class Show {
         CajaPayload p;
         List<IconoPremio> tira;
-        long nace;
+        int nace;
         int paso = -1;
         int parte;
     }
 
     private static final Map<BlockPos, Show> SHOWS = new HashMap<>();
+    /** En ticks, y se detiene con el juego en pausa: así va siempre igual que el servidor. */
+    private static int reloj;
 
     static void registrar() {
-        ModelLoadingPlugin.register(c -> Cosas.CAJAS.forEach(t -> c.addModels(tapa(t))));
+        net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+            if (!mc.isPaused()) {
+                reloj++;
+            }
+        });
+        ModelLoadingPlugin.register(c -> Cosas.CAJAS.forEach(t -> c.addModels(tapa(t), base(t))));
         BlockEntityRenderers.register(Cosas.cajaEntidad, c -> new CajaCliente());
         Block[] b = Cosas.CAJA.values().toArray(new Block[0]);
         for (Block x : b) {
@@ -87,7 +94,7 @@ public final class CajaCliente implements BlockEntityRenderer<Cosas.CajaEntidad>
             Show s = new Show();
             s.p = p;
             s.tira = p.premios().stream().map(IconoPremio::leer).toList();
-            s.nace = Util.getMillis();
+            s.nace = reloj;
             SHOWS.put(p.pos(), s);
         });
         ClientPlayConnectionEvents.DISCONNECT.register((h, c) -> SHOWS.clear());
@@ -95,6 +102,18 @@ public final class CajaCliente implements BlockEntityRenderer<Cosas.CajaEntidad>
 
     private static ResourceLocation tapa(String t) {
         return ResourceLocation.fromNamespaceAndPath(Axelismon.ID, "block/caja_" + t + "_tapa");
+    }
+
+    private static ResourceLocation base(String t) {
+        return ResourceLocation.fromNamespaceAndPath(Axelismon.ID, "block/caja_" + t);
+    }
+
+    private static void pieza(Minecraft mc, ResourceLocation cual, BlockState st, PoseStack ps, MultiBufferSource buf, int luz) {
+        BakedModel m = ((FabricBakedModelManager) mc.getModelManager()).getModel(cual);
+        if (m != null) {
+            int k = color(st);
+            mc.getBlockRenderer().getModelRenderer().renderModel(ps.last(), buf.getBuffer(RenderType.cutout()), st, m, (k >> 16 & 255) / 255f, (k >> 8 & 255) / 255f, (k & 255) / 255f, luz, OverlayTexture.NO_OVERLAY);
+        }
     }
 
     static int color(BlockState s) {
@@ -125,7 +144,7 @@ public final class CajaCliente implements BlockEntityRenderer<Cosas.CajaEntidad>
         }
         Minecraft mc = Minecraft.getInstance();
         Show s = SHOWS.get(e.getBlockPos());
-        float t = s == null ? -1 : (Util.getMillis() - s.nace) / 1000f;
+        float t = s == null ? -1 : (reloj - s.nace + (mc.isPaused() ? 0 : pt)) / 20f;
         if (s != null && t > TOTAL) {
             SHOWS.remove(e.getBlockPos());
             s = null;
@@ -136,11 +155,11 @@ public final class CajaCliente implements BlockEntityRenderer<Cosas.CajaEntidad>
             case SOUTH -> 180;
             case WEST -> 90;
             default -> 0;
-        };
+        } - (st.getValue(Cosas.Caja.GIRADA) ? 45 : 0);
         // sin nadie abriéndola: si traes su llave en la mano se asoma la luz
         boolean tienta = s == null && mc.player != null && mc.player.getMainHandItem().is(Cosas.LLAVE.get(c.tipo)) && mc.player.distanceToSqr(e.getBlockPos().getCenter()) < 36;
-        float reloj = (Util.getMillis() % 100000L) / 1000f;
-        float abierta = tienta ? 7 + 3 * Mth.sin(reloj * 5) : 0;
+        float hora = (Util.getMillis() % 100000L) / 1000f;
+        float abierta = tienta ? 7 + 3 * Mth.sin(hora * 5) : 0;
         float tiembla = 0;
         if (s != null) {
             tiembla = t < ABRE - 0.15f && t > 0.35f ? (t - 0.35f) * 3.2f : 0;
@@ -154,6 +173,9 @@ public final class CajaCliente implements BlockEntityRenderer<Cosas.CajaEntidad>
         ps.translate(0.5, 0, 0.5);
         ps.mulPose(Axis.YP.rotationDegrees(giro));
         ps.translate(-0.5, 0, -0.5);
+        if (st.getValue(Cosas.Caja.GIRADA)) {
+            pieza(mc, base(c.tipo), st, ps, buf, luz);
+        }
         // la tapa, que gira en su bisagra de atrás
         ps.pushPose();
         float mueve = tiembla * Mth.sin(t * 62);
@@ -161,11 +183,7 @@ public final class CajaCliente implements BlockEntityRenderer<Cosas.CajaEntidad>
         ps.mulPose(Axis.ZP.rotationDegrees(mueve));
         ps.mulPose(Axis.XP.rotationDegrees(abierta + Math.abs(mueve) * 0.8f));
         ps.translate(-0.5, -9 / 16f, -15 / 16f);
-        BakedModel m = ((FabricBakedModelManager) mc.getModelManager()).getModel(tapa(c.tipo));
-        if (m != null) {
-            int k = color(st);
-            mc.getBlockRenderer().getModelRenderer().renderModel(ps.last(), buf.getBuffer(RenderType.cutout()), st, m, (k >> 16 & 255) / 255f, (k >> 8 & 255) / 255f, (k & 255) / 255f, luz, OverlayTexture.NO_OVERLAY);
-        }
+        pieza(mc, tapa(c.tipo), st, ps, buf, luz);
         ps.popPose();
         // la llave entra en la cerradura y gira
         if (s != null && t < ABRE) {

@@ -38,8 +38,8 @@ public final class Cosas {
     /** De qué líderes ya hay trofeo (los dibuja herramientas/lideres.py con su skin). */
     private static final String[] DE = {"rafa"};
     public static final Map<String, Block> TROFEOS = new LinkedHashMap<>();
-    /** Los 4 tipos de caja, del más común al más raro. */
-    public static final List<String> CAJAS = List.of("comun", "rara", "epica", "evento");
+    /** Los tipos de caja. La legendaria solo da Pokémon legendarios. */
+    public static final List<String> CAJAS = List.of("comun", "rara", "epica", "evento", "legendaria");
     public static final Map<String, Block> CAJA = new LinkedHashMap<>();
     public static final Map<String, Item> LLAVE = new LinkedHashMap<>();
     public static net.minecraft.world.level.block.entity.BlockEntityType<CajaEntidad> cajaEntidad;
@@ -48,13 +48,16 @@ public final class Cosas {
     public static final class Caja extends net.minecraft.world.level.block.BaseEntityBlock {
         public static final net.minecraft.world.level.block.state.properties.IntegerProperty ZONA =
                 net.minecraft.world.level.block.state.properties.IntegerProperty.create("zona", 0, 9);
+        /** Un octavo de vuelta más, para ponerlas en círculo (entonces la dibuja entera CajaCliente). */
+        public static final net.minecraft.world.level.block.state.properties.BooleanProperty GIRADA =
+                net.minecraft.world.level.block.state.properties.BooleanProperty.create("girada");
         private static final VoxelShape FORMA = Block.box(0.5, 0, 0.5, 15.5, 14, 15.5);
         public final String tipo;
 
         public Caja(String tipo, BlockBehaviour.Properties p) {
             super(p);
             this.tipo = tipo;
-            registerDefaultState(stateDefinition.any().setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH).setValue(ZONA, 0));
+            registerDefaultState(stateDefinition.any().setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH).setValue(ZONA, 0).setValue(GIRADA, false));
         }
 
         @Override
@@ -64,7 +67,7 @@ public final class Cosas {
 
         @Override
         protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
-            b.add(HorizontalDirectionalBlock.FACING, ZONA);
+            b.add(HorizontalDirectionalBlock.FACING, ZONA, GIRADA);
         }
 
         @Override
@@ -131,7 +134,7 @@ public final class Cosas {
     }
 
     static void registrar() {
-        Rarity[] rareza = {Rarity.COMMON, Rarity.RARE, Rarity.EPIC, Rarity.UNCOMMON};
+        Rarity[] rareza = {Rarity.COMMON, Rarity.RARE, Rarity.EPIC, Rarity.UNCOMMON, Rarity.EPIC};
         for (String t : CAJAS) {
             Rarity r = rareza[CAJAS.indexOf(t)];
             LLAVE.put(t, Registry.register(BuiltInRegistries.ITEM, id("llave_" + t), new Item(new Item.Properties().rarity(r)) {

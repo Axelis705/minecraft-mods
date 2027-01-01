@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lo que dan las cajas (data/axelismon/cajas.json): premios sueltos y grupos ("te toca uno de estos"). Los lugares no se tocan."""
+"""Lo que dan las cajas (data/axelismon/cajas.json): premios sueltos y grupos ("te toca uno de estos"). Y dónde están las cajas."""
 import json, os
 F = os.path.join(os.path.dirname(__file__), '../src/main/resources/data/axelismon/cajas.json')
 C = lambda s: ['cobblemon:' + x for x in s.split()]
@@ -20,6 +20,8 @@ G = {
     # los más famosos, ya evolucionados
     'pokemon_evento': P('ditto pikachu vaporeon jolteon flareon espeon umbreon leafeon glaceon sylveon lucario gengar gardevoir gallade arcanine ninetales gyarados milotic '
                         'lapras snorlax absol zoroark mimikyu chandelure luxray scizor aerodactyl togekiss dragonair altaria charizard blastoise venusaur'),
+    # solo para la caja legendaria
+    'pokemon_legendaria': P('articuno zapdos moltres mewtwo mew lugia hooh regirock regice registeel latias latios rayquaza regigigas xerneas eternatus zarude regieleki regidrago'),
     'balls': C('net_ball nest_ball dive_ball heal_ball repeat_ball timer_ball dusk_ball quick_ball luxury_ball friend_ball lure_ball level_ball heavy_ball fast_ball love_ball moon_ball'),
     'balls_coleccion': C('cherish_ball dream_ball safari_ball sport_ball park_ball beast_ball ancient_poke_ball ancient_great_ball ancient_ultra_ball ancient_feather_ball '
                          'ancient_wing_ball ancient_jet_ball ancient_heavy_ball ancient_leaden_ball ancient_gigaton_ball'),
@@ -48,6 +50,7 @@ k = lambda peso, grupo, con, nombre='Pokémon sorpresa': {'grupo': grupo, 'pokem
 A1, A2, A3 = ('accesorio_1', 'Accesorio sencillo'), ('accesorio_2', 'Accesorio bueno'), ('accesorio_3', 'Accesorio potente')
 BALLS, COL = ('balls', 'Poké Ball especial'), ('balls_coleccion', 'Poké Ball de colección')
 T = {
+    'legendaria': {'legendario': [k(100, 'pokemon_legendaria', 'level=70', 'Pokémon legendario')]},
     'comun': {
         'comun': [o(16, 'poke_ball', 5), o(12, 'potion', 3), d(12, 100), g(10, 'bayas', 'Bayas', 4), g(7, 'curas', 'Medicina', 2), o(6, 'premier_ball', 3)],
         'raro': [o(7, 'exp_candy_xs', 3), d(6, 300), o(6, 'great_ball', 3), o(4, 'super_potion', 2), g(4, *BALLS, 2), g(3, *A1)],
@@ -69,9 +72,15 @@ T = {
         'epico': [g(2.5, *A3), o(1.5, 'ability_patch'), o(1, 'axelismon:llave_epica'), o(1, 'lucky_egg')],
         'legendario': [k(1.7, 'pokemon_evento', 'level=30'), o(0.3, 'master_ball')]},
 }
+# en círculo, en la plaza del centro comercial (ver mercado/mercado.py)
+L = lambda t, x, y, z, m, g: {'tipo': t, 'zona': 0, 'x': x, 'y': y, 'z': z, 'mira': m, 'girada': g}
+LUGARES = [L('legendaria', -164, 94, 510, 'south', False), L('comun', -174, 94, 500, 'east', True), L('rara', -154, 94, 500, 'south', True),
+           L('epica', -154, 94, 520, 'west', True), L('evento', -174, 94, 520, 'north', True)]
+VIEJOS = [[-16, 69, 1007], [-18, 69, 1007], [-749, 88, 681], [-1117, 96, 43], [-629, 80, -648], [-74, 124, -940], [606, 95, -681], [923, 73, 30], [596, 89, 672], [-74, 139, 5]]
 if __name__ == '__main__':
     j = json.load(open(F))
-    j = {'cajas': j['cajas'], 'grupos': G, 'lugares': j['lugares']}
+    j = {'cajas': j['cajas'], 'grupos': G, 'lugares': LUGARES, 'viejos': VIEJOS}
+    j['cajas'].setdefault('legendaria', {'nombre': 'Caja Legendaria', 'color': '3DF0D0', 'premios': []})
     for c, q in T.items():
         j['cajas'][c]['premios'] = [{**x, 'rareza': r} for r, l in q.items() for x in l]
         print(c, len(j['cajas'][c]['premios']), {r: round(sum(x['peso'] for x in l), 2) for r, l in q.items()})

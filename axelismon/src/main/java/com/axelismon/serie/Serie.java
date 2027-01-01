@@ -40,6 +40,8 @@ public final class Serie {
             Lideres.tick(s);
             Cajas.tick(s);
             Arreglos.tick(s);
+            Mercado.tick(s);
+            Luz.tick(s);
             if (reloj % 20 == 0) {
                 Mina.segundo(s);
                 Tiempo.segundo(s);
@@ -62,6 +64,8 @@ public final class Serie {
         Tiempo.registrar();
         Lideres.registrar();
         Arreglos.registrar();
+        Mercado.registrar();
+        Luz.registrar();
         if (FabricLoader.getInstance().isModLoaded("cobblemon")) {
             try {
                 com.axelismon.compat.CobblemonNiveles.registrar();

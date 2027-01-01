@@ -42,7 +42,29 @@ public final class CobblemonLideres {
     /** Batallas que empezaron hablando con un líder (las únicas que cuentan). */
     private static final Map<UUID, Reto> RETOS = new HashMap<>();
 
+    /** Se prende solo mientras empieza una pelea acordada en la plática. */
+    private static boolean acordada;
+
     public static void registrar() {
+        // nadie pelea con un líder sin pasar por su plática (que es la que revisa el orden y el día), venga de donde venga el reto
+        CobblemonEvents.BATTLE_STARTED_PRE.subscribe(Priority.HIGHEST, e -> {
+            if (acordada) {
+                return;
+            }
+            for (BattleActor a : e.getBattle().getActors()) {
+                if (a instanceof com.cobblemon.mod.common.entity.npc.NPCBattleActor n && Lideres.de(n.getNpc()) != null) {
+                    e.cancel();
+                    for (UUID u : e.getBattle().getPlayerUUIDs()) {
+                        ServerPlayer p = Axelismon.servidor() == null ? null : Axelismon.servidor().getPlayerList().getPlayer(u);
+                        Axelismon.LOG.info("[Axelismon] {} retó a {} sin hablar con él: no cuenta", p == null ? u : p.getGameProfile().getName(), Lideres.de(n.getNpc()).nombre);
+                        if (p != null) {
+                            p.server.execute(() -> Lideres.hablar(p, n.getNpc(), Lideres.de(n.getNpc())));
+                        }
+                    }
+                    return;
+                }
+            }
+        });
         CobblemonEvents.BATTLE_VICTORY.subscribe(Priority.NORMAL, e -> {
             Reto r = RETOS.remove(e.getBattle().getBattleId());
             if (r == null) {
@@ -133,7 +155,14 @@ public final class CobblemonLideres {
                 break;
             }
         }
-        BattleStartResult r = BattleBuilder.INSTANCE.pvn(p, n, primero, BattleFormat.Companion.getGEN_9_SINGLES(), false, false);
+        BattleStartResult r;
+        acordada = true;
+        try {
+            r = BattleBuilder.INSTANCE.pvn(p, n, primero, BattleFormat.Companion.getGEN_9_SINGLES(), false, false);
+        } finally {
+            acordada = false;
+        }
+        Axelismon.LOG.info("[Axelismon] {} reta a {}: {}", p.getGameProfile().getName(), t.nombre, r instanceof SuccessfulBattleStart ? "empieza" : "no se pudo");
         if (r instanceof SuccessfulBattleStart b) {
             PokemonBattle x = b.getBattle();
             RETOS.put(x.getBattleId(), new Reto(p.getUUID(), t.id));

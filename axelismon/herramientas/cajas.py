@@ -1,4 +1,4 @@
-"""Las 4 cajas de premios y sus llaves: texturas, modelos (base y tapa por separado, para que la tapa se abra) y archivos.
+"""Las 5 cajas de premios y sus llaves: texturas, modelos (base y tapa por separado, para que la tapa se abra) y archivos.
 Uso: python3 herramientas/cajas.py"""
 import json, math, os, random
 from PIL import Image
@@ -30,7 +30,8 @@ def guarda(o, *p):
 T = {'comun': ('A9683B', '7A4527', 'D8DCE4', '8E95A5', 'FFC98A'),
      'rara': ('2F5FA8', '1E3E78', 'E8EEF8', '92A4C4', '9FD4FF'),
      'epica': ('3A2458', '241539', 'F2C14E', 'A9761E', 'D49BFF'),
-     'evento': ('F7F0FA', 'DCC8EA', 'FF8CC6', 'C2508F', 'FFD0EC')}
+     'evento': ('F7F0FA', 'DCC8EA', 'FF8CC6', 'C2508F', 'FFD0EC'),
+     'legendaria': ('101B44', '070C22', 'FFE9AE', 'C99A3C', 'C8FFF4')}
 
 
 def panel(t, r):
@@ -61,6 +62,14 @@ def panel(t, r):
                     c = hexa('B868FF')
                 elif abs(v) < .24:
                     c = mez(c, hexa('8A3FE0'), .55)
+            elif t == 'legendaria':  # cielo de noche con aurora y estrellas
+                c = mez(b, o, max(0, min(1, y / N + r.uniform(-.05, .05))))
+                for q, (col, h) in enumerate((('2FE0C4', 9), ('7A5CFF', 17), ('2FB8FF', 24))):
+                    w = abs(y - h - 3.2 * math.sin(x * .2 + q * 2) - 1.4 * math.sin(x * .55 + q))
+                    if w < 3.4:
+                        c = mez(c, hexa(col), .75 * (1 - w / 3.4))
+                if (x * 37 + y * 91 + x * y * 13) % 67 == 0:
+                    c = (255, 255, 240)
             else:  # evento: rombos claros con estrellitas
                 q = (x + y) // 8 % 2 ^ ((x - y) // 8) % 2
                 c = mez(b, o, .75 if q else .05)
@@ -119,7 +128,7 @@ def placa(t):
 
 def llave(t):
     b, o = hexa(T[t][2]), hexa(T[t][3])
-    g = {'comun': 'E08A4A', 'rara': '4FA3FF', 'epica': 'B05CFF', 'evento': 'FFD257'}[t]
+    g = {'comun': 'E08A4A', 'rara': '4FA3FF', 'epica': 'B05CFF', 'evento': 'FFD257', 'legendaria': '3DF0D0'}[t]
     pal = {'o': mez(o, (0, 0, 0), .55), 'd': o, 'g': b, 'l': mez(b, (255, 255, 255), .65), 'm': hexa(g), 'n': mez(hexa(g), (0, 0, 0), .4), 'w': mez(hexa(g), (255, 255, 255), .75)}
     f = ['................', '....ooooo.......', '...ogllggo......', '..oglooogdo.....', '..oglomwogdo....', '..ogomnmogdo....', '..oggomnogdo....', '...ogdoogddo....', '...oogdddddoo...',
          '.....ooddoglo...', '........ooglgo..', '.........oogldo.', '........ogdoglgo', '........oddogdgo', '.........oo.odo.', '.............o..']
@@ -168,6 +177,14 @@ def modelos(t):
         tapa += [caja([.9, 12.2, .9], [2.6, 14.2, 2.6], '#metal'), caja([13.4, 12.2, .9], [15.1, 14.2, 2.6], '#metal'), caja([.9, 12.2, 13.4], [2.6, 14.2, 15.1], '#metal'), caja([13.4, 12.2, 13.4], [15.1, 14.2, 15.1], '#metal')]
     if t == 'evento':  # moño
         tapa += [caja([4, 14, 7], [7, 16.2, 9], '#acento', True), caja([9, 14, 7], [12, 16.2, 9], '#acento', True)]
+    if t == 'legendaria':  # corona y una joya grande
+        for x in (3, 7, 11):
+            for z in (3, 11):
+                tapa.append(caja([x + .4, 13.6, z + .4], [x + 1.6, 16.4 if x == 7 else 15.4, z + 1.6], '#metal'))
+        tapa += [caja([6.4, 14.2, 6.4], [9.6, 17.4, 9.6], '#acento', True), caja([6, 13.6, 6], [10, 14.4, 10], '#metal')]
+        for x in (.2, 14.3):
+            for z in (.2, 14.3):
+                tapa.append(caja([x, 9, z], [x + 1.5, 15, z + 1.5], '#metal'))
     tex = {**{k: f'axelismon:block/caja_{t}_{k}' for k in ('panel', 'metal', 'dentro', 'placa')}, 'acento': 'axelismon:block/caja_acento', 'particle': f'axelismon:block/caja_{t}_panel'}
     guarda({'parent': 'block/block', 'textures': tex, 'elements': base}, 'models', 'block', f'caja_{t}.json')
     guarda({'parent': 'block/block', 'textures': tex, 'elements': tapa}, 'models', 'block', f'caja_{t}_tapa.json')
@@ -176,7 +193,9 @@ def modelos(t):
     v = {}
     for z in range(10):
         for d, y in (('north', 0), ('east', 90), ('south', 180), ('west', 270)):
-            v[f'facing={d},zona={z}'] = {'model': f'axelismon:block/caja_{t}', **({'y': y} if y else {})}
+            v[f'facing={d},girada=false,zona={z}'] = {'model': f'axelismon:block/caja_{t}', **({'y': y} if y else {})}
+            v[f'facing={d},girada=true,zona={z}'] = {'model': f'axelismon:block/caja_{t}_girada'}
+    guarda({'textures': {'particle': f'axelismon:block/caja_{t}_panel'}, 'elements': []}, 'models', 'block', f'caja_{t}_girada.json')
     guarda({'variants': v}, 'blockstates', f'caja_{t}.json')
 
 
@@ -185,7 +204,7 @@ acento(r).save(ruta('textures', 'block', 'caja_acento.png'))
 lang = json.load(open(ruta('lang', 'en_us.json'), encoding='utf-8'))
 for k in [k for k in lang if '.llave' in k or '.caja' in k]:
     del lang[k]
-for t, n in (('comun', 'Común'), ('rara', 'Rara'), ('epica', 'Épica'), ('evento', 'de Evento')):
+for t, n in (('comun', 'Común'), ('rara', 'Rara'), ('epica', 'Épica'), ('evento', 'de Evento'), ('legendaria', 'Legendaria')):
     panel(t, r).save(ruta('textures', 'block', f'caja_{t}_panel.png'))
     metal(t, r).save(ruta('textures', 'block', f'caja_{t}_metal.png'))
     dentro(t).save(ruta('textures', 'block', f'caja_{t}_dentro.png'))
