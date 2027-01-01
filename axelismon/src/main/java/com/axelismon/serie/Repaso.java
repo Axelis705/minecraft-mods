@@ -110,7 +110,7 @@ public final class Repaso {
                     ESPERAN.add(k);
                     continue;
                 }
-                if (!d.arreglados.contains(k) || Torres.pendiente(d, k) || Vuelos.pendiente(d, k)) {
+                if (!d.arreglados.contains(k) || Torres.pendiente(d, k) || Vuelos.pendiente(d, k) || Lugares.pendiente(d, k)) {
                     COLA.add(k); // primero lo demás
                     continue;
                 }
@@ -182,7 +182,7 @@ public final class Repaso {
 
     private static int tierra(ServerLevel w, ChunkPos c) {
         Set<BlockPos> ahora = new HashSet<>();
-        for (Diseno d : List.of(Torres.DISENO, Torres.ARBOLES, Vuelos.DISENO)) {
+        for (Diseno d : List.of(Torres.DISENO, Torres.ARBOLES, Vuelos.DISENO, Lugares.DISENO)) {
             d.cambios().getOrDefault(c.toLong(), List.of()).forEach(q -> ahora.add(q.p()));
         }
         int n = 0;

@@ -1,0 +1,35 @@
+{
+ "resourceIdentifier": "cobblemon:standard",
+ "names": [
+  "Fito"
+ ],
+ "hitbox": "player",
+ "canDespawn": false,
+ "isMovable": false,
+ "isInvulnerable": true,
+ "isLeashable": false,
+ "allowProjectileHits": false,
+ "hideNameTag": false,
+ "skill": 3,
+ "autoHealParty": true,
+ "battleConfiguration": {
+  "canChallenge": false
+ },
+ "party": {
+  "type": "simple",
+  "isStatic": false,
+  "pokemon": [
+   "numel level=64",
+   "magcargo level=66"
+  ]
+ },
+ "behaviours": [
+  {
+   "type": "apply_behaviours",
+   "behaviours": [
+    "cobblemon:core",
+    "cobblemon:looks_at_players"
+   ]
+  }
+ ]
+}

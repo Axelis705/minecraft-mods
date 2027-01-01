@@ -1,53 +1,1541 @@
 [
-  {
-    "id": "beto", "nombre": "Beto", "rango": "Ayudante de Rafa", "color": "F2A03D", "gimnasio": 1, "tono": 0.85,
-    "equipo": ["rolycoly level=3"], "habilidad": 1, "puesto": [0.5, 69, 862.5, 0],
-    "textos": {
-      "hola": ["¡Casco obligatorio en esta zona! ¿No traes? Bueno... pelea bajo tu propio riesgo.", "Soy Beto. Yo construí estas escaleras. Por eso no hay elevador."],
-      "otra": ["¿Otra vez? Mira que apenas terminé de levantar el andamio."],
-      "pierde": ["¡Me tiraste el andamio! Pasa, pasa...", "Rocío está en el segundo piso. Sube por las escaleras. Mis escaleras."],
-      "pierde_otra": ["Y otra vez al suelo. Voy a empezar a pelear acostado."],
-      "gana": ["¡Otro ladrillo para mi pared!", "Cura a tus Pokémon y regresa cuando quieras."]
-    },
-    "premio": {"dinero": 150}
+ {
+  "id": "beto",
+  "nombre": "Beto",
+  "rango": "Ayudante de Rafa",
+  "color": "F2A03D",
+  "gimnasio": 1,
+  "tono": 0.85,
+  "equipo": [
+   "rolycoly level=3"
+  ],
+  "habilidad": 1,
+  "puesto": [
+   0.5,
+   69,
+   862.5,
+   0
+  ],
+  "textos": {
+   "hola": [
+    "¡Casco obligatorio en esta zona! ¿No traes? Bueno... pelea bajo tu propio riesgo.",
+    "Soy Beto. Yo construí estas escaleras. Por eso no hay elevador."
+   ],
+   "otra": [
+    "¿Otra vez? Mira que apenas terminé de levantar el andamio."
+   ],
+   "pierde": [
+    "¡Me tiraste el andamio! Pasa, pasa...",
+    "Rocío está en el segundo piso. Sube por las escaleras. Mis escaleras."
+   ],
+   "pierde_otra": [
+    "Y otra vez al suelo. Voy a empezar a pelear acostado."
+   ],
+   "gana": [
+    "¡Otro ladrillo para mi pared!",
+    "Cura a tus Pokémon y regresa cuando quieras."
+   ]
   },
-  {
-    "id": "rocio", "nombre": "Rocío", "rango": "Ayudante de Rafa", "color": "4FC3B0", "gimnasio": 1, "tono": 1.35, "delgado": true,
-    "equipo": ["dwebble level=4"], "habilidad": 1, "puesto": [0.5, 81, 832.5, 0], "necesita": ["beto"],
-    "textos": {
-      "hola": ["¿Subiste por las escaleras? Qué aburrido. Yo trepo por la pared.", "Si quieres ver a Rafa, primero tienes que pasar por mí."],
-      "falta": ["¿Te saltaste a {faltan}? Aquí vamos en orden.", "Gánale primero. Está abajo, en la entrada. Yo te espero aquí colgada."],
-      "otra": ["¿Revancha? Va. Pero esta vez me amarro bien la cuerda."],
-      "pierde": ["Me resbalé. No cuenta... Bueno, sí cuenta.", "Rafa está en el último piso. No le digas que perdí tan rápido."],
-      "pierde_otra": ["Ya, ya entendí. Eres mejor que yo. Pero yo trepo mejor."],
-      "gana": ["¡Cuidado con la caída!", "Cura a tus Pokémon y vuelve a intentarlo."]
-    },
-    "premio": {"dinero": 200, "objetos": {"cobblemon:potion": 2}}
+  "premio": {
+   "dinero": 150
+  }
+ },
+ {
+  "id": "rocio",
+  "nombre": "Rocío",
+  "rango": "Ayudante de Rafa",
+  "color": "4FC3B0",
+  "gimnasio": 1,
+  "tono": 1.35,
+  "delgado": true,
+  "equipo": [
+   "dwebble level=4"
+  ],
+  "habilidad": 1,
+  "puesto": [
+   0.5,
+   81,
+   832.5,
+   0
+  ],
+  "necesita": [
+   "beto"
+  ],
+  "textos": {
+   "hola": [
+    "¿Subiste por las escaleras? Qué aburrido. Yo trepo por la pared.",
+    "Si quieres ver a Rafa, primero tienes que pasar por mí."
+   ],
+   "falta": [
+    "¿Te saltaste a {faltan}? Aquí vamos en orden.",
+    "Gánale primero. Está abajo, en la entrada. Yo te espero aquí colgada."
+   ],
+   "otra": [
+    "¿Revancha? Va. Pero esta vez me amarro bien la cuerda."
+   ],
+   "pierde": [
+    "Me resbalé. No cuenta... Bueno, sí cuenta.",
+    "Rafa está en el último piso. No le digas que perdí tan rápido."
+   ],
+   "pierde_otra": [
+    "Ya, ya entendí. Eres mejor que yo. Pero yo trepo mejor."
+   ],
+   "gana": [
+    "¡Cuidado con la caída!",
+    "Cura a tus Pokémon y vuelve a intentarlo."
+   ]
   },
-  {
-    "id": "rafa", "nombre": "Rafa", "rango": "Líder del gimnasio 1", "color": "D9B36C", "gimnasio": 1, "lider": true, "tono": 0.7,
-    "equipo": ["geodude level=5", "roggenrola level=5", "onix level=6"], "habilidad": 2, "puesto": [0.5, 93, 813.5, 0], "necesita": ["beto", "rocio"],
-    "textos": {
-      "hola": ["¿Subiste tres pisos para perder?", "Hubieras usado el elevador. Ah, cierto... no hay.", "Soy Rafa. Aquí todo es de piedra: el piso, mis Pokémon y mi corazón.", "Si me ganas, te llevas la medalla. Si pierdes, te llevas las escaleras. ¿Te animas?"],
-      "otra": ["¡Tú otra vez! Mis piedras todavía te recuerdan.", "Hoy hay premio si me ganas. Chiquito, pero premio."],
-      "practica": ["Hoy ya te di tu premio, no soy cajero automático.", "Pero si quieres pelear por gusto, adelante."],
-      "falta": ["Alto ahí. Nadie llega conmigo sin pasar por mi equipo.", "Primero gánale a {faltan}. Están abajo. Y no, sigue sin haber elevador."],
-      "cerrado": ["Mi gimnasio abre el día {dia}. Las piedras no tenemos prisa."],
-      "pierde": ["Déjame decir que te dejé ganar, ¿va?", "Está bien, está bien... fue una victoria limpia. Aquí está tu medalla.", "También te llevas un trofeo. Soy yo, pero más guapo.", "Ya puedes entrar a {zona}. Saluda a {siguiente} de mi parte... o mejor no."],
-      "pierde_otra": ["Me volviste a ganar. Voy a empezar a cobrar la entrada."],
-      "pierde_practica": ["Ya, ya, ganaste. Pero por hoy se acabaron los premios, ¿eh?"],
-      "gana": ["No llores, que se me mojan las piedras.", "Cura a tus Pokémon y vuelve cuando quieras. Yo de aquí no me muevo."]
-    },
-    "premio": {"dinero": 1500, "objetos": {"axelismon:llave_comun": 3, "cobblemon:poke_ball": 5, "axelismon:trofeo_rafa": 1}},
-    "diario": {"dinero": 150, "llave": 0.2}
+  "premio": {
+   "dinero": 200,
+   "objetos": {
+    "cobblemon:potion": 2
+   }
+  }
+ },
+ {
+  "id": "rafa",
+  "nombre": "Rafa",
+  "rango": "Líder del gimnasio 1",
+  "color": "D9B36C",
+  "gimnasio": 1,
+  "lider": true,
+  "tono": 0.7,
+  "equipo": [
+   "geodude level=5",
+   "roggenrola level=5",
+   "onix level=6"
+  ],
+  "habilidad": 2,
+  "puesto": [
+   0.5,
+   93,
+   813.5,
+   0
+  ],
+  "necesita": [
+   "beto",
+   "rocio"
+  ],
+  "textos": {
+   "hola": [
+    "¿Subiste tres pisos para perder?",
+    "Hubieras usado el elevador. Ah, cierto... no hay.",
+    "Soy Rafa. Aquí todo es de piedra: el piso, mis Pokémon y mi corazón.",
+    "Si me ganas, te llevas la medalla. Si pierdes, te llevas las escaleras. ¿Te animas?"
+   ],
+   "otra": [
+    "¡Tú otra vez! Mis piedras todavía te recuerdan.",
+    "Hoy hay premio si me ganas. Chiquito, pero premio."
+   ],
+   "practica": [
+    "Hoy ya te di tu premio, no soy cajero automático.",
+    "Pero si quieres pelear por gusto, adelante."
+   ],
+   "falta": [
+    "Alto ahí. Nadie llega conmigo sin pasar por mi equipo.",
+    "Primero gánale a {faltan}. Están abajo. Y no, sigue sin haber elevador."
+   ],
+   "cerrado": [
+    "Mi gimnasio abre el día {dia}. Las piedras no tenemos prisa."
+   ],
+   "pierde": [
+    "Déjame decir que te dejé ganar, ¿va?",
+    "Está bien, está bien... fue una victoria limpia. Aquí está tu medalla.",
+    "También te llevas un trofeo. Soy yo, pero más guapo.",
+    "Ya puedes entrar a {zona}. Saluda a {siguiente} de mi parte... o mejor no."
+   ],
+   "pierde_otra": [
+    "Me volviste a ganar. Voy a empezar a cobrar la entrada."
+   ],
+   "pierde_practica": [
+    "Ya, ya, ganaste. Pero por hoy se acabaron los premios, ¿eh?"
+   ],
+   "gana": [
+    "No llores, que se me mojan las piedras.",
+    "Cura a tus Pokémon y vuelve cuando quieras. Yo de aquí no me muevo."
+   ]
   },
-  {"id": "nico", "nombre": "Nico", "rango": "Vigía de Pueblo Raíz", "color": "6FBF5A", "gimnasio": 1, "torre": true, "tono": 1.5, "equipo": ["pidgey level=4", "hoothoot level=4"], "habilidad": 2, "puesto": [277.5, 101, 1075.5, 6], "textos": {"hola": ["¡Llegaste! Y sin descansar. Bueno, te vi descansar en la ventana.", "Desde aquí se ve todo Pueblo Raíz. Si me ganas, te lo apunto en tu mapa."], "otra": ["Otra vez tú. ¿Subiste por la vista o por la revancha?"], "pierde": ["¡Ahí va! Ya quedó tu mapa de Pueblo Raíz.", "Ábrelo con la M. Y baja con cuidado, que nadie limpia esas escaleras."], "pierde_otra": ["Tu mapa ya está completo por acá. Pero qué buena batalla."], "gana": ["Ni modo, hoy no hay mapa. La vista sí es gratis.", "Cura a tus Pokémon y vuelve a subir."]}, "premio": {"dinero": 100}},
-  {"id": "abril", "nombre": "Abril", "rango": "Vigía de Ciudad Pétalo", "color": "F58FB9", "gimnasio": 2, "torre": true, "tono": 1.4, "equipo": ["butterfree level=13", "flabebe level=12", "swablu level=13"], "habilidad": 2, "puesto": [-1046.5, 98, 634.5, 96], "textos": {"hola": ["Shhh... se están peinando los cerezos.", "Soy Abril, la vigía de Ciudad Pétalo. ¿Una batalla rápida, antes de que cambie el viento?"], "otra": ["¿Otra? Los pétalos todavía se están riendo de la pasada."], "pierde": ["Qué bonito peleas. Toma, el mapa de Ciudad Pétalo.", "Lo dibujé con tinta rosa, pero la imprenta no quiso."], "pierde_otra": ["Tu mapa ya está completo por acá. Pero qué buena batalla."], "gana": ["Tranquilo. Las flores también se caen y nadie les dice nada.", "Cura a tus Pokémon y vuelve a subir."]}, "premio": {"dinero": 200}},
-  {"id": "chuy", "nombre": "Don Chuy", "rango": "Vigía de Pueblo Cobre", "color": "D9824A", "gimnasio": 3, "torre": true, "tono": 0.75, "equipo": ["trapinch level=26", "sandile level=26", "skarmory level=27"], "habilidad": 2, "puesto": [-1191.5, 120, -371.5, 96], "textos": {"hola": ["Cuarenta años subiendo esta torre. Las rodillas ya piden elevador.", "Gáneme, joven, y le paso el mapa de Pueblo Cobre. Así ya no tengo que bajar a explicarle a nadie."], "otra": ["¿Otra vez? Bueno, déjeme sentarme primero."], "pierde": ["¡Ah, caray! Tenga su mapa de Pueblo Cobre, bien ganado.", "Si encuentra mis lentes allá abajo, me avisa."], "pierde_otra": ["Tu mapa ya está completo por acá. Pero qué buena batalla."], "gana": ["No se agüite. Yo perdí contra una gallina en el noventa y dos.", "Cura a tus Pokémon y vuelve a subir."]}, "premio": {"dinero": 300}},
-  {"id": "coral", "nombre": "Coral", "rango": "Vigía de Bahía Azul", "color": "3FA9E0", "gimnasio": 4, "torre": true, "tono": 1.3, "equipo": ["wingull level=36", "mantyke level=36", "pelipper level=37"], "habilidad": 2, "puesto": [-466.5, 86, -1059.5, 186], "textos": {"hola": ["Huele a sal, a peces y a que vas a perder.", "Soy Coral. Vigilo Bahía Azul y a los que se meten al mar sin flotador."], "otra": ["¿Revancha? La marea siempre regresa, y tú también."], "pierde": ["Me dejaste como náufraga. Aquí está tu mapa de Bahía Azul.", "Lo azul es agua. Lo digo porque ya me preguntaron."], "pierde_otra": ["Tu mapa ya está completo por acá. Pero qué buena batalla."], "gana": ["Te llevó la corriente. Respira y vuelve a intentarlo.", "Cura a tus Pokémon y vuelve a subir."]}, "premio": {"dinero": 400}},
-  {"id": "nieves", "nombre": "Nieves", "rango": "Vigía de Ciudad Nevada", "color": "CDEBF7", "gimnasio": 5, "torre": true, "tono": 1.2, "equipo": ["delibird level=46", "piloswine level=46", "glalie level=47"], "habilidad": 3, "puesto": [-103.5, 91, -520.5, 6], "textos": {"hola": ["¿T-trajiste ch-chocolate? ¿No? Entonces peleamos.", "Así por lo menos entramos en calor. Si ganas, te doy el mapa de Ciudad Nevada."], "otra": ["¿Otra batalla? Perfecto, se me estaban congelando las ideas."], "pierde": ["Brrr... ganaste. El mapa de Ciudad Nevada es tuyo.", "Todo lo blanco es nieve. No es que me faltara tinta."], "pierde_otra": ["Tu mapa ya está completo por acá. Pero qué buena batalla."], "gana": ["Te quedaste helado. Es normal, aquí nos pasa a todos.", "Cura a tus Pokémon y vuelve a subir."]}, "premio": {"dinero": 500}},
-  {"id": "bruno", "nombre": "Bruno", "rango": "Vigía de Bosque Sombrío", "color": "7A6AC9", "gimnasio": 6, "torre": true, "tono": 0.7, "equipo": ["honchkrow level=56", "crobat level=56", "noivern level=57"], "habilidad": 3, "puesto": [599.5, 93, -1051.5, 186], "textos": {"hola": ["Te escuché desde el primer escalón. El tercero rechina.", "Soy Bruno. De noche veo Bosque Sombrío completo. De día duermo. Gáname y te presto mis ojos."], "otra": ["Otra vez tus pasos. Ya me los sé de memoria."], "pierde": ["Silencioso y fuerte. Me agradas. Toma el mapa de Bosque Sombrío.", "Lo oscuro es bosque. Lo muy oscuro... mejor rodéalo."], "pierde_otra": ["Tu mapa ya está completo por acá. Pero qué buena batalla."], "gana": ["La oscuridad gana seguido. No es personal.", "Cura a tus Pokémon y vuelve a subir."]}, "premio": {"dinero": 600}},
-  {"id": "lola", "nombre": "Lola", "rango": "Vigía de Puerto Volcán", "color": "E8502E", "gimnasio": 7, "torre": true, "tono": 1.1, "equipo": ["camerupt level=66", "torkoal level=66", "talonflame level=67"], "habilidad": 3, "puesto": [1007.5, 94, -380.5, 276], "textos": {"hola": ["¡Cuidado con el barandal, que quema! Bueno, todo quema.", "Soy Lola, vigía de Puerto Volcán. Mi trabajo es avisar si el volcán despierta. El tuyo es ganarme."], "otra": ["¿Más? ¡Échale leña!"], "pierde": ["¡Uf, me apagaste! Aquí tienes el mapa de Puerto Volcán.", "Lo naranja no es jugo. No lo pruebes."], "pierde_otra": ["Tu mapa ya está completo por acá. Pero qué buena batalla."], "gana": ["Te salió humo. Toma agua y regresa.", "Cura a tus Pokémon y vuelve a subir."]}, "premio": {"dinero": 700}},
-  {"id": "simon", "nombre": "Simón", "rango": "Vigía de Pradera Alta", "color": "A6D94A", "gimnasio": 8, "torre": true, "tono": 0.95, "equipo": ["jumpluff level=76", "altaria level=76", "ampharos level=77"], "habilidad": 3, "puesto": [1099.5, 117, 495.5, 276], "textos": {"hola": ["¿Ves ese punto blanco? Es una oveja. ¿Y ese otro? También.", "Llevo todo el día contando y voy en la misma. Distráeme con una batalla y te doy el mapa de Pradera Alta."], "otra": ["¡Qué bueno que regresaste! Ya me estaba durmiendo."], "pierde": ["Ganaste y perdí la cuenta. Ten el mapa de Pradera Alta.", "Si ves una oveja de más, no me digas."], "pierde_otra": ["Tu mapa ya está completo por acá. Pero qué buena batalla."], "gana": ["Casi. Eso mismo le digo a las ovejas.", "Cura a tus Pokémon y vuelve a subir."]}, "premio": {"dinero": 800}},
-  {"id": "aurora", "nombre": "Aurora", "rango": "Vigía de Ciudad Corona", "color": "F2C230", "gimnasio": 9, "torre": true, "tono": 1.25, "equipo": ["togekiss level=88", "corviknight level=88", "metagross level=89", "dragonite level=90"], "habilidad": 4, "puesto": [-408.5, 108, 12.5, 186], "textos": {"hola": ["Así que llegaste hasta la última torre. Desde aquí se ve todo lo que caminaste.", "Soy Aurora. Dame una batalla digna de Ciudad Corona y terminamos tu mapa juntos."], "otra": ["Siempre es un gusto. Aunque hoy no pienso ser amable."], "pierde": ["Magnífico. Con Ciudad Corona, tu mapa está a un paso de estar completo.", "Míralo bien: cada rincón de ahí lo ganaste tú."], "pierde_otra": ["Tu mapa ya está completo por acá. Pero qué buena batalla."], "gana": ["La cima no se mueve. Tómate tu tiempo.", "Cura a tus Pokémon y vuelve a subir."]}, "premio": {"dinero": 900}}
+  "premio": {
+   "dinero": 1500,
+   "objetos": {
+    "axelismon:llave_comun": 3,
+    "cobblemon:poke_ball": 5,
+    "axelismon:trofeo_rafa": 1
+   }
+  },
+  "diario": {
+   "dinero": 150,
+   "llave": 0.2
+  }
+ },
+ {
+  "id": "nico",
+  "nombre": "Nico",
+  "rango": "Vigía de Pueblo Raíz",
+  "color": "6FBF5A",
+  "gimnasio": 1,
+  "torre": true,
+  "tono": 1.5,
+  "equipo": [
+   "pidgey level=4",
+   "hoothoot level=4"
+  ],
+  "habilidad": 2,
+  "puesto": [
+   277.5,
+   101,
+   1075.5,
+   6
+  ],
+  "textos": {
+   "hola": [
+    "¡Llegaste! Y sin descansar. Bueno, te vi descansar en la ventana.",
+    "Desde aquí se ve todo Pueblo Raíz. Si me ganas, te lo apunto en tu mapa."
+   ],
+   "otra": [
+    "Otra vez tú. ¿Subiste por la vista o por la revancha?"
+   ],
+   "pierde": [
+    "¡Ahí va! Ya quedó tu mapa de Pueblo Raíz.",
+    "Ábrelo con la M. Y baja con cuidado, que nadie limpia esas escaleras."
+   ],
+   "pierde_otra": [
+    "Tu mapa ya está completo por acá. Pero qué buena batalla."
+   ],
+   "gana": [
+    "Ni modo, hoy no hay mapa. La vista sí es gratis.",
+    "Cura a tus Pokémon y vuelve a subir."
+   ]
+  },
+  "premio": {
+   "dinero": 100
+  }
+ },
+ {
+  "id": "abril",
+  "nombre": "Abril",
+  "rango": "Vigía de Ciudad Pétalo",
+  "color": "F58FB9",
+  "gimnasio": 2,
+  "torre": true,
+  "tono": 1.4,
+  "equipo": [
+   "butterfree level=13",
+   "flabebe level=12",
+   "swablu level=13"
+  ],
+  "habilidad": 2,
+  "puesto": [
+   -1046.5,
+   98,
+   634.5,
+   96
+  ],
+  "textos": {
+   "hola": [
+    "Shhh... se están peinando los cerezos.",
+    "Soy Abril, la vigía de Ciudad Pétalo. ¿Una batalla rápida, antes de que cambie el viento?"
+   ],
+   "otra": [
+    "¿Otra? Los pétalos todavía se están riendo de la pasada."
+   ],
+   "pierde": [
+    "Qué bonito peleas. Toma, el mapa de Ciudad Pétalo.",
+    "Lo dibujé con tinta rosa, pero la imprenta no quiso."
+   ],
+   "pierde_otra": [
+    "Tu mapa ya está completo por acá. Pero qué buena batalla."
+   ],
+   "gana": [
+    "Tranquilo. Las flores también se caen y nadie les dice nada.",
+    "Cura a tus Pokémon y vuelve a subir."
+   ]
+  },
+  "premio": {
+   "dinero": 200
+  }
+ },
+ {
+  "id": "chuy",
+  "nombre": "Don Chuy",
+  "rango": "Vigía de Pueblo Cobre",
+  "color": "D9824A",
+  "gimnasio": 3,
+  "torre": true,
+  "tono": 0.75,
+  "equipo": [
+   "trapinch level=26",
+   "sandile level=26",
+   "skarmory level=27"
+  ],
+  "habilidad": 2,
+  "puesto": [
+   -1191.5,
+   120,
+   -371.5,
+   96
+  ],
+  "textos": {
+   "hola": [
+    "Cuarenta años subiendo esta torre. Las rodillas ya piden elevador.",
+    "Gáneme, joven, y le paso el mapa de Pueblo Cobre. Así ya no tengo que bajar a explicarle a nadie."
+   ],
+   "otra": [
+    "¿Otra vez? Bueno, déjeme sentarme primero."
+   ],
+   "pierde": [
+    "¡Ah, caray! Tenga su mapa de Pueblo Cobre, bien ganado.",
+    "Si encuentra mis lentes allá abajo, me avisa."
+   ],
+   "pierde_otra": [
+    "Tu mapa ya está completo por acá. Pero qué buena batalla."
+   ],
+   "gana": [
+    "No se agüite. Yo perdí contra una gallina en el noventa y dos.",
+    "Cura a tus Pokémon y vuelve a subir."
+   ]
+  },
+  "premio": {
+   "dinero": 300
+  }
+ },
+ {
+  "id": "coral",
+  "nombre": "Coral",
+  "rango": "Vigía de Bahía Azul",
+  "color": "3FA9E0",
+  "gimnasio": 4,
+  "torre": true,
+  "tono": 1.3,
+  "equipo": [
+   "wingull level=36",
+   "mantyke level=36",
+   "pelipper level=37"
+  ],
+  "habilidad": 2,
+  "puesto": [
+   -466.5,
+   86,
+   -1059.5,
+   186
+  ],
+  "textos": {
+   "hola": [
+    "Huele a sal, a peces y a que vas a perder.",
+    "Soy Coral. Vigilo Bahía Azul y a los que se meten al mar sin flotador."
+   ],
+   "otra": [
+    "¿Revancha? La marea siempre regresa, y tú también."
+   ],
+   "pierde": [
+    "Me dejaste como náufraga. Aquí está tu mapa de Bahía Azul.",
+    "Lo azul es agua. Lo digo porque ya me preguntaron."
+   ],
+   "pierde_otra": [
+    "Tu mapa ya está completo por acá. Pero qué buena batalla."
+   ],
+   "gana": [
+    "Te llevó la corriente. Respira y vuelve a intentarlo.",
+    "Cura a tus Pokémon y vuelve a subir."
+   ]
+  },
+  "premio": {
+   "dinero": 400
+  }
+ },
+ {
+  "id": "nieves",
+  "nombre": "Nieves",
+  "rango": "Vigía de Ciudad Nevada",
+  "color": "CDEBF7",
+  "gimnasio": 5,
+  "torre": true,
+  "tono": 1.2,
+  "equipo": [
+   "delibird level=46",
+   "piloswine level=46",
+   "glalie level=47"
+  ],
+  "habilidad": 3,
+  "puesto": [
+   -103.5,
+   91,
+   -520.5,
+   6
+  ],
+  "textos": {
+   "hola": [
+    "¿T-trajiste ch-chocolate? ¿No? Entonces peleamos.",
+    "Así por lo menos entramos en calor. Si ganas, te doy el mapa de Ciudad Nevada."
+   ],
+   "otra": [
+    "¿Otra batalla? Perfecto, se me estaban congelando las ideas."
+   ],
+   "pierde": [
+    "Brrr... ganaste. El mapa de Ciudad Nevada es tuyo.",
+    "Todo lo blanco es nieve. No es que me faltara tinta."
+   ],
+   "pierde_otra": [
+    "Tu mapa ya está completo por acá. Pero qué buena batalla."
+   ],
+   "gana": [
+    "Te quedaste helado. Es normal, aquí nos pasa a todos.",
+    "Cura a tus Pokémon y vuelve a subir."
+   ]
+  },
+  "premio": {
+   "dinero": 500
+  }
+ },
+ {
+  "id": "bruno",
+  "nombre": "Bruno",
+  "rango": "Vigía de Bosque Sombrío",
+  "color": "7A6AC9",
+  "gimnasio": 6,
+  "torre": true,
+  "tono": 0.7,
+  "equipo": [
+   "honchkrow level=56",
+   "crobat level=56",
+   "noivern level=57"
+  ],
+  "habilidad": 3,
+  "puesto": [
+   599.5,
+   93,
+   -1051.5,
+   186
+  ],
+  "textos": {
+   "hola": [
+    "Te escuché desde el primer escalón. El tercero rechina.",
+    "Soy Bruno. De noche veo Bosque Sombrío completo. De día duermo. Gáname y te presto mis ojos."
+   ],
+   "otra": [
+    "Otra vez tus pasos. Ya me los sé de memoria."
+   ],
+   "pierde": [
+    "Silencioso y fuerte. Me agradas. Toma el mapa de Bosque Sombrío.",
+    "Lo oscuro es bosque. Lo muy oscuro... mejor rodéalo."
+   ],
+   "pierde_otra": [
+    "Tu mapa ya está completo por acá. Pero qué buena batalla."
+   ],
+   "gana": [
+    "La oscuridad gana seguido. No es personal.",
+    "Cura a tus Pokémon y vuelve a subir."
+   ]
+  },
+  "premio": {
+   "dinero": 600
+  }
+ },
+ {
+  "id": "lola",
+  "nombre": "Lola",
+  "rango": "Vigía de Puerto Volcán",
+  "color": "E8502E",
+  "gimnasio": 7,
+  "torre": true,
+  "tono": 1.1,
+  "equipo": [
+   "camerupt level=66",
+   "torkoal level=66",
+   "talonflame level=67"
+  ],
+  "habilidad": 3,
+  "puesto": [
+   1007.5,
+   94,
+   -380.5,
+   276
+  ],
+  "textos": {
+   "hola": [
+    "¡Cuidado con el barandal, que quema! Bueno, todo quema.",
+    "Soy Lola, vigía de Puerto Volcán. Mi trabajo es avisar si el volcán despierta. El tuyo es ganarme."
+   ],
+   "otra": [
+    "¿Más? ¡Échale leña!"
+   ],
+   "pierde": [
+    "¡Uf, me apagaste! Aquí tienes el mapa de Puerto Volcán.",
+    "Lo naranja no es jugo. No lo pruebes."
+   ],
+   "pierde_otra": [
+    "Tu mapa ya está completo por acá. Pero qué buena batalla."
+   ],
+   "gana": [
+    "Te salió humo. Toma agua y regresa.",
+    "Cura a tus Pokémon y vuelve a subir."
+   ]
+  },
+  "premio": {
+   "dinero": 700
+  }
+ },
+ {
+  "id": "simon",
+  "nombre": "Simón",
+  "rango": "Vigía de Pradera Alta",
+  "color": "A6D94A",
+  "gimnasio": 8,
+  "torre": true,
+  "tono": 0.95,
+  "equipo": [
+   "jumpluff level=76",
+   "altaria level=76",
+   "ampharos level=77"
+  ],
+  "habilidad": 3,
+  "puesto": [
+   1099.5,
+   117,
+   495.5,
+   276
+  ],
+  "textos": {
+   "hola": [
+    "¿Ves ese punto blanco? Es una oveja. ¿Y ese otro? También.",
+    "Llevo todo el día contando y voy en la misma. Distráeme con una batalla y te doy el mapa de Pradera Alta."
+   ],
+   "otra": [
+    "¡Qué bueno que regresaste! Ya me estaba durmiendo."
+   ],
+   "pierde": [
+    "Ganaste y perdí la cuenta. Ten el mapa de Pradera Alta.",
+    "Si ves una oveja de más, no me digas."
+   ],
+   "pierde_otra": [
+    "Tu mapa ya está completo por acá. Pero qué buena batalla."
+   ],
+   "gana": [
+    "Casi. Eso mismo le digo a las ovejas.",
+    "Cura a tus Pokémon y vuelve a subir."
+   ]
+  },
+  "premio": {
+   "dinero": 800
+  }
+ },
+ {
+  "id": "aurora",
+  "nombre": "Aurora",
+  "rango": "Vigía de Ciudad Corona",
+  "color": "F2C230",
+  "gimnasio": 9,
+  "torre": true,
+  "tono": 1.25,
+  "equipo": [
+   "togekiss level=88",
+   "corviknight level=88",
+   "metagross level=89",
+   "dragonite level=90"
+  ],
+  "habilidad": 4,
+  "puesto": [
+   -408.5,
+   108,
+   12.5,
+   186
+  ],
+  "textos": {
+   "hola": [
+    "Así que llegaste hasta la última torre. Desde aquí se ve todo lo que caminaste.",
+    "Soy Aurora. Dame una batalla digna de Ciudad Corona y terminamos tu mapa juntos."
+   ],
+   "otra": [
+    "Siempre es un gusto. Aunque hoy no pienso ser amable."
+   ],
+   "pierde": [
+    "Magnífico. Con Ciudad Corona, tu mapa está a un paso de estar completo.",
+    "Míralo bien: cada rincón de ahí lo ganaste tú."
+   ],
+   "pierde_otra": [
+    "Tu mapa ya está completo por acá. Pero qué buena batalla."
+   ],
+   "gana": [
+    "La cima no se mueve. Tómate tu tiempo.",
+    "Cura a tus Pokémon y vuelve a subir."
+   ]
+  },
+  "premio": {
+   "dinero": 900
+  }
+ },
+ {
+  "id": "tomas",
+  "nombre": "Tomás",
+  "rango": "Campista",
+  "color": "6FBF5A",
+  "gimnasio": 1,
+  "campamento": true,
+  "tono": 1.0,
+  "equipo": [
+   "zigzagoon level=3",
+   "starly level=4"
+  ],
+  "habilidad": 2,
+  "puesto": [
+   -28.5,
+   79,
+   687.5,
+   -90
+  ],
+  "textos": {
+   "hola": [
+    "¿Hueles eso? Son bombones. Se me cayeron a la fogata, pero siguen siendo bombones.",
+    "Te los cambio por una batalla."
+   ],
+   "otra": [
+    "¡Volviste! Hoy la fogata prendió a la primera, así que ando confiado."
+   ],
+   "practica": [
+    "Por hoy ya te pagué. Si quieres, peleamos por puro gusto."
+   ],
+   "pierde": [
+    "Perdí yo y perdieron los bombones. Toma, lo prometido."
+   ],
+   "pierde_otra": [
+    "Otra vez me ganaste. Aquí está lo de hoy.",
+    "Mañana te espero con más ganas."
+   ],
+   "pierde_practica": [
+    "Bien peleado. Mañana sí hay premio."
+   ],
+   "gana": [
+    "¡Gané! Que alguien le avise a mi mamá."
+   ]
+  },
+  "premio": {
+   "dinero": 220,
+   "objetos": {
+    "cobblemon:poke_ball": 3
+   }
+  },
+  "diario": {
+   "dinero": 110
+  }
+ },
+ {
+  "id": "maru",
+  "nombre": "Maru",
+  "rango": "Campista",
+  "color": "6FBF5A",
+  "gimnasio": 1,
+  "campamento": true,
+  "tono": 1.35,
+  "equipo": [
+   "sentret level=4",
+   "lotad level=4"
+  ],
+  "habilidad": 2,
+  "puesto": [
+   -28.5,
+   79,
+   697.5,
+   -90
+  ],
+  "textos": {
+   "hola": [
+    "Yo armé las dos tiendas. Tomás armó la excusa para no ayudar.",
+    "¿Una batalla mientras hierve el agua?"
+   ],
+   "otra": [
+    "¿La revancha de hoy? Va, el café todavía está caliente."
+   ],
+   "practica": [
+    "Hoy ya cobraste, ¿eh? Pero practicar es gratis."
+   ],
+   "pierde": [
+    "Peleas mejor de lo que Tomás cocina. Bueno, eso no es difícil. Ten."
+   ],
+   "pierde_otra": [
+    "Otra vez me ganaste. Aquí está lo de hoy.",
+    "Mañana te espero con más ganas."
+   ],
+   "pierde_practica": [
+    "Bien peleado. Mañana sí hay premio."
+   ],
+   "gana": [
+    "Descansa junto al fuego y luego me buscas otra vez."
+   ]
+  },
+  "premio": {
+   "dinero": 220,
+   "objetos": {
+    "cobblemon:poke_ball": 3
+   }
+  },
+  "diario": {
+   "dinero": 110
+  }
+ },
+ {
+  "id": "flora",
+  "nombre": "Flora",
+  "rango": "Campista",
+  "color": "F58FB9",
+  "gimnasio": 2,
+  "campamento": true,
+  "tono": 1.3,
+  "equipo": [
+   "budew level=12",
+   "bellossom level=13"
+  ],
+  "habilidad": 2,
+  "puesto": [
+   -478.5,
+   72,
+   315.5,
+   0
+  ],
+  "textos": {
+   "hola": [
+    "No pises ahí. Ni ahí. Ni... bueno, ya lo pisaste.",
+    "Eso se arregla con una batalla."
+   ],
+   "otra": [
+    "Hoy brotaron tres más. Ven, pelea con cuidado."
+   ],
+   "practica": [
+    "Hoy ya te di lo tuyo. ¿Practicamos?"
+   ],
+   "pierde": [
+    "Ganaste y no aplastaste ni una flor. Te lo ganaste."
+   ],
+   "pierde_otra": [
+    "Otra vez me ganaste. Aquí está lo de hoy.",
+    "Mañana te espero con más ganas."
+   ],
+   "pierde_practica": [
+    "Bien peleado. Mañana sí hay premio."
+   ],
+   "gana": [
+    "Las flores también pierden hojas y mira qué bonitas."
+   ]
+  },
+  "premio": {
+   "dinero": 280,
+   "objetos": {
+    "cobblemon:poke_ball": 3
+   }
+  },
+  "diario": {
+   "dinero": 140
+  }
+ },
+ {
+  "id": "gael",
+  "nombre": "Gael",
+  "rango": "Campista",
+  "color": "F58FB9",
+  "gimnasio": 2,
+  "campamento": true,
+  "tono": 0.95,
+  "equipo": [
+   "combee level=12",
+   "heracross level=14"
+  ],
+  "habilidad": 2,
+  "puesto": [
+   -488.5,
+   72,
+   315.5,
+   0
+  ],
+  "textos": {
+   "hola": [
+    "Llevo dos semanas buscando un Pokémon insecto nuevo.",
+    "Encontré cuarenta mosquitos. ¿Peleamos?"
+   ],
+   "otra": [
+    "Cuarenta y un mosquitos. Una batalla, por favor, necesito distraerme."
+   ],
+   "practica": [
+    "Ya te pagué hoy. Pero peleando no pican."
+   ],
+   "pierde": [
+    "Anotado en mi libreta: \"Perdí, pero aprendí\". Ten."
+   ],
+   "pierde_otra": [
+    "Otra vez me ganaste. Aquí está lo de hoy.",
+    "Mañana te espero con más ganas."
+   ],
+   "pierde_practica": [
+    "Bien peleado. Mañana sí hay premio."
+   ],
+   "gana": [
+    "¡Sí! Anotado en la libreta, con dibujito."
+   ]
+  },
+  "premio": {
+   "dinero": 280,
+   "objetos": {
+    "cobblemon:poke_ball": 3
+   }
+  },
+  "diario": {
+   "dinero": 140
+  }
+ },
+ {
+  "id": "yuma",
+  "nombre": "Yuma",
+  "rango": "Campista",
+  "color": "D9824A",
+  "gimnasio": 3,
+  "campamento": true,
+  "tono": 1.15,
+  "equipo": [
+   "sandshrew level=24",
+   "cacturne level=26"
+  ],
+  "habilidad": 2,
+  "puesto": [
+   -480.5,
+   82,
+   -218.5,
+   180
+  ],
+  "textos": {
+   "hola": [
+    "En el desierto hay dos reglas: toma agua y no me retes.",
+    "¿Trajiste agua? Entonces solo te falta romper la otra."
+   ],
+   "otra": [
+    "El sol está igual de bravo que ayer. Yo también."
+   ],
+   "practica": [
+    "Por hoy ya quedamos a mano. Si quieres sudar más, adelante."
+   ],
+   "pierde": [
+    "Rompiste la segunda regla y te salió bien. Ten."
+   ],
+   "pierde_otra": [
+    "Otra vez me ganaste. Aquí está lo de hoy.",
+    "Mañana te espero con más ganas."
+   ],
+   "pierde_practica": [
+    "Bien peleado. Mañana sí hay premio."
+   ],
+   "gana": [
+    "Siéntate a la sombra y lo intentas de nuevo."
+   ]
+  },
+  "premio": {
+   "dinero": 340,
+   "objetos": {
+    "cobblemon:great_ball": 3
+   }
+  },
+  "diario": {
+   "dinero": 170
+  }
+ },
+ {
+  "id": "dante",
+  "nombre": "Dante",
+  "rango": "Campista",
+  "color": "D9824A",
+  "gimnasio": 3,
+  "campamento": true,
+  "tono": 0.85,
+  "equipo": [
+   "hippopotas level=25",
+   "krookodile level=27"
+  ],
+  "habilidad": 2,
+  "puesto": [
+   -470.5,
+   82,
+   -218.5,
+   180
+  ],
+  "textos": {
+   "hola": [
+    "Shhh. Se me perdió un Hippopotas. Es del color de la arena.",
+    "Todo aquí es del color de la arena. Mejor peleemos."
+   ],
+   "otra": [
+    "Se me volvió a perder. Pelea conmigo mientras aparece."
+   ],
+   "practica": [
+    "Hoy ya te pagué el rescate. ¿Otra por gusto?"
+   ],
+   "pierde": [
+    "Mira, apareció: estabas parado encima. Toma, por encontrarlo."
+   ],
+   "pierde_otra": [
+    "Otra vez me ganaste. Aquí está lo de hoy.",
+    "Mañana te espero con más ganas."
+   ],
+   "pierde_practica": [
+    "Bien peleado. Mañana sí hay premio."
+   ],
+   "gana": [
+    "La arena enseña paciencia. Y se mete en los zapatos."
+   ]
+  },
+  "premio": {
+   "dinero": 340,
+   "objetos": {
+    "cobblemon:great_ball": 3
+   }
+  },
+  "diario": {
+   "dinero": 170
+  }
+ },
+ {
+  "id": "marina",
+  "nombre": "Marina",
+  "rango": "Campista",
+  "color": "3FA9E0",
+  "gimnasio": 4,
+  "campamento": true,
+  "tono": 1.25,
+  "equipo": [
+   "krabby level=34",
+   "azumarill level=36"
+  ],
+  "habilidad": 2,
+  "puesto": [
+   -720.5,
+   81,
+   -454.5,
+   180
+  ],
+  "textos": {
+   "hola": [
+    "Acampo lejos del mar porque la marea me robó la otra tienda.",
+    "Y las botas. ¿Batalla?"
+   ],
+   "otra": [
+    "Hoy recuperé una bota. Buena señal. ¡A pelear!"
+   ],
+   "practica": [
+    "Lo de hoy ya te lo di. Queda la práctica."
+   ],
+   "pierde": [
+    "Peleas como ola: vienes, me tiras y te vas. Ten."
+   ],
+   "pierde_otra": [
+    "Otra vez me ganaste. Aquí está lo de hoy.",
+    "Mañana te espero con más ganas."
+   ],
+   "pierde_practica": [
+    "Bien peleado. Mañana sí hay premio."
+   ],
+   "gana": [
+    "Tranquilo, la marea siempre vuelve. Tú también."
+   ]
+  },
+  "premio": {
+   "dinero": 400,
+   "objetos": {
+    "cobblemon:great_ball": 3
+   }
+  },
+  "diario": {
+   "dinero": 200
+  }
+ },
+ {
+  "id": "poncho",
+  "nombre": "Poncho",
+  "rango": "Campista",
+  "color": "3FA9E0",
+  "gimnasio": 4,
+  "campamento": true,
+  "tono": 0.9,
+  "equipo": [
+   "poliwhirl level=35",
+   "quagsire level=36"
+  ],
+  "habilidad": 2,
+  "puesto": [
+   -710.5,
+   81,
+   -454.5,
+   180
+  ],
+  "textos": {
+   "hola": [
+    "¿Ves esa nube? Va a llover. Siempre va a llover.",
+    "Por eso me dicen Poncho. ¿Peleamos antes de que caiga?"
+   ],
+   "otra": [
+    "Te dije que iba a llover. Algún día. ¡Vamos!"
+   ],
+   "practica": [
+    "Hoy ya cobraste. La lluvia, en cambio, me debe una."
+   ],
+   "pierde": [
+    "Ni una gota y ya me empapaste. Ten, te lo ganaste."
+   ],
+   "pierde_otra": [
+    "Otra vez me ganaste. Aquí está lo de hoy.",
+    "Mañana te espero con más ganas."
+   ],
+   "pierde_practica": [
+    "Bien peleado. Mañana sí hay premio."
+   ],
+   "gana": [
+    "Sécate tantito y vuelve."
+   ]
+  },
+  "premio": {
+   "dinero": 400,
+   "objetos": {
+    "cobblemon:great_ball": 3
+   }
+  },
+  "diario": {
+   "dinero": 200
+  }
+ },
+ {
+  "id": "iker",
+  "nombre": "Íker",
+  "rango": "Campista",
+  "color": "9FD8EE",
+  "gimnasio": 5,
+  "campamento": true,
+  "tono": 1.0,
+  "equipo": [
+   "snover level=44",
+   "sneasel level=46"
+  ],
+  "habilidad": 3,
+  "puesto": [
+   307.5,
+   93,
+   -770.5,
+   180
+  ],
+  "textos": {
+   "hola": [
+    "No tengo frío. Estoy temblando de emoción.",
+    "¿Peleamos? Por favor. Hay que moverse."
+   ],
+   "otra": [
+    "Dormí con tres cobijas y un Snover. Mala idea. ¡A pelear!"
+   ],
+   "practica": [
+    "Por hoy ya no hay premio, pero sí calorcito."
+   ],
+   "pierde": [
+    "¡Ya entré en calor! Ten, y gracias."
+   ],
+   "pierde_otra": [
+    "Otra vez me ganaste. Aquí está lo de hoy.",
+    "Mañana te espero con más ganas."
+   ],
+   "pierde_practica": [
+    "Bien peleado. Mañana sí hay premio."
+   ],
+   "gana": [
+    "¿Ves? Con frío también se gana."
+   ]
+  },
+  "premio": {
+   "dinero": 460,
+   "objetos": {
+    "cobblemon:great_ball": 3
+   }
+  },
+  "diario": {
+   "dinero": 230
+  }
+ },
+ {
+  "id": "greta",
+  "nombre": "Greta",
+  "rango": "Campista",
+  "color": "9FD8EE",
+  "gimnasio": 5,
+  "campamento": true,
+  "tono": 1.3,
+  "equipo": [
+   "cubchoo level=45",
+   "froslass level=47"
+  ],
+  "habilidad": 3,
+  "puesto": [
+   317.5,
+   93,
+   -770.5,
+   180
+  ],
+  "textos": {
+   "hola": [
+    "Hice una familia de muñecos de nieve. Son mejor público que Íker.",
+    "Salúdalos. Ahora sí, a pelear."
+   ],
+   "otra": [
+    "Hoy le puse bufanda al más chiquito. Te están esperando."
+   ],
+   "practica": [
+    "Ya te di lo de hoy. Los muñecos piden otra función."
+   ],
+   "pierde": [
+    "Los muñecos te aplaudieron. Yo los escuché. Ten."
+   ],
+   "pierde_otra": [
+    "Otra vez me ganaste. Aquí está lo de hoy.",
+    "Mañana te espero con más ganas."
+   ],
+   "pierde_practica": [
+    "Bien peleado. Mañana sí hay premio."
+   ],
+   "gana": [
+    "No te pongas así, se te van a congelar las lágrimas."
+   ]
+  },
+  "premio": {
+   "dinero": 460,
+   "objetos": {
+    "cobblemon:great_ball": 3
+   }
+  },
+  "diario": {
+   "dinero": 230
+  }
+ },
+ {
+  "id": "noa",
+  "nombre": "Noa",
+  "rango": "Campista",
+  "color": "8F7BE0",
+  "gimnasio": 6,
+  "campamento": true,
+  "tono": 1.2,
+  "equipo": [
+   "misdreavus level=54",
+   "gourgeist level=56"
+  ],
+  "habilidad": 3,
+  "puesto": [
+   687.5,
+   104,
+   -284.5,
+   -90
+  ],
+  "textos": {
+   "hola": [
+    "¿Oíste eso? Yo tampoco. Eso es lo raro.",
+    "Pelea conmigo, así no pienso en los árboles."
+   ],
+   "otra": [
+    "Anoche un árbol cambió de lugar. O yo. ¡Peleemos!"
+   ],
+   "practica": [
+    "Hoy ya te pagué. Pero no te vayas tan rápido, ¿sí?"
+   ],
+   "pierde": [
+    "Con ruido de batalla el bosque da menos miedo. Ten."
+   ],
+   "pierde_otra": [
+    "Otra vez me ganaste. Aquí está lo de hoy.",
+    "Mañana te espero con más ganas."
+   ],
+   "pierde_practica": [
+    "Bien peleado. Mañana sí hay premio."
+   ],
+   "gana": [
+    "Shhh... ganamos. Que no se enteren los árboles."
+   ]
+  },
+  "premio": {
+   "dinero": 520,
+   "objetos": {
+    "cobblemon:ultra_ball": 3
+   }
+  },
+  "diario": {
+   "dinero": 260
+  }
+ },
+ {
+  "id": "ulises",
+  "nombre": "Ulises",
+  "rango": "Campista",
+  "color": "8F7BE0",
+  "gimnasio": 6,
+  "campamento": true,
+  "tono": 0.85,
+  "equipo": [
+   "murkrow level=55",
+   "zoroark level=57"
+  ],
+  "habilidad": 3,
+  "puesto": [
+   687.5,
+   104,
+   -274.5,
+   -90
+  ],
+  "textos": {
+   "hola": [
+    "Tengo mapa, brújula y linterna. Y estoy perdido.",
+    "Si me ganas, te pago. Si no, me dices dónde estamos."
+   ],
+   "otra": [
+    "Sigo aquí. No es que me guste, es que no sé salir."
+   ],
+   "practica": [
+    "Ya te pagué hoy. ¿Otra, para hacer tiempo?"
+   ],
+   "pierde": [
+    "Ganaste y además sabes el camino. Qué envidia. Ten."
+   ],
+   "pierde_otra": [
+    "Otra vez me ganaste. Aquí está lo de hoy.",
+    "Mañana te espero con más ganas."
+   ],
+   "pierde_practica": [
+    "Bien peleado. Mañana sí hay premio."
+   ],
+   "gana": [
+    "¡Gané! Ahora dime por dónde se sale."
+   ]
+  },
+  "premio": {
+   "dinero": 520,
+   "objetos": {
+    "cobblemon:ultra_ball": 3
+   }
+  },
+  "diario": {
+   "dinero": 260
+  }
+ },
+ {
+  "id": "brenda",
+  "nombre": "Brenda",
+  "rango": "Campista",
+  "color": "E8502E",
+  "gimnasio": 7,
+  "campamento": true,
+  "tono": 1.25,
+  "equipo": [
+   "magby level=63",
+   "rapidash level=66"
+  ],
+  "habilidad": 3,
+  "puesto": [
+   883.5,
+   78,
+   247.5,
+   -90
+  ],
+  "textos": {
+   "hola": [
+    "Aquí no hace falta encender la fogata, basta con esperar.",
+    "¿Aguantas el calor?"
+   ],
+   "otra": [
+    "Hoy amaneció a fuego lento. Como me gusta."
+   ],
+   "practica": [
+    "Lo de hoy ya está pagado. ¿Otra vuelta al asador?"
+   ],
+   "pierde": [
+    "Me dejaste hecha carbón. Del bueno. Ten."
+   ],
+   "pierde_otra": [
+    "Otra vez me ganaste. Aquí está lo de hoy.",
+    "Mañana te espero con más ganas."
+   ],
+   "pierde_practica": [
+    "Bien peleado. Mañana sí hay premio."
+   ],
+   "gana": [
+    "Sopla tantito, te salió humo."
+   ]
+  },
+  "premio": {
+   "dinero": 580,
+   "objetos": {
+    "cobblemon:ultra_ball": 3
+   }
+  },
+  "diario": {
+   "dinero": 290
+  }
+ },
+ {
+  "id": "fito",
+  "nombre": "Fito",
+  "rango": "Campista",
+  "color": "E8502E",
+  "gimnasio": 7,
+  "campamento": true,
+  "tono": 0.9,
+  "equipo": [
+   "numel level=64",
+   "magcargo level=66"
+  ],
+  "habilidad": 3,
+  "puesto": [
+   883.5,
+   78,
+   257.5,
+   -90
+  ],
+  "textos": {
+   "hola": [
+    "Puse a cocer un huevo en una piedra hace una hora.",
+    "Ya no es huevo, es piedra también. ¿Peleamos?"
+   ],
+   "otra": [
+    "Hoy probé con dos huevos. Ahora tengo tres piedras."
+   ],
+   "practica": [
+    "Hoy ya cobraste. Si quieres piedras, también tengo."
+   ],
+   "pierde": [
+    "Te invito el desayuno. Mejor no, mejor toma esto."
+   ],
+   "pierde_otra": [
+    "Otra vez me ganaste. Aquí está lo de hoy.",
+    "Mañana te espero con más ganas."
+   ],
+   "pierde_practica": [
+    "Bien peleado. Mañana sí hay premio."
+   ],
+   "gana": [
+    "¡Eso! Con la barriga vacía y todo."
+   ]
+  },
+  "premio": {
+   "dinero": 580,
+   "objetos": {
+    "cobblemon:ultra_ball": 3
+   }
+  },
+  "diario": {
+   "dinero": 290
+  }
+ },
+ {
+  "id": "paz",
+  "nombre": "Paz",
+  "rango": "Campista",
+  "color": "A6D94A",
+  "gimnasio": 8,
+  "campamento": true,
+  "tono": 1.3,
+  "equipo": [
+   "flaaffy level=73",
+   "gogoat level=76"
+  ],
+  "habilidad": 3,
+  "puesto": [
+   447.5,
+   68,
+   611.5,
+   -90
+  ],
+  "textos": {
+   "hola": [
+    "Respira. Siente el pasto. Escucha el viento.",
+    "Listo. Ahora te voy a ganar con mucha calma."
+   ],
+   "otra": [
+    "Hoy medité dos horas. Bueno, me dormí. ¿Peleamos?"
+   ],
+   "practica": [
+    "Ya te di lo de hoy. Lo demás es puro viento."
+   ],
+   "pierde": [
+    "Qué derrota tan relajante. Ten."
+   ],
+   "pierde_otra": [
+    "Otra vez me ganaste. Aquí está lo de hoy.",
+    "Mañana te espero con más ganas."
+   ],
+   "pierde_practica": [
+    "Bien peleado. Mañana sí hay premio."
+   ],
+   "gana": [
+    "Inhala la derrota, exhala la revancha."
+   ]
+  },
+  "premio": {
+   "dinero": 640,
+   "objetos": {
+    "cobblemon:ultra_ball": 3
+   }
+  },
+  "diario": {
+   "dinero": 320
+  }
+ },
+ {
+  "id": "memo",
+  "nombre": "Memo",
+  "rango": "Campista",
+  "color": "A6D94A",
+  "gimnasio": 8,
+  "campamento": true,
+  "tono": 0.95,
+  "equipo": [
+   "tauros level=74",
+   "miltank level=76"
+  ],
+  "habilidad": 3,
+  "puesto": [
+   447.5,
+   68,
+   621.5,
+   -90
+  ],
+  "textos": {
+   "hola": [
+    "¿Cómo te llamabas? No me digas... no me digas... dime.",
+    "Bueno, primero la batalla y luego me acuerdo."
+   ],
+   "otra": [
+    "¡Tú! Yo te conozco. ¿O no? Peleemos, a ver si me acuerdo."
+   ],
+   "practica": [
+    "Creo que hoy ya te pagué. ¿O fue ayer? No, hoy."
+   ],
+   "pierde": [
+    "Ganaste, este... campeón. Eso, campeón. Ten."
+   ],
+   "pierde_otra": [
+    "Otra vez me ganaste. Aquí está lo de hoy.",
+    "Mañana te espero con más ganas."
+   ],
+   "pierde_practica": [
+    "Bien peleado. Mañana sí hay premio."
+   ],
+   "gana": [
+    "¡Gané! Esto sí lo voy a recordar."
+   ]
+  },
+  "premio": {
+   "dinero": 640,
+   "objetos": {
+    "cobblemon:ultra_ball": 3
+   }
+  },
+  "diario": {
+   "dinero": 320
+  }
+ },
+ {
+  "id": "reina",
+  "nombre": "Reina",
+  "rango": "Campista",
+  "color": "F2C230",
+  "gimnasio": 9,
+  "campamento": true,
+  "tono": 1.2,
+  "equipo": [
+   "gardevoir level=86",
+   "milotic level=87",
+   "aegislash level=88"
+  ],
+  "habilidad": 3,
+  "puesto": [
+   299.5,
+   76,
+   33.5,
+   180
+  ],
+  "textos": {
+   "hola": [
+    "Sí, acampo con alfombra. ¿Algún problema?",
+    "Demuéstrame que mereces pisarla."
+   ],
+   "otra": [
+    "Mandé lavar la alfombra para recibirte. Agradécelo peleando."
+   ],
+   "practica": [
+    "Por hoy ya recibiste mi oro. Queda el honor."
+   ],
+   "pierde": [
+    "Puedes pisar la alfombra. Con los zapatos limpios. Ten."
+   ],
+   "pierde_otra": [
+    "Otra vez me ganaste. Aquí está lo de hoy.",
+    "Mañana te espero con más ganas."
+   ],
+   "pierde_practica": [
+    "Bien peleado. Mañana sí hay premio."
+   ],
+   "gana": [
+    "Una corona pesa, pero no tanto como tu derrota."
+   ]
+  },
+  "premio": {
+   "dinero": 700,
+   "objetos": {
+    "cobblemon:ultra_ball": 3
+   }
+  },
+  "diario": {
+   "dinero": 350
+  }
+ },
+ {
+  "id": "lalo",
+  "nombre": "Lalo",
+  "rango": "Campista",
+  "color": "F2C230",
+  "gimnasio": 9,
+  "campamento": true,
+  "tono": 0.9,
+  "equipo": [
+   "arcanine level=86",
+   "gyarados level=87",
+   "tyranitar level=88"
+  ],
+  "habilidad": 3,
+  "puesto": [
+   309.5,
+   76,
+   33.5,
+   180
+  ],
+  "textos": {
+   "hola": [
+    "Yo cargo las maletas de Reina. Son once.",
+    "Pelear contigo es mi descanso, así que no te contengas."
+   ],
+   "otra": [
+    "Hoy trajo doce. Por favor, peleemos."
+   ],
+   "practica": [
+    "Ya te di lo de hoy. ¿Otra, para no cargar?"
+   ],
+   "pierde": [
+    "Ganaste. Si te sobra fuerza, ahí están las maletas. Ten."
+   ],
+   "pierde_otra": [
+    "Otra vez me ganaste. Aquí está lo de hoy.",
+    "Mañana te espero con más ganas."
+   ],
+   "pierde_practica": [
+    "Bien peleado. Mañana sí hay premio."
+   ],
+   "gana": [
+    "¡Gané! Y todavía me faltan nueve maletas."
+   ]
+  },
+  "premio": {
+   "dinero": 700,
+   "objetos": {
+    "cobblemon:ultra_ball": 3
+   }
+  },
+  "diario": {
+   "dinero": 350
+  }
+ }
 ]

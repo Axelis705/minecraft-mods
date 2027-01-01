@@ -1,0 +1,35 @@
+{
+ "resourceIdentifier": "cobblemon:standard",
+ "names": [
+  "Marina"
+ ],
+ "hitbox": "player",
+ "canDespawn": false,
+ "isMovable": false,
+ "isInvulnerable": true,
+ "isLeashable": false,
+ "allowProjectileHits": false,
+ "hideNameTag": false,
+ "skill": 2,
+ "autoHealParty": true,
+ "battleConfiguration": {
+  "canChallenge": false
+ },
+ "party": {
+  "type": "simple",
+  "isStatic": false,
+  "pokemon": [
+   "krabby level=34",
+   "azumarill level=36"
+  ]
+ },
+ "behaviours": [
+  {
+   "type": "apply_behaviours",
+   "behaviours": [
+    "cobblemon:core",
+    "cobblemon:looks_at_players"
+   ]
+  }
+ ]
+}

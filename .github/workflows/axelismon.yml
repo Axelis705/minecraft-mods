@@ -213,7 +213,7 @@ jobs:
           NIVEL=normal prueba/servidor_real.sh real17s arranque prueba17s.log 300
           cp -r real17s/world real17/saves/prueba && rm -rf real17/saves/prueba/session.lock real17/saves/prueba/playerdata
           printf "onboardAccessibility:false\npauseOnLostFocus:false\ntutorialStep:none\nnarrator:0\nsoundCategory_master:0.0\nguiScale:2\nlang:es_mx\njoinedFirstServer:true\nrenderDistance:12\noverrideWidth:1280\noverrideHeight:720\n" > real17/options.txt
-          timeout -k 20 700 xvfb-run -a -s "-screen 0 1280x720x24" gradle --no-daemon clienteReal -Pcarpeta=real17 -Pfase=viaje > prueba17.log 2>&1 || true
+          timeout -k 20 900 xvfb-run -a -s "-screen 0 1280x720x24" gradle --no-daemon clienteReal -Pcarpeta=real17 -Pfase=viaje > prueba17.log 2>&1 || true
           cp real17/screenshots/*.png run/screenshots/ || true
           grep -E 'PRUEBA|Axelismon' prueba17.log | head -60
           grep -q 'viaje terminado' prueba17.log

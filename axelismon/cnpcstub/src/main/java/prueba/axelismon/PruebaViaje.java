@@ -47,25 +47,40 @@ final class PruebaViaje {
         }
     }
 
+    /** Un campamento o una ruina con su terreno, y los entrenadores que estén ahí. */
+    private static int[] lugar(int cual) {
+        try {
+            Object l = ((java.util.List<?>) Class.forName("com.axelismon.serie.Lugares").getMethod("todos").invoke(null)).get(cual);
+            return new int[]{l.getClass().getField("x").getInt(l), l.getClass().getField("y").getInt(l), l.getClass().getField("z").getInt(l)};
+        } catch (ReflectiveOperationException e) {
+            System.out.println("[PRUEBA] FALLA: " + e);
+            return new int[3];
+        }
+    }
+
     private static void poner(Minecraft mc, int zona) {
+        poner(mc, "Vuelos", p[zona]);
+    }
+
+    private static void poner(Minecraft mc, String clase, int[] p) {
         MinecraftServer s = mc.getSingleplayerServer();
         s.execute(() -> {
             try {
-                var f = Class.forName("com.axelismon.serie.Vuelos").getDeclaredField("DISENO");
+                var f = Class.forName("com.axelismon.serie." + clase).getDeclaredField("DISENO");
                 f.setAccessible(true);
                 var m = f.get(null).getClass().getDeclaredMethod("poner", net.minecraft.server.level.ServerLevel.class, ChunkPos.class, boolean.class);
                 m.setAccessible(true);
                 // una plancha de pasto debajo, para que no quede flotando en este mundo de prueba
-                for (BlockPos b : BlockPos.betweenClosed(p[zona][0] - 20, p[zona][1] - 2, p[zona][2] - 20, p[zona][0] + 20, p[zona][1] + 14, p[zona][2] + 20)) {
-                    s.overworld().setBlock(b, (b.getY() < p[zona][1] ? net.minecraft.world.level.block.Blocks.GRASS_BLOCK : net.minecraft.world.level.block.Blocks.AIR).defaultBlockState(), 2);
+                for (BlockPos b : BlockPos.betweenClosed(p[0] - 20, p[1] - 2, p[2] - 20, p[0] + 20, p[1] + 14, p[2] + 20)) {
+                    s.overworld().setBlock(b, (b.getY() < p[1] ? net.minecraft.world.level.block.Blocks.GRASS_BLOCK : net.minecraft.world.level.block.Blocks.AIR).defaultBlockState(), 2);
                 }
                 int n = 0;
                 for (int x = -1; x <= 1; x++) {
                     for (int z = -1; z <= 1; z++) {
-                        n += (int) m.invoke(f.get(null), s.overworld(), new ChunkPos((p[zona][0] >> 4) + x, (p[zona][2] >> 4) + z), true);
+                        n += (int) m.invoke(f.get(null), s.overworld(), new ChunkPos((p[0] >> 4) + x, (p[2] >> 4) + z), true);
                     }
                 }
-                System.out.println("[PRUEBA] parada " + zona + ": " + n);
+                System.out.println("[PRUEBA] " + clase + ": " + n);
             } catch (ReflectiveOperationException e) {
                 System.out.println("[PRUEBA] FALLA: " + e);
             }
@@ -244,7 +259,24 @@ final class PruebaViaje {
                         foto(mc, "viaje_k_frente_" + cual[i]);
                     }
                 }
-                if (u == 3 * 260) {
+                int[] lug = {0, 1, 9, 10, 11};
+                for (int i = 0; i < lug.length; i++) {
+                    int e = 3 * 260 + i * 260;
+                    int[] c = lugar(lug[i]);
+                    if (u == e) {
+                        orden(mc, "tp @a " + (c[0] + 0.5) + " " + (c[1] + 14) + " " + (c[2] + 0.5) + " 0 90");
+                    }
+                    if (u == e + 130) {
+                        poner(mc, "Lugares", c);
+                    }
+                    if (u == e + 140) {
+                        orden(mc, "tp @a " + (c[0] + (i < 2 ? 17.5 : 11.5)) + " " + (c[1] + (i < 2 ? 7 : 5)) + " " + (c[2] + (i < 2 ? 14.5 : 9.5)) + " facing " + (c[0] + 0.5) + " " + (c[1] + 1) + " " + (c[2] + 0.5));
+                    }
+                    if (u == e + 230) {
+                        foto(mc, "viaje_l_lugar_" + lug[i]);
+                    }
+                }
+                if (u == 8 * 260) {
                     System.out.println("[PRUEBA] viaje terminado");
                     mc.stop();
                 }

@@ -40,7 +40,7 @@ public final class Proteccion {
             {-190, 770, 190, 1130, 70}, {-830, 522, -520, 832, 88}, {-1140, -160, -800, 170, 100}, {-950, -900, -510, -540, 80}, {-156, -1100, 156, -788, 123},
             {524, -842, 836, -530, 94}, {844, -130, 1152, 180, 72}, {516, 512, 826, 824, 88}, {-156, -156, 156, 156, 138},
             {-272, 402, -56, 618, 93}, {-421, 264, -369, 316, 100}, {340, -401, 392, -349, 110}, {363, 314, 415, 366, 110}, {-410, -372, -374, -336, 110}};
-    /** Los campamentos de las torres, a la redonda de cada una. */
+    /** Los campamentos (el de cada torre y los de los entrenadores), a la redonda de cada una. */
     private static final int CAMPAMENTO = 18;
     /** Hasta dónde hacia abajo llega la ciudad: más abajo son cuevas. */
     private static final int SOTANO = 24;
@@ -74,7 +74,7 @@ public final class Proteccion {
             }
         }
         for (Entrenador t : Entrenador.todos().values()) {
-            if (t.torre && Math.abs(p.getX() - t.puesto[0]) <= CAMPAMENTO && Math.abs(p.getZ() - t.puesto[2]) <= CAMPAMENTO && p.getY() > t.puesto[1] - 21 - SOTANO / 3.0) {
+            if ((t.torre || t.campamento) && Math.abs(p.getX() - t.puesto[0]) <= CAMPAMENTO && Math.abs(p.getZ() - t.puesto[2]) <= CAMPAMENTO && p.getY() > t.puesto[1] - (t.torre ? 21 : 1) - SOTANO / 3.0) {
                 return true;
             }
         }

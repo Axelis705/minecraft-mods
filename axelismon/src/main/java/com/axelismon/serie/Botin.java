@@ -48,7 +48,7 @@ import java.util.UUID;
 
 /**
  * Los cofres y barriles que trae la isla: cada jugador encuentra lo suyo, una sola vez. Lo que deja adentro lo espera. Lo de los cofres que ponen los
- * jugadores no cambia. Qué puede salir está en data/axelismon/botin.json.
+ * jugadores no cambia. Qué puede salir está en data/axelismon/botin.json. Los cofres de las ruinas (ver Lugares) traen más.
  */
 public final class Botin {
     private Botin() {
@@ -66,13 +66,18 @@ public final class Botin {
     private static final class Lista {
         int[] montones = {1, 3};
         List<Premio> premios = new ArrayList<>();
+        /** Lo de los cofres de las ruinas: más y mejor. */
+        int[] montonesRuina = {5, 7};
+        List<Premio> ruinas = new ArrayList<>();
     }
 
     private static Lista lista;
     private static Set<Long> fijos;
 
     public static List<Premio> premios() {
-        return lista().premios;
+        List<Premio> l = new ArrayList<>(lista().premios);
+        l.addAll(lista().ruinas);
+        return l;
     }
 
     private static Lista lista() {
@@ -145,16 +150,21 @@ public final class Botin {
         Lista l = lista();
         Random z = new Random(semilla ^ quien.getMostSignificantBits() * 31 ^ quien.getLeastSignificantBits() ^ p.asLong() * 0x9E3779B97F4A7C15L);
         int zona = MapaIsla.zona(p.getX(), p.getZ());
-        List<Premio> van = l.premios.stream().filter(x -> x.zona <= zona).toList();
+        boolean ruina = Lugares.cofre(p);
+        int[] montones = ruina ? l.montonesRuina : l.montones;
+        List<Premio> van = (ruina ? l.ruinas : l.premios).stream().filter(x -> x.zona <= zona).toList();
         double total = van.stream().mapToDouble(x -> x.peso).sum();
         NonNullList<ItemStack> r = NonNullList.withSize(27, ItemStack.EMPTY);
-        for (int n = l.montones[0] + z.nextInt(l.montones[1] - l.montones[0] + 1); n > 0; n--) {
+        for (int n = montones[0] + z.nextInt(montones[1] - montones[0] + 1); n > 0; n--) {
             double q = z.nextDouble() * total;
             for (Premio x : van) {
                 q -= x.peso;
                 if (q < 0) {
                     Item it = BuiltInRegistries.ITEM.get(ResourceLocation.parse(x.item));
                     int lugar = z.nextInt(27);
+                    while (ruina && !r.get(lugar).isEmpty()) {
+                        lugar = z.nextInt(27);
+                    }
                     if (r.get(lugar).isEmpty()) {
                         r.set(lugar, new ItemStack(it, x.min + z.nextInt(x.max - x.min + 1)));
                     }
@@ -169,7 +179,7 @@ public final class Botin {
 
     /** ¿Es un cofre de la isla, de los que dan botín? */
     static boolean es(Level w, BlockPos p) {
-        return w.getBlockEntity(p) instanceof RandomizableContainerBlockEntity c && (c.getLootTable() != null || fijos().contains(p.asLong())) && !Proteccion.puesto(w, p)
+        return w.getBlockEntity(p) instanceof RandomizableContainerBlockEntity c && (c.getLootTable() != null || fijos().contains(p.asLong()) || Lugares.cofre(p)) && !Proteccion.puesto(w, p)
                 && Parcelas.en(w, p) == null;
     }
 
@@ -232,7 +242,7 @@ public final class Botin {
         if (!nuevo && c.isEmpty()) {
             Aviso.mandar(p, "botin", Aviso.Icono.ESTRELLA, Aviso.AZUL, "Ya lo revisaste", "Aquí ya no queda nada para ti", "");
         }
-        p.openMenu(new SimpleMenuProvider((id, inv, q) -> ChestMenu.threeRows(id, inv, c), Component.literal("Tu botín")));
+        p.openMenu(new SimpleMenuProvider((id, inv, q) -> ChestMenu.threeRows(id, inv, c), Component.literal(Lugares.cofre(lugar) ? "Tu tesoro" : "Tu botín")));
         return c;
     }
 

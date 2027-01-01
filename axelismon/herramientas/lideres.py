@@ -148,7 +148,17 @@ VIGIAS = {'nico': ('E6B58C', '8A5A2B', '3E6B3A', '6FBF5A', '3E7A35', 'E9DFC4', '
           'bruno': ('D8A582', '241C30', '8A5BD0', '7A6AC9', '43387E', '2E2A3A', 'capucha'),
           'lola': ('C98B62', 'B03A20', '5A2A14', 'E8502E', '8F2412', '3A2A28', 'lentes'),
           'simon': ('E9BD94', 'E3B04A', '4B7A2E', 'A6D94A', '5F8F22', 'FBF4DC', 'sombrero'),
-          'aurora': ('E2AE86', '5B2F6E', 'B8862A', 'F2C230', 'A97A10', 'FDFBF4', 'corona')}
+          'aurora': ('E2AE86', '5B2F6E', 'B8862A', 'F2C230', 'A97A10', 'FDFBF4', 'corona'),
+          # los campistas: la misma idea, con chamarra (ver vigia)
+          'tomas': ('D9A27A', '4A2E1C', '3A2A1A', '6FBF5A', '3E7A35', 'C8553D', 'gorra'), 'maru': ('A8704A', '20161A', '4A3222', '9BD87A', '4E8A3E', 'F2D16B', 'largo'),
+          'flora': ('F0C4A2', 'C4562E', '4B8A4B', 'F7A8C8', 'C46A92', 'DDF0CF', 'largo'), 'gael': ('C58A60', '2A1E16', '3A2A1A', 'F2B84B', 'A8741E', 'F3E3EA', 'gorra'),
+          'yuma': ('9C633E', '1C1410', '2A1A10', 'E8A23C', '9A5E18', '5FA8A0', 'lentes'), 'dante': ('D39C72', '7A5230', '4A3222', 'C96A3A', '7E3A1A', 'E9D3A8', 'sombrero'),
+          'marina': ('E3B08A', '2E6E8E', '1E5A7A', '5FC4F0', '2A7FB0', 'FFFFFF', 'largo'), 'poncho': ('B07A52', '2B2018', '3A2A1A', 'F2C93C', 'B08A14', '2E6E9E', 'capucha'),
+          'iker': ('F2D2BC', 'C8A468', '4A7FA8', '6FB8E0', '3A6E98', 'B8423A', 'capucha'), 'greta': ('F8DFCF', 'F0E2B0', '5B9BD0', 'E4F4FB', '9CC4D8', '8A5BB0', 'largo'),
+          'noa': ('E8C0A0', '3A2A5A', '6A4AA0', '9A86E8', '4E3E96', '262230', 'capucha'), 'ulises': ('BF8A62', '4A3A2A', '3A4A2A', '5E7A4A', '34482A', '5A4A6E', 'sombrero'),
+          'brenda': ('D89A70', 'E0602A', '7A2E14', 'FF7A3A', 'A83A14', '2E2624', 'lentes'), 'fito': ('B57A50', '2A1C14', '3A2A1A', 'D8452A', '7E1E12', 'F0C060', 'gorra'),
+          'paz': ('EBC09A', '8A6A3A', '5A8A3A', 'C4E86A', '7AA02E', 'FFF8E4', 'largo'), 'memo': ('C89068', '5A3A22', '4A3222', '8AC43A', '547E1C', '7A5A3A', 'sombrero'),
+          'reina': ('F0C8A6', '1E1420', '8A5A1A', 'F6D04A', 'B8861A', '8E2A4E', 'corona'), 'lalo': ('A87048', '2A1E16', '3A2A1A', 'E8B82E', '9A7210', '3A4A6E', 'gorra')}
 
 
 def vigia(n):

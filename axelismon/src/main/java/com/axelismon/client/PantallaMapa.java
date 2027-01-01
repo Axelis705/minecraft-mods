@@ -44,9 +44,15 @@ public final class PantallaMapa extends Screen {
     private static final int FARO = 11;
     private static final int PARADA = 12;
     private static final int PARADA_NO = 13;
-    private static final int ATLAS = 224;
+    private static final int CAMPAMENTO = 14;
+    private static final int RUINA = 15;
+    private static final int ATLAS = 256;
 
     private record Marca(int icono, int x, int z, int zona, String texto) {
+        /** Está fuera de la ciudad: se ve aunque la ciudad siga cerrada, y desde más lejos. */
+        boolean afuera() {
+            return icono == CAMPAMENTO || icono == RUINA;
+        }
     }
 
     private static final class Torre {
@@ -86,6 +92,11 @@ public final class PantallaMapa extends Screen {
                 marcas.add(new Marca(CASAS, c[0], c[1], c[2], "Casas"));
             }
             marcas.add(new Marca(COMERCIAL, -164, 510, 1, "Centro Comercial: tiendas y cajas"));
+            for (com.axelismon.serie.Lugares.Lugar l : com.axelismon.serie.Lugares.todos()) {
+                boolean c = l.tipo.equals("campamento");
+                // en qué parte del mapa cae, que no siempre es la zona de sus entrenadores
+                marcas.add(new Marca(c ? CAMPAMENTO : RUINA, l.x, l.z, MapaIsla.zona(l.x, l.z), c ? "Campamento de entrenadores: pagan una vez al día" : "Ruinas antiguas: tienen un cofre para ti"));
+            }
         }
         return marcas;
     }
@@ -362,7 +373,7 @@ public final class PantallaMapa extends Screen {
         String dice = null;
         for (Marca m : marcas()) {
             // de una ciudad cerrada no se enseña nada: solo su candado
-            if (tapa[m.zona] < 0.5f && abre != m.zona && !MapaCliente.FALTA.containsKey("z" + m.zona) && zoom * minecraft.getWindow().getGuiScale() > 0.42) {
+            if (tapa[m.zona] < 0.5f && abre != m.zona && (m.afuera() || !MapaCliente.FALTA.containsKey("z" + m.zona)) && zoom * minecraft.getWindow().getGuiScale() > (m.afuera() ? 0.3 : 0.42)) {
                 boolean sobre = icono(g, m.icono, m.x, m.z, 12, mx, my, 1);
                 String cierra = m.icono == GIMNASIO ? MapaCliente.FALTA.get("g" + m.zona) : null;
                 if (cierra != null) {

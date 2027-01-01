@@ -23,6 +23,8 @@ public final class Entrenador {
     public boolean delgado;
     /** Es el vigía de la torre de su zona: al vencerlo se descubre esa parte del mapa. */
     public boolean torre;
+    /** Vive en un campamento: se puede pelear desde el primer día y paga una vez al día. */
+    public boolean campamento;
     public float tono = 1;
     /** A quiénes hay que vencer antes. */
     public List<String> necesita = List.of();

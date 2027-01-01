@@ -43,6 +43,7 @@ public final class Serie {
             Mercado.tick(s);
             Torres.tick(s);
             Vuelos.tick(s);
+            Lugares.tick(s);
             Repaso.tick(s);
             Luz.tick(s);
             if (reloj % 20 == 0) {
@@ -50,6 +51,7 @@ public final class Serie {
                 Tiempo.segundo(s);
                 Tiendas.segundo(s);
                 Vuelos.segundo(s);
+                Lugares.segundo(s);
                 if (Lideres.hay) {
                     com.axelismon.compat.CobblemonVuelo.segundo(s);
                 }
@@ -78,6 +80,7 @@ public final class Serie {
         Arreglos.registrar();
         Mercado.registrar();
         Torres.registrar();
+        Lugares.registrar();
         Repaso.registrar();
         Luz.registrar();
         if (FabricLoader.getInstance().isModLoaded("cobblemon")) {

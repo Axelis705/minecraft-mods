@@ -191,7 +191,7 @@ public final class Lideres {
 
     /** Qué le diría ahora: la clave de sus textos. Las que permiten pelear son hola, otra y practica. */
     public static String estado(ServerPlayer p, Entrenador t) {
-        if (!t.torre && Serie.empezo() && Serie.dia() < t.gimnasio && !p.isCreative()) {
+        if (!t.torre && !t.campamento && Serie.empezo() && Serie.dia() < t.gimnasio && !p.isCreative()) {
             return "cerrado";
         }
         Map<String, String> v = Datos.jugador(p.getUUID()).vencidos;

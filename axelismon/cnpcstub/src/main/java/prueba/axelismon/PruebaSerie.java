@@ -770,6 +770,7 @@ final class PruebaSerie {
 
         viajes(s, w, igual);
         repaso(s, w, igual);
+        lugares(s, w, igual);
 
         // la luz cortada entre dos pedazos
         w.getChunk(20, 20);
@@ -893,6 +894,75 @@ final class PruebaSerie {
         igual.accept("el permiso está puesto en las monturas de Cobblemon", new Object[]{true, java.util.Arrays.stream(mx).anyMatch(m -> m.getName().contains("axelismon$permiso"))});
         var solo = PokemonProperties.Companion.parse("pidgeot level=30").createEntity(w);
         System.out.println("[PRUEBA] pidgeot se monta por: " + solo.getRideProp().getBehaviours().keySet());
+    }
+
+    /** Campamentos que pagan una vez al día y ruinas con su cofre para cada quien. */
+    private static void lugares(MinecraftServer s, ServerLevel w, BiConsumer<String, Object[]> igual) throws Exception {
+        CommandSourceStack con = s.createCommandSourceStack();
+        Class<?> k = Class.forName("com.axelismon.serie.Lugares");
+        int campamentos = 0;
+        java.util.List<BlockPos> cofres = new java.util.ArrayList<>();
+        for (Object l : (java.util.List<?>) k.getMethod("todos").invoke(null)) {
+            int[] c = (int[]) l.getClass().getField("cofre").get(l);
+            campamentos += c == null ? 1 : 0;
+            if (c != null) {
+                cofres.add(new BlockPos(c[0], c[1], c[2]));
+            }
+        }
+        igual.accept("campamentos y ruinas", new Object[]{"9 17", campamentos + " " + cofres.size()});
+        int hay = 0;
+        for (var l : diseno(k).values()) {
+            for (Object q : l) {
+                hay += ((net.minecraft.world.level.block.state.BlockState) de(q, "nuevo")).is(Blocks.CHEST) && cofres.contains((BlockPos) de(q, "p")) ? 1 : 0;
+            }
+        }
+        igual.accept("cada ruina tiene su cofre", new Object[]{17, hay});
+        var g1 = UUIDUtil.createOfflineProfile("PruebaRuinaA");
+        var g2 = UUIDUtil.createOfflineProfile("PruebaRuinaB");
+        s.getProfileCache().add(g1);
+        ServerPlayer p = FakePlayer.get(w, g1);
+        ServerPlayer o = FakePlayer.get(w, g2);
+        Class<?> b = Class.forName("com.axelismon.serie.Botin");
+        Method abrir = b.getMethod("abrir", ServerPlayer.class, ServerLevel.class, BlockPos.class, BlockPos.class);
+        BlockPos c = cofres.get(0);
+        w.setBlockAndUpdate(c, Blocks.CHEST.defaultBlockState());
+        Method es = b.getDeclaredMethod("es", net.minecraft.world.level.Level.class, BlockPos.class);
+        es.setAccessible(true);
+        igual.accept("el cofre de la ruina da botín", new Object[]{true, es.invoke(null, w, c)});
+        var mio = (net.minecraft.world.SimpleContainer) abrir.invoke(null, p, w, c, c);
+        var suyo = (net.minecraft.world.SimpleContainer) abrir.invoke(null, o, w, c, c);
+        long n1 = mio.getItems().stream().filter(x -> !x.isEmpty()).count();
+        System.out.println("[PRUEBA] ruina: " + mio.getItems().stream().filter(x -> !x.isEmpty()).toList() + " / " + suyo.getItems().stream().filter(x -> !x.isEmpty()).toList());
+        igual.accept("trae de 5 a 7 cosas", new Object[]{true, n1 >= 5 && n1 <= 7});
+        igual.accept("a cada quien lo suyo", new Object[]{false, mio.getItems().toString().equals(suyo.getItems().toString())});
+        mio.clearContent();
+        igual.accept("una sola vez", new Object[]{true, ((net.minecraft.world.SimpleContainer) abrir.invoke(null, p, w, c, c)).isEmpty()});
+        igual.accept("y el del otro sigue ahí", new Object[]{false, ((net.minecraft.world.SimpleContainer) abrir.invoke(null, o, w, c, c)).isEmpty()});
+
+        Class<?> li = Class.forName("com.axelismon.serie.Lideres");
+        Class<?> en = Class.forName("com.axelismon.serie.Entrenador");
+        var todos = (java.util.Map<?, ?>) en.getMethod("todos").invoke(null);
+        igual.accept("18 campistas", new Object[]{18L, todos.values().stream().filter(x -> {
+            try {
+                return x.getClass().getField("campamento").getBoolean(x);
+            } catch (ReflectiveOperationException e) {
+                return false;
+            }
+        }).count()});
+        Method estado = li.getMethod("estado", ServerPlayer.class, en);
+        Method termino = li.getMethod("termino", ServerPlayer.class, String.class, boolean.class);
+        cmd(con, "monedas fijar PruebaRuinaA 0");
+        igual.accept("al de la zona 9 se le habla desde el primer día", new Object[]{"hola", estado.invoke(null, p, todos.get("lalo"))});
+        termino.invoke(null, p, "tomas", true);
+        igual.accept("la primera vez paga doble", new Object[]{220, cmd(con, "monedas ver PruebaRuinaA")});
+        igual.accept("hoy ya pagó", new Object[]{"practica", estado.invoke(null, p, todos.get("tomas"))});
+        termino.invoke(null, p, "tomas", true);
+        igual.accept("dos veces el mismo día no", new Object[]{220, cmd(con, "monedas ver PruebaRuinaA")});
+        Object dj = Class.forName("com.axelismon.serie.Datos").getMethod("jugador", java.util.UUID.class).invoke(null, p.getUUID());
+        @SuppressWarnings("unchecked") var v = (java.util.Map<String, String>) dj.getClass().getField("vencidos").get(dj);
+        v.put("tomas", "2026-01-01");
+        termino.invoke(null, p, "tomas", true);
+        igual.accept("al otro día vuelve a pagar", new Object[]{330, cmd(con, "monedas ver PruebaRuinaA")});
     }
 
     /** El repaso de la isla: cercas unidas, el faro, los retoños de adorno; y el mapa de un pedazo sin alturas. */

@@ -19,6 +19,8 @@ I = {
  'faro': ['.......kk.......', '......krrk......', '.gg..krrrRk..gg.', '..gg.kkkkkk.gg..', '.....kgwwgk.....', '..gg.kgwwgk.gg..', '.gg..kkkkkk..gg.', '.....kwwwsk.....', '.....krrrRk.....', '.....krrrRk.....', '....kwwwwssk....', '....krrrrRRk....', '....krrrrRRk....', '....kwwkkssk....', '...kwwwkkwssk...', '...kkkkkkkkkk...']}
 I['parada'] = ['................', '............kkk.', '..........kkwwk.', '........kkwwwbk.', '......kkwwwwbk..', '.....kwwwwwbbk..', '....kwwwwwbbk...', '...kwwwwwbbk....', '...kwwwwbbk.....', '..kwwwwbbk......', '..kwwbbbk.......', '..kwbkkk........', '.kgkk...........', '.kgk............', '.kk.............', '................']
 I['parada_no'] = [l.replace('w', 's').replace('b', 'S').replace('g', 'd') for l in I['parada']]
+I['campamento'] = ['................', '.......kk.......', '......kwrk......', '.....kwwrrk.....', '.....kwwrrk.....', '....kwwkkrrk....', '....kwkddkrk....', '...kwwkddkrrk...', '...kwkddddkrk...', '..kwwkddddkrrk..', '..kwkddggddkrk..', '.kwwkdggggdkrrk.', '.kwkddgwwgddkrk.', '.kkkkkkggkkkkkk.', '................', '................']
+I['ruina'] = ['................', '..kkkk....kkk...', '..kssk....ksSk..', '.kkssSk..kksSkk.', '.kssssSkkssssSk.', '.kkkkkkkkkkkkkk.', '..kssk....kssk..', '..ksSk....ksSk..', '..kssk.....kSk..', '..ksSk.kkkkksk..', '..ksvk.kggGksk..', '..kvSk.kkkkkSk..', '..kssk.kgGGkssk.', '.kkkkkkkkkkkkkk.', '.kvssSSssvssSSk.', '.kkkkkkkkkkkkkk.']
 im = Image.new('RGBA', (16 * len(I), 16), (0, 0, 0, 0))
 for n, (k, f) in enumerate(I.items()):
     for y, l in enumerate(f):
