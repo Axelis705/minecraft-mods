@@ -1,0 +1,9 @@
+14	minecraft:sounds/mob/slime/big1.ogg	0.800	0.733	5.88	-60.00	20.38	false	LINEAR	5.99	-58.50	14.99	152.5	16.0	neutral
+47	minecraft:sounds/block/deepslate_bricks/step3.ogg	0.150	1.200	5.38	-60.00	19.50	false	LINEAR	5.88	-58.54	14.94	152.8	16.0	neutral
+47	minecraft:sounds/mob/slime/big2.ogg	0.800	1.166	5.38	-60.00	19.50	false	LINEAR	5.88	-58.54	14.94	152.8	16.0	neutral
+74	minecraft:sounds/mob/slime/big4.ogg	0.800	0.822	5.38	-60.00	19.50	false	LINEAR	5.72	-58.58	14.86	153.3	16.0	neutral
+83	campanero:sounds/campanada.ogg	4.000	0.950	0.50	-60.00	0.50	false	LINEAR	5.66	-58.60	14.83	153.5	256.0	hostile
+107	minecraft:sounds/mob/slime/big3.ogg	0.800	1.038	4.88	-60.00	18.63	false	LINEAR	5.49	-58.65	14.75	154.0	16.0	neutral
+158	minecraft:sounds/mob/slime/big4.ogg	0.800	0.826	4.88	-60.00	18.50	false	LINEAR	5.16	-58.75	14.58	155.0	16.0	neutral
+191	minecraft:sounds/block/deepslate_bricks/step2.ogg	0.150	1.200	4.38	-60.00	17.75	false	LINEAR	5.03	-58.79	14.51	155.5	16.0	neutral
+191	minecraft:sounds/mob/slime/big2.ogg	0.800	1.232	4.38	-60.00	17.75	false	LINEAR	5.03	-58.79	14.51	155.5	16.0	neutral
