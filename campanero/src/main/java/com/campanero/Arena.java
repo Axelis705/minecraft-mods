@@ -38,6 +38,12 @@ public final class Arena {
                 }
             }
         }
+        // luz suave y pareja (bloques de luz, invisibles): de noche se ve la pelea, sin quitarle lo oscuro
+        for (int k = 0; k < 18; k++) {
+            double a = Math.toRadians(k < 6 ? 60 * k : 30 * k), r = k < 6 ? 6 : 15;
+            poner(l, c.offset((int) Math.round(Math.sin(a) * r), 4, (int) Math.round(Math.cos(a) * r)),
+                    Blocks.LIGHT.defaultBlockState().setValue(net.minecraft.world.level.block.LightBlock.LEVEL, 10));
+        }
         for (int h = 1; h <= 12; h++) {
             double a = Math.toRadians(30 * h);
             pilar(l, c.offset((int) Math.round(Math.sin(a) * 21), 0, (int) Math.round(-Math.cos(a) * 21)), h);

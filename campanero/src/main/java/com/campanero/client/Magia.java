@@ -323,7 +323,7 @@ public final class Magia {
         Vec3 c = p.add(0, 30, 0);
         empezar();
         plano(c, 46, true);
-        terminar(CARATULA, t, 12, suave(0, 40, e) * f, 1, 0.5F + 0.5F * Mth.sin(t * 3), 0);
+        terminar(CARATULA, t, 12, suave(0, 40, e) * f, 1, 0.5F + 0.5F * Mth.sin(t * 3), 1);
         float falta = Mth.clamp(e / 180F, 0, 1);
         for (int m = 0; m < 2; m++) {
             // las dos manecillas del cielo llegan juntas a las doce
@@ -381,7 +381,7 @@ public final class Magia {
                     RenderSystem.enableDepthTest();
                 }
                 empezar();
-                frente(luz, 2.6 + 3.4 * Math.min(1.6, j.brillo) + (j.detenido() ? 1.6 : 0));
+                frente(luz, 2.6 + 2.2 * Math.min(1.6, j.brillo) + (j.detenido() ? 1.6 : 0));
                 terminar(DESTELLO, t, f, t * 0.25F, 0, 0, 0);
                 RenderSystem.enableDepthTest();
             }
@@ -507,7 +507,6 @@ public final class Magia {
         congelado.safeGetUniform("Centro").set((float) c.x, (float) c.y, (float) c.z);
         congelado.safeGetUniform("Radio").set(radio);
         congelado.safeGetUniform("Fuerza").set(fuerza);
-        congelado.safeGetUniform("Tiempo").set(q / 20F);
         RenderSystem.disableDepthTest();
         RenderSystem.depthMask(false);
         RenderSystem.disableCull();

@@ -68,6 +68,7 @@ vec4 caratula() {
     int h = int(mod(s, 12.0));
     float al = ang - s / 12.0 * TAU;
     vec2 q = vec2(sin(al) * r, cos(al) * r - 0.78) / vec2(0.055, 0.075);
+    if (B.x > 0.5) q = -q;                                // la del cielo: derechos para quien los ve desde abajo
     float d = romano(q, h);
     float num = h == 0 ? 12.0 : float(h);
     float on = step(num, A.x + 0.01);

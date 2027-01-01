@@ -126,11 +126,11 @@ final class Escenario {
         nuevo(t, "estocada", false, 0, 3, 2500);
         toma(t, new Grabadora.Toma("C-03", 3.2F, viaje(p(12, 3, 11), p(12, 2.4, 13), p(0, 3, 4), p(0, 3, 10), 2.5F)).fov(64).en(0.3F, () -> ataque("estocada")));
         nuevo(t, "campanada", false, 2, 6, 5500);
-        toma(t, new Grabadora.Toma("C-04", 4.5F, viaje(p(-10, 7, 17), p(-7, 9, 19), p(0, 2, 0), p(0, 1.5, 0), 4.5F)).fov(66).en(0.4F, () -> ataque("campanada")));
+        toma(t, new Grabadora.Toma("C-04", 4.5F, viaje(p(-7, 4, 13), p(-9, 7, 16), p(0, 3, 0), p(0, 2, 0), 4.5F)).fov(66).en(0.4F, () -> ataque("campanada")));
         nuevo(t, "clavar", false, 0, 7, 2500);
         toma(t, new Grabadora.Toma("C-05", 7.5F, orbita(21, 12, 20, 75, p(0, 1, 0), 7.5F)).fov(66).en(0.3F, () -> ataque("clavar")));
         nuevo(t, "ultima", false, 1, 12, 5500);
-        toma(t, new Grabadora.Toma("C-06", 14F, viaje(p(0, 1.7, 15), p(3.5, 2.4, 12), p(0, 6.5, 0), p(0, 5.6, 0), 9F)).fov(74)
+        toma(t, new Grabadora.Toma("C-06", 14F, viaje(p(-4, 1.3, 11), p(3.5, 2.2, 10.5), p(0, 5.2, 0), p(0, 5.2, 0), 10F)).fov(72)
                 .en(0.3F, () -> ataque("ultima")).en(9.2F, () -> sv(j -> j.hurt(j.level().damageSources().playerAttack(yo()), 400))));
         nuevo(t, "ultima cae", false, 2, 12, 5500);
         toma(t, new Grabadora.Toma("C-07", 13.5F, orbita(20, 7, -35, 25, p(0, 6.5, 0), 13F)).fov(74).en(0.3F, () -> ataque("ultima")));
