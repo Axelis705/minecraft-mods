@@ -270,7 +270,7 @@ def a_json(a):
         for nom, v in ch.items():
             base = 1.0 if nom == "scale" else 0.0
             tol = {"rotation": .30, "position": .04, "scale": .006}[nom]
-            if np.abs(np.array(v) - base).max() < tol * .5:
+            if np.abs(np.array(v) - base).max() < tol * .5 and not (h in getattr(a, "clavados", ()) and nom != "scale"):
                 continue
             ks = adelgaza(T, v, tol)
             r = (lambda q: [round(float(x), 2 if nom == "rotation" else 3) for x in q])

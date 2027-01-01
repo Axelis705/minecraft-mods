@@ -237,7 +237,7 @@ final class Tomas {
             }));
             t.add("en medio", 1200, () -> t.cmd("tp @a " + (C.x + sx) + " 171 " + (C.z + sz) + " 165 0"));
             t.add("viéndolo", 1500, () -> Protagonista.get().exacto().mirar(p(-sx * 9, 5, -sz * 9)));
-            toma(t, new Grabadora.Toma("C-04", 6.5F, riel(p(sx * 21.5, 5.9, sz * 21.5), p(sx * 20, 5.3, sz * 20), p(0, 5.8, 0), p(0, 5.5, 0), 0.8F, 6)).conJugador().fov(62).sinAvisos().sinDestellos()
+            toma(t, new Grabadora.Toma("C-04", 6.5F, riel(p(sx * 23, 6.1, sz * 23), p(sx * 21.4, 5.5, sz * 21.4), p(0, 5.8, 0), p(0, 5.5, 0), 0.8F, 6)).conJugador().fov(62).sinAvisos().sinDestellos()
                     .en(0.1F, () -> Escenario.ataque("requiem"))
                     .en(1.85F, () -> Protagonista.get().mirarAdelante().correr(p(sx * 9, 0, sz * 9)))
                     .en(4.0F, () -> Protagonista.get().mirar(p(0, 5, 0))));
@@ -318,7 +318,7 @@ final class Tomas {
             jefe(t, false, 0, 5000);
             jugador(t, 9, 5.5);
             t.add("anochecer 2", 1500, () -> t.cmd("time set 13000"));
-            Grabadora.Camara cam = riel(p(0, 23.6, 17.6), p(0, 23.8, 16.5), p(0, 24, 0), p(0, 24, 0), 0, 4);
+            Grabadora.Camara cam = riel(p(0, 30.9, 17.6), p(0, 31.1, 16.5), p(0, 31.27, 0), p(0, 31.27, 0), 0, 4);
             Grabadora.Toma x = new Grabadora.Toma("C-08", 4F, s -> {
                 float v = vueltas(s) * 12;
                 Trucos.manecilla = v * 30;

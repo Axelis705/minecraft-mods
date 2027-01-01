@@ -506,9 +506,10 @@ def toma_reloj():
     a = nueva("toma_reloj", 8.0, "hold")
     a.pos("hips", k(0, [0, -130, 0], 8, [0, -130, 0]))
     a.rot("halo", k(0, Z, 8, Z))
-    y = 265
+    y = 345
+    a.clavados = ("root", "hips", "torso", "chest", "halo")               # que no se le cuele la respiración
     a.suelta["halo"] = (-9, 1, _seis(0, [0, y, 0, -3, -7, 0], 4, ([0, y, 0, 3, 7, 0], S), 8, ([0, y, 0, -3, -7, 0], S)))
-    a.scale("halo", k(0, [1.5, 1.5, 1.2], 8, [1.5, 1.5, 1.2]))
+    a.scale("halo", k(0, [1.43, 1.43, 1.2], 8, [1.43, 1.43, 1.2]))
     a.ruido = 0
     return a
 
