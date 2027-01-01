@@ -1,0 +1,7 @@
+83	campanero:sounds/campanada.ogg	4.000	0.950	0.50	-60.00	0.50	false	LINEAR	5.66	-58.60	14.83	153.5	256.0	hostile
+122	minecraft:sounds/damage/hit3.ogg	1.000	1.003	0.50	-60.00	10.50	false	LINEAR	5.39	-58.68	14.69	154.3	16.0	player
+184	minecraft:sounds/damage/fallsmall.ogg	1.000	1.000	0.50	-60.00	18.49	false	LINEAR	5.05	-58.79	14.52	155.4	16.0	player
+184	minecraft:sounds/block/copper/step3.ogg	0.500	0.750	0.50	-60.00	18.49	false	LINEAR	5.05	-58.79	14.52	155.4	16.0	player
+184	minecraft:sounds/block/copper/step3.ogg	0.150	1.000	0.50	-60.00	18.49	false	LINEAR	5.05	-58.79	14.52	155.4	16.0	player
+184	minecraft:sounds/damage/hit3.ogg	1.000	1.179	0.50	-60.00	18.49	false	LINEAR	5.04	-58.79	14.52	155.4	16.0	player
+220	minecraft:sounds/block/froglight/step6.ogg	0.150	1.000	0.50	-60.00	19.02	false	LINEAR	5.00	-58.80	14.50	155.6	16.0	player
