@@ -65,7 +65,7 @@ def materiales():
         return N.fin(c, .85, 0, nor)
     M["caliza"] = piedra("caliza", (92, 70, 58), (186, 156, 122), (244, 222, 184))
     M["caliza_l"] = piedra("caliza_l", (110, 86, 70), (204, 174, 138), (250, 232, 198), 9, 9)
-    M["ruina"] = piedra("ruina", (34, 32, 46), (84, 80, 100), (150, 146, 168))
+    M["ruina"] = piedra("ruina", (48, 44, 62), (112, 104, 128), (186, 178, 200))
 
     N = Nodos("tejas")
     q, s, _ = muros(N, .34, .22, .03)
@@ -433,10 +433,10 @@ def aro(M, g="aro"):
     SIM[g], SIM[g + "_c"] = 12, 1
     a = np.linspace(-TAU / 24, TAU / 24, 7)
     p = lambda r, y: np.stack([r * np.sin(a), np.full(7, float(y)), -r * np.cos(a)], -1)            # noqa: E731
-    anillos("aa", [p(95, -9), p(108, -9), p(108, 9), p(95, 9), p(95, -9)], M["ruina"], "todo", cerrado=False, grupo=g, liso=False, afuera=(0, 0, 1))
+    anillos("aa", [p(95, -9), p(108, -9), p(108, 9), p(95, 9), p(95, -9)], M["ruina"], "todo", cerrado=False, grupo=g, liso=False)
     for y in (-8, 8):
-        anillos(f"ab{y}", [p(93.4, y - 1.6), p(95.4, y - 1.6), p(95.4, y + 1.6), p(93.4, y + 1.6), p(93.4, y - 1.6)], M["bronce"], "todo", cerrado=False, grupo=g, liso=False, afuera=(0, 0, 1))
-    for k in range(5):
+        anillos(f"ab{y}", [p(93.4, y - 1.6), p(95.4, y - 1.6), p(95.4, y + 1.6), p(93.4, y + 1.6), p(93.4, y - 1.6)], M["bronce"], "todo", cerrado=False, grupo=g, liso=False)
+    for k in (0, 1, 3, 4):
         x = (k - 2) / 5 * TAU / 12
         s, c = math.sin(x), math.cos(x)
         placa(f"at{k}", box(-1.6 if k == 2 else -.6, -6, 1.6 if k == 2 else .6, 6), 1.2, M["luz" if k == 2 else "oro"], "todo", lambda u, v, w, s=s, c=c: np.stack([s * (94.6 - w) + c * u, v, -c * (94.6 - w) + s * u], -1), 0, grupo=g)

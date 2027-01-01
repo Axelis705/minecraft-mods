@@ -309,9 +309,31 @@ public final class Mundo {
         if (!hay(pt)) {
             return;
         }
+        medir();
         fondo(mc, e, pt, dir);
         edificios(mc, e, pt);
     }
+
+    /** Si la computadora no alcanza (menos de 40 cuadros por segundo varios segundos seguidos), deja de dibujar lo que está más lejos. */
+    private static void medir() {
+        long n = System.nanoTime();
+        float ms = (n - cuadro) / 1.0E6F;
+        cuadro = n;
+        if (ms > 400) {
+            return;
+        }
+        promedio += (ms - promedio) * 0.02F;
+        lentos = promedio > 25 ? lentos + 1 : 0;
+        if (lentos > 120 && !ligero) {
+            ligero = true;
+            CampaneroMod.LOGGER.info("CAMPANERO_EPOCAS ligero: {} ms por cuadro", Math.round(promedio));
+        }
+    }
+
+    private static long cuadro;
+    private static float promedio = 12;
+    private static int lentos;
+    private static boolean ligero;
 
     private static Vec3 direccionSol() {
         Vec3 h = Combate.adelante(rumbo + 194);
@@ -391,7 +413,7 @@ public final class Mundo {
         String tex = null;
         for (Pieza p : PIEZAS.get(cual)) {
             Malla a = Malla.siEsta(p.m);
-            if (a == null) {
+            if (a == null || ligero && p.d > 92) {
                 continue;
             }
             matriz(p, t, entra, sale, o, M);

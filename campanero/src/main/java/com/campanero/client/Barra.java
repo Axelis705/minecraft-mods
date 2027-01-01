@@ -124,6 +124,8 @@ final class Barra {
         int q = j.quedan();
         if (q > 0) {
             String tx = Component.translatable("campanero.ultima.quedan", q).getString();
+            int an2 = Minecraft.getInstance().font.width(tx) / 2 + 6, ty = Math.round(cy + 31F * u);
+            g.fill(w / 2 - an2, ty - 3, w / 2 + an2, ty + 11, Ui.alpha(0xFF05060E, 0.62F * a));
             Axelis.textoCentro(g, tx, w / 2, Math.round(cy + 31F * u), Ui.alpha(Ui.mix(0xFFBFE8FF, 0xFFFFFFFF, 0.5F + 0.5F * Mth.sin(edad * 8)), a));
         }
         // las fases: una gema cada una

@@ -105,6 +105,16 @@ public final class Cinta {
         return k * k * (3 - 2 * k);
     }
 
+    /** (Videos) Dónde va la cámara de esa toma en ese segundo, y a dónde mira: {dónde, a dónde}. */
+    static Vec3[] vista(String n, float frente, Vec3 pie, float t) {
+        Toma x = leer(n);
+        int[] i = new int[2];
+        float k = donde(x.planos, Math.min(t, x.dura), i);
+        Punto a = x.planos[i[0]], b = x.planos[i[1]];
+        Vec3 f = Combate.adelante(frente + Mth.lerp(k, a.giro, b.giro)).scale(Mth.lerp(k, a.lejos, b.lejos));
+        return new Vec3[] {pie.add(f.x, Mth.lerp(k, a.alto, b.alto), f.z), pie.add(0, Mth.lerp(k, a.mira, b.mira), 0).add(Combate.adelante(frente).scale(Mth.lerp(k, a.delante, b.delante)))};
+    }
+
     private static void rodar(Campanero j, Toma x, double lejos) {
         Minecraft mc = Minecraft.getInstance();
         if (x.planos.length == 0 || mc.player == null || mc.player.distanceTo(j) > lejos || mc.player.isSpectator() || Grabadora.ocupada() || !mc.player.isAlive()) {

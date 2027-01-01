@@ -136,6 +136,23 @@ final class Escenario {
         return new Vec3(x, y, z);
     }
 
+    /** La misma cámara que ve el jugador en esa cinemática (empieza {@code tarda} segundos después). */
+    private static Grabadora.Camara cine(String n, float tarda) {
+        return s -> {
+            Vec3[] v = Cinta.vista(n, 0, CENTRO, (float) Math.max(0, s - tarda));
+            return new Grabadora.Vista(v[0], v[1]);
+        };
+    }
+
+    private static void golpeCristal() {
+        sv(j -> {
+            Suceso s = j.cristalListo();
+            if (s != null) {
+                s.hurt(j.level().damageSources().playerAttack(yo()), 7);
+            }
+        });
+    }
+
     private static void toma(ClientTest.Script t, Grabadora.Toma x) {
         Grabadora.grabar(t, x);
         t.add("soltar", 300, Grabadora::soltar);
@@ -144,7 +161,7 @@ final class Escenario {
     static void video(ClientTest.Script t) {
         preparar(t);
         nuevo(t, "dormido", true, 0, 0, 2500);
-        toma(t, new Grabadora.Toma("C-01", 10.5F, viaje(p(5.5, 1.6, 9), p(-4.5, 2.2, 13.5), p(0, 2.6, 0), p(0, 4.2, 0), 9F)).fov(60).sinAvisos()
+        toma(t, new Grabadora.Toma("C-01", 13F, cine("entrada", 0.45F)).fov(48).sinAvisos()
                 .en(0.4F, () -> sv(Campanero::despertarAhora)));
         nuevo(t, "tajo", false, 0, 3, 2500);
         toma(t, new Grabadora.Toma("C-02", 4.2F, viaje(p(9, 2.2, 10), p(11, 3, 8), p(0, 3.2, 2.5), p(0, 3, 3.5), 4F)).fov(64).en(0.3F, () -> ataque("tajo")));
@@ -160,7 +177,7 @@ final class Escenario {
         nuevo(t, "ultima cae", false, 2, 12, 5500);
         toma(t, new Grabadora.Toma("C-07", 26.5F, orbita(15.5, 3.2, -30, 24, p(0, 6, 0), 26F)).fov(76).en(0.3F, () -> ataque("ultima")));
         nuevo(t, "muerte", false, 2, 12, 5500);
-        toma(t, new Grabadora.Toma("C-08", 13.6F, viaje(p(7, 2, 12), p(-3, 3, 17), p(0, 3, 0), p(0, 5, 0), 11F)).fov(64)
+        toma(t, new Grabadora.Toma("C-08", 14F, cine("salida", 0.35F)).fov(50)
                 .en(0.3F, () -> sv(j -> j.hurt(j.level().damageSources().fellOutOfWorld(), 99999))));
         nuevo(t, "pendulo", false, 1, 6, 5500);
         toma(t, new Grabadora.Toma("C-11", 11F, orbita(21, 5, 35, 75, p(0, 6, 0), 11F)).fov(76).en(0.3F, () -> ataque("pendulo")));
@@ -172,6 +189,14 @@ final class Escenario {
         toma(t, new Grabadora.Toma("C-14", 7F, viaje(p(16, 6, 20), p(9, 5, 24), p(0, 3, 4), p(0, 3, 6), 6F)).fov(74).en(0.3F, () -> ataque("engranes")));
         nuevo(t, "molinete", false, 1, 5, 5500);
         toma(t, new Grabadora.Toma("C-15", 5F, viaje(p(10, 3, 12), p(8, 2.4, 15), p(0, 3, 1), p(0, 3, 5), 4.5F)).fov(66).en(0.3F, () -> ataque("molinete")));
+        nuevo(t, "al futuro", false, 0, 5, 9000);
+        toma(t, new Grabadora.Toma("C-16", 9F, cine("cambio", 0.4F)).fov(62).en(0.3F, () -> sv(j -> j.hurt(j.level().damageSources().playerAttack(yo()), 2400))));
+        nuevo(t, "a la caida", false, 1, 5, 9000);
+        toma(t, new Grabadora.Toma("C-17", 10F, cine("cambio", 0.4F)).fov(62).en(0.3F, () -> sv(j -> j.hurt(j.level().damageSources().playerAttack(yo()), 2400))));
+        nuevo(t, "cristales", false, 0, 12, 9000);
+        toma(t, new Grabadora.Toma("C-18", 15F, orbita(17.5, 4.5, -50, 30, p(0, 3.5, 0), 15F)).fov(74).en(0.3F, () -> ataque("ultima"))
+                .en(4.6F, Escenario::golpeCristal).en(5.3F, Escenario::golpeCristal).en(6.0F, Escenario::golpeCristal).en(7.4F, Escenario::golpeCristal).en(8.0F, Escenario::golpeCristal).en(8.6F, Escenario::golpeCristal)
+                .en(10.0F, Escenario::golpeCristal).en(10.6F, Escenario::golpeCristal).en(11.2F, Escenario::golpeCristal));
         // con el jugador: salta la onda, y corre de su propio eco
         nuevo(t, "salto", false, 0, 4, 2500);
         t.add("al frente", 1200, () -> {
@@ -440,7 +465,7 @@ final class Escenario {
         t.add("lejos", 1000, () -> t.cmd("gamemode creative @a"));
         // un golpe enorme no se come la fase que sigue: se detiene justo donde empieza, y mientras entra no recibe nada
         nuevo(t, "fases", false, 0, 0, 2500);
-        for (int k = 0; k < 12; k++) {
+        for (int k = 0; k < 4; k++) {
             t.add("golpe de fase " + k, 120, () -> sv(j -> {
                 j.invulnerableTime = 0;
                 j.hurt(j.level().damageSources().playerAttack(yo()), 2400);

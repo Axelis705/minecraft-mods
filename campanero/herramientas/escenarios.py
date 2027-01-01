@@ -76,14 +76,18 @@ def caida():
         T("aro", "caida", 0, 0, i * paso, 9.4 + .5 * (i % 2), vel=float((-1) ** i * r.uniform(9, 16)), incl=float(r.uniform(-5, 5)), sube=30, tramo=[-170, n * paso], tarda=0, br=1.5)
     def suelto(m, t, d, s, v, **k):                                                              # noqa: E306
         T(m, t, float(r.uniform(0, 360)), float(d), float(r.uniform(-130, 120)), s, giro=float(r.uniform(0, 360)), vel=float(r.uniform(-16, 16)), tumba=float(r.uniform(-9, 9)), incl=float(r.uniform(-22, 22)), sube=float(v), tramo=[-130, 250], tarda=float(r.uniform(0, .2)), **k)
-    for i in range(7):
-        suelto("isla", "caida", r.uniform(34, 44), float(r.uniform(2.6, 4.4)), r.uniform(10, 20), br=1.6)
+    for i in range(9):
+        suelto("isla", "caida", r.uniform(34, 45), float(r.uniform(3.0, 5.6)), r.uniform(10, 20), br=1.6)
     for i in range(4):
         suelto("escalera", "caida", r.uniform(33, 42), float(r.uniform(2.6, 3.6)), r.uniform(13, 22))
     for a, b in ((7.5, 11.6), (4.6, 8.4), (9.2, 16.5)):                    # pedazos de la torre del pasado...
         suelto("torre", "pasado", r.uniform(36, 43), float(r.uniform(3.6, 4.6)), r.uniform(11, 18), corte=[a, b, 1.5, 1.0], eje=(a + b) / 2, br=1.5)
     for m, a, b in (("rasca_a", 5, 9.4), ("rasca_b", 8, 12.5), ("rasca_d", 9, 13.2), ("rasca_a", 9.5, 13)):  # ...y de la ciudad del futuro
         suelto(m, "futuro", r.uniform(36, 44), float(r.uniform(3.6, 4.8)), r.uniform(12, 20), corte=[a, b, 1.5, 1.0], eje=(a + b) / 2, br=1.7)
+    for a, b in ((11.5, 17), (2, 6.4)):
+        suelto("torre", "pasado", r.uniform(38, 46), float(r.uniform(4.4, 5.6)), r.uniform(12, 20), corte=[a, b, 1.5, 1.0], eje=(a + b) / 2, br=1.5)
+    for a, b in ((2, 8), (7, 12.5)):
+        suelto("aguja_g", "pasado", r.uniform(35, 44), float(r.uniform(4.4, 5.6)), r.uniform(12, 20), corte=[a, b, 1.2, 1.0], eje=(a + b) / 2, br=1.5)
     suelto("viaducto", "pasado", 42, 3.4, 15, corte=[-2, 7, 1.2, 1.0], eje=3, br=1.5)
     for i in range(4):
         suelto("engrane", "enseres", r.uniform(32, 44), float(r.uniform(4, 8)), r.uniform(14, 24), br=1.5)

@@ -130,7 +130,12 @@ public class SucesoRenderer extends EntityRenderer<Suceso> {
         float q = ult < 0 ? 99 : e - ult;
         l.fuego = roto ? 1.6F : lista ? 1.5F + 0.5F * Mth.sin(e * 0.35F) + 2.4F * (float) Math.exp(-q * 0.3F) : 0.30F;
         l.golpe = ult < 0 ? 0 : 0.7F * (float) Math.exp(-q * 0.45F);
-        if (!lista && !roto) {
+        if (lista || roto) {
+            // la que toca brilla en oro: en el mundo de plata es lo único con color
+            l.r = 1.5F;
+            l.g = 1.0F;
+            l.b = 0.42F;
+        } else {
             l.r = 0.55F;
             l.g = 0.7F;
         }
