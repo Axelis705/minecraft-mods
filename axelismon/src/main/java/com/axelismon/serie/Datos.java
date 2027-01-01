@@ -47,10 +47,12 @@ public final class Datos {
     public java.util.Set<Long> arreglados = new java.util.HashSet<>();
     /** Qué pedazos del centro comercial ya tienen el diseño nuevo. */
     public java.util.Set<Long> mercado = new java.util.HashSet<>();
-    /** Qué pedazos ya tienen su torre. */
+    /** Las torres de la 1.11.0, que estaban adentro de las ciudades: qué pedazos las tienen todavía. */
     public java.util.Set<Long> torres = new java.util.HashSet<>();
-    /** Qué pedazos ya quedaron sin los árboles que chocaban con las torres. */
     public java.util.Set<Long> arboles = new java.util.HashSet<>();
+    /** Qué pedazos ya tienen su torre de las de ahora (con su campamento), y cuáles quedaron sin los árboles que la tapaban. */
+    public java.util.Set<Long> torresAfuera = new java.util.HashSet<>();
+    public java.util.Set<Long> claros = new java.util.HashSet<>();
     /** Sube cuando cambian los nombres o las reglas de la isla, para poner al día los mundos ya preparados. */
     public int version;
 

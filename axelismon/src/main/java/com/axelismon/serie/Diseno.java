@@ -46,6 +46,22 @@ final class Diseno {
         return n;
     }
 
+    /** Lo deshace: donde sigue puesto, regresa lo que traía el mapa. */
+    int quitar(ServerLevel w, ChunkPos c) {
+        int n = 0;
+        for (Cambio q : cambios().getOrDefault(c.toLong(), List.of())) {
+            if (w.getBlockState(q.p).is(q.nuevo.getBlock())) {
+                BlockState b = q.antes;
+                if (b.getBlock() instanceof net.minecraft.world.level.block.LeavesBlock) {
+                    b = b.setValue(net.minecraft.world.level.block.LeavesBlock.PERSISTENT, true); // que no se caigan solas
+                }
+                w.setBlock(q.p, b, BANDERAS);
+                n++;
+            }
+        }
+        return n;
+    }
+
     Map<Long, List<Cambio>> cambios() {
         if (cambios == null) {
             cambios = new HashMap<>();

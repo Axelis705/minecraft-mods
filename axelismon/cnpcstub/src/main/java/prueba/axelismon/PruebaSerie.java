@@ -718,6 +718,40 @@ final class PruebaSerie {
         tt.setAccessible(true);
         tt.invoke(null, s);
         igual.accept("cada vigía tiene su lugar", new Object[]{true, puestos.containsKey("nico") && puestos.containsKey("aurora")});
+        // afuera de las ciudades, para llegar sin medalla, y sin dejar rastro donde estaban
+        Method ci = Class.forName("com.axelismon.serie.Proteccion").getMethod("ciudad", BlockPos.class);
+        int afuera = 0;
+        for (Object v : todos.values()) {
+            if (v.getClass().getField("torre").getBoolean(v)) {
+                double[] q = (double[]) v.getClass().getField("puesto").get(v);
+                boolean en = false;
+                for (Object cu : ((java.util.Map<String, ?>) d.getClass().getField("cupulas").get(d)).values()) {
+                    Class<?> kc = cu.getClass();
+                    en |= q[0] >= kc.getField("x0").getInt(cu) - 20 && q[0] <= kc.getField("x1").getInt(cu) + 20 && q[2] >= kc.getField("z0").getInt(cu) - 20 && q[2] <= kc.getField("z1").getInt(cu) + 20;
+                }
+                afuera += !en && (boolean) ci.invoke(null, BlockPos.containing(q[0], q[1], q[2])) ? 1 : 0;
+            }
+        }
+        igual.accept("las 9 torres están afuera de las ciudades y protegidas", new Object[]{9, afuera});
+        for (String nombre : java.util.List.of("VIEJAS", "ARBOLES_VIEJOS")) {
+            var fv = Class.forName("com.axelismon.serie.Torres").getDeclaredField(nombre);
+            fv.setAccessible(true);
+            Object vieja = fv.get(null);
+            var cv = (java.util.Map<Long, java.util.List<?>>) de(vieja, "cambios");
+            var cp = new net.minecraft.world.level.ChunkPos(cv.keySet().iterator().next());
+            w.getChunk(cp.x, cp.z);
+            Method pon = vieja.getClass().getDeclaredMethod("poner", ServerLevel.class, net.minecraft.world.level.ChunkPos.class, boolean.class);
+            Method qui = vieja.getClass().getDeclaredMethod("quitar", ServerLevel.class, net.minecraft.world.level.ChunkPos.class);
+            pon.setAccessible(true);
+            qui.setAccessible(true);
+            pon.invoke(vieja, w, cp, true);
+            qui.invoke(vieja, w, cp);
+            int igualitos = 0;
+            for (Object q : cv.get(cp.toLong())) {
+                igualitos += w.getBlockState((BlockPos) de(q, "p")).is(((net.minecraft.world.level.block.state.BlockState) de(q, "antes")).getBlock()) ? 1 : 0;
+            }
+            igual.accept("al quitar " + nombre + " queda como estaba", new Object[]{cv.get(cp.toLong()).size(), igualitos});
+        }
         byte[] b = (byte[]) Class.forName("com.axelismon.serie.Cartografo").getMethod("dibujar", ServerLevel.class, int.class).invoke(null, w, 1);
         igual.accept("dibuja una zona aunque falten pedazos (" + b.length + " bytes)", new Object[]{true, b.length > 100});
 

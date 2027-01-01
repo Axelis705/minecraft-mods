@@ -6,7 +6,8 @@ import numpy as np
 
 AQ = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../src/main/resources/data/axelismon')
 # x, z, altura del suelo
-SITIO = {1: (-42, 916, 68), 2: (-606, 826, 86), 3: (-902, 20, 106), 4: (-602, -610, 79), 5: (-68, -796, 122), 6: (540, -626, 99), 7: (844, 0, 71), 8: (530, 596, 93), 9: (108, 140, 143)}
+# fuera de las ciudades, junto al camino por el que se llega (las de la 1.11.0 estaban adentro: ver torres_viejas.bin)
+SITIO = {1: (22, 738), 2: (-484, 716), 3: (-796, 202), 4: (-688, -470), 5: (-224, -852), 6: (462, -630), 7: (952, -162), 8: (560, 466), 9: (30, 198)}
 # muro, muro 2, losa, escalón, madera/adorno, vidrio, luz, color fuerte, pilar
 TEMA = {
     1: ('stone_bricks', 'mossy_stone_bricks', 'spruce_slab', 'stone_brick_stairs', 'stripped_spruce_log', 'lime', 'verdant', 'moss_block', 'stone_brick_wall'),
@@ -22,6 +23,12 @@ H, VUELTAS = 20, 2.5  # altura de la plataforma y vueltas de la escalera
 SUBE = H / VUELTAS
 OP = {'north': 'south', 'south': 'north', 'east': 'west', 'west': 'east'}
 Z = np.load('/tmp/mapa3d.npz'); ids = ['air'] + pickle.load(open('/tmp/ids.pkl', 'rb')); REG = {}
+
+
+_s = np.load('/tmp/m/s4.npz'); _t = np.load('/tmp/m/sup.npz')
+SUELO, CAM, RAS = _s['S'].astype(int), _s['cam'], _s['ras']
+# el centro queda a la altura más común del terreno de alrededor
+SITIO = {n: (x, z, int(round(np.median(SUELO[x + 1536 - 7:x + 1536 + 8, z + 1536 - 7:z + 1536 + 8])))) for n, (x, z) in SITIO.items()}
 
 
 def mapa(x, y, z):
@@ -191,21 +198,207 @@ def torre(n, puerta):
     return {(X + x, Y + y, W + z): b for (x, y, z), b in B.items()}
 
 
+CIUDAD = {3: (-985, 40)}  # no tiene camino: el sendero apunta a la ciudad
+SENDA = {}
+FLOR = {1: ('poppy', 'dandelion', 'azure_bluet'), 2: ('pink_tulip', 'allium', 'oxeye_daisy'), 3: ('dead_bush', 'orange_tulip', 'dandelion'), 4: ('blue_orchid', 'cornflower', 'white_tulip'),
+        5: ('white_tulip', 'lily_of_the_valley', 'blue_orchid'), 6: ('allium', 'blue_orchid', 'fern'), 7: ('red_tulip', 'orange_tulip', 'dead_bush'), 8: ('dandelion', 'oxeye_daisy', 'orange_tulip'),
+        9: ('oxeye_daisy', 'lily_of_the_valley', 'dandelion')}
+TIERRA = ('grass_block', 'dirt', 'podzol', 'coarse_dirt', 'moss_block', 'rooted_dirt')
+AIRE_O_PLANTA = ('air', 'short_grass', 'tall_grass', 'fern', 'large_fern', 'dead_bush', 'poppy', 'dandelion', 'azure_bluet', 'oxeye_daisy', 'cornflower', 'allium', 'orange_tulip', 'pink_tulip', 'red_tulip', 'white_tulip',
+                 'blue_orchid', 'lily_of_the_valley', 'snow', 'pink_petals', 'brown_mushroom', 'red_mushroom', 'sweet_berry_bush')
+
+
+def piso(x, z):
+    return int(SUELO[x + 1536, z + 1536])
+
+
+def camino_de(n):
+    """El punto del camino más cercano (o hacia la ciudad, 24 bloques)."""
+    X, W, _ = SITIO[n]
+    if n in CIUDAD:
+        dx, dz = CIUDAD[n][0] - X, CIUDAD[n][1] - W; d = math.hypot(dx, dz)
+        return X + round(dx / d * 26), W + round(dz / d * 26)
+    i, j = np.nonzero(RAS[X + 1536 - 60:X + 1536 + 61, W + 1536 - 60:W + 1536 + 61]); k = np.hypot(i - 60, j - 60).argmin()
+    return X + int(i[k]) - 60, W + int(j[k]) - 60
+
+
 def puerta_de(n):
-    S = np.load('/tmp/m/suelo.npz'); T, A = S['T'], S['A']
-    cam = np.isin(T, [i for i, s in enumerate(ids) if s in ('dirt_path', 'gravel', 'stone_bricks', 'polished_andesite', 'smooth_stone', 'polished_diorite', 'cobblestone', 'andesite', 'packed_mud', 'smooth_sandstone', 'smooth_quartz')])
-    x, z, y = SITIO[n]; i, j = x + 1536, z + 1536
-    v = []
-    for q, (dx, dz) in enumerate(((1, 0), (0, 1), (-1, 0), (0, -1))):
-        k = next((k for k in range(7, 60) if cam[i + dx * k - 1:i + dx * k + 2, j + dz * k - 1:j + dz * k + 2].any()), 99)
-        v.append((k + 3 * abs(int(A[i + dx * 8, j + dz * 8]) - y), q))
-    return min(v)[1]
+    X, W, _ = SITIO[n]; x, z = camino_de(n); dx, dz = x - X, z - W
+    return (0 if dx > 0 else 2) if abs(dx) > abs(dz) else (1 if dz > 0 else 3)
+
+
+def campamento(n, puerta):
+    """La explanada de la torre: el terreno se empareja poco a poco, con el sendero al camino, la tienda del vigía, su fogata, banderas y flores."""
+    X, W, Y = SITIO[n]; R = random.Random(n * 7); B = {}
+    M, M2, LO, ES, AD, VI, LU, CO, PI = TEMA[n]
+    alto, tipo = {}, {}
+
+    def p(x, y, z, b):
+        B[x, y, z] = b
+
+    def limpia(x, z, y, hasta):
+        for k in range(y + 1, hasta + 1):
+            a = mapa(x, k, z)
+            if a != 'air':
+                p(x, k, z, 'air')
+    for i in range(-18, 19):
+        for j in range(-18, 19):
+            x, z = X + i, W + j; d = math.hypot(i, j)
+            if d > 18 or CAM[x + 1536, z + 1536]:
+                continue
+            s = piso(x, z); f = min(1, max(0, (d - 11.5) / 6.5)); f = f * f * (3 - 2 * f)
+            h = round(Y + (s - Y) * f); q = mapa(x, s, z)
+            if q == 'air':
+                continue
+            alto[x, z], tipo[x, z] = h, q
+            if h < s:
+                p(x, h, z, q); limpia(x, z, h, s + 2)
+            elif h > s:
+                for k in range(s, h):
+                    p(x, k, z, 'dirt' if q in TIERRA else q)
+                p(x, h, z, q); limpia(x, z, h, h + 2)
+            elif d < 14:
+                limpia(x, z, s, s + 2)
+    hh = lambda x, z: alto.get((x, z), piso(x, z))
+    senda = lambda: R.choice([M, M2, 'gravel', 'gravel', 'coarse_dirt', 'packed_mud'])
+    # anillo alrededor de la torre
+    for (x, z), h in list(alto.items()):
+        d = math.hypot(x - X, z - W)
+        if 6.4 < d <= 8.3 or 8.3 < d <= 9 and R.random() < .45:
+            p(x, h, z, senda())
+    # sendero de la puerta al camino, con faroles
+    dx, dz = ((1, 0), (0, 1), (-1, 0), (0, -1))[puerta]
+    a, c, b = np.array([X + dx * 7, W + dz * 7.]), np.array([X + dx * 14, W + dz * 14.]), np.array(camino_de(n), float)
+    if np.hypot(*(b - [X, W])) < 20:
+        c = np.array([X + dx * 11, W + dz * 11.])
+    pts = [(1 - t) ** 2 * a + 2 * t * (1 - t) * c + t * t * b for t in np.linspace(0, 1, 90)]; SENDA[n] = [(float(q[0]), float(q[1])) for q in pts]
+    hecho = set()
+    for q in pts:
+        for i in range(-2, 3):
+            for j in range(-2, 3):
+                x, z = int(math.floor(q[0] + .5)) + i, int(math.floor(q[1] + .5)) + j
+                if (x, z) in hecho or math.hypot(x - q[0], z - q[1]) > 1.55 or math.hypot(x - X, z - W) <= 6.4 or CAM[x + 1536, z + 1536]:
+                    continue
+                hecho.add((x, z)); h = hh(x, z); p(x, h, z, senda()); limpia(x, z, h, h + 2)
+    usado = set(hecho)
+
+    def pie(x, z, r=0):
+        """¿Hay lugar? Lo aparta."""
+        l = {(x + i, z + j) for i in range(-r, r + 1) for j in range(-r, r + 1)}
+        if l & usado or any(CAM[i + 1536, j + 1536] for i, j in l):
+            return False
+        usado.update(l); return True
+    largo = sum(math.hypot(pts[k + 1][0] - pts[k][0], pts[k + 1][1] - pts[k][1]) for k in range(89)); cada = 89 / max(1, largo) * 7.5; lado = 1; k = cada * .55
+    while k < 88:
+        q, w = pts[int(k)], pts[int(k) + 1]; t = w - q; t = t / (np.hypot(*t) or 1)
+        x, z = round(q[0] - t[1] * 2.7 * lado), round(q[1] + t[0] * 2.7 * lado); lado = -lado; k += cada
+        if pie(x, z) and math.hypot(x - X, z - W) > 8:
+            h = hh(x, z); p(x, h + 1, z, muro(PI)); p(x, h + 2, z, muro(PI)); p(x, h + 3, z, 'lantern[hanging=false,waterlogged=false]')
+    lug = lambda g, r: (X + round(r * math.cos(math.radians(puerta * 90 + g))), W + round(r * math.sin(math.radians(puerta * 90 + g))))
+    nivel = lambda x, z, r: [hh(x + i, z + j) for i in range(-r, r + 1) for j in range(-r, r + 1)]
+
+    def parejo(x, z, r):
+        """Deja plano ese pedacito, a la altura que más se repite."""
+        v = nivel(x, z, r); y = max(set(v), key=v.count)
+        for i in range(-r, r + 1):
+            for j in range(-r, r + 1):
+                h = hh(x + i, z + j); q = tipo.get((x + i, z + j), 'dirt')
+                if h != y:
+                    for g in range(min(h, y), y):
+                        p(x + i, g, z + j, 'dirt' if q in TIERRA else q)
+                    p(x + i, y, z + j, q); limpia(x + i, z + j, y, max(h, piso(x + i, z + j)) + 2); alto[x + i, z + j] = y
+                    for g in range(y + 1, h + 1):
+                        if (x + i, g, z + j) in B:
+                            p(x + i, g, z + j, 'air')
+        return y
+    # la tienda del vigía: dos aguas de lana, alfombra y farol
+    for g in (128, 232, 150, 210):
+        x, z = lug(g, 11.5)
+        if pie(x, z, 3):
+            y = parejo(x, z, 3); lar = abs(math.cos(math.radians(puerta * 90 + g))) > .7  # a lo largo de x o de z
+            for u in range(-2, 3):
+                for v in range(-3, 4):
+                    al = 3 - abs(v)
+                    i, j = (v, u) if not lar else (u, v)
+                    if abs(v) <= 3:
+                        p(x + i, y + 1 + al, z + j, (VI if (u % 2 == 0) else 'white') + '_wool')
+                        if u == (2 if (lar and x < X) or (not lar and z < W) else -2) * -1:  # el fondo va cerrado
+                            for t in range(1, al + 1):
+                                p(x + i, y + t, z + j, 'white_wool')
+                        elif abs(v) <= 2:
+                            p(x + i, y + 1, z + j, VI + '_carpet')
+            p(x, y + 3, z, 'lantern[hanging=true,waterlogged=false]')
+            break
+    # la fogata con troncos para sentarse
+    for g in (232, 128, 285, 75, 255, 100):
+        x, z = lug(g, 11.5)
+        if pie(x, z, 2):
+            y = parejo(x, z, 2)
+            for i in range(-1, 2):
+                for j in range(-1, 2):
+                    p(x + i, y, z + j, 'coarse_dirt')
+            p(x, y + 1, z, 'campfire[facing=north,lit=true,signal_fire=false,waterlogged=false]')
+            for i, j, e in ((-2, 0, 'z'), (2, 0, 'z'), (0, -2, 'x'), (0, 2, 'x')):
+                if math.hypot(x + i - X, z + j - W) < math.hypot(x - X, z - W) - 1:
+                    continue  # el lado de la torre queda libre para pasar
+                for t in ((-1, 0) if e == 'z' else (0, 1)):
+                    i2, j2 = (i, t) if e == 'z' else (t, j)
+                    p(x + i2, y + 1, z + j2, f'stripped_spruce_log[axis={e}]')
+            break
+    # banderas a los lados del sendero
+    for g in (-34, 34):
+        x, z = lug(g, 10)
+        if pie(x, z):
+            h = hh(x, z); p(x, h, z, M)
+            for t in range(1, 8):
+                p(x, h + t, z, 'spruce_fence[east=false,north=false,south=false,waterlogged=false,west=false]')
+            p(x, h + 8, z, LU + '_froglight[axis=y]')
+            i, j = -dz, dx
+            s = 1 if g > 0 else -1
+            for t in (1, 2, 3):
+                for v in (5, 6, 7):
+                    if t < 3 or v != 6:
+                        p(x + i * t * s, h + v, z + j * t * s, ('white' if v == 6 else VI) + '_wool')
+    # mojones de piedra y provisiones
+    for g, que in ((180, 'mojon'), (70, 'cosas'), (290, 'mojon'), (160, 'cosas')):
+        x, z = lug(g, 13)
+        if pie(x, z, 1):
+            y = parejo(x, z, 1)
+            if que == 'mojon':
+                for i in range(-1, 2):
+                    for j in range(-1, 2):
+                        if abs(i) + abs(j) < 2:
+                            p(x + i, y + 1, z + j, M2)
+                p(x, y + 2, z, M); p(x, y + 3, z, CO); p(x, y + 4, z, losa(LO))
+            else:
+                p(x, y + 1, z, 'hay_block[axis=x]'); p(x + 1, y + 1, z, 'hay_block[axis=z]'); p(x, y + 2, z, 'hay_block[axis=x]')
+                p(x, y + 1, z + 1, 'crafting_table'); p(x - 1, y + 1, z, 'composter[level=3]')
+    # bancas viendo a la torre
+    for g in (100, 260, 48, 312):
+        x, z = lug(g, 9.6)
+        q = (X - x, W - z); f = ('east' if q[0] > 0 else 'west') if abs(q[0]) > abs(q[1]) else ('south' if q[1] > 0 else 'north')
+        l = [(x, z), (x, z + 1) if f in ('east', 'west') else (x + 1, z)]
+        if not any(c in usado for c in l) and len({hh(*c) for c in l}) == 1:
+            usado.update(l)
+            for c in l:
+                p(c[0], hh(*c) + 1, c[1], f'{ES}[facing={OP[f]},half=bottom,shape=straight,waterlogged=false]')
+    # flores
+    for (x, z), h in alto.items():
+        d = math.hypot(x - X, z - W)
+        if 9 < d < 17 and (x, z) not in usado and tipo[x, z] in TIERRA + (() if n not in (3, 7) else ('red_sand', 'sand', 'terracotta')) and B.get((x, h, z), tipo[x, z]) == tipo[x, z] and R.random() < .085:
+            q = R.choice(FLOR[n])
+            if tipo[x, z] not in TIERRA:
+                q = 'dead_bush'
+            p(x, h + 1, z, q)
+    return B
 
 
 def todas():
     T = {}
     for n in SITIO:
-        T[n] = torre(n, puerta_de(n))
+        q = puerta_de(n); T[n] = {k: b for k, b in campamento(n, q).items() if math.hypot(k[0] - SITIO[n][0], k[2] - SITIO[n][1]) > 6.4 or k[1] > SITIO[n][2] + 34}
+        for (x, y, z), b in torre(n, q).items():
+            T[n][x, y, z] = b
     return T
 
 

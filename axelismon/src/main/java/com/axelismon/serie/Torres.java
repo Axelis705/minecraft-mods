@@ -22,7 +22,7 @@ import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.stream.Collectors;
 
-/** Las 9 torres, una por zona: se sube, se vence al vigía y esa parte de la isla aparece en el mapa (tecla M). */
+/** Las 9 torres, una por zona y fuera de su ciudad: se sube, se vence al vigía y esa parte de la isla aparece en el mapa (tecla M). */
 public final class Torres {
     private Torres() {
     }
@@ -30,6 +30,9 @@ public final class Torres {
     static final Diseno DISENO = new Diseno("torres.bin", false);
     /** Los árboles del mapa que chocaban con una torre, enteros. */
     static final Diseno ARBOLES = new Diseno("torres_arboles.bin", false);
+    /** Donde estaban en la 1.11.0. Solo sirven para quitarlas de los mundos que ya las tenían. */
+    static final Diseno VIEJAS = new Diseno("torres_viejas.bin", false);
+    static final Diseno ARBOLES_VIEJOS = new Diseno("torres_arboles_viejos.bin", false);
     private static final Deque<Long> COLA = new ArrayDeque<>();
     private static final long VIGIAS = Long.MIN_VALUE;
     private static final int TROZO = 200_000;
@@ -41,19 +44,32 @@ public final class Torres {
 
     static void registrar() {
         ServerChunkEvents.CHUNK_LOAD.register((w, c) -> {
-            if (w.dimension() == Level.OVERWORLD && es() && (DISENO.cambios().containsKey(c.getPos().toLong()) && !Datos.get().torres.contains(c.getPos().toLong())
-                    || ARBOLES.cambios().containsKey(c.getPos().toLong()) && !Datos.get().arboles.contains(c.getPos().toLong()))) {
+            if (w.dimension() == Level.OVERWORLD && es() && pendiente(Datos.get(), c.getPos().toLong())) {
                 synchronized (COLA) {
                     COLA.add(c.getPos().toLong());
                 }
             }
         });
+        // el vigía que se quedó donde estaba la torre vieja
+        net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents.ENTITY_LOAD.register((e, w) -> {
+            Entrenador t = Lideres.de(e);
+            Datos.Puesto q = t == null || !t.torre ? null : Datos.get().lideres.get(t.id);
+            if (q != null && e.distanceToSqr(q.x, q.y, q.z) > 40 * 40) {
+                w.getServer().execute(e::discard);
+            }
+        });
         ServerPlayConnectionEvents.JOIN.register((h, s, server) -> server.execute(() -> estado(h.getPlayer(), 0)));
+    }
+
+    private static boolean pendiente(Datos d, long k) {
+        return DISENO.cambios().containsKey(k) && !d.torresAfuera.contains(k) || ARBOLES.cambios().containsKey(k) && !d.claros.contains(k) || d.torres.contains(k) || d.arboles.contains(k);
     }
 
     static void tick(MinecraftServer s) {
         Datos d = Datos.get();
-        if (es() && d.torres.add(VIGIAS)) {
+        if (es() && d.torresAfuera.add(VIGIAS)) {
+            d.torres.remove(VIGIAS);
+            Entrenador.todos().values().stream().filter(t -> t.torre).forEach(t -> d.lideres.remove(t.id)); // se mudan con su torre
             Lideres.colocar(d);
             Datos.cambio();
         }
@@ -72,12 +88,22 @@ public final class Torres {
             return;
         }
         LevelChunk c = s.overworld().getChunkSource().getChunkNow(ChunkPos.getX(k), ChunkPos.getZ(k));
-        if (c != null && ARBOLES.cambios().containsKey(k) && d.arboles.add(k)) {
+        if (c == null) {
+            return;
+        }
+        int fuera = (d.torres.remove(k) ? VIEJAS.quitar(s.overworld(), c.getPos()) : 0) + (d.arboles.remove(k) ? ARBOLES_VIEJOS.quitar(s.overworld(), c.getPos()) : 0);
+        if (fuera > 0) {
+            Datos.cambio();
+            Cartografo.olvidar();
+            Axelismon.LOG.info("[Axelismon] Torre vieja: se quitaron {} bloques del pedazo {}", fuera, c.getPos());
+        }
+        if (ARBOLES.cambios().containsKey(k) && d.claros.add(k)) {
             Datos.cambio();
             ARBOLES.poner(s.overworld(), c.getPos(), false);
         }
-        if (c != null && DISENO.cambios().containsKey(k) && d.torres.add(k)) {
+        if (DISENO.cambios().containsKey(k) && d.torresAfuera.add(k)) {
             Datos.cambio();
+            Cartografo.olvidar();
             Axelismon.LOG.info("[Axelismon] Torre: {} bloques en el pedazo {}", DISENO.poner(s.overworld(), c.getPos(), false), c.getPos());
         }
     }

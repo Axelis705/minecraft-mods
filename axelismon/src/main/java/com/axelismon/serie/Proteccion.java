@@ -37,9 +37,11 @@ public final class Proteccion {
 
     /** Las ciudades, con todas sus casas: x0, z0, x1, z1 y la altura del suelo. */
     private static final int[][] CIUDADES = {
-            {-190, 770, 190, 1130, 70}, {-805, 545, -545, 805, 88}, {-1140, -160, -800, 170, 100}, {-950, -900, -520, -540, 80}, {-135, -1080, 135, -810, 123},
-            {545, -825, 815, -555, 94}, {862, -110, 1132, 160, 72}, {535, 532, 805, 802, 88}, {-150, -150, 150, 150, 138},
+            {-190, 770, 190, 1130, 70}, {-830, 522, -520, 832, 88}, {-1140, -160, -800, 170, 100}, {-950, -900, -510, -540, 80}, {-156, -1100, 156, -788, 123},
+            {524, -842, 836, -530, 94}, {844, -130, 1152, 180, 72}, {516, 512, 826, 824, 88}, {-156, -156, 156, 156, 138},
             {-272, 402, -56, 618, 93}, {-421, 264, -369, 316, 100}, {340, -401, 392, -349, 110}, {363, 314, 415, 366, 110}, {-410, -372, -374, -336, 110}};
+    /** Los campamentos de las torres, a la redonda de cada una. */
+    private static final int CAMPAMENTO = 18;
     /** Hasta dónde hacia abajo llega la ciudad: más abajo son cuevas. */
     private static final int SOTANO = 24;
 
@@ -68,6 +70,11 @@ public final class Proteccion {
     public static boolean ciudad(BlockPos p) {
         for (int[] c : CIUDADES) {
             if (p.getX() >= c[0] && p.getZ() >= c[1] && p.getX() <= c[2] && p.getZ() <= c[3] && p.getY() > c[4] - SOTANO) {
+                return true;
+            }
+        }
+        for (Entrenador t : Entrenador.todos().values()) {
+            if (t.torre && Math.abs(p.getX() - t.puesto[0]) <= CAMPAMENTO && Math.abs(p.getZ() - t.puesto[2]) <= CAMPAMENTO && p.getY() > t.puesto[1] - 21 - SOTANO / 3.0) {
                 return true;
             }
         }
