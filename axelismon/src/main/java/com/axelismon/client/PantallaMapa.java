@@ -2,6 +2,7 @@ package com.axelismon.client;
 
 import com.axelismon.Axelismon;
 import com.axelismon.MapaIsla;
+import com.axelismon.Orilla;
 import com.axelismon.RespuestaPayload;
 import com.google.gson.Gson;
 import com.mojang.blaze3d.platform.NativeImage;
@@ -37,6 +38,11 @@ public final class PantallaMapa extends Screen {
     private static final int CANDADO = 5;
     private static final int FLECHA = 6;
     private static final int BRILLO = 7;
+    private static final int BANCO = 8;
+    private static final int TIENDA = 9;
+    private static final int CASAS = 10;
+    private static final int FARO = 11;
+    private static final int ATLAS = 192;
 
     private record Marca(int icono, int x, int z, int zona, String texto) {
     }
@@ -65,6 +71,17 @@ public final class PantallaMapa extends Screen {
             for (int i = 0; i < 9; i++) {
                 marcas.add(new Marca(GIMNASIO, gim[i][0], gim[i][1], i + 1, "Gimnasio " + (i + 1)));
                 marcas.add(new Marca(CURAR, cura[i][0], cura[i][1], i + 1, "Curar Pokémon"));
+            }
+            int[][] tienda = {{65, 895}, {-599, 673}, {-967, -51}, {-597, -680}, {76, -945}};
+            for (int i = 0; i < tienda.length; i++) {
+                marcas.add(new Marca(TIENDA, tienda[i][0], tienda[i][1], i + 1, i == 0 ? "Poké Mart: Poké Balls y medicina" : "Tiendas"));
+            }
+            marcas.add(new Marca(TIENDA, -1051, 47, 3, "Tienda de comida"));
+            marcas.add(new Marca(BANCO, 121, 1012, 1, "Banco"));
+            marcas.add(new Marca(FARO, 103, 1087, 1, "Faro"));
+            int[][] casas = {{-116, 830, 1}, {114, 825, 1}, {-103, 1029, 1}, {-926, -127, 3}, {-1115, -107, 3}, {-790, -640, 4}, {-564, -776, 4}};
+            for (int[] c : casas) {
+                marcas.add(new Marca(CASAS, c[0], c[1], c[2], "Casas"));
             }
             marcas.add(new Marca(COMERCIAL, -164, 510, 1, "Centro Comercial: tiendas y cajas"));
         }
@@ -121,7 +138,7 @@ public final class PantallaMapa extends Screen {
                 deZona = new byte[NW * NH];
                 for (int j = 0; j < NH; j++) {
                     for (int i = 0; i < NW; i++) {
-                        boolean fuera = i < ORILLA || j < ORILLA || i >= NW - ORILLA || j >= NH - ORILLA;
+                        boolean fuera = Orilla.distancia(MapaIsla.X0 + (i - ORILLA) * PASO + 4, MapaIsla.Z0 + (j - ORILLA) * PASO + 4) > -12;
                         deZona[j * NW + i] = (byte) (fuera ? 0 : MapaIsla.zona(MapaIsla.X0 + (i - ORILLA) * PASO + 4, MapaIsla.Z0 + (j - ORILLA) * PASO + 4));
                     }
                 }
@@ -454,7 +471,7 @@ public final class PantallaMapa extends Screen {
         g.pose().translate(x, y, 0);
         g.pose().scale(s, s, 1);
         RenderSystem.enableBlend();
-        g.blit(ICONOS, -8, -8, n * 16, 0, 16, 16, 128, 16);
+        g.blit(ICONOS, -8, -8, n * 16, 0, 16, 16, ATLAS, 16);
         g.pose().popPose();
         return si;
     }
@@ -470,7 +487,7 @@ public final class PantallaMapa extends Screen {
         g.pose().translate(x, y, 100);
         g.pose().mulPose(Axis.ZP.rotationDegrees(minecraft.player.getYRot() + 180));
         g.pose().scale(0.85f, 0.85f, 1);
-        g.blit(ICONOS, -8, -7, FLECHA * 16, 0, 16, 16, 128, 16);
+        g.blit(ICONOS, -8, -7, FLECHA * 16, 0, 16, 16, ATLAS, 16);
         g.pose().popPose();
     }
 

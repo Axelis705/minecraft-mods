@@ -1,0 +1,27 @@
+{
+  "montones": [1, 3],
+  "premios": [
+    {"item": "minecraft:bread", "min": 1, "max": 3, "peso": 120},
+    {"item": "minecraft:apple", "min": 1, "max": 3, "peso": 120},
+    {"item": "minecraft:carrot", "min": 1, "max": 3, "peso": 70},
+    {"item": "minecraft:potato", "min": 1, "max": 3, "peso": 70},
+    {"item": "minecraft:stick", "min": 1, "max": 4, "peso": 50},
+    {"item": "minecraft:torch", "min": 2, "max": 6, "peso": 60},
+    {"item": "minecraft:paper", "min": 1, "max": 3, "peso": 40},
+    {"item": "minecraft:string", "min": 1, "max": 3, "peso": 40},
+    {"item": "minecraft:coal", "min": 1, "max": 2, "peso": 40},
+    {"item": "minecraft:book", "min": 1, "max": 1, "peso": 20},
+    {"item": "cobblemon:oran_berry", "min": 1, "max": 2, "peso": 60},
+    {"item": "cobblemon:cheri_berry", "min": 1, "max": 1, "peso": 25},
+    {"item": "cobblemon:pecha_berry", "min": 1, "max": 1, "peso": 25},
+    {"item": "cobblemon:rawst_berry", "min": 1, "max": 1, "peso": 25},
+    {"item": "cobblemon:poke_ball", "min": 1, "max": 2, "peso": 26},
+    {"item": "cobblemon:potion", "min": 1, "max": 1, "peso": 22},
+    {"item": "cobblemon:antidote", "min": 1, "max": 1, "peso": 14},
+    {"item": "cobblemon:great_ball", "min": 1, "max": 1, "peso": 10, "zona": 3},
+    {"item": "cobblemon:super_potion", "min": 1, "max": 1, "peso": 10, "zona": 3},
+    {"item": "cobblemon:exp_candy_xs", "min": 1, "max": 1, "peso": 8, "zona": 2},
+    {"item": "cobblemon:ultra_ball", "min": 1, "max": 1, "peso": 6, "zona": 6},
+    {"item": "axelismon:llave_comun", "min": 1, "max": 1, "peso": 1.2}
+  ]
+}

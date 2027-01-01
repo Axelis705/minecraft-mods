@@ -20,7 +20,7 @@ public final class IconoRadar {
 
     /** El ícono de Xaero mide 64; la cara ocupa la mitad de en medio, como las de las demás criaturas. */
     private static final float ICONO = 64;
-    private static final float TAMANO = 1.15f;
+    private static final float TAMANO = 0.8f;
     /** A qué altura queda el centro de la cara en el retrato de Cobblemon. */
     private static final float CARA = 19;
 

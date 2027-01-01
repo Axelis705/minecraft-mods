@@ -18,4 +18,12 @@ public abstract class PonerBloqueMixin {
             cir.setReturnValue(InteractionResult.FAIL);
         }
     }
+
+    /** Lo que pone un jugador sí se puede quitar después. */
+    @Inject(method = "place", at = @At("RETURN"))
+    private void axelismon$puesto(BlockPlaceContext ctx, CallbackInfoReturnable<InteractionResult> cir) {
+        if (!ctx.getLevel().isClientSide && cir.getReturnValue().consumesAction()) {
+            com.axelismon.serie.Proteccion.alPuesto(ctx.getLevel(), ctx.getClickedPos());
+        }
+    }
 }

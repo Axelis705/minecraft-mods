@@ -46,6 +46,7 @@ public final class Serie {
             if (reloj % 20 == 0) {
                 Mina.segundo(s);
                 Tiempo.segundo(s);
+                Tiendas.segundo(s);
                 Parcelas.segundo(s);
                 Zonas.segundo(s);
                 Lideres.segundo(s);
@@ -61,7 +62,10 @@ public final class Serie {
         Carteles.registrar();
         ManoIsla.registrar();
         Cajas.registrar(); // antes que Parcelas: las cajas sí se usan en zona protegida
+        Proteccion.registrar();
+        Botin.registrar(); // también antes: los cofres de la isla sí se abren
         Parcelas.registrar();
+        Tiendas.registrar();
         Tiempo.registrar();
         Lideres.registrar();
         Arreglos.registrar();

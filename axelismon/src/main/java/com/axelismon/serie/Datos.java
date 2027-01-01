@@ -35,6 +35,10 @@ public final class Datos {
     /** Las cajas de fábrica que ya se pusieron en la isla. */
     public java.util.Set<String> cajasPuestas = new java.util.HashSet<>();
     public boolean islaProtegida;
+    /** Las construcciones que trae la isla no se pueden romper (ver Proteccion). */
+    public boolean estructuras = true;
+    /** Ya se quitaron las algas con las que se señaló el banco. */
+    public boolean sinAlgas;
     /** Sin carteles: se quitan de cada pedazo de la isla la primera vez que se carga. */
     public boolean sinCarteles;
     /** Qué pedazos ya se limpiaron. */

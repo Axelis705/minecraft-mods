@@ -65,6 +65,7 @@ public final class AxelismonClient implements ClientModInitializer {
             cambio = 0;
             Avisos.limpiar();
         });
+        RelojCliente.registrar();
         HudRenderCallback.EVENT.register(AxelismonClient::dibujar);
         HudRenderCallback.EVENT.register((g, dt) -> Avisos.dibujar(g));
         // la pantalla de inicio de Axelis Studio en lugar de la de Minecraft (se puede apagar en la config: menuPropio)

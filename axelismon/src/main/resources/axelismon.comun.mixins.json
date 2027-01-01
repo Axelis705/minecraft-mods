@@ -10,7 +10,10 @@
     "SinViajeMixin",
     "RecetasMixin",
     "MarMixin",
-    "MarSinNadaMixin"
+    "MarSinNadaMixin",
+    "ExplosionMixin",
+    "FuegoMixin",
+    "EndermanMixin"
   ],
   "injectors": {
     "defaultRequire": 1

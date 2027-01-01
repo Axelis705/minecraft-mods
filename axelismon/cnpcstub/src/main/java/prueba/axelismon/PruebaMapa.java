@@ -141,6 +141,18 @@ final class PruebaMapa {
                 }
                 if (t == 1000) {
                     foto(mc, "nubes_e_mar_de_afuera");
+                    mc.setScreen(new net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen(mc.player, mc.level.enabledFeatures(), false));
+                }
+                if (t == 1020) {
+                    foto(mc, "reloj_creativo");
+                    mc.setScreen(null);
+                    orden(mc, "gamemode survival @a");
+                }
+                if (t == 1030) {
+                    mc.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(mc.player));
+                }
+                if (t == 1050) {
+                    foto(mc, "reloj_inventario");
                     System.out.println("[PRUEBA] mapa terminado");
                     mc.stop();
                 }

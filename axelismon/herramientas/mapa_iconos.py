@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Iconos del mapa de la isla (16x16 cada uno): torre, torre descubierta, gimnasio, curar, centro comercial, candado, flecha del jugador, brillo."""
+"""Iconos del mapa de la isla (16x16 cada uno): torre, torre descubierta, gimnasio, curar, centro comercial, candado, flecha del jugador, brillo, banco, tienda, casas, faro."""
 from PIL import Image
 import os
 P = {'.': None, 'k': '15131C', 'w': 'FFFFFF', 'g': 'F2C14E', 'G': 'B9822A', 's': 'B9C0CE', 'S': '7D8596', 'd': '4B5160', 'v': '7BD66A', 'V': '3E8F3A', 'r': 'F0574F', 'R': 'A8302C', 'b': '59B8FF', 'B': '2C6FC0', 'm': 'B98BFF', 'p': 'F58FB9', 'c': 'FFF3D0'}
@@ -12,8 +12,12 @@ I = {
  'comercial': ['................', '..kkkkkkkkkkkk..', '..krrwwrrwwrrk..', '..krrwwrrwwrrk..', '..krrwwrrwwrrk..', '..kRkwkkRkwkRk..', '..kkkkkkkkkkkk..', '..kccccccccccк..'.replace('к', 'k'), '..kcbbbbckkkck..', '..kcbwbbckGkck..', '..kcbbbbckGkck..', '..kcccccckggck..', '..kcccccckGkck..', '..kkkkkkkkkkkk..', '................', '................'],
  'candado': ['................', '.....kkkkkk.....', '....kssssssk....', '...kssk..kssk...', '...ksk....ksk...', '...ksk....ksk...', '..kkkkkkkkkkkk..', '..kggggggggGGk..', '..kgggkkggGGGk..', '..kggkkkkGGGGk..', '..kgggkkggGGGk..', '..kgggkkggGGGk..', '..kgggggGGGGGk..', '..kkkkkkkkkkkk..', '................', '................'],
  'flecha': ['.......kk.......', '......kwwk......', '......kwwk......', '.....kwwwwk.....', '.....kwwwwk.....', '....kwwwwwwk....', '....kwwwwssk....', '...kwwwwwsssk...', '...kwwwwwsssk...', '..kwwwwwssssSk..', '..kwwwwkkssssk..', '.kwwwkk..kkssSk.', '.kwkk......kkSk.', '.kk..........kk.', '................', '................'],
- 'brillo': ['................'] * 16}
-im = Image.new('RGBA', (128, 16), (0, 0, 0, 0))
+ 'brillo': ['................'] * 16,
+ 'banco': ['................', '.......kk.......', '.....kkggkk.....', '...kkggggGGkk...', '..kggggkkgGGGk..', '..kkkkkkkkkkkk..', '...kcck..kcck...', '...kcckkkkcck...', '...kcckggkcck...', '...kcckgGkcck...', '...kcckggkcck...', '...kcckkkkcck...', '..kkkkkkkkkkkk..', '..kggggggGGGGk..', '..kkkkkkkkkkkk..', '................'],
+ 'tienda': ['................', '......kkkk......', '.....kk..kk.....', '.....k....k.....', '...kkkkkkkkkk...', '...kbbbbbbBBk...', '...kbkbbbbkBk...', '...kbbbbbbBBk...', '..kbbbbggbbBBk..', '..kbbggggggBBk..', '..kbbbggggbBBk..', '..kbbbgbbgbBBk..', '..kbbbbbbbBBBk..', '..kkkkkkkkkkkk..', '................', '................'],
+ 'casas': ['................', '.......kk.......', '......krrk......', '.....krrrRk.kk..', '....krrrrRRkkk..', '...krrrrrRRRkk..', '..krrrrrrRRRRk..', '.kkkkkkkkkkkkkk.', '..kccccccccccк..'.replace('к', 'k'), '..kcbbckkkcGck..', '..kcbbckGkccGk..', '..kcccckGkccck..', '..kcccckGkccGk..', '..kkkkkkkkkkkk..', '................', '................'],
+ 'faro': ['.......kk.......', '......krrk......', '.gg..krrrRk..gg.', '..gg.kkkkkk.gg..', '.....kgwwgk.....', '..gg.kgwwgk.gg..', '.gg..kkkkkk..gg.', '.....kwwwsk.....', '.....krrrRk.....', '.....krrrRk.....', '....kwwwwssk....', '....krrrrRRk....', '....krrrrRRk....', '....kwwkkssk....', '...kwwwkkwssk...', '...kkkkkkkkkk...']}
+im = Image.new('RGBA', (16 * len(I), 16), (0, 0, 0, 0))
 for n, (k, f) in enumerate(I.items()):
     for y, l in enumerate(f):
         assert len(l) == 16, (k, y, len(l))
@@ -25,4 +29,4 @@ for y in range(16):
         d = ((x - 7.5) ** 2 + (y - 7.5) ** 2) ** .5
         im.putpixel((112 + x, y), (255, 255, 255, max(0, int(255 * (1 - d / 8) ** 1.6)) if d < 8 else 0))
 f = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../src/main/resources/assets/axelismon/textures/gui/mapa.png'); im.save(f)
-im.resize((1024, 128), 0).save('/tmp/m/iconos.png')
+im.resize((1536, 128), 0).save('/tmp/m/iconos.png')

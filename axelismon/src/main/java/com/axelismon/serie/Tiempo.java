@@ -7,6 +7,7 @@ import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -32,6 +33,7 @@ public final class Tiempo {
                 // 3 segundos después: ya cargó su saldo
                 PENDIENTES.put(p.getUUID(), 3);
             }
+            s.execute(() -> mandar(s, p));
             if (!activo() || exento(s, p)) {
                 return;
             }
@@ -82,17 +84,21 @@ public final class Tiempo {
             }
             return true;
         });
+        boolean toca = ++reloj % 5 == 0;
+        if (toca) {
+            s.getPlayerList().getPlayers().forEach(p -> mandar(s, p));
+        }
         if (!activo()) {
             return;
         }
         for (ServerPlayer p : List.copyOf(s.getPlayerList().getPlayers())) {
-            if (exento(s, p)) {
-                continue;
-            }
             Datos.Jugador j = dato(p.getUUID());
             j.nombre = p.getGameProfile().getName();
             j.segundos++;
             Datos.cambio();
+            if (exento(s, p)) {
+                continue; // se le cuenta, para que lo vea, pero nunca se le acaba
+            }
             long q = queda(p.getUUID());
             if (q <= 0) {
                 sacar(p);
@@ -104,6 +110,29 @@ public final class Tiempo {
                 }
             }
         }
+    }
+
+    private static int reloj;
+
+    /** Para el reloj del inventario. */
+    private static void mandar(MinecraftServer s, ServerPlayer p) {
+        if (ServerPlayNetworking.canSend(p, com.axelismon.TiempoPayload.TYPE)) {
+            Datos.Jugador j = dato(p.getUUID());
+            int limite = activo() ? (int) Math.max(1, Config.actual.horasDiarias * 3600 + j.extra) : 0;
+            ServerPlayNetworking.send(p, new com.axelismon.TiempoPayload((int) j.segundos, limite, exento(s, p), renueva()));
+        }
+    }
+
+    /** "hoy a las 12:00 p. m." o "mañana a las 12:00 p. m." */
+    static String renueva() {
+        java.time.ZoneId z;
+        try {
+            z = java.time.ZoneId.of(Config.actual.zonaHoraria);
+        } catch (Exception e) {
+            z = java.time.ZoneId.systemDefault();
+        }
+        int h = Config.actual.horaCambio;
+        return (java.time.ZonedDateTime.now(z).getHour() < h ? "hoy" : "mañana") + (h % 12 == 1 ? " a la " : " a las ") + (h % 12 == 0 ? 12 : h % 12) + ":00 " + (h % 24 < 12 ? "a. m." : "p. m.");
     }
 
     private static void sacar(ServerPlayer p) {

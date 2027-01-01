@@ -77,20 +77,33 @@ public final class Parcelas {
         if (e != null) {
             return e.getValue().esDe(jugador.getUUID());
         }
-        return Mina.en(w, p) == null && !Datos.get().islaProtegida;
+        return Mina.en(w, p) == null && !Datos.get().islaProtegida && !(Proteccion.activa(w) && Proteccion.ciudad(p));
+    }
+
+    /** Romper pide más que poner: fuera de las ciudades tampoco se rompen los puentes, las torres ni las casas que trae la isla. */
+    public static boolean puedeRomper(Player jugador, Level w, BlockPos p) {
+        return puede(jugador, w, p) && (w.isClientSide || jugador == null || jugador.isCreative() || en(w, p) != null || Proteccion.libre(w, p));
     }
 
     private static void no(Player p) {
         com.axelismon.Aviso.no(p, "protegida", "Zona protegida", "Aquí no se puede construir ni romper");
     }
 
+    private static void noRomper(Player p, Level w, BlockPos pos) {
+        if (puede(p, w, pos)) {
+            com.axelismon.Aviso.no(p, "protegida", "Es parte de la isla", "Las construcciones no se pueden romper");
+        } else {
+            no(p);
+        }
+    }
+
     static void registrar() {
         PlayerBlockBreakEvents.BEFORE.register((w, p, pos, st, be) -> {
             // en las minas decide Mina
-            if (Mina.en(w, pos) != null || puede(p, w, pos)) {
+            if (Mina.en(w, pos) != null || puedeRomper(p, w, pos)) {
                 return true;
             }
-            no(p);
+            noRomper(p, w, pos);
             return false;
         });
         UseBlockCallback.EVENT.register((p, w, mano, hit) -> {
@@ -102,7 +115,7 @@ public final class Parcelas {
             if (letrero && p instanceof ServerPlayer sp && Curacion.letrero(sp, (SignBlockEntity) w.getBlockEntity(pos))) {
                 return InteractionResult.SUCCESS;
             }
-            if (puede(p, w, pos)) {
+            if (puedeRomper(p, w, pos)) {
                 return InteractionResult.PASS;
             }
             Item it = p.getItemInHand(mano).getItem();
@@ -112,11 +125,14 @@ public final class Parcelas {
             boolean cambia = letrero || it instanceof FlintAndSteelItem || it instanceof FireChargeItem
                     || (it instanceof HoeItem || it instanceof ShovelItem) && st.is(BlockTags.DIRT) || it instanceof AxeItem && st.is(BlockTags.LOGS);
             if (ajeno || cambia) {
-                no(p);
+                noRomper(p, w, pos);
                 return InteractionResult.FAIL;
             }
             return InteractionResult.PASS;
         });
+        // los cuadros, marcos y maniquíes de las ciudades
+        net.fabricmc.fabric.api.event.player.AttackEntityCallback.EVENT.register((p, w, mano, e, hit) -> adorno(p, w, e));
+        net.fabricmc.fabric.api.event.player.UseEntityCallback.EVENT.register((p, w, mano, e, hit) -> adorno(p, w, e));
         UseItemCallback.EVENT.register((p, w, mano) -> {
             var pila = p.getItemInHand(mano);
             if (!w.isClientSide && pila.getItem() instanceof BucketItem && p.pick(6, 0, true) instanceof BlockHitResult h
@@ -127,6 +143,15 @@ public final class Parcelas {
             }
             return InteractionResultHolder.pass(pila);
         });
+    }
+
+    private static InteractionResult adorno(Player p, Level w, net.minecraft.world.entity.Entity e) {
+        if (!w.isClientSide && !p.isSpectator() && (e instanceof net.minecraft.world.entity.decoration.HangingEntity || e instanceof net.minecraft.world.entity.decoration.ArmorStand)
+                && !puede(p, w, e.blockPosition())) {
+            no(p);
+            return InteractionResult.FAIL;
+        }
+        return InteractionResult.PASS;
     }
 
     /** Lo llama el mixin de BlockItem antes de poner un bloque. */
@@ -190,6 +215,12 @@ public final class Parcelas {
                     Datos.get().islaProtegida = BoolArgumentType.getBool(c, "si");
                     return di(c.getSource(), Datos.get().islaProtegida ? "La isla está protegida: solo se construye en parcelas y se pica en minas."
                             : "La isla ya no está protegida.", 1);
+                })))
+                .then(Commands.literal("construcciones").then(Commands.argument("si", BoolArgumentType.bool()).executes(c -> {
+                    Datos.get().estructuras = BoolArgumentType.getBool(c, "si");
+                    Datos.cambio();
+                    return di(c.getSource(), Datos.get().estructuras ? "Las construcciones de la isla no se pueden romper."
+                            : "Las construcciones de la isla ya se pueden romper.", 1);
                 }))));
         d.register(Commands.literal("parcela").executes(c -> {
                     Map.Entry<String, Datos.Parcela> e = aqui(c);

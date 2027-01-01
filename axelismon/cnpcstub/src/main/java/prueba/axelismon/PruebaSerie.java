@@ -188,6 +188,8 @@ final class PruebaSerie {
         s.getCommands().performPrefixedCommand(con, "function axelismon:meridian");
         igual.accept("la función de la isla puso 14 lugares más", new Object[]{15, cmd(con, "lugar lista")});
 
+        proteccion(s, w, p, con, igual);
+
         // cúpulas: cada ciudad pide la medalla anterior; cada gimnasio, su día
         igual.accept("la función puso 18 cúpulas", new Object[]{18, cmd(con, "cupula lista")});
         Class<?> cup = Class.forName("com.axelismon.serie.Cupulas");
@@ -750,6 +752,122 @@ final class PruebaSerie {
     private static int cuantos(ServerPlayer p, String id) {
         var i = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(id));
         return p.getInventory().items.stream().filter(x -> x.is(i)).mapToInt(ItemStack::getCount).sum();
+    }
+
+    /** Las construcciones no se rompen, el botín es de cada quien y la tienda de la zona 1 solo trae la bola normal. */
+    private static void proteccion(MinecraftServer s, ServerLevel w, ServerPlayer p, CommandSourceStack con, BiConsumer<String, Object[]> igual) throws Exception {
+        cmd(con, "isla proteger false");
+        Class<?> pro = Class.forName("com.axelismon.serie.Proteccion");
+        Method ciudad = pro.getMethod("ciudad", BlockPos.class);
+        Method libre = pro.getMethod("libre", net.minecraft.world.level.Level.class, BlockPos.class);
+        igual.accept("el banco y el faro están en la ciudad", new Object[]{true, (boolean) ciudad.invoke(null, new BlockPos(121, 66, 1012)) && (boolean) ciudad.invoke(null, new BlockPos(103, 90, 1087))});
+        int[][] centros = {{-20, 880}, {-675, 675}, {-985, -10}, {-715, -660}, {0, -945}, {680, -690}, {998, 26}, {670, 670}, {0, 0}};
+        int van = 0;
+        for (int[] c : centros) {
+            van += (boolean) ciudad.invoke(null, new BlockPos(c[0], 140, c[1])) ? 1 : 0;
+        }
+        igual.accept("las 9 ciudades están protegidas", new Object[]{9, van});
+
+        // en la ciudad, ni poner ni romper
+        BlockPos a = new BlockPos(100, 150, 900);
+        w.setBlockAndUpdate(a, Blocks.STONE.defaultBlockState());
+        p.setPos(101, 151, 901);
+        p.gameMode.destroyBlock(a);
+        igual.accept("en la ciudad no se rompe", new Object[]{true, w.getBlockState(a).is(Blocks.STONE)});
+        igual.accept("en la ciudad no se pone", new Object[]{true, poner(p, w, a).isAir()});
+
+        // afuera: la naturaleza sí, lo construido no, lo que puso un jugador sí
+        BlockPos b = new BlockPos(400, 150, 900);
+        w.setBlockAndUpdate(b, Blocks.STONE.defaultBlockState());
+        w.setBlockAndUpdate(b.east(5), Blocks.STONE_BRICKS.defaultBlockState());
+        w.setBlockAndUpdate(b.east(6), Blocks.STONE.defaultBlockState());
+        p.setPos(402, 151, 901);
+        igual.accept("afuera sí se pone", new Object[]{true, poner(p, w, b).is(Blocks.OAK_PLANKS)});
+        igual.accept("lo que puso un jugador sí se rompe", new Object[]{true, libre.invoke(null, w, b.above())});
+        igual.accept("la piedra de junto también", new Object[]{true, libre.invoke(null, w, b)});
+        p.gameMode.destroyBlock(b.above());
+        p.gameMode.destroyBlock(b);
+        igual.accept("se rompieron los dos", new Object[]{true, w.getBlockState(b).isAir() && w.getBlockState(b.above()).isAir()});
+        p.gameMode.destroyBlock(b.east(5));
+        p.gameMode.destroyBlock(b.east(6));
+        igual.accept("una construcción de afuera no", new Object[]{true, w.getBlockState(b.east(5)).is(Blocks.STONE_BRICKS) && w.getBlockState(b.east(6)).is(Blocks.STONE)});
+        ItemStack puerta = new ItemStack(Items.OAK_DOOR);
+        w.setBlockAndUpdate(b.north(4), Blocks.STONE.defaultBlockState());
+        p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, puerta);
+        p.gameMode.useItemOn(p, w, puerta, net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.phys.BlockHitResult(
+                net.minecraft.world.phys.Vec3.atCenterOf(b.north(4)), net.minecraft.core.Direction.UP, b.north(4), false));
+        igual.accept("las dos mitades de una puerta puesta", new Object[]{true, w.getBlockState(b.north(4).above(2)).is(Blocks.OAK_DOOR)
+                && (boolean) libre.invoke(null, w, b.north(4).above()) && (boolean) libre.invoke(null, w, b.north(4).above(2))});
+
+        // árbol y cabaña
+        BlockPos t = new BlockPos(430, 150, 900);
+        BlockPos v = new BlockPos(430, 150, 920);
+        for (int i = 0; i < 5; i++) {
+            w.setBlock(t.above(i), Blocks.OAK_LOG.defaultBlockState(), 2);
+            w.setBlock(v.above(i), Blocks.OAK_LOG.defaultBlockState(), 2);
+        }
+        w.setBlock(t.above(5), Blocks.OAK_LEAVES.defaultBlockState(), 2);
+        igual.accept("el tronco de un árbol sí", new Object[]{true, libre.invoke(null, w, t)});
+        w.setBlock(t.above(5), Blocks.AIR.defaultBlockState(), 2);
+        igual.accept("aunque ya no tenga hojas", new Object[]{true, libre.invoke(null, w, t.above(2))});
+        igual.accept("la viga de una cabaña no", new Object[]{false, libre.invoke(null, w, v)});
+
+        // explosiones
+        w.setBlockAndUpdate(a.north(6), Blocks.BRICKS.defaultBlockState());
+        w.setBlockAndUpdate(b.south(20), Blocks.DIRT.defaultBlockState());
+        w.explode(null, 100.5, 151.5, 894.5, 4, net.minecraft.world.level.Level.ExplosionInteraction.TNT);
+        w.explode(null, 400.5, 151.5, 920.5, 4, net.minecraft.world.level.Level.ExplosionInteraction.TNT);
+        igual.accept("una explosión en la ciudad no rompe nada", new Object[]{true, w.getBlockState(a.north(6)).is(Blocks.BRICKS)});
+        igual.accept("afuera, la tierra sí", new Object[]{true, w.getBlockState(b.south(20)).isAir()});
+        igual.accept("apagar la protección", new Object[]{1, cmd(con, "isla construcciones false")});
+        p.gameMode.destroyBlock(a);
+        igual.accept("apagada, sí se rompe", new Object[]{true, w.getBlockState(a).isAir()});
+        cmd(con, "isla construcciones true");
+
+        // los cofres de la isla: a cada quien lo suyo
+        BlockPos c = new BlockPos(90, 150, 880);
+        w.setBlockAndUpdate(c, Blocks.CHEST.defaultBlockState());
+        var ce = (net.minecraft.world.level.block.entity.ChestBlockEntity) w.getBlockEntity(c);
+        ce.setLootTable(net.minecraft.world.level.storage.loot.BuiltInLootTables.VILLAGE_PLAINS_HOUSE, 5L);
+        Class<?> bo = Class.forName("com.axelismon.serie.Botin");
+        Method es = bo.getDeclaredMethod("es", net.minecraft.world.level.Level.class, BlockPos.class);
+        es.setAccessible(true);
+        igual.accept("es un cofre de la isla", new Object[]{true, es.invoke(null, w, c)});
+        Method abrir = bo.getMethod("abrir", ServerPlayer.class, ServerLevel.class, BlockPos.class, BlockPos.class);
+        ServerPlayer otro = FakePlayer.get(w, UUIDUtil.createOfflineProfile("PruebaDos"));
+        var mio = (net.minecraft.world.SimpleContainer) abrir.invoke(null, p, w, c, c);
+        igual.accept("el botín no está vacío", new Object[]{false, mio.isEmpty()});
+        mio.clearContent();
+        mio.setChanged();
+        igual.accept("lo que tomé ya no vuelve", new Object[]{true, ((net.minecraft.world.SimpleContainer) abrir.invoke(null, p, w, c, c)).isEmpty()});
+        igual.accept("el otro jugador encuentra lo suyo", new Object[]{false, ((net.minecraft.world.SimpleContainer) abrir.invoke(null, otro, w, c, c)).isEmpty()});
+        igual.accept("el cofre de la isla sigue igual", new Object[]{true, ce.getLootTable() != null});
+        boolean bien = true;
+        for (Object x : (java.util.List<?>) bo.getMethod("premios").invoke(null)) {
+            String n = (String) x.getClass().getField("item").get(x);
+            if (!net.minecraft.core.registries.BuiltInRegistries.ITEM.containsKey(net.minecraft.resources.ResourceLocation.parse(n))) {
+                System.out.println("[PRUEBA] no existe " + n);
+                bien = false;
+            }
+        }
+        igual.accept("todo lo del botín existe", new Object[]{true, bien});
+        java.util.Map<String, Integer> sale = new java.util.TreeMap<>();
+        Method sortear = bo.getDeclaredMethod("sortear", long.class, java.util.UUID.class, BlockPos.class);
+        sortear.setAccessible(true);
+        for (int i = 0; i < 1000; i++) {
+            for (ItemStack x : (java.util.List<ItemStack>) (java.util.List<?>) sortear.invoke(null, 7L, p.getUUID(), new BlockPos(-100 + i % 50, 70, 850 + i / 50))) {
+                if (!x.isEmpty()) {
+                    sale.merge(x.getItem().toString(), x.getCount(), Integer::sum);
+                }
+            }
+        }
+        System.out.println("[PRUEBA] en 1000 cofres de la zona 1: " + sale);
+
+        // la tienda de la zona 1
+        var tienda = net.minecraft.nbt.TagParser.parseTag("{CobbleDollars:{Shop:{type:\"inline\",shop:[{name:\"Pokeballs\",offers:[{item:\"cobblemon:poke_ball\",price:\"200\"},{item:\"cobblemon:great_ball\",price:\"600\"},{item:\"cobblemon:ultra_ball\",price:\"800\"}]},{name:\"Healing\",offers:[{item:\"cobblemon:potion\",price:\"200\"}]}]}}}");
+        igual.accept("quita 2 bolas de la tienda", new Object[]{2, Class.forName("com.axelismon.serie.Tiendas").getMethod("filtrar", net.minecraft.nbt.CompoundTag.class).invoke(null, tienda)});
+        igual.accept("deja la normal y la medicina", new Object[]{true, tienda.toString().contains("poke_ball") && tienda.toString().contains("potion") && !tienda.toString().contains("great_ball")});
+        cmd(con, "isla proteger true");
     }
 
     private static void letrero(ServerLevel w, BlockPos p, String t) {

@@ -82,6 +82,7 @@ public abstract class PantallaContenedorMixin extends Screen {
 
     @Inject(method = "render", at = @At("RETURN"))
     private void axelismon$despues(GuiGraphics g, int mx, int my, float pt, CallbackInfo ci) {
+        com.axelismon.client.RelojCliente.dibujar(g, (Screen) (Object) this, leftPos, topPos, imageWidth, imageHeight);
         Estilo.extras(g, (Screen) (Object) this, leftPos, topPos, imageWidth, imageHeight, hoveredSlot, mx, my);
         Temas.termina();
         if (axelismon$movida) {
