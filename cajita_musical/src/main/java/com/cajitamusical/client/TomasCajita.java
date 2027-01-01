@@ -465,11 +465,10 @@ final class TomasCajita {
     /** ELLA de frente: mira alrededor mientras atrás todo cambia; voltea con él, emocionada, y señala las flores. */
     private static Toma c06(String n, boolean a) {
         guion = s -> c.t = 1.9F + s * 0.86F;
-        Cuento.DESPEJAR.add(new double[]{4.6, 0.1, 2.0});
+        Cuento.DESPEJAR.add(new double[]{4.0, 0.3, 2.6});
         Cuento.DESPEJAR.add(new double[]{6.0, -1.0, 1.4});
-        Persona ella = gente(0).quieto(6.6, 0, 178), el = gente(1).quieto(6.0, -1.18, 150);
-        ella.mira(-9, 1, s -> v(0, 0, 0.8)).mira(2.0F, 1.0F, s -> v(3.5, 5, 3.6)).mira(3.7F, 1.3F, s -> v(4, -6, 4.6)).mira(5.5F, 0.9F, a(1)).mira(9.3F, 1.0F, s -> v(4.6, 1.6, 0.4))
-                .mira(11.2F, 0.9F, a(1));
+        Persona ella = gente(0).quieto(6.6, 0, 178), el = gente(1).quieto(6.15, -0.96, 146);
+        ella.mira(-9, 1, s -> v(0, 0, 0.8)).mira(2.0F, 1.0F, s -> v(3.5, 5, 3.6)).mira(3.7F, 1.3F, s -> v(4, -6, 4.6)).mira(5.5F, 0.9F, a(1)).mira(7.7F, 0.9F, s -> v(5.0, 3.0, 0.5)).mira(9.9F, 0.9F, a(1));
         ella.gesto(2.2F, 0.8F, 5.6F, 0.9F, p -> {
             // las manos al pecho, sorprendida
             p.bdX = 48;
@@ -479,18 +478,18 @@ final class TomasCajita {
             p.codoI = 100;
             p.biZ = -16;
             p.troncoX = -4;
-        }).gesto(6.5F, 0.7F, 9.8F, 1.0F, p -> {
-            p.biX = 58;
-            p.biZ = 30;
-            p.codoI = 8;
-            p.bdX = 34;
-            p.codoD = 92;
-            p.bdZ = -10;
-            p.troncoX = 5;
+        }).gesto(6.7F, 0.7F, 10.3F, 1.0F, p -> {
+            p.biX = 26;
+            p.biZ = 62;
+            p.codoI = 4;
+            p.bdX = 26;
+            p.codoD = 78;
+            p.bdZ = -8;
+            p.troncoX = 4;
         });
-        el.mira(-9, 1, s -> v(0, 0, 0.8)).mira(2.9F, 1.3F, s -> v(4, -8, 4)).mira(5.9F, 0.9F, a(0)).mira(7.4F, 0.9F, s -> v(4.6, 1.6, 0.4)).mira(9.4F, 0.9F, a(0));
-        return a ? new Toma(n, 13, cam(v(3.55, 0.12, 1.50), v(3.95, 0.10, 1.52), v(6.6, -0.12, 1.42), v(6.6, -0.16, 1.44), 13)).fov(48)
-                : new Toma(n, 13, cam(v(3.9, 1.7, 1.25), v(4.3, 1.35, 1.35), v(6.6, -0.35, 1.42), v(6.6, -0.35, 1.44), 13)).fov(48);
+        el.mira(-9, 1, s -> v(0, 0, 0.8)).mira(2.9F, 1.3F, s -> v(4, -8, 4)).mira(5.9F, 0.9F, a(0)).mira(8.3F, 0.9F, s -> v(5.0, 3.0, 0.5)).mira(10.4F, 0.9F, a(0));
+        return a ? new Toma(n, 13, cam(v(2.7, 0.05, 1.50), v(3.15, -0.05, 1.50), v(6.6, -0.06, 1.38), v(6.6, -0.40, 1.38), 13)).fov(52)
+                : new Toma(n, 13, cam(v(3.1, 1.9, 1.25), v(3.5, 1.5, 1.35), v(6.5, -0.38, 1.36), v(6.5, -0.42, 1.38), 13)).fov(50);
     }
 
     private static Persona camina(int i, double s0, double s1, float t0, float t1, double lado) {
