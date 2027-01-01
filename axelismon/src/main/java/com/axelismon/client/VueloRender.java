@@ -33,7 +33,7 @@ final class VueloRender extends EntityRenderer<Vuelo> {
 
     /** Cuánto más arriba de sus pies queda el cuerpo de algunos mientras vuelan, en dieciseisavos. */
     private static float sube(String especie) {
-        return 0;
+        return especie.equals("crobat") ? 13 : 0;
     }
 
     VueloRender(EntityRendererProvider.Context c) {
