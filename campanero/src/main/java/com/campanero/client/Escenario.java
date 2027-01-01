@@ -206,9 +206,9 @@ final class Escenario {
         t.add("sin cuadros negros " + donde, 300, () -> {
             int negros = 0, todos = 0;
             try (com.mojang.blaze3d.platform.NativeImage im = net.minecraft.client.Screenshot.takeScreenshot(Minecraft.getInstance().getMainRenderTarget())) {
-                // sin la barra, las letras ni los corazones (su contorno sí es negro): con el error daba 27 de mil; sin él, 0.2
+                // sin la barra, los avisos, las letras ni los corazones (su contorno sí es negro): con el error daba 15 de mil; sin él, 0.3
                 for (int y = im.getHeight() * 14 / 100; y < im.getHeight() * 64 / 100; y += 2) {
-                    for (int x = 0; x < im.getWidth() * 9 / 10; x += 2) {
+                    for (int x = 0; x < im.getWidth() * 6 / 10; x += 2) {
                         int c = im.getPixelRGBA(x, y);
                         negros += (c & 255) + (c >> 8 & 255) + (c >> 16 & 255) < 9 ? 1 : 0;
                         todos++;
