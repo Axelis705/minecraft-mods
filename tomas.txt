@@ -1,0 +1,2 @@
+C-01B 300 cuadros a 60 fps 15M
+C-03 480 cuadros a 60 fps 39M
