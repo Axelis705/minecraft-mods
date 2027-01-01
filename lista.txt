@@ -1,0 +1,68 @@
+MOD cobblemon 1.8.4F Cobblemon-fabric-1.8.4+1.21.1.jar 139966403 
+MOD fabric-api 0.116.19+1.21.1 fabric-api-0.116.19+1.21.1.jar 2453994 lo pide cobblemon
+MOD fabric-language-kotlin 1.14.4+kotlin.2.5.0 fabric-language-kotlin-1.14.4+kotlin.2.5.0.jar 8344584 
+MOD architectury-api 13.0.12+fabric architectury-13.0.12-fabric.jar 600949 
+MOD cobbledollars 2.0.0+Beta-6.1 CobbleDollars-fabric-2.0.0+Beta-6.1+1.21.1.jar 500815 
+MOD xaeros-minimap fabric-1.21.1-26.6.0 xaerominimap-fabric-1.21.1-26.6.0.jar 2234556 
+MOD xaeros-world-map fabric-1.21.1-1.47.0 xaeroworldmap-fabric-1.21.1-1.47.0.jar 1456162 
+MOD cobblemon-mega-showdown 1.4+1.8.4+1.21.1-release mega_showdown-fabric-1.4+1.8.4+1.21.1-release.jar 20276173 
+MOD owo-lib 0.13.0-alpha.15.1+1.21 owo-lib-0.13.0-alpha.15.1+1.21.jar 1966022 lo pide cobblemon-mega-showdown
+MOD accessories 1.1.0-beta.54+1.21.1 accessories-fabric-1.1.0-beta.54+1.21.1.jar 1103673 lo pide cobblemon-mega-showdown
+MOD allthemons-x-mega-showdown-legacy v5.0 ATM x MSD [v5.0].jar 7745957 
+MOD cobblemon-alatias-fakemon-pack 2.0.2F Cobblemon AFP 2.0.2-1.21.1-Fabric.jar 121034692 
+MOD lively-mons 1.12.1+mod lively-mons-1.12.1.jar 30353879 
+MOD toons-mons 1.7.1+mod toons-mons-1.7.1.jar 21358164 
+MOD fakemon-iron-and-gold 3.1.1+mod fakemon-iron-and-gold-3.1.1.jar 6688972 
+MOD silents-minemons 4.6.3+mod silents-minemons-4.6.3.jar 4218987 
+MOD craftemon 1.9.1+mod craftemon-1.9.1.jar 2512144 
+MOD fais-mythical-monstrosities 0.1.9.1 fais-mythical-monstrosities-0.1.9.1.jar 19486822 
+MOD cobblemon-trunkified 1.0.1+mod cobblemon-trunkified-1.0.1.jar 666700 
+MOD extra-eeveelutions 1.2_ModVer. extra-eeveelutions-1.2.jar 809201 
+MOD lasers-fakemon-pack 1.7.3+mod lasers-fakemon-pack-1.7.3.jar 30869661 
+MOD cobblemon-horizon-mons 1.1.1+mod cobblemon-horizon-mons-1.1.1.jar 4232896 
+MOD starlightfusion 2.0.0 starlightfusion-fabric-2.0.0.jar 9270775 
+MOD spaceworldmons 4.1 SpaceworldMons-4.1-1.21.1.jar 6791032 
+MOD cobblemon-mixed-dimensions 12.1+msd1.4+1.21.1 Mixed-Dimensions-1.0.12+mc1.21.1.jar 5836557 
+MOD kislevemon 1.4-mod kislevemon-1.4.jar 644222 
+MOD cobblemon-greninja-dimension 3.1+mc1.21.1 greninjadimensions-1+1.8.4+1.21.1.jar 1209665 
+MOD craftemon-redux-cobblemon 1.0.1+mod craftemon-redux-cobblemon-1.0.1.jar 3468432 
+MOD cobblemon-rlm 1.7.3-fabric cobblemon-rlm-fabric-1.7.3.jar 13258186 
+MOD cobblemon-battle-extras 1.13.47 cobblemon-battle-extras-fabric-1.13.47.jar 1520770 
+MOD catch-rate-display 2.12.11+fabric catchrate-display-fabric-2.12.11.jar 317366 
+MOD catch-indicator 3.2 catchindicator-fabric-3.2.jar 405347 
+MOD os-cobblemon-library 1.7.1 os-cobblemon-library-fabric-1.7.1.jar 128396 lo pide catch-indicator
+MOD cobblemon-party-extras 1.8.15 cobblemon_party_extras-fabric-1.8.15.jar 394695 
+MOD cobblemon-pokenav 2.5.1 cobblenav-fabric-2.5.1.jar 1286687 
+MOD cobblemon-spawn-notification 1.8.4-fabric-2.3.0 spawnnotification-fabric-1.8.4-2.3.0.jar 249530 
+MOD cobblemon-tim-core 1.8.4-fabric-1.38.1 timcore-fabric-1.8.4-1.38.1.jar 345303 lo pide cobblemon-spawn-notification
+MOD cobbledex-rei-emi-jei 2.34.0+fabric cobbledex-rei-emi-jei-fabric-2.34.0.jar 9237174 
+MOD more-cobblemon-tweaks 1.3.6-fabric MoreCobblemonTweaks-fabric-1.3.6.jar 138044 
+MOD jei 19.76.1.484 jei-1.21.1-fabric-19.76.1.484.jar 7141160 
+MOD mezzconfig 0.7.6 mezz_config-1.21.1-fabric-0.7.6.jar 395153 lo pide jei
+MOD jade 15.11.1+fabric Jade-1.21.1-Fabric-15.11.1.jar 754374 
+MOD appleskin 3.0.6+mc1.21 appleskin-fabric-mc1.21-3.0.6.jar 1082585 
+MOD modmenu 11.0.5 modmenu-11.0.5.jar 975846 
+MOD placeholder-api 2.4.2+1.21 placeholder-api-2.4.2+1.21.jar 232325 lo pide modmenu
+MOD mouse-tweaks 1.21-2.26-fabric MouseTweaks-fabric-mc1.21-2.26.jar 75984 
+MOD shulkerboxtooltip 5.1.9+1.21.1-fabric shulkerboxtooltip-fabric-5.1.9+1.21.1.jar 379091 
+MOD sodium mc1.21.1-0.8.15-fabric sodium-fabric-0.8.15+mc1.21.1.jar 1578370 
+MOD lithium mc1.21.1-0.15.4-fabric lithium-fabric-0.15.4+mc1.21.1.jar 797454 
+MOD ferrite-core 7.0.3-fabric ferritecore-7.0.3-fabric.jar 123450 
+MOD modernfix 5.25.1+mc1.21.1 modernfix-fabric-5.25.1+mc1.21.1.jar 471258 
+MOD krypton 0.2.8 krypton-0.2.8.jar 161045 
+MOD clumps 19.0.0.1 Clumps-fabric-1.21.1-19.0.0.1.jar 20723 
+MOD immediatelyfast 1.6.16+1.21.1-fabric ImmediatelyFast-Fabric-1.6.16+1.21.1.jar 341187 
+MOD entityculling 1.12.3 entityculling-fabric-1.12.3-mc1.21.1.jar 1536680 
+MOD dynamic-fps 3.11.4 dynamic-fps-3.11.4+minecraft-1.21.0-fabric.jar 217532 
+MOD iris 1.8.14-beta.1+1.21.1-fabric iris-fabric-1.8.14-beta.1+mc1.21.1.jar 2791343 
+MOD lambdynamiclights 4.8.12+1.21.1 lambdynamiclights-4.8.12+1.21.1.jar 2023379 
+MOD not-enough-animations 1.12.8 notenoughanimations-fabric-1.12.8-mc1.21.1.jar 1878956 
+MOD 3dskinlayers 1.12.0 skinlayers3d-fabric-1.12.0-mc1.21.1.jar 1915293 
+MOD chat-heads 0.15.9 chat_heads-0.15.9-fabric-1.21.jar 86984 
+MOD fallingleaves 1.17.1+1.21.1 fallingleaves-1.17.1+1.21.1.jar 170056 
+MOD cloth-config 15.0.166+fabric cloth-config-15.0.166-fabric.jar 1157952 lo pide fallingleaves
+MOD ambientsounds 6.4.1 AmbientSounds_FABRIC_v6.4.1_mc1.21.1.jar 85242600 
+MOD creativecore 2.13.60 CreativeCore_FABRIC_v2.13.60_mc1.21.1.jar 1265376 lo pide ambientsounds
+MOD continuity 3.0.0+1.21 continuity-3.0.0+1.21.jar 1014044 
+MOD zoomify 2.15.2+1.21.1 zoomify-2.15.2+1.21.1.jar 872937 
+MOD yacl 3.8.2+1.21.1-fabric yet_another_config_lib_v3-3.8.2+1.21.1-fabric.jar 1131265 lo pide zoomify
