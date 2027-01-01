@@ -212,17 +212,59 @@ def placa(nombre, poli, grueso, mat, peso, plano, bisel=0.3, **k):
     return de_curva(nombre, cu, mat, peso, plano, **k)
 
 
+def _trazos(texto, fuente):
+    """La silueta de un texto como figura de shapely (unida: sin pedazos encimados), de alto de mayúscula 1 y centrada."""
+    from fontTools.pens.recordingPen import DecomposingRecordingPen
+    from fontTools.ttLib import TTFont
+    from shapely.geometry import Polygon
+    from shapely.ops import unary_union
+    from shapely import affinity
+    f = TTFont(os.path.join(AQUI, fuente))
+    gs, cm = f.getGlyphSet(), f.getBestCmap()
+    x, total = 0, []
+    for ch in texto:
+        g = gs[cm[ord(ch)]]
+        p = DecomposingRecordingPen(gs)
+        g.draw(p)
+        cont, c = [], []
+        for op, a in p.value:
+            if op == "moveTo":
+                c = [a[0]]
+            elif op == "lineTo":
+                c.append(a[0])
+            elif op == "qCurveTo":
+                pts = [c[-1], *a]
+                q0 = pts[0]
+                for k in range(1, len(pts) - 1):
+                    q1 = pts[k]
+                    q2 = pts[k + 1] if k == len(pts) - 2 else ((pts[k][0] + pts[k + 1][0]) / 2, (pts[k][1] + pts[k + 1][1]) / 2)
+                    c.append(tuple(.25 * q0[i] + .5 * q1[i] + .25 * q2[i] for i in (0, 1)))
+                    c.append(q2)
+                    q0 = q2
+            elif op == "curveTo":
+                q0 = c[-1]
+                for t in (.5, 1):
+                    c.append(tuple((1 - t) ** 3 * q0[i] + 3 * (1 - t) ** 2 * t * a[0][i] + 3 * (1 - t) * t * t * a[1][i] + t ** 3 * a[2][i] for i in (0, 1)))
+            elif op in ("closePath", "endPath"):
+                if len(c) > 2:
+                    cont.append(Polygon(c).buffer(0))
+                c = []
+        cont.sort(key=lambda q: -q.area)
+        fig = None
+        for q in cont:
+            fig = q if fig is None else fig.difference(q) if fig.buffer(1).contains(q) else fig.union(q)
+        if fig is not None:
+            total.append(affinity.translate(fig, x, 0))
+        x += g.width
+    u = unary_union(total)
+    a, b_, c_, d = u.bounds
+    return affinity.scale(affinity.translate(u, -(a + c_) / 2, -(b_ + d) / 2), 1 / (d - b_), 1 / (d - b_), origin=(0, 0))
+
+
 def letra(nombre, texto, tam, grueso, mat, peso, plano, fuente="Cinzel-Black.ttf", bisel=0.12, **k):
-    cu = bpy.data.curves.new(nombre, "FONT")
-    cu.body = texto
-    cu.font = bpy.data.fonts.load(os.path.join(AQUI, fuente), check_existing=True)
-    cu.size = tam
-    cu.align_x = cu.align_y = "CENTER"
-    cu.extrude = max(0.0, grueso / 2 - bisel)
-    cu.bevel_depth = bisel
-    cu.bevel_resolution = 0
-    cu.resolution_u = 1
-    return de_curva(nombre, cu, mat, peso, plano, **k)
+    from shapely import affinity
+    f = affinity.scale(_trazos(texto, fuente), tam * .7, tam * .7, origin=(0, 0)).simplify(tam * .006)
+    return placa(nombre, f, grueso, mat, peso, plano, bisel, **k)
 
 
 def de_curva(nombre, cu, mat, peso, plano, **k):
