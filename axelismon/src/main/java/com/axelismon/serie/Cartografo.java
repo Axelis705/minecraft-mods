@@ -28,7 +28,7 @@ import java.util.zip.DeflaterOutputStream;
 
 /**
  * Dibuja el mapa de una zona leyendo los pedazos guardados del mundo, en segundo plano y sin cargarlos. De cada columna guarda qué bloque se ve, a qué
- * altura, cuánta agua tiene encima y su bioma; los colores los pone el cliente con sus texturas. Queda en {@code <mundo>/axelismon/mapa/zonaN.bin}.
+ * altura, cuánta agua tiene encima y su bioma; los colores los pone el cliente con sus texturas. Queda en {@code <mundo>/axelismon/mapa/zonaN_2.bin}.
  */
 public final class Cartografo {
     private Cartografo() {
@@ -40,11 +40,16 @@ public final class Cartografo {
     /** Para mezclar poco trabajo a la vez: cuántos pedazos se piden juntos. */
     private static final int TANDA = 24;
 
+    private static String nombre(int zona) {
+        return "zona" + zona + "_2.bin";
+    }
+
     static void olvidar() {
         LISTOS.clear();
         for (int i = 1; i <= 9 && carpeta != null; i++) {
             try {
-                Files.deleteIfExists(carpeta.resolve("zona" + i + ".bin"));
+                Files.deleteIfExists(carpeta.resolve("zona" + i + ".bin")); // los de antes de la 1.14.0
+                Files.deleteIfExists(carpeta.resolve(nombre(i)));
             } catch (java.io.IOException e) {
                 Axelismon.LOG.warn("[Axelismon] {}", e.toString());
             }
@@ -62,7 +67,7 @@ public final class Cartografo {
         if (b != null) {
             return b;
         }
-        Path f = c.resolve("zona" + zona + ".bin");
+        Path f = c.resolve(nombre(zona));
         try {
             if (Files.exists(f)) {
                 b = Files.readAllBytes(f);
@@ -124,7 +129,7 @@ public final class Cartografo {
         List<ChunkPos> l = new ArrayList<>();
         for (int x = d.caja[0]; x < d.caja[2]; x += 16) {
             for (int z = d.caja[1]; z < d.caja[3]; z += 16) {
-                if (MapaIsla.zona(x, z) == zona || MapaIsla.zona(x + 15, z) == zona || MapaIsla.zona(x, z + 15) == zona || MapaIsla.zona(x + 15, z + 15) == zona) {
+                if (MapaIsla.toca(x, z, zona) || MapaIsla.toca(x + 15, z, zona) || MapaIsla.toca(x, z + 15, zona) || MapaIsla.toca(x + 15, z + 15, zona)) {
                     l.add(new ChunkPos(x >> 4, z >> 4));
                 }
             }
@@ -147,7 +152,7 @@ public final class Cartografo {
                         pedazo(d, zona, t.get(j), n.get(), w.getMinBuildHeight());
                     }
                 } catch (Exception e) {
-                    Axelismon.LOG.debug("[Axelismon] Pedazo {} sin leer: {}", t.get(j), e.toString());
+                    Axelismon.LOG.warn("[Axelismon] Pedazo {} sin leer: {}", t.get(j), e.toString());
                 }
             }
         }
@@ -173,10 +178,8 @@ public final class Cartografo {
 
     private static void pedazo(Dibujo d, int zona, ChunkPos c, CompoundTag n, int minimo) {
         long[] h = n.getCompound("Heightmaps").getLongArray("WORLD_SURFACE");
-        if (h.length == 0) {
-            return;
-        }
-        SimpleBitStorage alturas = new SimpleBitStorage(9, 256, h);
+        // unos pocos pedazos del mapa se guardaron sin sus alturas: en esos se busca desde arriba
+        SimpleBitStorage alturas = h.length == 0 ? null : new SimpleBitStorage(9, 256, h);
         Map<Integer, Seccion> s = new HashMap<>();
         for (Tag q : n.getList("sections", Tag.TAG_COMPOUND)) {
             CompoundTag t = (CompoundTag) q;
@@ -211,6 +214,7 @@ public final class Cartografo {
             e.datosBioma = g.length == 0 ? null : new SimpleBitStorage(Mth.ceillog2(m.size()), 64, g);
             s.put((int) t.getByte("Y"), e);
         }
+        int cima = s.keySet().stream().mapToInt(q -> q).max().orElse(0) * 16 + 15;
         int bx = c.getMinBlockX();
         int bz = c.getMinBlockZ();
         for (int i = 0; i < 256; i++) {
@@ -218,12 +222,12 @@ public final class Cartografo {
             int z = i >> 4;
             int px = bx + x - d.caja[0];
             int pz = bz + z - d.caja[1];
-            if (px < 0 || pz < 0 || px >= d.ancho || pz >= d.alto || MapaIsla.zona(bx + x, bz + z) != zona) {
+            if (px < 0 || pz < 0 || px >= d.ancho || pz >= d.alto || !MapaIsla.toca(bx + x, bz + z, zona)) {
                 continue;
             }
-            int y = alturas.get(i) + minimo - 1;
+            int y = alturas == null ? cima : alturas.get(i) + minimo - 1;
             int prof = 0;
-            for (int pasos = 0; pasos < 60 && y >= minimo; pasos++, y--) {
+            for (int pasos = 0; pasos < (alturas == null ? 400 : 60) && y >= minimo; pasos++, y--) {
                 Seccion e = s.get(y >> 4);
                 if (e == null) {
                     continue;

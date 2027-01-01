@@ -63,7 +63,7 @@ public final class Torres {
         ServerPlayConnectionEvents.JOIN.register((h, s, server) -> server.execute(() -> estado(h.getPlayer(), 0)));
     }
 
-    private static boolean pendiente(Datos d, long k) {
+    static boolean pendiente(Datos d, long k) {
         return DISENO.cambios().containsKey(k) && !d.torresLejos.contains(k) || ARBOLES.cambios().containsKey(k) && !d.clarosLejos.contains(k)
                 || d.torres.contains(k) || d.arboles.contains(k) || d.torresAfuera.contains(k) || d.claros.contains(k);
     }

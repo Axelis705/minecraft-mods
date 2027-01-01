@@ -56,8 +56,12 @@ public final class Datos {
     /** Qué pedazos ya tienen su torre de las de ahora (lejos, con campamento y sendero), y cuáles quedaron sin los árboles que la tapaban. */
     public java.util.Set<Long> torresLejos = new java.util.HashSet<>();
     public java.util.Set<Long> clarosLejos = new java.util.HashSet<>();
-    /** Qué pedazos ya tienen su parada del viaje rápido. */
+    /** Las paradas de la 1.13.0: qué pedazos las tienen todavía. */
     public java.util.Set<Long> paradas = new java.util.HashSet<>();
+    /** Qué pedazos ya tienen su parada del viaje rápido de las de ahora. */
+    public java.util.Set<Long> paradasNuevas = new java.util.HashSet<>();
+    /** Qué pedazos ya se repasaron (cercas unidas, árboles completos, retoños: ver Repaso). */
+    public java.util.Set<Long> repasados = new java.util.HashSet<>();
     /** Sube cuando cambian los nombres o las reglas de la isla, para poner al día los mundos ya preparados. */
     public int version;
 

@@ -24,7 +24,8 @@ record IconoPremio(ItemStack cosa, boolean moneda, int cantidad, String nombre, 
         java.util.List<IconoPremio> l = new java.util.ArrayList<>();
         if (q.length > 5 && !q[5].isEmpty()) {
             for (String k : q[5].split(",")) {
-                l.add(leer(k + "|" + q[1] + "||" + q[3] + "|"));
+                int c = k.lastIndexOf('~');
+                l.add(leer((c < 0 ? k : k.substring(0, c)) + "|" + q[1] + "||" + q[3] + "|" + (c < 0 ? "" : k.substring(c + 1))));
             }
         }
         ItemStack c;

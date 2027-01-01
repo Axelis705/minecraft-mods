@@ -26,7 +26,7 @@ import java.util.List;
 
 /**
  * El mapa de la isla: lo que falta por descubrir está bajo las nubes. Se mueve arrastrando y se acerca con la rueda. Cuando se acaba de vencer a un
- * vigía, las nubes se abren desde su torre.
+ * vigía, las nubes se abren desde su torre. Siempre se abre viendo toda la isla.
  */
 public final class PantallaMapa extends Screen {
     private static final ResourceLocation ICONOS = ResourceLocation.fromNamespaceAndPath(Axelismon.ID, "textures/gui/mapa.png");
@@ -163,26 +163,14 @@ public final class PantallaMapa extends Screen {
             nubes.setFilter(true, false);
             nubesId = ResourceLocation.fromNamespaceAndPath(Axelismon.ID, "mapa/nubes");
             minecraft.getTextureManager().register(nubesId, nubes);
-            double todo = Math.min(width / (double) MapaIsla.ANCHO, height / (double) MapaIsla.ALTO) * 1.15;
             abre = MapaCliente.nueva > 0 && MapaCliente.LAMINAS.containsKey(MapaCliente.nueva) ? MapaCliente.nueva : 0;
             if (abre > 0) {
                 abriendo = 0;
-                cx = vaX = TORRES[abre].x;
-                cz = vaZ = TORRES[abre].z;
-                zoom = todo * 4;
-                vaZoom = todo * 2;
-            } else if (viaje != null) {
-                // toda la isla, un poco a la izquierda de la lista
-                cx = vaX = MapaIsla.X0 + MapaIsla.ANCHO / 2.0 + 90 / todo;
-                cz = vaZ = MapaIsla.Z0 + MapaIsla.ALTO / 2.0;
-                zoom = todo * 0.7;
-                vaZoom = todo * 0.84;
-            } else {
-                cx = vaX = Mth.clamp(minecraft.player.getX(), MapaIsla.X0, MapaIsla.X0 + MapaIsla.ANCHO);
-                cz = vaZ = Mth.clamp(minecraft.player.getZ(), MapaIsla.Z0, MapaIsla.Z0 + MapaIsla.ALTO);
-                zoom = todo * 1.4;
-                vaZoom = todo * 2.2;
             }
+            // toda la isla, y se queda así: acercarse es cosa del jugador. Con la lista de viaje, un poco a la izquierda
+            zoom = vaZoom = minimo();
+            cx = vaX = MapaIsla.X0 + MapaIsla.ANCHO / 2.0 + (viaje != null ? Math.min(90, 4 + Math.max(0, MapaIsla.ANCHO * zoom / 2 + 180 - width / 2.0)) / zoom : 0);
+            cz = vaZ = MapaIsla.Z0 + MapaIsla.ALTO / 2.0;
             Sonidos.tocar("abre", 0.8f, 0.5f);
         }
     }
@@ -335,8 +323,6 @@ public final class PantallaMapa extends Screen {
             abre = MapaCliente.nueva; // llegó con el mapa ya abierto
             abriendo = 0;
             sonido = 0;
-            vaX = TORRES[abre].x;
-            vaZ = TORRES[abre].z;
         }
         if (abre > 0) {
             abriendo += paso;
@@ -375,9 +361,10 @@ public final class PantallaMapa extends Screen {
 
         String dice = null;
         for (Marca m : marcas()) {
-            if (tapa[m.zona] < 0.5f && abre != m.zona && zoom * minecraft.getWindow().getGuiScale() > 0.42) {
+            // de una ciudad cerrada no se enseña nada: solo su candado
+            if (tapa[m.zona] < 0.5f && abre != m.zona && !MapaCliente.FALTA.containsKey("z" + m.zona) && zoom * minecraft.getWindow().getGuiScale() > 0.42) {
                 boolean sobre = icono(g, m.icono, m.x, m.z, 12, mx, my, 1);
-                String cierra = m.icono == GIMNASIO ? MapaCliente.FALTA.getOrDefault("g" + m.zona, MapaCliente.FALTA.get("z" + m.zona)) : null;
+                String cierra = m.icono == GIMNASIO ? MapaCliente.FALTA.get("g" + m.zona) : null;
                 if (cierra != null) {
                     g.pose().pushPose();
                     g.pose().translate(sx(m.x) + 3, sz(m.z) + 1, 1);
@@ -390,7 +377,6 @@ public final class PantallaMapa extends Screen {
         }
         for (int i = 1; i < 10; i++) {
             boolean si = MapaCliente.DESCUBIERTAS.contains(i) && (abre != i || abriendo > 1);
-            boolean abierta = MapaCliente.ABIERTAS.contains(i);
             Torre t = TORRES[i];
             {
                 // aunque todo esté bajo las nubes, las torres se ven: para eso se buscan
@@ -426,13 +412,13 @@ public final class PantallaMapa extends Screen {
                     letrero(g, Pincel.fina("Dibujando el mapa..."), x, y - 12, Pincel.BLANCO, a);
                 }
             } else {
-                letrero(g, Pincel.negra(abierta ? MapaIsla.NOMBRE[i] : "???"), x, y - 6, abierta ? 0xFF000000 | CajaCliente.ZONAS[i] : 0xFFF4F0E8, a);
+                letrero(g, Pincel.negra("???"), x, y - 6, 0xFFF4F0E8, a);
             }
         }
-        for (int i = 1; i < 10 && VueloCliente.dato != null; i++) {
+        for (int i = 1; i <= com.axelismon.Paradas.CUANTAS && VueloCliente.dato != null; i++) {
             com.axelismon.Paradas.Parada q = com.axelismon.Paradas.de(i);
             boolean tiene = VueloCliente.tiene(i);
-            if (q == null || !tiene && tapa[i] > 0.5f || viaje == null && zoom * minecraft.getWindow().getGuiScale() < 0.3) {
+            if (q == null || q.zona > 0 && MapaCliente.FALTA.containsKey("z" + q.zona) || !tiene && tapa[MapaIsla.zona(q.x, q.z)] > 0.5f || viaje == null && zoom * minecraft.getWindow().getGuiScale() < 0.3) {
                 continue;
             }
             if (viaje != null && viaje.elegida == i) {
@@ -441,7 +427,7 @@ public final class PantallaMapa extends Screen {
                 g.setColor(1, 1, 1, 1);
             }
             if (icono(g, tiene ? PARADA : PARADA_NO, q.x, q.z, viaje != null ? 18 : 12, mx, my, 1)) {
-                dice = "Parada de " + MapaIsla.NOMBRE[i] + (tiene ? viaje != null && viaje.aqui == i ? ": estás aquí" : viaje != null ? ": clic para elegirla" : "" : ": ve a reclamarla para poder volar aquí");
+                dice = (q.zona > 0 ? "Parada de " : "Parada: ") + q.nombre() + (tiene ? viaje != null && viaje.aqui == i ? ": estás aquí" : viaje != null ? ": clic para elegirla" : "" : ": ve a reclamarla para poder volar aquí");
             }
         }
         for (AbstractClientPlayer p : minecraft.level.players()) {
@@ -576,7 +562,7 @@ public final class PantallaMapa extends Screen {
                 }
                 return true;
             }
-            for (int i = 1; i < 10; i++) {
+            for (int i = 1; i <= com.axelismon.Paradas.CUANTAS; i++) {
                 com.axelismon.Paradas.Parada q = com.axelismon.Paradas.de(i);
                 if (q != null && Math.abs(mx - sx(q.x)) < 11 && Math.abs(my - sz(q.z)) < 11) {
                     viaje.elegir(i);

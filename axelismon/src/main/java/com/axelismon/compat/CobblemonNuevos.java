@@ -48,6 +48,17 @@ public final class CobblemonNuevos {
         return grupos.getOrDefault(grupo, List.of());
     }
 
+    /** Qué tan seguido sale un legendario: los más fuertes, menos (80 puntos más de estadísticas = 4 veces más difícil). */
+    public static double suerte(String especie) {
+        Species s = PokemonSpecies.INSTANCE.getByIdentifier(especie.contains(":") ? net.minecraft.resources.ResourceLocation.parse(especie)
+                : net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("cobblemon", especie));
+        return s == null ? 1 : Math.clamp(Math.pow(2, (580 - fuerza(s)) / 40.0), 0.08, 1.4);
+    }
+
+    private static int fuerza(Species s) {
+        return s.getBaseStats().values().stream().mapToInt(Integer::intValue).sum();
+    }
+
     public static Map<String, List<String>> acomodar(Set<String> base) {
         Map<String, List<String>> m = new HashMap<>();
         for (Species s : PokemonSpecies.INSTANCE.getImplemented()) {
@@ -55,7 +66,7 @@ public final class CobblemonNuevos {
             if (id.getNamespace().equals("cobblemon") && base.contains(id.getPath())) {
                 continue;
             }
-            int fuerza = s.getBaseStats().values().stream().mapToInt(Integer::intValue).sum();
+            int fuerza = fuerza(s);
             List<String> van = new ArrayList<>();
             if (s.getLabels().stream().anyMatch(ESPECIALES::contains)) {
                 van.add("pokemon_legendaria");

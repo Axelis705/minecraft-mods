@@ -13,6 +13,7 @@
     "MarSinNadaMixin",
     "ExplosionMixin",
     "FuegoMixin",
+    "RetonoMixin",
     "EndermanMixin",
     "BajarseMixin"
   ],

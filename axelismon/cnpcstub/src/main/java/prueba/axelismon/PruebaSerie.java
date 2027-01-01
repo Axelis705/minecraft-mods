@@ -513,6 +513,15 @@ final class PruebaSerie {
                 igual.accept("la legendaria solo da legendarios", new Object[]{"", q});
             }
         }
+        // los legendarios más fuertes salen menos, y entre todos suman 100
+        Object leg = ((java.util.List<?>) tipos.get("legendaria").getClass().getField("premios").get(tipos.get("legendaria"))).get(0);
+        java.util.Map<String, Double> pct = new java.util.TreeMap<>();
+        for (Object x : (java.util.List<?>) cp.getMethod("opciones").invoke(leg)) {
+            pct.put(((String) cp.getField("pokemon").get(x)).split(" ")[0], Math.round((double) cp.getField("peso").get(x) * 100) / 100.0);
+        }
+        System.out.println("[PRUEBA] caja legendaria: " + pct);
+        igual.accept("la caja legendaria suma 100", new Object[]{true, Math.abs(pct.values().stream().mapToDouble(q -> q).sum() - 100) < 0.2});
+        igual.accept("los más fuertes son más difíciles", new Object[]{true, pct.get("mewtwo") * 4 < pct.get("articuno") && pct.get("eternatus") < pct.get("mewtwo") && pct.get("mew") < pct.get("articuno")});
         StringBuilder mal = new StringBuilder();
         for (var e : tipos.entrySet()) {
             double t = 0;
@@ -627,7 +636,11 @@ final class PruebaSerie {
     }
 
     private static java.util.Map<Long, java.util.List<?>> diseno(Class<?> k) throws Exception {
-        var f = k.getDeclaredField("DISENO");
+        return diseno(k, "DISENO");
+    }
+
+    private static java.util.Map<Long, java.util.List<?>> diseno(Class<?> k, String cual) throws Exception {
+        var f = k.getDeclaredField(cual);
         f.setAccessible(true);
         return (java.util.Map<Long, java.util.List<?>>) de(f.get(null), "cambios");
     }
@@ -756,6 +769,7 @@ final class PruebaSerie {
         igual.accept("dibuja una zona aunque falten pedazos (" + b.length + " bytes)", new Object[]{true, b.length > 100});
 
         viajes(s, w, igual);
+        repaso(s, w, igual);
 
         // la luz cortada entre dos pedazos
         w.getChunk(20, 20);
@@ -796,14 +810,14 @@ final class PruebaSerie {
         Class<?> k = Class.forName("com.axelismon.serie.Vuelos");
         Class<?> pa = Class.forName("com.axelismon.Paradas");
         int bloques = diseno(k).values().stream().mapToInt(java.util.List::size).sum();
-        igual.accept("las 9 paradas se leen completas: " + bloques, new Object[]{true, bloques > 900});
+        igual.accept("las paradas se leen completas: " + bloques, new Object[]{true, bloques > 1800});
         int postes = 0;
         for (var l : diseno(k).values()) {
             for (Object q : l) {
                 postes += net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(((net.minecraft.world.level.block.state.BlockState) de(q, "nuevo")).getBlock()).toString().equals("axelismon:parada") ? 1 : 0;
             }
         }
-        igual.accept("un poste en cada parada", new Object[]{9, postes});
+        igual.accept("un poste en cada parada", new Object[]{18, postes});
         var g = UUIDUtil.createOfflineProfile("PruebaVuelo");
         s.getProfileCache().add(g);
         ServerPlayer p = FakePlayer.get(w, g);
@@ -820,6 +834,10 @@ final class PruebaSerie {
             poste[i] = new BlockPos(l[0], l[1], l[2]);
             centro[i] = new int[]{q.getClass().getField("x").getInt(q), q.getClass().getField("y").getInt(q), q.getClass().getField("z").getInt(q)};
         }
+        Object vo = pa.getMethod("de", int.class).invoke(null, 11);
+        int[] pv = (int[]) vo.getClass().getField("poste").get(vo);
+        BlockPos volcan = new BlockPos(pv[0], pv[1], pv[2]);
+        igual.accept("el nombre del volcán", new Object[]{"Volcán del Oeste", vo.getClass().getMethod("nombre").invoke(vo)});
         p.setPos(centro[1][0] + 0.5, centro[1][1], centro[1][2] + 0.5);
         igual.accept("sin reclamar no se vuela", new Object[]{false, volar.invoke(null, p, 2)});
         igual.accept("reclama la de la zona 1", new Object[]{1, usar.invoke(null, p, poste[1])});
@@ -828,6 +846,7 @@ final class PruebaSerie {
         cmd(con, "cupula cerrar zona2");
         igual.accept("a una ciudad cerrada no", new Object[]{false, volar.invoke(null, p, 2)});
         cmd(con, "cupula auto zona2");
+        igual.accept("reclama la del volcán", new Object[]{11, usar.invoke(null, p, volcan)});
         igual.accept("nada de esto cobró", new Object[]{500, cmd(con, "monedas ver PruebaVuelo")});
         p.setPos(centro[2][0] + 60, centro[2][1], centro[2][2]);
         igual.accept("lejos de la parada no", new Object[]{false, volar.invoke(null, p, 1)});
@@ -852,6 +871,84 @@ final class PruebaSerie {
         igual.accept("el permiso está puesto en las monturas de Cobblemon", new Object[]{true, java.util.Arrays.stream(mx).anyMatch(m -> m.getName().contains("axelismon$permiso"))});
         var solo = PokemonProperties.Companion.parse("pidgeot level=30").createEntity(w);
         System.out.println("[PRUEBA] pidgeot se monta por: " + solo.getRideProp().getBehaviours().keySet());
+    }
+
+    /** El repaso de la isla: cercas unidas, el faro, los retoños de adorno; y el mapa de un pedazo sin alturas. */
+    private static void repaso(MinecraftServer s, ServerLevel w, BiConsumer<String, Object[]> igual) throws Exception {
+        Class<?> k = Class.forName("com.axelismon.serie.Repaso");
+        Method re = k.getMethod("repasar", ServerLevel.class, net.minecraft.world.level.chunk.LevelChunk.class);
+        Object datos = Class.forName("com.axelismon.serie.Datos").getMethod("get").invoke(null);
+        @SuppressWarnings("unchecked") java.util.Set<Long> ya = (java.util.Set<Long>) datos.getClass().getField("repasados").get(datos);
+        int f = net.minecraft.world.level.block.Block.UPDATE_CLIENTS | net.minecraft.world.level.block.Block.UPDATE_KNOWN_SHAPE;
+        BlockPos a = new BlockPos(435, 160, 1215); // en la orilla de dos pedazos
+        for (int i = 0; i < 3; i++) {
+            w.setBlock(a.south(i), Blocks.SPRUCE_FENCE.defaultBlockState(), f);
+            w.setBlock(a.east(4).south(i), Blocks.STONE_BRICK_WALL.defaultBlockState(), f);
+        }
+        w.setBlock(a.north(4), Blocks.SPRUCE_FENCE.defaultBlockState(), f);
+        w.setBlock(a.north(5), Blocks.STONE.defaultBlockState(), f);
+        for (int i = 0; i < 2; i++) {
+            ya.remove(net.minecraft.world.level.ChunkPos.asLong(a.south(i * 2)));
+            re.invoke(null, w, w.getChunkAt(a.south(i * 2)));
+        }
+        var n = net.minecraft.world.level.block.state.properties.BlockStateProperties.NORTH;
+        var z = net.minecraft.world.level.block.state.properties.BlockStateProperties.SOUTH;
+        igual.accept("las cercas sueltas se unen", new Object[]{"false true true true true false", w.getBlockState(a).getValue(n) + " " + w.getBlockState(a).getValue(z) + " " + w.getBlockState(a.south()).getValue(n) + " "
+                + w.getBlockState(a.south()).getValue(z) + " " + w.getBlockState(a.south(2)).getValue(n) + " " + w.getBlockState(a.south(2)).getValue(z)});
+        igual.accept("los muros también", new Object[]{true, w.getBlockState(a.east(4).south()).getValue(net.minecraft.world.level.block.WallBlock.SOUTH_WALL) != net.minecraft.world.level.block.state.properties.WallSide.NONE});
+        igual.accept("un poste pegado a una pared se queda igual", new Object[]{false, w.getBlockState(a.north(4)).getValue(n)});
+        igual.accept("solo se hace una vez", new Object[]{0, re.invoke(null, w, w.getChunkAt(a))});
+
+        // un árbol que creció de un retoño del mapa, junto a unas hojas que ya estaban
+        Method leer = k.getDeclaredMethod("leer");
+        leer.setAccessible(true);
+        leer.invoke(null);
+        var fr = k.getDeclaredField("retonos");
+        fr.setAccessible(true);
+        @SuppressWarnings("unchecked") var todos = (java.util.Map<Long, java.util.Map<BlockPos, net.minecraft.world.level.block.Block>>) fr.get(null);
+        igual.accept("retoños del mapa", new Object[]{1679, todos.values().stream().mapToInt(java.util.Map::size).sum()});
+        var uno = todos.values().stream().flatMap(q -> q.entrySet().stream()).filter(q -> q.getValue() == Blocks.OAK_SAPLING).findFirst().orElseThrow();
+        BlockPos r = uno.getKey();
+        w.setBlock(r.below(), Blocks.DIRT.defaultBlockState(), f);
+        w.setBlock(r, Blocks.OAK_SAPLING.defaultBlockState(), f);
+        for (int i = 0; i < 400; i++) {
+            w.getBlockState(r).randomTick(w, r, w.random);
+        }
+        igual.accept("el retoño de adorno no crece", new Object[]{true, w.getBlockState(r).is(Blocks.OAK_SAPLING)});
+        for (int i = 0; i < 5; i++) {
+            w.setBlock(r.above(i), Blocks.OAK_LOG.defaultBlockState(), f);
+            w.setBlock(r.above(i).east(), Blocks.OAK_LEAVES.defaultBlockState(), f);
+        }
+        w.setBlock(r.above(6), Blocks.OAK_LEAVES.defaultBlockState().setValue(net.minecraft.world.level.block.LeavesBlock.PERSISTENT, true), f);
+        ya.remove(net.minecraft.world.level.ChunkPos.asLong(r));
+        re.invoke(null, w, w.getChunkAt(r));
+        igual.accept("el que ya creció se quita y vuelve a ser retoño", new Object[]{true, w.getBlockState(r).is(Blocks.OAK_SAPLING) && w.getBlockState(r.above()).isAir() && w.getBlockState(r.above(2).east()).isAir()});
+        igual.accept("las hojas puestas a propósito se quedan", new Object[]{true, w.getBlockState(r.above(6)).is(Blocks.OAK_LEAVES)});
+        igual.accept("el faro se lee", new Object[]{true, diseno(k, "FARO").values().stream().mapToInt(java.util.List::size).sum() == 28});
+
+        // el mapa: un pedazo guardado sin alturas se dibuja igual que con ellas
+        Class<?> ca = Class.forName("com.axelismon.serie.Cartografo");
+        Class<?> di = Class.forName("com.axelismon.serie.Cartografo$Dibujo");
+        Method ped = ca.getDeclaredMethod("pedazo", di, int.class, net.minecraft.world.level.ChunkPos.class, net.minecraft.nbt.CompoundTag.class, int.class);
+        ped.setAccessible(true);
+        var nuevo = di.getDeclaredConstructor(int[].class);
+        nuevo.setAccessible(true);
+        var que = di.getDeclaredField("que");
+        que.setAccessible(true);
+        var c = w.getChunkAt(new BlockPos(16, 100, 896));
+        int[] caja = {c.getPos().getMinBlockX(), c.getPos().getMinBlockZ(), c.getPos().getMaxBlockX() + 1, c.getPos().getMaxBlockZ() + 1};
+        var tag = net.minecraft.world.level.chunk.storage.ChunkSerializer.write(w, c);
+        Object d1 = nuevo.newInstance((Object) caja);
+        ped.invoke(null, d1, 1, c.getPos(), tag, w.getMinBuildHeight());
+        tag.remove("Heightmaps");
+        Object d2 = nuevo.newInstance((Object) caja);
+        ped.invoke(null, d2, 1, c.getPos(), tag, w.getMinBuildHeight());
+        short[] q1 = (short[]) que.get(d1);
+        int vacios = 0;
+        for (short q : q1) {
+            vacios += q == 0 ? 1 : 0;
+        }
+        igual.accept("un pedazo sin alturas también sale en el mapa", new Object[]{true, vacios < 256 && java.util.Arrays.equals(q1, (short[]) que.get(d2))});
     }
 
     /** Las construcciones no se rompen, el botín es de cada quien y la tienda de la zona 1 solo trae la bola normal. */

@@ -5,7 +5,6 @@ import com.axelismon.Axelismon;
 import com.axelismon.Banco;
 import com.axelismon.Config;
 import com.axelismon.Cosas;
-import com.axelismon.MapaIsla;
 import com.axelismon.Paradas;
 import com.axelismon.Vuelo;
 import com.axelismon.VueloPayload;
@@ -45,7 +44,7 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * El viaje rápido: en cada ciudad hay una parada. Se reclama yendo a ella, y desde entonces se puede volar, pagando poco, entre todas las reclamadas.
+ * El viaje rápido: en cada ciudad hay una parada, y también en los volcanes, los santuarios y otros lugares. Se reclama yendo a ella, y desde entonces se puede volar, pagando poco, entre todas las reclamadas.
  * También el permiso (caro) para volar en los Pokémon propios.
  */
 public final class Vuelos {
@@ -53,6 +52,8 @@ public final class Vuelos {
     }
 
     static final Diseno DISENO = new Diseno("paradas.bin", false);
+    /** Donde estaban en la 1.13.0: solo sirve para quitarlas de los mundos que ya las tenían. */
+    static final Diseno V1 = new Diseno("paradas_v1.bin", false);
     private static final Deque<Long> COLA = new ArrayDeque<>();
     private static final Map<UUID, Integer> CERCA = new HashMap<>();
     /** En el cliente: si al jugador de esta computadora le falta el permiso (lo dice el servidor). */
@@ -60,7 +61,7 @@ public final class Vuelos {
 
     static void registrar() {
         ServerChunkEvents.CHUNK_LOAD.register((w, c) -> {
-            if (w.dimension() == Level.OVERWORLD && Torres.es() && DISENO.cambios().containsKey(c.getPos().toLong()) && !Datos.get().paradas.contains(c.getPos().toLong())) {
+            if (w.dimension() == Level.OVERWORLD && Torres.es() && pendiente(Datos.get(), c.getPos().toLong())) {
                 synchronized (COLA) {
                     COLA.add(c.getPos().toLong());
                 }
@@ -89,6 +90,10 @@ public final class Vuelos {
         ServerLivingEntityEvents.ALLOW_DAMAGE.register((e, s, n) -> !(e.getVehicle() instanceof Vuelo) || s.is(DamageTypeTags.BYPASSES_INVULNERABILITY));
     }
 
+    static boolean pendiente(Datos d, long k) {
+        return d.paradas.contains(k) || DISENO.cambios().containsKey(k) && !d.paradasNuevas.contains(k);
+    }
+
     static void tick(MinecraftServer s) {
         Long k;
         synchronized (COLA) {
@@ -105,7 +110,15 @@ public final class Vuelos {
             }
             return;
         }
-        if (c != null && d.paradas.add(k)) {
+        if (c == null) {
+            return;
+        }
+        if (d.paradas.remove(k)) {
+            Datos.cambio();
+            Cartografo.olvidar();
+            Axelismon.LOG.info("[Axelismon] Parada vieja: se quitaron {} bloques del pedazo {}", V1.quitar(s.overworld(), c.getPos()), c.getPos());
+        }
+        if (DISENO.cambios().containsKey(k) && d.paradasNuevas.add(k)) {
             Datos.cambio();
             Cartografo.olvidar();
             Axelismon.LOG.info("[Axelismon] Parada de vuelo: {} bloques en el pedazo {}", DISENO.poner(s.overworld(), c.getPos(), false), c.getPos());
@@ -132,7 +145,7 @@ public final class Vuelos {
         if (p.level().dimension() != Level.OVERWORLD) {
             return 0;
         }
-        for (int i = 1; i <= 9; i++) {
+        for (int i = 1; i <= Paradas.CUANTAS; i++) {
             Paradas.Parada q = Paradas.de(i);
             if (q != null && p.distanceToSqr(q.x + 0.5, q.y, q.z + 0.5) < d * d) {
                 return i;
@@ -155,7 +168,7 @@ public final class Vuelos {
 
     /** Clic en el poste: la primera vez se reclama; después, se elige a dónde ir. Devuelve en qué parada está. */
     public static int usar(ServerPlayer p, BlockPos pos) {
-        for (int i = 1; i <= 9; i++) {
+        for (int i = 1; i <= Paradas.CUANTAS; i++) {
             Paradas.Parada q = Paradas.de(i);
             if (q == null || !pos.equals(new BlockPos(q.poste[0], q.poste[1], q.poste[2]))) {
                 continue;
@@ -164,7 +177,7 @@ public final class Vuelos {
             if (j.paradas.add(i)) {
                 Datos.cambio();
                 Datos.guardar(false);
-                Aviso.mandar(p, "", Aviso.Icono.PLUMA, Aviso.ORO, "¡Parada reclamada!", j.paradas.size() == 1 ? "Reclama otra para volar entre las dos" : "Ya puedes volar a " + MapaIsla.NOMBRE[i] + " cuando quieras", "zona");
+                Aviso.mandar(p, "", Aviso.Icono.PLUMA, Aviso.ORO, "¡Parada reclamada!", j.paradas.size() == 1 ? "Reclama otra para volar entre las dos" : "Ya puedes volar a " + q.nombre() + " cuando quieras", "zona");
                 p.serverLevel().sendParticles(ParticleTypes.FIREWORK, pos.getX() + 0.5, pos.getY() + 1.6, pos.getZ() + 0.5, 40, 0.4, 0.5, 0.4, 0.12);
                 mandar(p, j.paradas.size() == 1 ? 0 : i);
             } else {
@@ -183,7 +196,7 @@ public final class Vuelos {
         if (que.equals("permiso")) {
             return permiso(p);
         }
-        return que.matches("ir:[1-9]") && volar(p, Integer.parseInt(que.substring(3)));
+        return que.matches("ir:\\d{1,2}") && Paradas.de(Integer.parseInt(que.substring(3))) != null && volar(p, Integer.parseInt(que.substring(3)));
     }
 
     private static boolean permiso(ServerPlayer p) {
@@ -212,7 +225,7 @@ public final class Vuelos {
     public static boolean volar(ServerPlayer p, int a) {
         Datos.Jugador j = Datos.jugador(p.getUUID());
         int de = cerca(p, 9);
-        Datos.Cupula z = Datos.get().cupulas.get("zona" + a);
+        Datos.Cupula z = Datos.get().cupulas.get("zona" + Paradas.de(a).zona);
         if (p.isPassenger() || !p.isAlive() || p.isSpectator() || de == a) {
             return false;
         }
@@ -277,9 +290,9 @@ public final class Vuelos {
             Paradas.Parada d = Paradas.de(v.zona());
             v.fase(Vuelo.SE_VA);
             quien.stopRiding();
-            double g = Math.toRadians(d.rumbo + 180);
+            double g = Math.toRadians(d.mira);
             // se baja por un lado, viendo hacia el poste
-            quien.teleportTo(w, d.x + 0.5 - Math.sin(g) * 2.4, d.y, d.z + 0.5 + Math.cos(g) * 2.4, java.util.Set.of(), d.rumbo + 180, 0);
+            quien.teleportTo(w, d.x + 0.5 - Math.sin(g) * 2.4, d.y, d.z + 0.5 + Math.cos(g) * 2.4, java.util.Set.of(), d.mira, 0);
             quien.fallDistance = 0;
         } else {
             w.sendParticles(ParticleTypes.CLOUD, v.getX(), v.getY() + 2, v.getZ(), 30, 1.5, 1, 1.5, 0.02);
@@ -306,9 +319,9 @@ public final class Vuelos {
                         .then(Commands.literal("dar").executes(c -> permiso(c.getSource(), EntityArgument.getPlayer(c, "jugador"), true)))
                         .then(Commands.literal("quitar").executes(c -> permiso(c.getSource(), EntityArgument.getPlayer(c, "jugador"), false)))))
                 .then(Commands.literal("parada").then(Commands.argument("jugador", EntityArgument.player())
-                        .then(Commands.literal("dar").then(Commands.argument("zona", IntegerArgumentType.integer(1, 9)).executes(c -> {
+                        .then(Commands.literal("dar").then(Commands.argument("numero", IntegerArgumentType.integer(1, Paradas.CUANTAS)).executes(c -> {
                             ServerPlayer p = EntityArgument.getPlayer(c, "jugador");
-                            Datos.jugador(p.getUUID()).paradas.add(IntegerArgumentType.getInteger(c, "zona"));
+                            Datos.jugador(p.getUUID()).paradas.add(IntegerArgumentType.getInteger(c, "numero"));
                             Datos.cambio();
                             mandar(p, 0);
                             return Parcelas.di(c.getSource(), "Listo: ya puede volar a esa parada.", 1);

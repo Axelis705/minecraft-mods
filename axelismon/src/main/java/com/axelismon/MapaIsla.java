@@ -31,6 +31,12 @@ public final class MapaIsla {
         return q;
     }
 
+    /** ¿Ese punto es de la zona o está casi en su orilla? Los dibujos se enciman un poco para que no quede una raya entre dos zonas. */
+    public static boolean toca(int x, int z, int zona) {
+        int m = 12;
+        return zona(x, z) == zona || zona(x + m, z) == zona || zona(x - m, z) == zona || zona(x, z + m) == zona || zona(x, z - m) == zona;
+    }
+
     /** El rectángulo {x0, z0, x1, z1} que la contiene, alineado a pedazos de 16. */
     public static int[] caja(int zona) {
         int[] r = {Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE};

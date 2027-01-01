@@ -18,8 +18,8 @@ final class PruebaViaje {
 
     private static int ticks;
     private static int vuela;
-    private static int[][] p = new int[10][];
-    private static BlockPos[] poste = new BlockPos[10];
+    private static int[][] p = new int[19][];
+    private static BlockPos[] poste = new BlockPos[19];
 
     private static void orden(Minecraft mc, String... c) {
         MinecraftServer s = mc.getSingleplayerServer();
@@ -36,7 +36,7 @@ final class PruebaViaje {
 
     private static void leer() {
         try {
-            for (int i = 1; i <= 9; i++) {
+            for (int i = 1; i <= 18; i++) {
                 Object q = Class.forName("com.axelismon.Paradas").getMethod("de", int.class).invoke(null, i);
                 int[] l = (int[]) q.getClass().getField("poste").get(q);
                 poste[i] = new BlockPos(l[0], l[1], l[2]);
@@ -139,7 +139,7 @@ final class PruebaViaje {
             }
             if (ticks == 362) {
                 foto(mc, "viaje_b_reclamada");
-                orden(mc, "vuelo parada @p dar 2", "vuelo parada @p dar 5", "medalla dar @p 1", "mapa dar @p 1");
+                orden(mc, "vuelo parada @p dar 2", "vuelo parada @p dar 5", "vuelo parada @p dar 11", "vuelo parada @p dar 14", "medalla dar @p 1", "mapa dar @p 1");
             }
             if (ticks > 380 && ticks < 700 && mc.screen != null && ticks % 20 == 0 && vuela == 0 && ticks < 640) {
                 mc.setScreen(null); // el mapa que se abre solo
@@ -154,16 +154,16 @@ final class PruebaViaje {
                     // la fila de la zona 2
                     int w = mc.screen.width;
                     int h = mc.screen.height;
-                    int y = Math.max(8, (h - (24 + 9 * 16 + 56)) / 2);
-                    mc.screen.mouseClicked(w - 90, y + 24 + 16 + 6, 0);
+                    int y = Math.max(4, (h - (42 + 9 * 16 + 56)) / 2);
+                    mc.screen.mouseClicked(w - 90, y + 42 + 16 + 6, 0);
                 }
             }
             if (ticks == 736) {
                 foto(mc, "viaje_c_ventana");
                 int w = mc.screen.width;
                 int h = mc.screen.height;
-                int y = Math.max(8, (h - (24 + 9 * 16 + 56)) / 2);
-                mc.screen.mouseClicked(w - 90, y + 24 + 9 * 16 + 4 + 8, 0);
+                int y = Math.max(4, (h - (42 + 9 * 16 + 56)) / 2);
+                mc.screen.mouseClicked(w - 90, y + 42 + 9 * 16 + 4 + 8, 0);
                 vuela = ticks;
                 mc.options.hideGui = false;
             }
@@ -186,9 +186,15 @@ final class PruebaViaje {
                 }
                 if (t == 380) {
                     foto(mc, "viaje_f_de_regreso");
+                    // la pestaña de los lugares
+                    int h = mc.screen.height;
+                    mc.screen.mouseClicked(mc.screen.width - 50, Math.max(4, (h - (42 + 9 * 16 + 56)) / 2) + 22 + 6, 0);
+                }
+                if (t == 386) {
+                    foto(mc, "viaje_f_lugares");
                     orden(mc, "mapa dar @p 2", "mapa dar @p 3", "medalla quitar @p 1");
                 }
-                if (t > 380 && t < 560 && t % 20 == 0) {
+                if (t > 390 && t < 560 && t % 20 == 0) {
                     mc.setScreen(null);
                 }
                 if (t == 560) {
@@ -212,7 +218,28 @@ final class PruebaViaje {
                         foto(mc, "viaje_i_" + (i + 1));
                     }
                 }
-                if (t == 660 + 9 * 150) {
+                // las paradas de frente y desde arriba, para ver que estén parejas
+                int u = t - 660 - 9 * 150;
+                int[] cual = {5, 11, 4};
+                for (int i = 0; i < cual.length; i++) {
+                    int[] c = p[cual[i]];
+                    if (u == i * 260) {
+                        orden(mc, "kill @e[type=axelismon:vuelo]", "tp @a " + (c[0] + 0.5) + " " + (c[1] + 16) + " " + (c[2] + 0.5) + " 0 90");
+                    }
+                    if (u == i * 260 + 130) {
+                        poner(mc, cual[i]);
+                    }
+                    if (u == i * 260 + 190) {
+                        foto(mc, "viaje_j_arriba_" + cual[i]);
+                        double fx = (c[0] - poste[cual[i]].getX()) * 2.2;
+                        double fz = (c[2] - poste[cual[i]].getZ()) * 2.2;
+                        orden(mc, "tp @a " + (c[0] + 0.5 + fx) + " " + (c[1] + 2) + " " + (c[2] + 0.5 + fz) + " facing " + (c[0] + 0.5) + " " + (c[1] + 1.5) + " " + (c[2] + 0.5));
+                    }
+                    if (u == i * 260 + 230) {
+                        foto(mc, "viaje_k_frente_" + cual[i]);
+                    }
+                }
+                if (u == 3 * 260) {
                     System.out.println("[PRUEBA] viaje terminado");
                     mc.stop();
                 }

@@ -43,6 +43,7 @@ public final class Serie {
             Mercado.tick(s);
             Torres.tick(s);
             Vuelos.tick(s);
+            Repaso.tick(s);
             Luz.tick(s);
             if (reloj % 20 == 0) {
                 Mina.segundo(s);
@@ -74,6 +75,7 @@ public final class Serie {
         Arreglos.registrar();
         Mercado.registrar();
         Torres.registrar();
+        Repaso.registrar();
         Luz.registrar();
         if (FabricLoader.getInstance().isModLoaded("cobblemon")) {
             try {

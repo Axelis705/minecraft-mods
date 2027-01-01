@@ -10,7 +10,7 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 
-/** La lista de paradas a la derecha del mapa, cuando se abre desde una: a dónde ir, cuánto cuesta y el permiso para volar en los propios. */
+/** La lista de paradas a la derecha del mapa, cuando se abre desde una: las de las ciudades y las de otros lugares, a dónde ir, cuánto cuesta y el permiso para volar en los propios. */
 final class PanelViaje {
     final int aqui;
     /** La elegida (0 = ninguna). */
@@ -22,9 +22,16 @@ final class PanelViaje {
     private int y;
     private int ancho;
     private static final int FILA = 16;
+    private static final int FILAS = 9;
+    /** Dónde empiezan las filas: abajo del título y las dos pestañas. */
+    private static final int ARRIBA = 42;
+    /** 0 = ciudades (paradas 1 a 9), 1 = lugares (10 en adelante). */
+    private int hoja;
 
     PanelViaje(int aqui) {
         this.aqui = aqui;
+        // se abre en la hoja que tenga a dónde ir
+        hoja = alguna(0) || !alguna(1) ? 0 : 1;
     }
 
     private static String dinero(long n) {
@@ -36,8 +43,26 @@ final class PanelViaje {
         return AxelismonClient.saldo() == null || AxelismonClient.saldo().saldo() >= n;
     }
 
-    boolean puede(int z) {
-        return z != aqui && VueloCliente.tiene(z) && !MapaCliente.FALTA.containsKey("z" + z);
+    boolean puede(int n) {
+        Paradas.Parada q = Paradas.de(n);
+        return q != null && n != aqui && VueloCliente.tiene(n) && !(q.zona > 0 && MapaCliente.FALTA.containsKey("z" + q.zona));
+    }
+
+    private boolean alguna(int h) {
+        for (int i = 1; i <= FILAS; i++) {
+            if (puede(h * FILAS + i)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static int reclamadas(int h) {
+        int n = 0;
+        for (int i = 1; i <= FILAS; i++) {
+            n += VueloCliente.tiene(h * FILAS + i) ? 1 : 0;
+        }
+        return n;
     }
 
     void dibujar(GuiGraphics g, Font f, int w, int h, int mx, int my) {
@@ -45,26 +70,40 @@ final class PanelViaje {
         if (d == null) {
             return;
         }
-        ancho = 168;
-        int alto = 24 + 9 * FILA + 4 + 22 + 30;
+        ancho = 180;
+        int alto = alto();
         x = w - ancho - 8;
-        y = Math.max(8, (h - alto) / 2);
+        y = Math.max(4, (h - alto) / 2);
         Pincel.panel(g, x, y, ancho, alto, 1);
         g.fill(x + 2, y + 2, x + ancho - 2, y + alto - 2, 0x66080910);
         g.drawString(f, Pincel.negra("Viaje rápido"), x + 10, y + 7, 0xFFF2C14E, false);
-        int fy = y + 24;
-        for (int i = 1; i <= 9; i++) {
+        for (int j = 0; j < 2; j++) {
+            int[] r = pestana(j);
+            boolean sobre = dentro(r, mx, my);
+            g.fill(r[0], r[1], r[0] + r[2], r[1] + r[3], j == hoja ? 0x44F2C14E : sobre ? 0x33FFFFFF : 0x18FFFFFF);
+            g.fill(r[0], r[1] + r[3] - 1, r[0] + r[2], r[1] + r[3], j == hoja ? 0xFFF2C14E : 0x33FFFFFF);
+            Component c = Pincel.fina((j == 0 ? "Ciudades " : "Lugares ") + reclamadas(j) + "/" + FILAS);
+            g.drawString(f, c, r[0] + (r[2] - f.width(c)) / 2, r[1] + 3, Pincel.alfa(Pincel.BLANCO, j == hoja ? 1 : 0.6f), false);
+        }
+        int fy = y + ARRIBA;
+        for (int k = 1; k <= FILAS; k++) {
+            int i = hoja * FILAS + k;
+            Paradas.Parada q = Paradas.de(i);
+            if (q == null) {
+                continue;
+            }
+            int color = CajaCliente.ZONAS[q.color];
             boolean tiene = VueloCliente.tiene(i);
             boolean si = puede(i);
             boolean encima = mx >= x + 4 && mx < x + ancho - 4 && my >= fy && my < fy + FILA;
             if (i == elegida) {
-                g.fill(x + 4, fy, x + ancho - 4, fy + FILA - 1, 0x99000000 | CajaCliente.ZONAS[i]);
+                g.fill(x + 4, fy, x + ancho - 4, fy + FILA - 1, 0x99000000 | color);
             } else if (encima && si) {
                 g.fill(x + 4, fy, x + ancho - 4, fy + FILA - 1, 0x33FFFFFF);
             }
-            g.fill(x + 8, fy + 4, x + 14, fy + 10, (tiene ? 0xFF000000 : 0x55000000) | CajaCliente.ZONAS[i]);
-            boolean conocida = tiene || MapaCliente.DESCUBIERTAS.contains(i);
-            g.drawString(f, Pincel.fina(conocida ? MapaIsla.NOMBRE[i] : "???"), x + 20, fy + 3, Pincel.alfa(Pincel.BLANCO, si ? 1 : 0.45f), false);
+            g.fill(x + 8, fy + 4, x + 14, fy + 10, (tiene ? 0xFF000000 : 0x55000000) | color);
+            boolean conocida = tiene || MapaCliente.DESCUBIERTAS.contains(MapaIsla.zona(q.x, q.z));
+            g.drawString(f, Pincel.fina(conocida ? q.nombre() : "???"), x + 20, fy + 3, Pincel.alfa(Pincel.BLANCO, si ? 1 : 0.45f), false);
             String s = i == aqui ? "Estás aquí" : !tiene ? "Sin reclamar" : si ? "" : "Cerrada";
             Component c = Pincel.fina(s);
             g.drawString(f, c, x + ancho - 8 - f.width(c), fy + 3, Pincel.alfa(i == aqui ? 0xFFF2C14E : Pincel.BLANCO, i == aqui ? 1 : 0.4f), false);
@@ -104,13 +143,22 @@ final class PanelViaje {
         return r[2] > 0 && mx >= r[0] && mx < r[0] + r[2] && my >= r[1] && my < r[1] + r[3];
     }
 
+    private static int alto() {
+        return ARRIBA + FILAS * FILA + 4 + 22 + 30;
+    }
+
+    private int[] pestana(int j) {
+        return new int[]{x + 8 + j * (ancho - 14) / 2, y + 22, (ancho - 18) / 2, 14};
+    }
+
     boolean encima(double mx, double my) {
-        return mx >= x && mx < x + ancho && my >= y && my < y + 24 + 9 * FILA + 56;
+        return mx >= x && mx < x + ancho && my >= y && my < y + alto();
     }
 
     void elegir(int z) {
         if (puede(z)) {
             elegida = z;
+            hoja = (z - 1) / FILAS;
             seguro = false;
             Sonidos.tocar("clic", 1.1f, 0.5f);
         } else {
@@ -121,9 +169,16 @@ final class PanelViaje {
     /** Devuelve true si ya se va (hay que cerrar la pantalla). */
     boolean clic(double mx, double my) {
         var d = VueloCliente.dato;
-        int fila = (int) Math.floor((my - y - 24) / FILA) + 1;
-        if (mx >= x + 4 && mx < x + ancho - 4 && fila >= 1 && fila <= 9 && my >= y + 24) {
-            elegir(fila);
+        for (int j = 0; j < 2; j++) {
+            if (dentro(pestana(j), mx, my) && hoja != j) {
+                hoja = j;
+                Sonidos.tocar("clic", 1.2f, 0.4f);
+                return false;
+            }
+        }
+        int fila = (int) Math.floor((my - y - ARRIBA) / FILA) + 1;
+        if (mx >= x + 4 && mx < x + ancho - 4 && fila >= 1 && fila <= FILAS && my >= y + ARRIBA) {
+            elegir(hoja * FILAS + fila);
         } else if (dentro(ir, mx, my) && elegida > 0 && alcanza(d.precio())) {
             VueloCliente.ir(elegida);
             return true;
@@ -135,9 +190,5 @@ final class PanelViaje {
             seguro = !seguro;
         }
         return false;
-    }
-
-    static Paradas.Parada parada(int z) {
-        return Paradas.de(z);
     }
 }

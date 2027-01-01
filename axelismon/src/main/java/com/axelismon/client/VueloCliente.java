@@ -1,6 +1,5 @@
 package com.axelismon.client;
 
-import com.axelismon.MapaIsla;
 import com.axelismon.Vuelo;
 import com.axelismon.VueloPayload;
 import com.axelismon.serie.Vuelos;
@@ -30,8 +29,8 @@ final class VueloCliente {
     private static boolean volando;
     private static CameraType camara;
 
-    static boolean tiene(int zona) {
-        return dato != null && (dato.reclamadas() >> zona & 1) == 1;
+    static boolean tiene(int parada) {
+        return dato != null && (dato.reclamadas() >> parada & 1) == 1;
     }
 
     static void registrar() {
@@ -133,12 +132,12 @@ final class VueloCliente {
         if (va > 0 && a > 0.5f) {
             float q = (a - 0.5f) * 2;
             Component c1 = Pincel.fina("Volando a");
-            Component c2 = Pincel.negra(MapaIsla.NOMBRE[va]);
+            Component c2 = Pincel.negra(com.axelismon.Paradas.de(va).nombre());
             g.drawString(mc.font, c1, (w - mc.font.width(c1)) / 2, h / 2 - 26, Pincel.alfa(0xFF2B3550, q), false);
             g.pose().translate(w / 2f, h / 2f - 12, 0);
             g.pose().scale(2, 2, 1);
             g.drawString(mc.font, c2, -mc.font.width(c2) / 2 + 1, 1, Pincel.alfa(0xFF2B3550, q * 0.6f), false);
-            g.drawString(mc.font, c2, -mc.font.width(c2) / 2, 0, Pincel.alfa(0xFF000000 | CajaCliente.ZONAS[va], q), false);
+            g.drawString(mc.font, c2, -mc.font.width(c2) / 2, 0, Pincel.alfa(0xFF000000 | CajaCliente.ZONAS[com.axelismon.Paradas.de(va).color], q), false);
         }
         g.pose().popPose();
     }

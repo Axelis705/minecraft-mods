@@ -60,7 +60,7 @@ public final class Cajas {
 
     /**
      * Un premio: dinero, un objeto, un Pokémon ("eevee level=5") o un grupo: al abrir la caja toca uno de los de la lista, todos con la misma
-     * suerte. Si el grupo es de Pokémon, "pokemon" dice cómo salen ("level=20 shiny=yes").
+     * suerte (menos los legendarios: mientras más fuerte, más difícil). Si el grupo es de Pokémon, "pokemon" dice cómo salen ("level=20 shiny=yes").
      */
     public static final class Premio {
         public String objeto = "";
@@ -111,15 +111,16 @@ public final class Cajas {
                 }
                 p.cantidad = cantidad;
                 p.rareza = rareza;
-                p.peso = peso / g.size();
+                p.peso = grupo.equals("pokemon_legendaria") && Lideres.hay ? com.axelismon.compat.CobblemonNuevos.suerte(s.substring(8)) : 1;
                 l.add(p);
             }
+            double total = l.stream().mapToDouble(p -> p.peso).sum();
+            l.forEach(p -> p.peso *= peso / total);
             return l;
         }
 
         Premio uno(RandomSource r) {
-            List<Premio> l = opciones();
-            return l.get(r.nextInt(l.size()));
+            return sortear(opciones(), r);
         }
 
         boolean bueno() {
@@ -250,7 +251,7 @@ public final class Cajas {
         }
         Tipo t = tipos().get(c.tipo);
         double total = t.total();
-        List<String> l = t.premios.stream().sorted(Comparator.comparingInt((Premio x) -> ORDEN.indexOf(x.rareza)).thenComparingDouble(x -> x.peso)).map(x -> escribir(x, x.peso * 100 / total) + "|" + juntos(x)).toList();
+        List<String> l = t.premios.stream().sorted(Comparator.comparingInt((Premio x) -> ORDEN.indexOf(x.rareza)).thenComparingDouble(x -> x.peso)).map(x -> escribir(x, x.peso * 100 / total) + "|" + juntos(x, total)).toList();
         int seguro = Config.actual.cajaSegura <= 0 ? 0 : Math.max(1, Config.actual.cajaSegura - Datos.jugador(p.getUUID()).sinSuerte.getOrDefault(c.tipo, 0));
         mandar(p, new CajaPayload(pos, c.tipo, t.nombre, color(t), llaves(p, c.tipo), seguro, -1, 0, "", l));
     }
@@ -260,13 +261,17 @@ public final class Cajas {
     }
 
     private static String escribir(Premio x, double pct) {
-        String s = String.format(java.util.Locale.ROOT, "%.2f", pct).replaceAll("0+$", "").replaceAll("\\.$", "");
-        return x.clave() + "|" + x.cantidad + "|" + x.nombre + (x.dinero > 0 ? Config.formatear(x.dinero) : "") + "|" + x.rareza + "|" + s;
+        return x.clave() + "|" + x.cantidad + "|" + x.nombre + (x.dinero > 0 ? Config.formatear(x.dinero) : "") + "|" + x.rareza + "|" + numero(pct);
     }
 
-    /** Los de un grupo, como "clave,clave,...". */
-    private static String juntos(Premio x) {
-        return x.grupo.isEmpty() ? "" : String.join(",", x.opciones().stream().map(Premio::clave).toList());
+    /** Dos decimales; las cosas muy difíciles, con tres, para que no digan 0. */
+    private static String numero(double pct) {
+        return String.format(java.util.Locale.ROOT, pct < 0.1 ? "%.3f" : "%.2f", pct).replaceAll("0+$", "").replaceAll("\\.$", "");
+    }
+
+    /** Los de un grupo con su porcentaje, como "clave~pct,clave~pct,...": primero los más difíciles. */
+    private static String juntos(Premio x, double total) {
+        return x.grupo.isEmpty() ? "" : String.join(",", x.opciones().stream().sorted(Comparator.comparingDouble(q -> q.peso)).map(q -> q.clave() + "~" + numero(q.peso * 100 / total)).toList());
     }
 
     private static void mandar(ServerPlayer p, CajaPayload m) {
@@ -279,6 +284,10 @@ public final class Cajas {
 
     static Premio azar(Tipo t, RandomSource r, boolean soloBuenos) {
         List<Premio> l = soloBuenos && t.premios.stream().anyMatch(Premio::bueno) ? t.premios.stream().filter(Premio::bueno).toList() : t.premios;
+        return sortear(l, r);
+    }
+
+    private static Premio sortear(List<Premio> l, RandomSource r) {
         double x = r.nextDouble() * l.stream().mapToDouble(q -> Math.max(0, q.peso)).sum();
         for (Premio q : l) {
             x -= Math.max(0, q.peso);

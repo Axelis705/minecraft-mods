@@ -214,7 +214,7 @@ public final class MapaCliente {
                         int i = z * w + x;
                         int q = (alta[i] & 255) << 8 | baja[i] & 255;
                         if (q == 0) {
-                            if (MapaIsla.zona(c[0] + x, c[1] + z) == zona) {
+                            if (MapaIsla.toca(c[0] + x, c[1] + z, zona)) {
                                 n.setPixelRGBA(x, z, abgr(0x2A4F9E));
                             }
                             continue;

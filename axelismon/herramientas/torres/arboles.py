@@ -30,19 +30,26 @@ for n, (X, W, Y) in t.SITIO.items():
                         if q in falta:
                             falta.remove(q); c.append(q)
         arb.append([g, []])
+    # cada hoja es del árbol cuya copa la cubre (la copa es un cuadro centrado en la punta del tronco); si es de dos, de los dos
+    copa = []
+    for g, h in arb:
+        y1 = max(p[1] for p in g); punta = [p for p in g if p[1] >= y1 - 1]
+        copa.append((sum(p[0] for p in punta) / len(punta), sum(p[2] for p in punta) / len(punta), y1))
     for x, y, z, b in resto:
-        if not arb:
-            break
-        d, a = min((min((x - p[0]) ** 2 + (z - p[2]) ** 2 + .3 * (y - p[1]) ** 2 for p in a[0]), i) for i, a in enumerate(arb))
-        if d <= 64:
-            arb[d and a or a][1].append((x, y, z, b))
-    k = 0
+        r = 4.6 if 'cherry' in b or 'dark_oak' in b or 'jungle' in b else 3.6
+        for i, (cx, cz, y1) in enumerate(copa):
+            if abs(x - cx) <= r and abs(z - cz) <= r and -7 <= y - y1 <= 4:
+                arb[i][1].append((x, y, z, b))
+    k = 0; fuera, queda = set(), set()
     for g, h in arb:
         todo = [(*p, logs[p]) for p in g] + h
         # lo que tape la torre, el campamento o el sendero
         if any(math.hypot(x - X, z - W) <= 15.5 or (x, y, z) in T[n] and math.hypot(x - X, z - W) < 30 for x, y, z, b in todo) or any(math.hypot(x - i, z - j) < 3.2 for i, j in t.SENDA[n][::4] for x, y, z, b in todo):
-            k += 1
-            quita += [q for q in todo if q[:3] not in T[n]]
+            k += 1; fuera.update(todo)
+        else:
+            queda.update(todo)
+    # lo que comparte con un árbol que se queda, se queda
+    quita += [q for q in fuera - queda if q[:3] not in T[n]]
     print('torre', n, 'árboles', len(arb), 'quitados', k)
 usa = sorted({q[3] for q in quita} | {'air'}); num = {k: i for i, k in enumerate(usa)}
 b = struct.pack('>H', len(usa))
