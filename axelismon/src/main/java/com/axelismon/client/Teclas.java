@@ -48,7 +48,7 @@ final class Teclas {
         KeyMapping[] l = mc.options.keyMappings.clone();
         java.util.Arrays.sort(l, java.util.Comparator.comparingInt(k -> PRIMERO.contains(k.getName()) ? PRIMERO.indexOf(k.getName()) : PRIMERO.size()));
         for (KeyMapping k : l) {
-            if (vistas.contains(k.getName()) && !k.isUnbound()) {
+            if (vistas.contains(k.getName()) && !k.isUnbound() && !k.getName().startsWith("key.jei.")) {
                 ocupadas.add(k.saveString());
             }
         }
@@ -65,6 +65,17 @@ final class Teclas {
         }
         for (KeyMapping k : l) {
             String n = k.getName();
+            // las de JEI solo sirven dentro de sus ventanas y no estorban: se quedan (la 1.15.0 se las quitaba)
+            if (n.startsWith("key.jei.")) {
+                if (vistas.contains(n)) {
+                    Config.actual.teclasVistas.remove(n);
+                    if (k.isUnbound() && !k.isDefault()) {
+                        k.setKey(k.getDefaultKey());
+                        cambios++;
+                    }
+                }
+                continue;
+            }
             if (vistas.contains(n)) {
                 continue;
             }
