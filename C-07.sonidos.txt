@@ -1,0 +1,10 @@
+15	campanero:sounds/herido_3.ogg	0.550	1.000	0.00	0.00	0.00	true	NONE	0.50	172.62	7.50	-180.0	40.0	master
+27	campanero:sounds/herido_1.ogg	0.550	0.940	0.00	0.00	0.00	true	NONE	0.50	172.62	7.50	-180.0	40.0	master
+39	campanero:sounds/herido_3.ogg	0.550	0.880	0.00	0.00	0.00	true	NONE	0.50	172.62	7.50	-180.0	40.0	master
+51	campanero:sounds/herido_4.ogg	0.550	0.820	0.00	0.00	0.00	true	NONE	0.50	172.62	7.50	-180.0	40.0	master
+123	campanero:sounds/cargar_1.ogg	0.600	1.000	0.00	0.00	0.00	true	NONE	0.50	172.62	7.50	-180.0	40.0	master
+183	campanero:sounds/herido_4.ogg	0.550	1.000	0.00	0.00	0.00	true	NONE	0.50	172.62	7.50	-180.0	40.0	master
+195	campanero:sounds/herido_3.ogg	0.550	0.940	0.00	0.00	0.00	true	NONE	0.50	172.62	7.50	-180.0	40.0	master
+207	campanero:sounds/herido_4.ogg	0.550	0.880	0.00	0.00	0.00	true	NONE	0.50	172.62	7.50	-180.0	40.0	master
+219	campanero:sounds/herido_2.ogg	0.550	0.820	0.00	0.00	0.00	true	NONE	0.50	172.62	7.50	-180.0	40.0	master
+291	campanero:sounds/cargar_1.ogg	0.600	1.000	0.00	0.00	0.00	true	NONE	0.50	172.62	7.50	-180.0	40.0	master
