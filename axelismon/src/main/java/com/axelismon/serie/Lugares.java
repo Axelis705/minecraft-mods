@@ -26,7 +26,7 @@ public final class Lugares {
     }
 
     public static final class Lugar {
-        /** "campamento" o "ruina". */
+        /** "campamento", "ruina" o "ayuntamiento" (este sí está en la ciudad: Pueblo Raíz). */
         public String tipo = "";
         public int zona;
         public int x;
@@ -112,9 +112,11 @@ public final class Lugares {
                 Lugar l = todos().get(i);
                 if (p.distanceToSqr(l.x + 0.5, l.y, l.z + 0.5) < 20 * 20 && Datos.jugador(p.getUUID()).descubiertos.add(l.tipo + ":" + l.x + "," + l.z)) {
                     Datos.cambio();
-                    boolean c = l.tipo.equals("campamento");
-                    Aviso.mandar(p, "lugar", c ? Aviso.Icono.ESPADA : Aviso.Icono.ESTRELLA, c ? Aviso.AZUL : Aviso.ORO, c ? "Campamento de entrenadores" : "Ruinas antiguas",
-                            c ? "Gánales y te pagan, una vez al día" : "Busca su cofre: lo que trae es solo tuyo", "zona");
+                    switch (l.tipo) {
+                        case "campamento" -> Aviso.mandar(p, "lugar", Aviso.Icono.ESPADA, Aviso.AZUL, "Campamento de entrenadores", "Gánales y te pagan, una vez al día", "zona");
+                        case "ruina" -> Aviso.mandar(p, "lugar", Aviso.Icono.ESTRELLA, Aviso.ORO, "Ruinas antiguas", "Busca su cofre: lo que trae es solo tuyo", "zona");
+                        default -> Aviso.mandar(p, "lugar", Aviso.Icono.ESCUDO, Aviso.VERDE, "Ayuntamiento", "Aquí se compran los permisos para montar Pokémon", "zona");
+                    }
                 }
             }
         }

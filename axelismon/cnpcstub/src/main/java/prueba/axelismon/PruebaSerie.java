@@ -871,20 +871,28 @@ final class PruebaSerie {
         p.stopRiding();
         igual.accept("sin permisos no monta nada", new Object[]{"TIERRA AGUA VUELO VUELO TIERRA", falta.invoke(null, p, java.util.Set.of(T)) + " " + falta.invoke(null, p, java.util.Set.of(A)) + " " + falta.invoke(null, p, java.util.Set.of(V))
                 + " " + falta.invoke(null, p, java.util.Set.of(V, T)) + " " + falta.invoke(null, p, java.util.Set.of(T, A))});
-        igual.accept("no le alcanza para el permiso", new Object[]{false, pide.invoke(null, p, "permiso:vuelo")});
+        Method comprar = pe.getMethod("comprar", ServerPlayer.class, pe);
+        igual.accept("en la parada ya no se venden", new Object[]{false, pide.invoke(null, p, "permiso:tierra")});
         cmd(con, "monedas fijar PruebaVuelo 31500");
-        igual.accept("compra el de tierra", new Object[]{true, pide.invoke(null, p, "permiso:tierra")});
+        igual.accept("lejos del ayuntamiento no se compran", new Object[]{false, comprar.invoke(null, p, per[0])});
+        cmd(con, "monedas fijar PruebaVuelo 300");
+        Class<?> en = Class.forName("com.axelismon.serie.Entrenador");
+        Object lupe = ((java.util.Map<?, ?>) en.getMethod("todos").invoke(null)).get("lupe");
+        double[] q0 = (double[]) en.getField("puesto").get(lupe);
+        p.setPos(q0[0], q0[1], q0[2] + 4);
+        igual.accept("no le alcanza para el permiso", new Object[]{false, comprar.invoke(null, p, per[2])});
+        cmd(con, "monedas fijar PruebaVuelo 31500");
+        igual.accept("compra el de tierra", new Object[]{true, comprar.invoke(null, p, per[0])});
         igual.accept("cobró 3,000", new Object[]{28500, cmd(con, "monedas ver PruebaVuelo")});
         igual.accept("con el de tierra, solo los que corren", new Object[]{"null AGUA VUELO VUELO null", falta.invoke(null, p, java.util.Set.of(T)) + " " + falta.invoke(null, p, java.util.Set.of(A)) + " " + falta.invoke(null, p, java.util.Set.of(V))
                 + " " + falta.invoke(null, p, java.util.Set.of(V, T)) + " " + falta.invoke(null, p, java.util.Set.of(T, A))});
         igual.accept("y si entra al agua, se baja", new Object[]{"null AGUA", sigue.invoke(null, p, java.util.Set.of(T, A), T, 99) + " " + sigue.invoke(null, p, java.util.Set.of(T, A), A, 0)});
-        igual.accept("no se cobra dos veces", new Object[]{false, pide.invoke(null, p, "permiso:tierra")});
-        igual.accept("compra el de vuelo", new Object[]{true, pide.invoke(null, p, "permiso:vuelo")});
+        igual.accept("no se cobra dos veces", new Object[]{false, comprar.invoke(null, p, per[0])});
+        igual.accept("compra el de vuelo", new Object[]{true, comprar.invoke(null, p, per[2])});
         igual.accept("cobró 20,000", new Object[]{8500, cmd(con, "monedas ver PruebaVuelo")});
         igual.accept("ya puede con los que vuelan", new Object[]{"null null", falta.invoke(null, p, java.util.Set.of(V, T)) + " " + sigue.invoke(null, p, java.util.Set.of(V), V, 0)});
-        igual.accept("compra el de agua", new Object[]{true, pide.invoke(null, p, "permiso:agua")});
+        igual.accept("compra el de agua", new Object[]{true, comprar.invoke(null, p, per[1])});
         igual.accept("cobró 8,000", new Object[]{500, cmd(con, "monedas ver PruebaVuelo")});
-        igual.accept("uno que no existe", new Object[]{false, pide.invoke(null, p, "permiso:lava")});
         Object dj = Class.forName("com.axelismon.serie.Datos").getMethod("jugador", java.util.UUID.class).invoke(null, p.getUUID());
         dj.getClass().getField("permisoTierra").set(dj, false);
         igual.accept("solo con el de agua: camina un poco hasta el agua", new Object[]{"null null TIERRA", sigue.invoke(null, p, java.util.Set.of(T, A), A, 0) + " " + sigue.invoke(null, p, java.util.Set.of(T, A), T, 5)
@@ -909,7 +917,7 @@ final class PruebaSerie {
                 cofres.add(new BlockPos(c[0], c[1], c[2]));
             }
         }
-        igual.accept("campamentos y ruinas", new Object[]{"9 17", campamentos + " " + cofres.size()});
+        igual.accept("campamentos, ayuntamiento y ruinas", new Object[]{"10 17", campamentos + " " + cofres.size()});
         int hay = 0;
         for (var l : diseno(k).values()) {
             for (Object q : l) {

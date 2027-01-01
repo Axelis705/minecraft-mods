@@ -16,7 +16,7 @@ import net.minecraft.world.entity.player.Player;
 import java.util.Arrays;
 import java.util.stream.Collectors;
 
-/** Los tres permisos para montarse en los Pokémon propios: por tierra, por agua y volando. Se compran en cualquier parada o los da un administrador. */
+/** Los tres permisos para montarse en los Pokémon propios: por tierra, por agua y volando. Se compran en el ayuntamiento de Pueblo Raíz o los da un administrador. */
 public enum Permisos {
     TIERRA("tierra", "Permiso de tierra", "Ya puedes montarte en los Pokémon que corren"),
     AGUA("agua", "Permiso de agua", "Ya puedes montarte en los Pokémon que nadan"),
@@ -98,13 +98,20 @@ public enum Permisos {
         return Arrays.stream(values()).filter(x -> x.clave.equals(clave)).findFirst().orElse(null);
     }
 
-    static boolean comprar(ServerPlayer p, Permisos x) {
+    /** Abre la ventanilla del ayuntamiento, si está frente a quien atiende. */
+    static void ventanilla(ServerPlayer p) {
+        if (Lideres.frente(p, "permisos")) {
+            Vuelos.mandar(p, -1);
+        }
+    }
+
+    public static boolean comprar(ServerPlayer p, Permisos x) {
         Datos.Jugador j = Datos.jugador(p.getUUID());
-        if (x == null || x.comprado(j)) {
+        if (x == null || x.comprado(j) || !Lideres.frente(p, "permisos")) {
             return false;
         }
         if (!Banco.retirar(p.getUUID(), x.precio())) {
-            Aviso.no(p, "vuelo", "No te alcanza", "El " + x.nombre.toLowerCase(java.util.Locale.ROOT) + " cuesta " + Config.formatear(x.precio()));
+            Aviso.no(p, "permiso", "No te alcanza", "El " + x.nombre.toLowerCase(java.util.Locale.ROOT) + " cuesta " + Config.formatear(x.precio()));
             return false;
         }
         x.poner(j, true);

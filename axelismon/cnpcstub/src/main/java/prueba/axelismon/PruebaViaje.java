@@ -58,6 +58,14 @@ final class PruebaViaje {
         }
     }
 
+    private static net.minecraft.network.protocol.common.custom.CustomPacketPayload permisos() {
+        try {
+            return (net.minecraft.network.protocol.common.custom.CustomPacketPayload) Class.forName("com.axelismon.RespuestaPayload").getConstructor(String.class, String.class).newInstance("lupe", "permisos");
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
     private static void poner(Minecraft mc, int zona) {
         poner(mc, "Vuelos", p[zona]);
     }
@@ -203,15 +211,10 @@ final class PruebaViaje {
                     foto(mc, "viaje_f_de_regreso");
                     // la pestaña de los lugares
                     int h = mc.screen.height;
-                    mc.screen.mouseClicked(mc.screen.width - 112, Math.max(4, (h - (42 + 9 * 16 + 30)) / 2) + 22 + 6, 0);
+                    mc.screen.mouseClicked(mc.screen.width - 50, Math.max(4, (h - (42 + 9 * 16 + 30)) / 2) + 22 + 6, 0);
                 }
                 if (t == 386) {
                     foto(mc, "viaje_f_lugares");
-                    int h = mc.screen.height;
-                    mc.screen.mouseClicked(mc.screen.width - 50, Math.max(4, (h - (42 + 9 * 16 + 30)) / 2) + 22 + 6, 0);
-                }
-                if (t == 389) {
-                    foto(mc, "viaje_f_permisos");
                     orden(mc, "mapa dar @p 2", "mapa dar @p 3", "medalla quitar @p 1");
                 }
                 if (t > 390 && t < 560 && t % 20 == 0) {
@@ -259,7 +262,7 @@ final class PruebaViaje {
                         foto(mc, "viaje_k_frente_" + cual[i]);
                     }
                 }
-                int[] lug = {0, 1, 9, 10, 11};
+                int[] lug = {0, 1, 9, 26};
                 for (int i = 0; i < lug.length; i++) {
                     int e = 3 * 260 + i * 260;
                     int[] c = lugar(lug[i]);
@@ -270,13 +273,52 @@ final class PruebaViaje {
                         poner(mc, "Lugares", c);
                     }
                     if (u == e + 140) {
-                        orden(mc, "tp @a " + (c[0] + (i < 2 ? 17.5 : 11.5)) + " " + (c[1] + (i < 2 ? 7 : 5)) + " " + (c[2] + (i < 2 ? 14.5 : 9.5)) + " facing " + (c[0] + 0.5) + " " + (c[1] + 1) + " " + (c[2] + 0.5));
+                        orden(mc, "tp @a " + (c[0] + (i < 2 ? 17.5 : i == 3 ? 15.5 : 11.5)) + " " + (c[1] + (i < 2 ? 7 : i == 3 ? 8 : 5)) + " " + (c[2] + (i < 2 ? 14.5 : i == 3 ? 24.5 : 9.5)) + " facing " + (c[0] + 0.5) + " " + (c[1] + (i == 3 ? 7 : 1)) + " " + (c[2] + 0.5));
                     }
                     if (u == e + 230) {
                         foto(mc, "viaje_l_lugar_" + lug[i]);
                     }
                 }
-                if (u == 8 * 260) {
+                // adentro del ayuntamiento: doña Lupe y su ventanilla
+                int v = u - 7 * 260;
+                int[] ay = lugar(26);
+                if (v == 0) {
+                    orden(mc, "gamemode survival @a", "monedas fijar @p 12000", "vuelo parada @p quitar", "tp @a " + (ay[0] + 0.5) + " " + ay[1] + " " + (ay[2] + 2.5) + " 180 4");
+                }
+                if (v == 50) {
+                    foto(mc, "viaje_m_lupe");
+                    for (var e : mc.level.entitiesForRendering()) {
+                        if (e.getName().getString().equals("Doña Lupe")) {
+                            mc.gameMode.interact(mc.player, e, InteractionHand.MAIN_HAND);
+                        }
+                    }
+                }
+                if (v == 90) {
+                    foto(mc, "viaje_n_platica");
+                    net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.send(permisos());
+                }
+                if (v == 120) {
+                    foto(mc, "viaje_o_ventanilla");
+                    if (mc.screen == null || !mc.screen.getClass().getSimpleName().equals("PantallaPermisos")) {
+                        System.out.println("[PRUEBA] FALLA: no se abrió la ventanilla");
+                    } else {
+                        // dos clics al de tierra
+                        int w = mc.screen.width;
+                        int y = (mc.screen.height - 192) / 2 + 38 + 38 - 8;
+                        mc.screen.mouseClicked(w / 2.0 + 60, y, 0);
+                        mc.screen.mouseClicked(w / 2.0 + 60, y, 0);
+                    }
+                }
+                if (v == 145) {
+                    foto(mc, "viaje_p_comprado");
+                    try {
+                        Object d = Class.forName("com.axelismon.serie.Datos").getMethod("jugador", java.util.UUID.class).invoke(null, mc.player.getUUID());
+                        System.out.println("[PRUEBA] " + (d.getClass().getField("permisoTierra").getBoolean(d) ? "compró el permiso de tierra" : "FALLA: no compró el permiso"));
+                    } catch (ReflectiveOperationException e) {
+                        System.out.println("[PRUEBA] FALLA: " + e);
+                    }
+                }
+                if (v == 160) {
                     System.out.println("[PRUEBA] viaje terminado");
                     mc.stop();
                 }

@@ -44,7 +44,7 @@ import java.util.UUID;
 
 /**
  * El viaje rápido: en cada ciudad hay una parada, y también en los volcanes, los santuarios y otros lugares. Se reclama yendo a ella, y desde entonces se puede volar, pagando poco, entre todas las reclamadas.
- * Ahí mismo se compran los permisos para montar (ver Permisos).
+ * Los permisos para montar en los propios son aparte (ver Permisos).
  */
 public final class Vuelos {
     private Vuelos() {
@@ -185,13 +185,10 @@ public final class Vuelos {
         return 0;
     }
 
-    /** Lo que elige en la ventana: "ir:7" o "permiso:agua". El servidor revisa todo otra vez. */
+    /** Lo que elige en la ventana: "ir:7". El servidor revisa todo otra vez. */
     public static boolean pide(ServerPlayer p, String que) {
         if (!Torres.es()) {
             return false;
-        }
-        if (que.startsWith("permiso:")) {
-            return Permisos.comprar(p, Permisos.de(que.substring(8)));
         }
         return que.matches("ir:\\d{1,2}") && Paradas.de(Integer.parseInt(que.substring(3))) != null && volar(p, Integer.parseInt(que.substring(3)));
     }

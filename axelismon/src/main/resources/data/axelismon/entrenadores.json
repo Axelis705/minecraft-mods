@@ -1537,5 +1537,31 @@
   "diario": {
    "dinero": 350
   }
+ },
+ {
+  "id": "lupe",
+  "nombre": "Doña Lupe",
+  "rango": "Ayuntamiento de Pueblo Raíz",
+  "color": "7BD66A",
+  "gimnasio": 1,
+  "oficio": "permisos",
+  "delgado": true,
+  "tono": 1.2,
+  "equipo": [
+   "audino level=5"
+  ],
+  "habilidad": 1,
+  "puesto": [
+   -53.5,
+   70,
+   868.5,
+   0
+  ],
+  "textos": {
+   "hola": [
+    "Buenos días. ¿Trae copia de su solicitud? ¿No? Ay, pues qué bueno, porque no tengo dónde guardarla.",
+    "Aquí le damos el permiso para montar en sus Pokémon: por tierra, por agua y volando. Pago de contado y sin filas."
+   ]
+  }
  }
 ]

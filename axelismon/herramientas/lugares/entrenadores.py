@@ -2,7 +2,7 @@
 """Los dos entrenadores de cada campamento: los agrega (o actualiza) en entrenadores.json con su lugar. Después hay que correr lideres.py para sus skins."""
 import json, os
 AQ = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../src/main/resources/data/axelismon')
-P = {int(k): v for k, v in json.load(open('/tmp/m/puestos.json')).items()}
+P = {k if k == 'a' else int(k): v for k, v in json.load(open('/tmp/m/puestos.json')).items()}
 COLOR = {1: '6FBF5A', 2: 'F58FB9', 3: 'D9824A', 4: '3FA9E0', 5: '9FD8EE', 6: '8F7BE0', 7: 'E8502E', 8: 'A6D94A', 9: 'F2C230'}
 # zona: (id, nombre, tono de voz, equipo, hola, pierde, otra vez, ya hoy, gana)
 T = {
@@ -24,7 +24,7 @@ T = {
      ('memo', 'Memo', 0.95, ['tauros level=74', 'miltank level=76'], ['¿Cómo te llamabas? No me digas... no me digas... dime.', 'Bueno, primero la batalla y luego me acuerdo.'], ['Ganaste, este... campeón. Eso, campeón. Ten.'], ['¡Tú! Yo te conozco. ¿O no? Peleemos, a ver si me acuerdo.'], ['Creo que hoy ya te pagué. ¿O fue ayer? No, hoy.'], ['¡Gané! Esto sí lo voy a recordar.'])],
  9: [('reina', 'Reina', 1.2, ['gardevoir level=86', 'milotic level=87', 'aegislash level=88'], ['Sí, acampo con alfombra. ¿Algún problema?', 'Demuéstrame que mereces pisarla.'], ['Puedes pisar la alfombra. Con los zapatos limpios. Ten.'], ['Mandé lavar la alfombra para recibirte. Agradécelo peleando.'], ['Por hoy ya recibiste mi oro. Queda el honor.'], ['Una corona pesa, pero no tanto como tu derrota.']),
      ('lalo', 'Lalo', 0.9, ['arcanine level=86', 'gyarados level=87', 'tyranitar level=88'], ['Yo cargo las maletas de Reina. Son once.', 'Pelear contigo es mi descanso, así que no te contengas.'], ['Ganaste. Si te sobra fuerza, ahí están las maletas. Ten.'], ['Hoy trajo doce. Por favor, peleemos.'], ['Ya te di lo de hoy. ¿Otra, para no cargar?'], ['¡Gané! Y todavía me faltan nueve maletas.'])]}
-E = [e for e in json.load(open(os.path.join(AQ, 'entrenadores.json'), encoding='utf8')) if not e.get('campamento')]
+E = [e for e in json.load(open(os.path.join(AQ, 'entrenadores.json'), encoding='utf8')) if not e.get('campamento') and not e.get('oficio')]
 for n, l in T.items():
     for (i, nombre, tono, equipo, hola, pierde, otra, hoy, gana), q in zip(l, P[n]):
         pago = 80 + 30 * n
@@ -32,5 +32,9 @@ for n, l in T.items():
                   'textos': {'hola': hola, 'otra': otra, 'practica': hoy, 'pierde': pierde, 'pierde_otra': ['Otra vez me ganaste. Aquí está lo de hoy.', 'Mañana te espero con más ganas.'],
                              'pierde_practica': ['Bien peleado. Mañana sí hay premio.'], 'gana': gana},
                   'premio': {'dinero': pago * 2, 'objetos': {'cobblemon:' + ('poke_ball' if n < 3 else 'great_ball' if n < 6 else 'ultra_ball'): 3}}, 'diario': {'dinero': pago}})
+# la que atiende la ventanilla del ayuntamiento (su Pokémon no pelea: Cobblemon pide que tenga uno)
+E.append({'id': 'lupe', 'nombre': 'Doña Lupe', 'rango': 'Ayuntamiento de Pueblo Raíz', 'color': '7BD66A', 'gimnasio': 1, 'oficio': 'permisos', 'delgado': True, 'tono': 1.2, 'equipo': ['audino level=5'], 'habilidad': 1, 'puesto': P['a'],
+          'textos': {'hola': ['Buenos días. ¿Trae copia de su solicitud? ¿No? Ay, pues qué bueno, porque no tengo dónde guardarla.',
+                              'Aquí le damos el permiso para montar en sus Pokémon: por tierra, por agua y volando. Pago de contado y sin filas.']}})
 json.dump(E, open(os.path.join(AQ, 'entrenadores.json'), 'w', encoding='utf8'), ensure_ascii=False, indent=1); print(len(E), 'entrenadores; al día, entre todos los campistas:', sum(e['diario']['dinero'] for e in E if e.get('campamento')))
 B = set(open(os.path.join(AQ, 'especies_base.txt')).read().split()); print('sin modelo:', [p for e in E for p in e['equipo'] if p.split()[0] not in B])

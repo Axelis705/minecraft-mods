@@ -80,6 +80,10 @@ public final class Lideres {
         ServerPlayNetworking.registerGlobalReceiver(RespuestaPayload.TYPE, (r, c) -> {
             if (hay && "pelear".equals(r.opcion())) {
                 pelear(c.player(), r.id());
+            } else if ("permisos".equals(r.opcion())) {
+                Permisos.ventanilla(c.player());
+            } else if (r.id().equals("permiso")) {
+                Permisos.comprar(c.player(), Permisos.de(r.opcion()));
             } else if (r.id().equals("mapa")) {
                 Torres.pide(c.player(), r.opcion());
             } else if (r.id().equals("vuelo")) {
@@ -206,6 +210,10 @@ public final class Lideres {
             return;
         }
         PENDIENTES.remove(p.getUUID());
+        if (!t.oficio.isEmpty()) {
+            decir(p, e, t, "hola", t.textos.getOrDefault("hola", List.of("...")), List.of(t.oficio + "|Ver los " + t.oficio, "no|Hasta luego"), List.of());
+            return;
+        }
         String q = estado(p, t);
         boolean puede = q.equals("hola") || q.equals("otra") || q.equals("practica");
         if (puede) {
@@ -232,11 +240,17 @@ public final class Lideres {
         }
     }
 
+    /** ¿Está frente a alguien que atiende eso? */
+    static boolean frente(ServerPlayer p, String oficio) {
+        return Entrenador.todos().values().stream().filter(t -> t.oficio.equals(oficio)).map(t -> Datos.get().lideres.get(t.id))
+                .anyMatch(q -> q != null && p.level().dimension().location().toString().equals(q.mundo) && p.distanceToSqr(q.x, q.y, q.z) < ALCANCE * ALCANCE);
+    }
+
     /** Eligió pelear: se vuelve a revisar todo, porque el cliente puede mandar lo que quiera. */
     public static boolean pelear(ServerPlayer p, String id) {
         Entrenador t = Entrenador.todos().get(id);
         Datos.Puesto q = Datos.get().lideres.get(id);
-        if (t == null || q == null || !hay) {
+        if (t == null || q == null || !hay || !t.oficio.isEmpty()) {
             return false;
         }
         Entity e = actual(p.serverLevel(), q);

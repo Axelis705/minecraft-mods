@@ -46,7 +46,8 @@ public final class PantallaMapa extends Screen {
     private static final int PARADA_NO = 13;
     private static final int CAMPAMENTO = 14;
     private static final int RUINA = 15;
-    private static final int ATLAS = 256;
+    private static final int AYUNTAMIENTO = 16;
+    private static final int ATLAS = 272;
 
     private record Marca(int icono, int x, int z, int zona, String texto) {
         /** Está fuera de la ciudad: se ve aunque la ciudad siga cerrada, y desde más lejos. */
@@ -93,6 +94,10 @@ public final class PantallaMapa extends Screen {
             }
             marcas.add(new Marca(COMERCIAL, -164, 510, 1, "Centro Comercial: tiendas y cajas"));
             for (com.axelismon.serie.Lugares.Lugar l : com.axelismon.serie.Lugares.todos()) {
+                if (l.tipo.equals("ayuntamiento")) {
+                    marcas.add(new Marca(AYUNTAMIENTO, l.x, l.z, 1, "Ayuntamiento: permisos para montar"));
+                    continue;
+                }
                 boolean c = l.tipo.equals("campamento");
                 // en qué parte del mapa cae, que no siempre es la zona de sus entrenadores
                 marcas.add(new Marca(c ? CAMPAMENTO : RUINA, l.x, l.z, MapaIsla.zona(l.x, l.z), c ? "Campamento de entrenadores: pagan una vez al día" : "Ruinas antiguas: tienen un cofre para ti"));
@@ -180,7 +185,7 @@ public final class PantallaMapa extends Screen {
             }
             // toda la isla, y se queda así: acercarse es cosa del jugador. Con la lista de viaje, un poco a la izquierda
             zoom = vaZoom = minimo();
-            cx = vaX = MapaIsla.X0 + MapaIsla.ANCHO / 2.0 + (viaje != null ? Math.min(120, 4 + Math.max(0, MapaIsla.ANCHO * zoom / 2 + 214 - width / 2.0)) / zoom : 0);
+            cx = vaX = MapaIsla.X0 + MapaIsla.ANCHO / 2.0 + (viaje != null ? Math.min(90, 4 + Math.max(0, MapaIsla.ANCHO * zoom / 2 + 182 - width / 2.0)) / zoom : 0);
             cz = vaZ = MapaIsla.Z0 + MapaIsla.ALTO / 2.0;
             Sonidos.tocar("abre", 0.8f, 0.5f);
         }
@@ -480,7 +485,7 @@ public final class PantallaMapa extends Screen {
             g.pose().translate(0, 0, 250);
             viaje.dibujar(g, font, width, height, mx, my);
             g.pose().popPose();
-            dice = viaje.encima(mx, my) ? viaje.ayuda(mx, my) : dice;
+            dice = viaje.encima(mx, my) ? null : dice;
         }
         if (dice != null) {
             Component c = Pincel.fina(dice);

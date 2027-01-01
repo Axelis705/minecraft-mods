@@ -38,6 +38,9 @@ final class VueloCliente {
         ClientPlayNetworking.registerGlobalReceiver(VueloPayload.TYPE, (p, c) -> {
             dato = p;
             Permisos.clienteFaltan = p.pide() & ~p.permisos();
+            if (p.aqui() < 0) {
+                Minecraft.getInstance().setScreen(new PantallaPermisos());
+            }
             if (p.aqui() > 0) {
                 Minecraft.getInstance().setScreen(new PantallaMapa(p.aqui()));
             }

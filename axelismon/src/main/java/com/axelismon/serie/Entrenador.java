@@ -25,6 +25,8 @@ public final class Entrenador {
     public boolean torre;
     /** Vive en un campamento: se puede pelear desde el primer día y paga una vez al día. */
     public boolean campamento;
+    /** No pelea, atiende algo: "permisos" (la ventanilla del ayuntamiento). */
+    public String oficio = "";
     public float tono = 1;
     /** A quiénes hay que vencer antes. */
     public List<String> necesita = List.of();

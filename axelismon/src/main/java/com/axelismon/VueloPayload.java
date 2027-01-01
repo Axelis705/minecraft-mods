@@ -6,7 +6,7 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 
 /**
- * Servidor → cliente, el viaje rápido: en qué parada está (0 = ninguna; si no, se abre la ventana), cuáles ya reclamó (un bit por parada), cuánto cuesta
+ * Servidor → cliente, el viaje rápido: en qué parada está (0 = ninguna; si no, se abre la ventana; -1 = está en el ayuntamiento y se abren los permisos), cuáles ya reclamó (un bit por parada), cuánto cuesta
  * y los permisos para montar (tierra, agua, vuelo; un bit por cada uno): cuáles tiene, cuáles se piden y qué cuestan.
  */
 public record VueloPayload(int aqui, int reclamadas, long precio, int permisos, int pide, long[] precios) implements CustomPacketPayload {

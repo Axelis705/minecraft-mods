@@ -36,7 +36,7 @@ public final class CobblemonVuelo {
             Permisos f = falta(e.getPlayer(), e.getPokemon().getRideProp().getBehaviours().keySet());
             if (f != null) {
                 e.cancel();
-                Aviso.no(e.getPlayer(), "vuelo", "Necesitas el " + f.nombre.toLowerCase(java.util.Locale.ROOT), "Se compra en cualquier parada de vuelo");
+                Aviso.no(e.getPlayer(), "vuelo", "Necesitas el " + f.nombre.toLowerCase(java.util.Locale.ROOT), "Se compra en el ayuntamiento de Pueblo Raíz");
             }
             return Unit.INSTANCE;
         });
@@ -82,7 +82,7 @@ public final class CobblemonVuelo {
                 p.stopRiding();
                 p.fallDistance = 0;
                 EN_TIERRA.remove(p.getUUID());
-                Aviso.no(p, "vuelo", "Necesitas el " + f.nombre.toLowerCase(java.util.Locale.ROOT), f == Permisos.AGUA ? "Tu Pokémon no puede llevarte por el agua" : "Se compra en cualquier parada de vuelo");
+                Aviso.no(p, "vuelo", "Necesitas el " + f.nombre.toLowerCase(java.util.Locale.ROOT), f == Permisos.AGUA ? "Tu Pokémon no puede llevarte por el agua" : "Se compra en el ayuntamiento de Pueblo Raíz");
             }
         }
     }

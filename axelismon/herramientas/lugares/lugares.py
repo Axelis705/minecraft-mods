@@ -142,10 +142,93 @@ def ruina(i, n, x, z):
     a, b = o.lugar(c, 0); return o, [a, o.Y + 2, b]
 
 
+def ayuntamiento(x, z):
+    """El ayuntamiento de Pueblo Raíz, en la calle principal: pórtico con columnas, torre del reloj y la ventanilla de los permisos adentro. Mira al sur."""
+    o = Obra(x, z, (0, 1), 2, 1, 5); P = 'stone_bricks'; B = 'white_terracotta'; Q = 'smooth_quartz'; MA = 'stripped_spruce_log[axis=y]'; losa = lambda b, k='bottom': t.losa(b, k)
+    for f in range(-8, 12):
+        for l in range(0, 10):
+            for h in range(1, 27):
+                for k in {l, -l}:
+                    i, j = o.lugar(f, k)
+                    if t.mapa(i, o.Y + h, j) != 'air': o.p(f, h, k, 'air')
+    # cimiento y piso
+    for f in range(-7, 9):
+        for l in range(0, 9):
+            i, j = o.lugar(f, l)
+            o.dos(f, 0, l, P)
+            if f >= -6 and l <= 7: o.dos(f, 1, l, P if f > 5 or f == -6 or l == 7 else (Q if (f + l) % 2 else 'polished_andesite'))
+    for l in range(0, 5): o.dos(9, 1, l, f'stone_brick_stairs[facing={o.cara(-1, 0)},half=bottom,shape=straight,waterlogged=false]')
+    for f in range(9, 12):
+        for l in (0, 1, 2): o.dos(f, 0, l, P)
+    # muros: piedra abajo, blanco arriba, pilares de madera y ventanas
+    for h in range(2, 8):
+        for l in range(0, 8):
+            for f in ((-6, 5) if l < 7 else range(-6, 6)):
+                esq = l == 7 and f in (-6, -2, 1, 5) or f in (-6, 5) and l == 3
+                b = MA if esq else P if h == 2 else B
+                if h in (4, 5) and not esq and (l == 7 and f not in (-5, 4) or f == 5 and l in (4, 5, 6) or f == -6 and l in (5, )): b = 'glass'
+                if f == 5 and l <= 1 and h <= 4: b = 'air'
+                if f == 5 and (l == 2 and h <= 5 or l <= 1 and h == 5): b = Q
+                o.dos(f, h, l, b)
+    for f in range(-6, 9):  # el techo de adentro y la viga de afuera
+        for l in range(0, 8): o.dos(f, 8, l, 'spruce_planks' if -6 < f < 5 and l < 7 else Q)
+    # tejado a dos aguas, hasta el pórtico
+    for l in range(0, 9):
+        u = 8 - l; y = 9 + u // 2
+        for f in range(-7, 10):
+            o.dos(f, y if l < 8 else 8, l, 'deepslate_tile_slab[type=' + ('bottom' if u % 2 == 0 and l < 8 else 'top') + ',waterlogged=false]')
+            if f in (-6, 8) and l < 8:
+                for h in range(9, y): o.dos(f, h, l, B)
+    for h, l in ((9, 1), (10, 2), (11, 1), (10, 0)): o.dos(8, h, l, 'gold_block' if l == 0 else Q)
+    o.dos(8, 9, 0, Q); o.dos(8, 11, 0, Q)
+    # columnas del pórtico
+    for l in (2, 6):
+        for h in range(2, 8): o.dos(8, h, l, 'quartz_pillar[axis=y]' if h < 7 else 'chiseled_quartz_block')
+    o.dos(7, 7, 4, 'lantern[hanging=true,waterlogged=false]')
+    # la torre del reloj
+    N = 'black_concrete'
+    for h in range(12, 20):
+        for f in range(-2, 3):
+            for l in range(-2, 3):
+                if max(abs(f), abs(l)) < 2: continue
+                b = MA if abs(f) == abs(l) else P if h < 14 else B
+                if 15 <= h <= 17 and abs(f) != abs(l):
+                    v = l if abs(f) == 2 else f; cen = (h == 16 and v == 0) or (h == 17 and v == 0) or (h == 16 and v == (1 if (f == 2 or l == -2) else -1)); b = N if cen else 'white_concrete'
+                o.p(f, h, l, b)
+    for f in range(-3, 4):
+        for l in range(-3, 4):
+            o.p(f, 20, l, losa('smooth_quartz_slab') if max(abs(f), abs(l)) == 3 else Q)
+            d = max(abs(f), abs(l))
+            o.p(f, 23 + (3 - d) // 2, l, 'deepslate_tile_slab[type=' + ('top' if (3 - d) % 2 else 'bottom') + ',waterlogged=false]')
+    for f in (-2, 2):
+        for h in (21, 22): o.dos(f, h, 2, 'quartz_pillar[axis=y]')
+    for f in (-1, 0, 1):
+        for l in (0, 1): o.dos(f, 23, l, 'deepslate_tiles')
+    o.p(0, 22, 0, 'bell[attachment=ceiling,facing=north,powered=false]'); o.p(0, 25, 0, 'lightning_rod[facing=up,powered=false,waterlogged=false]')
+    # adentro: la ventanilla de lado a lado, libreros, bancas y alfombra
+    for l in range(0, 7): o.dos(-2, 2, l, 'stripped_dark_oak_log[axis=x]' if l % 3 else 'dark_oak_planks')
+    for l in (2, 5): o.dos(-2, 3, l, 'lantern[hanging=false,waterlogged=false]' if l == 5 else 'potted_azalea_bush')
+    for h in (2, 3, 4):
+        for l in range(2, 7): o.dos(-5, h, l, 'bookshelf')
+    for h in (4, 5, 6):
+        for l in (0, 1): o.dos(-5, h, l, 'gold_block' if h == 5 and l == 0 else 'lime_wool' if h != 5 else 'white_wool')
+    for f in range(-1, 5):
+        for l in (0, 1): o.dos(f, 2, l, 'red_carpet')
+    for f in (0, 1, 2, 3): o.dos(f, 2, 6, lambda k: f'spruce_stairs[facing={o.cara(0, k)},half=bottom,shape=straight,waterlogged=false]')
+    for f in (-4, 1):
+        o.dos(f, 7, 3, 'lantern[hanging=true,waterlogged=false]')
+    # afuera: faroles y jardineras
+    o.dos(10, 0, 5, P); o.dos(10, 1, 5, 'stone_brick_wall[east=none,north=none,south=none,up=true,waterlogged=false,west=none]'); o.dos(10, 2, 5, 'lantern[hanging=false,waterlogged=false]')
+    for f in (6, 7, 8): o.dos(f, 1, 8, 'flowering_azalea')
+    for f in (6, 7, 8): o.dos(f, 0, 8, 'grass_block[snowy=false]')
+    a, b = o.lugar(-4, 0); return o, [a + .5, o.Y + 2, b + .5, 0]
+
+
 if __name__ == '__main__':
     T, J, P = {}, [], {}
     for n, x, z in L['campamentos']:
         o, pu = campamento(n, x, z); T['c', n] = o.B; P[n] = pu; J.append(dict(tipo='campamento', zona=n, x=x, y=o.Y + 1, z=z)); print('campamento', n, (x, o.Y, z), len(o.B), pu)
     for i, (n, x, z) in enumerate(L['ruinas']):
         o, c = ruina(i, n, x, z); T['r', i] = o.B; J.append(dict(tipo='ruina', zona=n, x=x, y=o.Y + 1, z=z, cofre=c)); print('ruina', i, n, (x, o.Y, z), len(o.B), c)
+    o, pu = ayuntamiento(-54, 872); T['a'] = o.B; P['a'] = pu; J.append(dict(tipo='ayuntamiento', zona=1, x=-54, y=o.Y + 2, z=872)); print('ayuntamiento', o.Y, pu, len(o.B))
     t.escribe(T, os.path.join(t.AQ, 'lugares.bin')); json.dump(J, open(os.path.join(t.AQ, 'lugares.json'), 'w')); json.dump(P, open('/tmp/m/puestos.json', 'w'))

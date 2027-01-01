@@ -138,6 +138,23 @@ def rocio():
     return s.im
 
 
+def lupe():
+    """Doña Lupe, la del ayuntamiento: chongo canoso, lentes, saco verde y su gafete."""
+    s = Skin(77); piel, pelo, saco, osc, blusa, falda = 'D9A57E', 'B9B4BE', '3F8F5F', '2B6643', 'FFF6E8', '3A3F4E'
+    s.caja(0, 0, 8, 8, 8, piel, 0.05); s.rect(8, 0, 8, 8, pelo); s.rect(24, 8, 8, 7, pelo, sombra=0.2)
+    for x in (0, 16): s.rect(x, 8, 8, 4, pelo); s.rect(x + (0 if x == 0 else 5), 8, 3, 6, pelo, sombra=0.15)
+    s.dibujo(8, 8, ['hhhhhhhh', 'hhh..hhh', 'h......h', '.bb..bb.', '.wo..ow.', '...nn...', '.c....c.', '..mmmm..'], {'h': pelo, 'b': '8E8894', 'w': 'FFFFFF', 'o': '4A3222', 'n': 'C28E68', 'c': 'E8A58A', 'm': 'C0433F'})
+    s.dibujo(40, 8, ['........', '........', '........', '.rr..rr.', 'r..rr..r', '.rr..rr.'], {'r': '6A4A3A'}); s.rect(32, 12, 8, 1, '6A4A3A'); s.rect(48, 12, 8, 1, '6A4A3A')
+    s.rect(42, 1, 4, 4, pelo, sombra=0.2); s.rect(58, 9, 4, 4, pelo, sombra=0.3)
+    s.caja(16, 16, 8, 12, 4, saco); s.rect(22, 20, 4, 6, blusa); s.rect(23, 20, 2, 1, 'D8456A'); s.rect(21, 20, 1, 7, osc); s.rect(26, 20, 1, 7, osc)
+    s.p(23, 27, 'F2C14E'); s.p(23, 29, 'F2C14E'); s.rect(26, 23, 2, 2, 'FFFFFF'); s.p(26, 23, '59B8FF'); s.rect(16, 30, 24, 2, falda)
+    for x, y in ((40, 16), (32, 48)):
+        s.caja(x, y, 3, 12, 4, saco); s.rect(x, y + 13, 14, 1, blusa); s.rect(x, y + 14, 14, 2, piel); s.rect(x + 7, y, 3, 4, piel)
+    for x, y in ((0, 16), (16, 48)):
+        s.caja(x, y, 4, 12, 4, falda); s.rect(x, y + 12, 16, 2, piel); s.rect(x, y + 14, 16, 2, '7A2E4E'); s.rect(x + 8, y, 4, 4, '4A1C30')
+    return s.im
+
+
 # los 9 vigías de las torres: la misma ropa de explorador (capa, mochila, binoculares) con cara, pelo y color propios
 #         piel      pelo     ojos     color    oscuro   ropa     estilo
 VIGIAS = {'nico': ('E6B58C', '8A5A2B', '3E6B3A', '6FBF5A', '3E7A35', 'E9DFC4', 'gorra'),
@@ -303,7 +320,7 @@ def entrenadores():
                 'battleConfiguration': {'canChallenge': False}, 'party': {'type': 'simple', 'isStatic': False, 'pokemon': e['equipo']},
                 'behaviours': [{'type': 'apply_behaviours', 'behaviours': ['cobblemon:core', 'cobblemon:looks_at_players']}]}, D, 'npcs', e['id'] + '.json')
         hecha = os.path.join(AQUI, 'lideres', e['id'] + '.png')
-        im = Image.open(hecha).convert('RGBA') if os.path.exists(hecha) else (vigia(e['id']) if e['id'] in VIGIAS else {'beto': beto, 'rocio': rocio}[e['id']]())
+        im = Image.open(hecha).convert('RGBA') if os.path.exists(hecha) else (vigia(e['id']) if e['id'] in VIGIAS else {'beto': beto, 'rocio': rocio, 'lupe': lupe}[e['id']]())
         im.save(ruta(A, 'lideres', e['id'] + '.png'))
 
 
