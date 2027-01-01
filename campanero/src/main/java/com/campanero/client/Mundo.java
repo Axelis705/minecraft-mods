@@ -186,7 +186,7 @@ public final class Mundo {
     }
 
     private static int quiere(Campanero j) {
-        if (j == null || j.dormido() || j.deathTime >= 140) {
+        if (j == null || j.dormido() || j.deathTime >= 140 || j.centroReloj() == null) {          // sin saber dónde está su reloj, nada
             return 0;
         }
         if (j.deathTime == 0 && j.despiertoHace < Campanero.CAMPANADA_ENTRADA) {
@@ -243,6 +243,10 @@ public final class Mundo {
                 rumbo = j.rumboReloj();
             }
             Ambiente.cambio(anterior, actual);
+        }
+        if (j != null && actual > 0 && pendiente == actual && j.centroReloj() != null) {
+            centro = j.centroReloj();
+            rumbo = j.rumboReloj();
         }
         rayo *= 0.80F;
         if (actual == 3 && anda > 0.5F && mc.level.random.nextInt(75) == 0) {
