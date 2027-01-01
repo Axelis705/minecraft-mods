@@ -226,9 +226,8 @@ public final class Botin {
                 g.setDirty();
             }
         };
-        NonNullList<ItemStack> copia = NonNullList.copyOf(l);
         for (int i = 0; i < 27; i++) {
-            c.getItems().set(i, copia.get(i));
+            c.getItems().set(i, l.get(i));
         }
         if (!nuevo && c.isEmpty()) {
             Aviso.mandar(p, "botin", Aviso.Icono.ESTRELLA, Aviso.AZUL, "Ya lo revisaste", "Aquí ya no queda nada para ti", "");
