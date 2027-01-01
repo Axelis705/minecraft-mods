@@ -46,6 +46,8 @@ public final class ModClient {
         MinecraftForge.EVENT_BUS.addListener(Magia::dibujar);
         MinecraftForge.EVENT_BUS.addListener(EventPriority.LOWEST, Magia::congelar);
         MinecraftForge.EVENT_BUS.addListener(Medidor::tick);
+        MinecraftForge.EVENT_BUS.addListener(Medidor::cuadro);
+        MinecraftForge.EVENT_BUS.addListener(Mundo::turbulencia);
         MinecraftForge.EVENT_BUS.addListener(Cinta::tick);
         com.axeliscore.fx.client.Hud.add(Barra::dibujar);
         com.axeliscore.fx.client.Hud.add(Cinta::franjas);

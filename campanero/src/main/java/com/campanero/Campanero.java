@@ -879,13 +879,14 @@ public class Campanero extends Jefe {
             } else if (desdeDespertar == 21) {
                 Combate.sonido(level(), position(), "campanero:lejana", 3F, 1F);
             } else if (desdeDespertar == 46) {
-                // planta el pie
+                // colgaba en el aire: cae con los dos pies
                 Combate.sonido(level(), position(), "campanero:clavar", 3F, 0.8F);
-                Suceso.poner(level(), Suceso.GOLPE, position().add(Combate.adelante(getYRot()).scale(1.2)), 0, 30, 2.4F, 0, 0);
-                Fx.shakeNear(this, 40, 0.5F, 10);
+                Combate.sonido(level(), position(), "campanero:cae", 3F, 0.9F);
+                Suceso.poner(level(), Suceso.GOLPE, position(), 0, 40, 5F, 0, 0);
+                Fx.shakeNear(this, 40, 0.8F, 14);
             } else if (desdeDespertar == 72) {
-                Combate.sonido(level(), position(), "campanero:cae", 2F, 1.3F);
-                Fx.shakeNear(this, 40, 0.35F, 14);
+                Combate.sonido(level(), position(), "campanero:cargar", 2F, 0.8F);
+                Fx.shakeNear(this, 40, 0.3F, 12);
             } else if (desdeDespertar == 100) {
                 // arranca la manecilla y la hace girar
                 Combate.sonido(level(), position(), "campanero:mandoble", 3F, 0.9F);

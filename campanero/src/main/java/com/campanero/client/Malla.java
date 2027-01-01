@@ -28,7 +28,9 @@ import org.lwjgl.opengl.GL30;
 import java.io.BufferedInputStream;
 import java.io.DataInputStream;
 import java.io.IOException;
+import java.nio.ByteBuffer;
 import java.nio.FloatBuffer;
+import java.nio.IntBuffer;
 import java.util.Map;
 
 /**
@@ -51,7 +53,7 @@ public final class Malla {
     final int[] cara;
     final float[] uv;
     final byte[] primero, banderas;
-    private int vao = -1, vbo = -1, vertices;
+    private int vao = -1, vertices;
     /** La bola que la encierra (para no dibujar lo que no se ve). */
     final Vector3f medio = new Vector3f();
     float radio;
@@ -117,7 +119,7 @@ public final class Malla {
     /** La sube a la tarjeta de video si ya se terminó de leer (una por vez, para que no se sienta). */
     static boolean subirSiEsta(String nombre) {
         Malla m = TODAS.get(nombre);
-        if (m == null) {
+        if (m == null || m.vao < 0 && m.juntos == null) {
             return false;
         }
         if (m.vao < 0) {
@@ -150,6 +152,12 @@ public final class Malla {
 
     // ------------------------------------------------------------------ en la tarjeta de video
 
+    /** Cuánto ocupa un punto ya guardado: lugar (3 decimales), textura (2), normal y pesos (4 cortos cada uno) y huesos (4 bytes). */
+    private static final int PASO = 40;
+    /** Lista para subirse: se arma en otro hilo para que el juego no se trabe. */
+    private volatile ByteBuffer juntos;
+    private volatile IntBuffer orden;
+
     private static void atributos() {
         int s = POR_PUNTO * 4, o = 0;
         int[] n = {3, 2, 3, 4, 4};
@@ -160,36 +168,100 @@ public final class Malla {
         }
     }
 
-    private void subir() {
-        FloatBuffer b = BufferUtils.createFloatBuffer(primero.length * 6 * POR_PUNTO);
-        int[] tri = {0, 1, 2, 0, 2, 3};
-        vertices = 0;
+    private static short corto(float v) {
+        return (short) Math.round(Math.max(-1, Math.min(1, v)) * 32767);
+    }
+
+    /**
+     * Cada punto una sola vez, aunque lo compartan varias caras, y una lista de en qué orden van: la tarjeta de video lee como la cuarta parte que
+     * si cada triángulo trajera los suyos.
+     */
+    private synchronized void juntar() {
+        if (juntos != null || vao >= 0) {
+            return;
+        }
+        int[] cabeza = new int[puntos], sigue = new int[cara.length], lista = new int[primero.length * 6], tri = {0, 1, 2, 0, 2, 3}, aqui = new int[4];
+        float[] u = new float[cara.length], v = new float[cara.length];
+        int[] de = new int[cara.length];
+        java.util.Arrays.fill(cabeza, -1);
+        int n = 0, c = 0;
         for (int i = 0; i < primero.length; i++) {
             if ((banderas[i] & TELA) != 0) {
                 continue;
             }
-            boolean t = cara[i * 4 + 3] == cara[i * 4 + 2];
-            for (int k = 0; k < (t ? 3 : 6); k++) {
-                int q = tri[k], p = cara[i * 4 + q];
-                b.put(pos[p * 3]).put(pos[p * 3 + 1]).put(pos[p * 3 + 2]).put(uv[i * 8 + q * 2]).put(uv[i * 8 + q * 2 + 1]).put(nor[p * 3]).put(nor[p * 3 + 1]).put(nor[p * 3 + 2]);
-                for (int j = 0; j < 4; j++) {
-                    b.put(hueso[p * 4 + j]);
+            for (int q = 0; q < 4; q++) {
+                int p = cara[i * 4 + q], x = cabeza[p];
+                float a = uv[i * 8 + q * 2], b = uv[i * 8 + q * 2 + 1];
+                while (x >= 0 && (u[x] != a || v[x] != b)) {
+                    x = sigue[x];
                 }
-                for (int j = 0; j < 4; j++) {
-                    b.put(peso[p * 4 + j]);
+                if (x < 0) {
+                    x = n++;
+                    u[x] = a;
+                    v[x] = b;
+                    de[x] = p;
+                    sigue[x] = cabeza[p];
+                    cabeza[p] = x;
                 }
-                vertices++;
+                aqui[q] = x;
+            }
+            int m = cara[i * 4 + 3] == cara[i * 4 + 2] ? 3 : 6;
+            for (int k = 0; k < m; k++) {
+                lista[c++] = aqui[tri[k]];
+            }
+        }
+        ByteBuffer b = BufferUtils.createByteBuffer(n * PASO);
+        for (int x = 0; x < n; x++) {
+            int p = de[x];
+            b.putFloat(pos[p * 3]).putFloat(pos[p * 3 + 1]).putFloat(pos[p * 3 + 2]).putFloat(u[x]).putFloat(v[x]);
+            b.putShort(corto(nor[p * 3])).putShort(corto(nor[p * 3 + 1])).putShort(corto(nor[p * 3 + 2])).putShort((short) 0);
+            for (int j = 0; j < 4; j++) {
+                b.putShort(corto(peso[p * 4 + j]));
+            }
+            for (int j = 0; j < 4; j++) {
+                b.put((byte) hueso[p * 4 + j]);
             }
         }
         b.flip();
+        IntBuffer o = BufferUtils.createIntBuffer(c);
+        o.put(lista, 0, c).flip();
+        vertices = c;
+        orden = o;
+        juntos = b;
+    }
+
+    private void subir() {
+        juntar();
         vao = GL30.glGenVertexArrays();
-        vbo = GL15.glGenBuffers();
+        int vbo = GL15.glGenBuffers(), ibo = GL15.glGenBuffers();
         GlStateManager._glBindVertexArray(vao);
         GlStateManager._glBindBuffer(GL15.GL_ARRAY_BUFFER, vbo);
-        GL15.glBufferData(GL15.GL_ARRAY_BUFFER, b, GL15.GL_STATIC_DRAW);
-        atributos();
-        GlStateManager._glBindBuffer(GL15.GL_ARRAY_BUFFER, 0);
+        GL15.glBufferData(GL15.GL_ARRAY_BUFFER, juntos, GL15.GL_STATIC_DRAW);
+        GlStateManager._glBindBuffer(GL15.GL_ELEMENT_ARRAY_BUFFER, ibo);
+        GL15.glBufferData(GL15.GL_ELEMENT_ARRAY_BUFFER, orden, GL15.GL_STATIC_DRAW);
+        for (int i = 0; i < 5; i++) {
+            GL20.glEnableVertexAttribArray(i);
+        }
+        GL20.glVertexAttribPointer(0, 3, GL11.GL_FLOAT, false, PASO, 0);
+        GL20.glVertexAttribPointer(1, 2, GL11.GL_FLOAT, false, PASO, 12);
+        GL20.glVertexAttribPointer(2, 3, GL11.GL_SHORT, true, PASO, 20);
+        GL20.glVertexAttribPointer(3, 4, GL11.GL_UNSIGNED_BYTE, false, PASO, 36);
+        GL20.glVertexAttribPointer(4, 4, GL11.GL_SHORT, true, PASO, 28);
         GlStateManager._glBindVertexArray(0);
+        GlStateManager._glBindBuffer(GL15.GL_ARRAY_BUFFER, 0);
+        GlStateManager._glBindBuffer(GL15.GL_ELEMENT_ARRAY_BUFFER, 0);
+        juntos = null;
+        orden = null;
+    }
+
+    private void pintar() {
+        GlStateManager._glBindVertexArray(vao);
+        GL11.glDrawElements(GL11.GL_TRIANGLES, vertices, GL11.GL_UNSIGNED_INT, 0L);
+    }
+
+    /** (En otro hilo) La lee y la deja lista para subirse. */
+    static void preparar(String nombre) {
+        de(nombre).juntar();
     }
 
     /** Cómo se alumbra lo que se dibuja. */
@@ -288,8 +360,7 @@ public final class Malla {
         }
         preparar(l);
         huesos(m, Math.min(m.length, 76));
-        GlStateManager._glBindVertexArray(vao);
-        GL11.glDrawArrays(GL11.GL_TRIANGLES, 0, vertices);
+        pintar();
         terminar();
     }
 
@@ -370,8 +441,7 @@ public final class Malla {
         s.safeGetUniform("Pieza").set(pieza);
         s.apply();
         RenderSystem.disableBlend();
-        GlStateManager._glBindVertexArray(vao);
-        GL11.glDrawArrays(GL11.GL_TRIANGLES, 0, vertices);
+        pintar();
     }
 
     static void terminarEpoca(ShaderInstance s) {

@@ -153,6 +153,7 @@ public final class Magia {
         if (e.getStage() != RenderLevelStageEvent.Stage.AFTER_WEATHER || magia == null || mc.level == null) {
             return;
         }
+        Medidor.empieza(Medidor.MAGIA);
         float pt = e.getPartialTick();
         double ahora = mc.level.getGameTime() + (double) pt;
         float dt = antes < 0 ? 0 : (float) Mth.clamp(ahora - antes, 0, 3);
@@ -193,6 +194,7 @@ public final class Magia {
             chispas(t);
             barrera(mc, t);
         } finally {
+            Medidor.acaba(Medidor.MAGIA);
             RenderSystem.polygonOffset(0F, 0F);
             RenderSystem.disablePolygonOffset();
             RenderSystem.depthMask(true);
@@ -623,6 +625,15 @@ public final class Magia {
         if (j.isInvisible()) {
             return;
         }
+        if (j.dormido()) {
+            // bajo sus pies, el reloj parado: apenas se ve, y deja claro que cuelga en el aire
+            RenderSystem.setShaderColor(0.42F, 0.42F, 0.42F, 0.42F);
+            empezar();
+            plano(j.getPosition(pt).add(0, 0.07, 0), 5.2, false);
+            terminar(CARATULA, 0, 0, 1, 0, 0, 0);
+            RenderSystem.setShaderColor(1, 1, 1, 1);
+            return;
+        }
         Vec3 luz = Huesos.posicion(j, "luz", pt), mano = Huesos.posicion(j, "arma", pt), punta = Huesos.posicion(j, "punta", pt);
         float vive = j.deathTime <= 0 ? 1 : 1 - suave(139, 141, j.deathTime + pt);
         if (luz != null && vive > 0) {
@@ -745,6 +756,7 @@ public final class Magia {
         if (fuerza <= 0.001F) {
             return;
         }
+        Medidor.empieza(Medidor.CONGELADO);
         RenderTarget m = mc.getMainRenderTarget();
         if (copia == null || copia.width != m.width || copia.height != m.height) {
             if (copia != null) {
@@ -780,5 +792,6 @@ public final class Magia {
         RenderSystem.depthMask(true);
         RenderSystem.enableDepthTest();
         RenderSystem.enableCull();
+        Medidor.acaba(Medidor.CONGELADO);
     }
 }

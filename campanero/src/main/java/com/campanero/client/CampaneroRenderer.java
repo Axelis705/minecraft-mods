@@ -41,7 +41,7 @@ public class CampaneroRenderer extends JefeRenderer<Campanero> {
     /** La luz de su campana lo alumbra: nunca se pelea contra una mancha negra. */
     @Override
     protected int getBlockLightLevel(Campanero e, BlockPos p) {
-        return Math.max(super.getBlockLightLevel(e, p), e.dormido() ? 7 : 11);
+        return Math.max(super.getBlockLightLevel(e, p), e.dormido() ? 12 : 11);
     }
 
     @Override
@@ -68,6 +68,7 @@ public class CampaneroRenderer extends JefeRenderer<Campanero> {
         if (s.invisible || este == null) {
             return;
         }
+        Medidor.empieza(Medidor.JEFE);
         Malla malla = Malla.de("campanero");
         boolean[] oculto = new boolean[geo.bones.length];
         for (int i = 0; i < oculto.length; i++) {
@@ -112,6 +113,7 @@ public class CampaneroRenderer extends JefeRenderer<Campanero> {
             Geo.Bone h = geo.bones[ca];
             Fisica.de(este).capa(este, malla, new Matrix4f(f.mundo(ca)).translate(-h.px / 16F, -h.py / 16F, -h.pz / 16F), base, pt, l, buf, geo, f);
         }
+        Medidor.acaba(Medidor.JEFE);
     }
 
     /** Un punto de un hueso en la vista de la cámara. */

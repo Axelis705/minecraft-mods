@@ -27,6 +27,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.client.event.RegisterShadersEvent;
 import net.minecraftforge.client.event.RenderLevelStageEvent;
+import net.minecraftforge.client.event.ViewportEvent;
 import net.minecraftforge.event.TickEvent;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
@@ -107,7 +108,7 @@ public final class Mundo {
         return new ResourceLocation(CampaneroMod.MODID, "textures/" + (t.equals("enseres") ? "entity/enseres" : "epocas/" + t) + (luz ? "_luz" : "") + ".png");
     }
 
-    /** Lee los escenarios y va cargando sus piezas desde que se ve al jefe (dormido), para que nada se trabe a media pelea. */
+    /** Lee los escenarios y va cargando sus piezas desde que se entra al mundo (de a poquito), para que nada se trabe al aparecer el jefe. */
     private static void leer() {
         if (leidas) {
             return;
@@ -154,12 +155,29 @@ public final class Mundo {
             }
             PIEZAS.set(e, l);
         }
-        List<String> todas = List.copyOf(POR_SUBIR);
-        CompletableFuture.runAsync(() -> todas.forEach(Malla::de), Util.backgroundExecutor()).exceptionally(ex -> {
+        // de cerca a lejos: lo de adelante tapa a lo de atrás y la tarjeta de video se ahorra pintarlo dos veces
+        for (List<Pieza> l : PIEZAS) {
+            if (!l.isEmpty()) {
+                l.sort(java.util.Comparator.comparingDouble(p -> p.d));
+            }
+        }
+        // primero él y sus cosas, que son lo primero que se ve
+        List<String> todas = new ArrayList<>(List.of("campanero", "aguja", "engrane", "pendulo", "gran_campana", "esquirlas", "cristal"));
+        for (String n : POR_SUBIR) {
+            if (!todas.contains(n)) {
+                todas.add(n);
+            }
+        }
+        POR_SUBIR.clear();
+        POR_SUBIR.addAll(todas);
+        CompletableFuture.runAsync(() -> todas.forEach(Malla::preparar), Util.backgroundExecutor()).exceptionally(ex -> {
             CampaneroMod.LOGGER.error("No se pudieron cargar las piezas de las épocas", ex);
             return null;
         });
-        for (String t : new String[] {"pasado", "futuro", "caida"}) {
+        for (String t : new String[] {"campanero", "campanero_luz1", "campanero_luz2", "campanero_luz3"}) {
+            mc.getTextureManager().preload(new ResourceLocation(CampaneroMod.MODID, "textures/entity/" + t + ".png"), Util.backgroundExecutor());
+        }
+        for (String t : new String[] {"enseres", "pasado", "futuro", "caida"}) {
             for (boolean b : new boolean[] {false, true}) {
                 mc.getTextureManager().preload(textura(t, b), Util.backgroundExecutor());
             }
@@ -221,11 +239,9 @@ public final class Mundo {
         }
         quien = j;
         desde++;
-        if (j != null) {
-            leer();
-            if (!POR_SUBIR.isEmpty() && mc.level.getGameTime() % 2 == 0 && Malla.subirSiEsta(POR_SUBIR.peekFirst())) {
-                POR_SUBIR.removeFirst();
-            }
+        leer();
+        if (!POR_SUBIR.isEmpty() && mc.player.tickCount % (j == null ? 5 : 2) == 0 && Malla.subirSiEsta(POR_SUBIR.peekFirst())) {
+            POR_SUBIR.removeFirst();
         }
         int q = quiere(j);
         if (q != pendiente) {
@@ -249,8 +265,11 @@ public final class Mundo {
             rumbo = j.rumboReloj();
         }
         rayo *= 0.80F;
+        sacudonAntes = sacudon;
+        sacudon *= 0.88F;
         if (actual == 3 && anda > 0.5F && mc.level.random.nextInt(75) == 0) {
             rayo = 1;
+            sacudon = 0.8F;
         } else if (rayo > 0.3F && mc.level.random.nextInt(4) == 0) {
             rayo = 1;
         }
@@ -268,6 +287,43 @@ public final class Mundo {
         CloudStatus n = nubes;
         nubes = null;
         mc.options.cloudStatus().set(n);
+    }
+
+    // ------------------------------------------------------------------ la turbulencia de la caída
+
+    private static float sacudon, sacudonAntes;
+    /** (Pruebas) Lo más que se ha ladeado la cámara, en grados. */
+    static float masLadeo;
+
+    /**
+     * En la caída, la arena va cortando el aire: la cámara se mece despacio hacia los lados, con una vibración chiquita que va y viene en rachas y un
+     * empujón cuando truena. Casi todo es inclinación (no mueve a dónde se apunta). Se para cuando se para el tiempo y en las cinemáticas, y le hace
+     * caso a la opción de accesibilidad «Efectos de distorsión» de Minecraft: en 0, no hay.
+     */
+    static void turbulencia(ViewportEvent.ComputeCameraAngles e) {
+        Minecraft mc = Minecraft.getInstance();
+        if (actual != 3 || apagado || Cinta.activa() || mc.player == null || mc.getCameraEntity() != mc.player) {
+            return;
+        }
+        float f = llego((float) e.getPartialTick()) * anda * mc.options.screenEffectScale().get().floatValue();
+        if (f <= 0.001F) {
+            return;
+        }
+        float[] g = mecida(reloj, Mth.lerp((float) e.getPartialTick(), sacudonAntes, sacudon));
+        masLadeo = Math.max(masLadeo, Math.abs(g[0] * f));
+        e.setRoll(e.getRoll() + g[0] * f);
+        e.setPitch(e.getPitch() + g[1] * f);
+        e.setYaw(e.getYaw() + g[2] * f);
+    }
+
+    /** Cuánto se inclina la cámara en ese segundo (ladeo, arriba-abajo, a los lados), en grados. */
+    static float[] mecida(double t, float empuje) {
+        double racha = 0.35 + 0.65 * Math.pow(0.5 + 0.5 * Math.sin(t * 0.83 + 1.7 * Math.sin(t * 0.31)), 2);
+        double lento = Math.sin(t * 1.25) * 0.62 + Math.sin(t * 2.07 + 1.3) * 0.33;
+        double vibra = Math.sin(t * 31) * 0.5 + Math.sin(t * 43.7 + 0.8) * 0.5;
+        return new float[] {(float) (lento * 0.95 + vibra * 0.07 * racha + Math.sin(t * 19) * 0.55 * empuje),
+                (float) (Math.sin(t * 1.61 + 0.4) * 0.16 * racha + Math.sin(t * 37 + 2) * 0.05 * racha + Math.sin(t * 23) * 0.16 * empuje),
+                (float) (Math.sin(t * 1.13 + 2.2) * 0.13 * racha)};
     }
 
     // ------------------------------------------------------------------ dibujar
@@ -316,11 +372,18 @@ public final class Mundo {
             return;
         }
         medir();
+        Medidor.empieza(Medidor.CIELO);
         fondo(mc, e, pt, dir);
+        Medidor.acaba(Medidor.CIELO);
+        Medidor.empieza(Medidor.EDIFICIOS);
         edificios(mc, e, pt);
+        Medidor.acaba(Medidor.EDIFICIOS);
     }
 
-    /** Si la computadora no alcanza (menos de 40 cuadros por segundo varios segundos seguidos), deja de dibujar lo que está más lejos. */
+    /**
+     * Si la tarjeta de video no alcanza varios segundos seguidos, deja de dibujar lo que está más lejos. Se fija en lo que ella tarda de verdad: con
+     * la sincronización vertical prendida, los FPS bajan aunque le sobre tiempo. Si no se puede medir, menos de 40 cuadros por segundo.
+     */
     private static void medir() {
         long n = System.nanoTime();
         float ms = (n - cuadro) / 1.0E6F;
@@ -329,11 +392,16 @@ public final class Mundo {
             return;
         }
         promedio += (ms - promedio) * 0.02F;
-        lentos = promedio > 25 ? lentos + 1 : 0;
+        double gpu = Medidor.gpu();
+        lentos = (gpu >= 0 ? gpu > 13 : promedio > 25) ? lentos + 1 : 0;
         if (lentos > 120 && !ligero) {
             ligero = true;
-            CampaneroMod.LOGGER.info("CAMPANERO_EPOCAS ligero: {} ms por cuadro", Math.round(promedio));
+            CampaneroMod.LOGGER.info("CAMPANERO_EPOCAS ligero: {} ms por cuadro, tarjeta {} ms", Math.round(promedio), Math.round(gpu));
         }
+    }
+
+    static boolean ligero() {
+        return ligero;
     }
 
     private static long cuadro;

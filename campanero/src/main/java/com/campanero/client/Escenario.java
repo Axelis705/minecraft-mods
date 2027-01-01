@@ -358,6 +358,7 @@ final class Escenario {
         long[] fin = {0};
         for (int f = 1; f <= 3; f++) {
             int fase = f;
+            t.add("turbulencia antes de la caída " + f, 0, () -> t.check(Mundo.masLadeo == 0, "antes de la caída la cámara no se mece"));
             t.add("pelea fase " + f, 0, () -> fin[0] = System.currentTimeMillis() + 50000);
             t.waitFor("pelea solo, fase " + f, 60000, () -> {
                 Campanero j = jefe();
@@ -388,6 +389,7 @@ final class Escenario {
             t.check(vistos.size() >= 6, "usa ataques distintos por su cuenta: " + vistos);
             t.check(jefe().fase() == 2, "pasó por sus tres fases");
             t.check(vistos.contains("tajo"), "también usa los tajos");
+            t.check(Mundo.masLadeo > 0.4F && Mundo.masLadeo < 1.8F, "en la caída la cámara se mece, poquito (lo más: " + Mundo.masLadeo + " grados)");
             t.check(lejos[0] < 20, "no se sale de su reloj (lo más lejos: " + Math.round(lejos[0]) + " bloques)");
         });
         t.waitFor("llega a las doce por su cuenta", 150000, () -> jefe() != null && jefe().detenido());

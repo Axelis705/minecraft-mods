@@ -524,9 +524,6 @@ def arma(M):
     pl = lambda u, v, w: np.stack([X + w, Y + v, u], -1)                                        # noqa: E731
     # mango forrado, pomo de media luna
     torno("mango", [(1.05, 15), (1.25, 13.5), (1.15, 8), (1.3, 2), (1.15, -3), (1.4, -5.6)], [X, Y, 0], M["cuerda"], "arma", 10, "z", grupo="arma")
-    for v in T.PARTES[-1].data.vertices:                                     # (el torno en z va al revés: -h)
-        v.co[1] = -v.co[1]
-    T.PARTES[-1].data.flip_normals()
     luna = Point(0, 0).buffer(4.6, 9).difference(Point(2.3, 0).buffer(3.9, 9))
     placa("pomo", affinity.translate(luna, 20.6, 0), 1.5, M["oro"], "arma", pl, .35, grupo="arma")
     torno("pomo2", [(1.9, 0), (2.2, .8), (1.5, 1.8), (1.0, 2.4)], [X, Y, 14.6], M["oro"], "arma", 10, "z", grupo="arma")

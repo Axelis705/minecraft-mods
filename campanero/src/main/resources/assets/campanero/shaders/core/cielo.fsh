@@ -180,12 +180,15 @@ void main() {
     bool fuera = z > 0.999999 || length(w.xz) > Camara.w || w.y < -14.0;
     float t = Epoca.w;
     // el cambio sale de donde está él y se abre como papel que se quema
-    float an = acos(clamp(dot(d, Hacia.xyz), -1.0, 1.0)) / PI;
-    vec2 q = d.xz / (1.0 + abs(d.y)) * 3.0;
-    float de = Epoca.z * 1.30 - an - (nubes(q * 2.0 + d.y * 3.0) - 0.5) * 0.26;
-    bool ya = Epoca.z >= 1.0 || de > 0.0;
-    float e = ya ? Epoca.x : Epoca.y;
-    float fi = Epoca.z >= 1.0 || Epoca.z <= 0.0 ? 0.0 : exp(-abs(de) * 26.0) + 0.35 * exp(-abs(de) * 7.0);
+    // (cuando ya terminó no se calcula nada de esto: es casi toda la pelea)
+    float e = Epoca.x, fi = 0.0;
+    if (Epoca.z < 1.0) {
+        float an = acos(clamp(dot(d, Hacia.xyz), -1.0, 1.0)) / PI;
+        vec2 q = d.xz / (1.0 + abs(d.y)) * 3.0;
+        float de = Epoca.z * 1.30 - an - (nubes(q * 2.0 + d.y * 3.0) - 0.5) * 0.26;
+        e = de > 0.0 ? Epoca.x : Epoca.y;
+        fi = Epoca.z <= 0.0 ? 0.0 : exp(-abs(de) * 26.0) + 0.35 * exp(-abs(de) * 7.0);
+    }
     vec3 c = texture(Escena, uv).rgb;
     gl_FragDepth = z;
     if (fuera) {
@@ -205,7 +208,7 @@ void main() {
         n = an3.y > an3.x && an3.y > an3.z ? vec3(0, sign(n.y), 0) : an3.x > an3.z ? vec3(sign(n.x), 0, 0) : vec3(0, 0, sign(n.z));
         float dp = Epoca.z >= 1.0 ? 1.0 : smoothstep(0.0, 3.0, Epoca.z * 46.0 - length(w.xz));
         if (Epoca.x < 0.5 && dp >= 1.0) discard;
-        c = mix(luz(Epoca.y, c, n, w, t), luz(Epoca.x, c, n, w, t), dp);
+        c = dp >= 1.0 ? luz(Epoca.x, c, n, w, t) : mix(luz(Epoca.y, c, n, w, t), luz(Epoca.x, c, n, w, t), dp);
     }
     fragColor = vec4(c, 1.0);
 }
