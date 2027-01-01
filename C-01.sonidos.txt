@@ -1,0 +1,2 @@
+27	campanero:sounds/lejana.ogg	3.000	1.000	0.50	-60.00	0.50	false	LINEAR	5.09	-58.35	9.82	154.2	192.0	hostile
+80	campanero:sounds/campanada.ogg	4.000	0.800	0.50	-60.00	0.50	false	LINEAR	0.04	-58.04	11.59	-177.6	256.0	hostile
