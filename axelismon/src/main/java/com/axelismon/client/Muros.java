@@ -15,7 +15,7 @@ public final class Muros {
     static List<Cerrada> cerradas = List.of();
 
     public static Vec3 frenar(Entity e, Vec3 paso) {
-        if (cerradas.isEmpty() || !e.level().isClientSide) {
+        if (!e.level().isClientSide || cerradas.isEmpty() && !NubesCliente.hay()) {
             return paso;
         }
         Entity yo = Minecraft.getInstance().player;
@@ -25,6 +25,6 @@ public final class Muros {
         for (Cerrada m : cerradas) {
             paso = m.muro().frenar(e.position(), paso);
         }
-        return paso;
+        return NubesCliente.hay() && !yo.isSpectator() ? com.axelismon.Orilla.frenar(e.position(), paso) : paso;
     }
 }

@@ -28,6 +28,8 @@ public final class Torres {
     }
 
     static final Diseno DISENO = new Diseno("torres.bin", false);
+    /** Los árboles del mapa que chocaban con una torre, enteros. */
+    static final Diseno ARBOLES = new Diseno("torres_arboles.bin", false);
     private static final Deque<Long> COLA = new ArrayDeque<>();
     private static final long VIGIAS = Long.MIN_VALUE;
     private static final int TROZO = 200_000;
@@ -39,7 +41,8 @@ public final class Torres {
 
     static void registrar() {
         ServerChunkEvents.CHUNK_LOAD.register((w, c) -> {
-            if (w.dimension() == Level.OVERWORLD && es() && DISENO.cambios().containsKey(c.getPos().toLong()) && !Datos.get().torres.contains(c.getPos().toLong())) {
+            if (w.dimension() == Level.OVERWORLD && es() && (DISENO.cambios().containsKey(c.getPos().toLong()) && !Datos.get().torres.contains(c.getPos().toLong())
+                    || ARBOLES.cambios().containsKey(c.getPos().toLong()) && !Datos.get().arboles.contains(c.getPos().toLong()))) {
                 synchronized (COLA) {
                     COLA.add(c.getPos().toLong());
                 }
@@ -54,6 +57,13 @@ public final class Torres {
             Lideres.colocar(d);
             Datos.cambio();
         }
+        // el generador de la isla (para el mar de afuera) y nadie más allá de las nubes, llegue como llegue
+        com.axelismon.Orilla.generador = es() ? s.overworld().getChunkSource().getGenerator() : null;
+        if (es() && s.getTickCount() % 5 == 0) {
+            for (ServerPlayer p : s.getPlayerList().getPlayers()) {
+                orilla(p);
+            }
+        }
         Long k;
         synchronized (COLA) {
             k = COLA.poll();
@@ -62,10 +72,31 @@ public final class Torres {
             return;
         }
         LevelChunk c = s.overworld().getChunkSource().getChunkNow(ChunkPos.getX(k), ChunkPos.getZ(k));
-        if (c != null && d.torres.add(k)) {
+        if (c != null && ARBOLES.cambios().containsKey(k) && d.arboles.add(k)) {
+            Datos.cambio();
+            ARBOLES.poner(s.overworld(), c.getPos(), false);
+        }
+        if (c != null && DISENO.cambios().containsKey(k) && d.torres.add(k)) {
             Datos.cambio();
             Axelismon.LOG.info("[Axelismon] Torre: {} bloques en el pedazo {}", DISENO.poner(s.overworld(), c.getPos(), false), c.getPos());
         }
+    }
+
+    /** Si se pasó de las nubes (con un comando, una perla...), lo regresa a este lado. */
+    public static boolean orilla(ServerPlayer p) {
+        if (p.isSpectator() || p.level().dimension() != Level.OVERWORLD || com.axelismon.Orilla.distancia(p.getX(), p.getZ()) < -com.axelismon.Orilla.MARGEN + 6) {
+            return false;
+        }
+        var a = com.axelismon.Orilla.meter(p.position(), com.axelismon.Orilla.MARGEN + 3);
+        p.stopRiding();
+        p.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+        p.fallDistance = 0;
+        if (p.connection == null) {
+            p.setPos(a);
+        } else {
+            p.teleportTo(p.serverLevel(), a.x, a.y, a.z, p.getYRot(), p.getXRot());
+        }
+        return true;
     }
 
     // ------------------------------------------------------------------ el mapa de cada quien

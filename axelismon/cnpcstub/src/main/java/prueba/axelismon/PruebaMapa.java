@@ -111,11 +111,41 @@ final class PruebaMapa {
                 }
                 if (t == 200) {
                     foto(mc, "mapa_1200_lejos");
+                    mc.setScreen(null);
+                    mc.options.hideGui = false;
+                    orden(mc, "gamemode creative @a", "tp @a 1470 90 0 -90 5");
+                }
+                if (t == 205) {
+                    mc.player.getAbilities().flying = true;
+                }
+                if (t == 420) {
+                    foto(mc, "nubes_a");
+                    orden(mc, "tp @a 1490 78 20 -70 3");
+                }
+                if (t > 440 && t < 500) {
+                    mc.options.keyUp.setDown(true);
+                }
+                if (t == 500) {
+                    mc.options.keyUp.setDown(false);
+                    foto(mc, "nubes_b_pared");
+                    System.out.println("[PRUEBA] " + (mc.player.getX() > 1513.5 ? "FALLA: cruzó " : "se detuvo en ") + mc.player.getX());
+                    orden(mc, "tp @a 1300 120 200 -90 8");
+                }
+                if (t == 640) {
+                    foto(mc, "nubes_c_lejos");
+                    orden(mc, "time set 13000", "tp @a 1400 75 1300 -45 2");
+                }
+                if (t == 800) {
+                    foto(mc, "nubes_d_esquina");
+                    orden(mc, "time set 3000", "gamemode spectator @a", "tp @a 1650 130 0 -90 25");
+                }
+                if (t == 1000) {
+                    foto(mc, "nubes_e_mar_de_afuera");
                     System.out.println("[PRUEBA] mapa terminado");
                     mc.stop();
                 }
             }
-            if (ticks == 1900) {
+            if (abrio == 0 && ticks == 1900) {
                 System.out.println("[PRUEBA] FALLA: el mapa no se abrió");
                 foto(mc, "mapa_falla");
                 mc.stop();

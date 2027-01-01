@@ -650,6 +650,25 @@ final class PruebaSerie {
             bien += w.getBlockState((BlockPos) de(q, "p")) == de(q, "nuevo") ? 1 : 0;
         }
         igual.accept("pone todo el pedazo, menos lo que alguien cambió", new Object[]{(l.size() - 1) + " " + (l.size() - 1) + " true", puso + " " + bien + " " + w.getBlockState(tocado).is(Blocks.EMERALD_BLOCK)});
+        igual.accept("si se repite, no cambia nada", new Object[]{0, k.getMethod("poner", ServerLevel.class, net.minecraft.world.level.ChunkPos.class, boolean.class).invoke(null, w, c, false)});
+        // la orilla de la isla
+        Class<?> or = Class.forName("com.axelismon.Orilla");
+        Method dist = or.getMethod("distancia", double.class, double.class);
+        Method donde = or.getMethod("donde", double.class, double.class);
+        Method punto = or.getMethod("punto", double.class);
+        double peor = 0;
+        double largo = or.getField("LARGO").getDouble(null);
+        for (int i = 0; i < 400; i++) {
+            double e = largo * (i + 0.5) / 400;
+            double[] q = (double[]) punto.invoke(null, e);
+            double x = q[0] - q[2] * 30;
+            double z = q[1] - q[3] * 30;
+            double m = Math.abs((double) donde.invoke(null, x, z) - e);
+            peor = Math.max(peor, Math.max(Math.abs((double) dist.invoke(null, x, z) + 30), Math.min(m, largo - m)));
+        }
+        igual.accept("la orilla cuadra en toda la vuelta", new Object[]{true, peor < 0.01});
+        var v3 = (net.minecraft.world.phys.Vec3) or.getMethod("frenar", net.minecraft.world.phys.Vec3.class, net.minecraft.world.phys.Vec3.class).invoke(null, new net.minecraft.world.phys.Vec3(1500, 70, 0), new net.minecraft.world.phys.Vec3(90, 0, 2));
+        igual.accept("no se cruza, pero se puede caminar a lo largo", new Object[]{"13 2", Math.round(v3.x) + " " + Math.round(v3.z)});
         Object d = Class.forName("com.axelismon.serie.Datos").getMethod("get").invoke(null);
         var cup = ((java.util.Map<String, ?>) d.getClass().getField("cupulas").get(d)).get("mercado");
         igual.accept("se entra sin medalla", new Object[]{0, cup.getClass().getField("medalla").get(cup)});

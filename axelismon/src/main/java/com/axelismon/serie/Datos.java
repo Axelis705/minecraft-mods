@@ -45,6 +45,8 @@ public final class Datos {
     public java.util.Set<Long> mercado = new java.util.HashSet<>();
     /** Qué pedazos ya tienen su torre. */
     public java.util.Set<Long> torres = new java.util.HashSet<>();
+    /** Qué pedazos ya quedaron sin los árboles que chocaban con las torres. */
+    public java.util.Set<Long> arboles = new java.util.HashSet<>();
     /** Sube cuando cambian los nombres o las reglas de la isla, para poner al día los mundos ya preparados. */
     public int version;
 
