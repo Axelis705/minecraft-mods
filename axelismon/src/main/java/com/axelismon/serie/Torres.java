@@ -40,7 +40,7 @@ public final class Torres {
     private static final int TROZO = 200_000;
 
     /** ¿Es la isla de Meridian Vale? */
-    static boolean es() {
+    public static boolean es() {
         return Datos.get().cupulas.containsKey("zona2") && Datos.get().cupulas.containsKey("gimnasio1");
     }
 

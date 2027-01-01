@@ -71,9 +71,9 @@ public enum Permisos {
         }
     }
 
-    /** ¿Lo tiene (o no le hace falta)? Lo preguntan el servidor y el cliente de quien maneja. */
+    /** ¿Lo tiene (o no le hace falta)? En creativo también cuenta: así se puede probar como lo van a vivir los jugadores. Lo preguntan el servidor y el cliente de quien maneja. */
     public boolean tiene(LivingEntity e) {
-        if (!(e instanceof Player p) || p.isCreative() || p.isSpectator()) {
+        if (!(e instanceof Player p) || p.isSpectator()) {
             return true;
         }
         if (p.level().isClientSide) {

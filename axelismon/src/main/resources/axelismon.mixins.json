@@ -14,7 +14,9 @@
     "MoverMixin",
     "CamaraMixin",
     "VistaMixin",
-    "SinBarraMixin"
+    "SinBarraMixin",
+    "SenalMixin",
+    "CofreMixin"
   ],
   "injectors": {
     "defaultRequire": 0

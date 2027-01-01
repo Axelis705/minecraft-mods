@@ -31,7 +31,7 @@ for n, l in T.items():
         E.append({'id': i, 'nombre': nombre, 'rango': 'Campista', 'color': COLOR[n], 'gimnasio': n, 'campamento': True, 'tono': tono, 'equipo': equipo, 'habilidad': 2 if n < 5 else 3, 'puesto': q,
                   'textos': {'hola': hola, 'otra': otra, 'practica': hoy, 'pierde': pierde, 'pierde_otra': ['Otra vez me ganaste. Aquí está lo de hoy.', 'Mañana te espero con más ganas.'],
                              'pierde_practica': ['Bien peleado. Mañana sí hay premio.'], 'gana': gana},
-                  'premio': {'dinero': pago * 2, 'objetos': {'cobblemon:' + ('poke_ball' if n < 3 else 'great_ball' if n < 6 else 'ultra_ball'): 3}}, 'diario': {'dinero': pago}})
+                  'premio': {'dinero': pago * 2, 'objetos': {'axelismon:llave_comun': 1, 'cobblemon:' + ('poke_ball' if n < 3 else 'great_ball' if n < 6 else 'ultra_ball'): 3}}, 'diario': {'dinero': pago}})
 # la que atiende la ventanilla del ayuntamiento (su Pokémon no pelea: Cobblemon pide que tenga uno)
 E.append({'id': 'lupe', 'nombre': 'Doña Lupe', 'rango': 'Ayuntamiento de Pueblo Raíz', 'color': '7BD66A', 'gimnasio': 1, 'oficio': 'permisos', 'delgado': True, 'tono': 1.2, 'equipo': ['audino level=5'], 'habilidad': 1, 'puesto': P['a'],
           'textos': {'hola': ['Buenos días. ¿Trae copia de su solicitud? ¿No? Ay, pues qué bueno, porque no tengo dónde guardarla.',

@@ -83,7 +83,7 @@ public final class PantallaMapa extends Screen {
             }
             int[][] tienda = {{65, 895}, {-599, 673}, {-967, -51}, {-597, -680}, {76, -945}};
             for (int i = 0; i < tienda.length; i++) {
-                marcas.add(new Marca(TIENDA, tienda[i][0], tienda[i][1], i + 1, i == 0 ? "Poké Mart: Poké Balls y medicina" : "Tiendas"));
+                marcas.add(new Marca(TIENDA, tienda[i][0], tienda[i][1], i + 1, i == 0 ? "Poké Mart" : "Tiendas"));
             }
             marcas.add(new Marca(TIENDA, -1051, 47, 3, "Tienda de comida"));
             marcas.add(new Marca(BANCO, 121, 1012, 1, "Banco"));
@@ -92,15 +92,15 @@ public final class PantallaMapa extends Screen {
             for (int[] c : casas) {
                 marcas.add(new Marca(CASAS, c[0], c[1], c[2], "Casas"));
             }
-            marcas.add(new Marca(COMERCIAL, -164, 510, 1, "Centro Comercial: tiendas y cajas"));
+            marcas.add(new Marca(COMERCIAL, -164, 510, 1, "Centro Comercial"));
             for (com.axelismon.serie.Lugares.Lugar l : com.axelismon.serie.Lugares.todos()) {
                 if (l.tipo.equals("ayuntamiento")) {
-                    marcas.add(new Marca(AYUNTAMIENTO, l.x, l.z, 1, "Ayuntamiento: permisos para montar"));
+                    marcas.add(new Marca(AYUNTAMIENTO, l.x, l.z, 1, "Ayuntamiento"));
                     continue;
                 }
                 boolean c = l.tipo.equals("campamento");
                 // en qué parte del mapa cae, que no siempre es la zona de sus entrenadores
-                marcas.add(new Marca(c ? CAMPAMENTO : RUINA, l.x, l.z, MapaIsla.zona(l.x, l.z), c ? "Campamento de entrenadores: pagan una vez al día" : "Ruinas antiguas: tienen un cofre para ti"));
+                marcas.add(new Marca(c ? CAMPAMENTO : RUINA, l.x, l.z, MapaIsla.zona(l.x, l.z), c ? "Campamento de entrenadores" : "Ruinas antiguas"));
             }
         }
         return marcas;
@@ -136,6 +136,10 @@ public final class PantallaMapa extends Screen {
     private int abre;
     private float abriendo = -1;
     private int sonido;
+    /** Lo que está bajo el ratón (para que el marcador quede justo ahí), y dónde empezó el clic. */
+    private double[] bajo;
+    private double[] clic;
+    private int[] botonEquipo = new int[4];
 
     /** La lista para viajar, si se abrió desde una parada. */
     private final PanelViaje viaje;
@@ -359,6 +363,7 @@ public final class PantallaMapa extends Screen {
         }
         float a = suave((ya - nace) / 260f);
 
+        bajo = null;
         g.fill(0, 0, width, height, 0xFF000000 | NUBE);
         g.fill((int) sx(MapaIsla.X0), (int) sz(MapaIsla.Z0), (int) sx(MapaIsla.X0 + MapaIsla.ANCHO), (int) sz(MapaIsla.Z0 + MapaIsla.ALTO), 0xFF2A4F9E);
         RenderSystem.enableBlend();
@@ -403,7 +408,7 @@ public final class PantallaMapa extends Screen {
                     g.setColor(1, 1, 1, 1);
                 }
                 if (icono(g, si ? TORRE_SI : TORRE, t.x, t.z, 16, mx, my, 1)) {
-                    dice = si ? "Torre de " + MapaIsla.NOMBRE[i] : "Torre sin descubrir: sube y vence al vigía para ver esta zona";
+                    dice = si ? "Torre de " + MapaIsla.NOMBRE[i] : "Torre sin descubrir";
                 }
             }
             // el nombre, o el candado de las que siguen
@@ -443,11 +448,11 @@ public final class PantallaMapa extends Screen {
                 g.setColor(1, 1, 1, 1);
             }
             if (icono(g, tiene ? PARADA : PARADA_NO, q.x, q.z, viaje != null ? 18 : 12, mx, my, 1)) {
-                dice = (q.zona > 0 ? "Parada de " : "Parada: ") + q.nombre() + (tiene ? viaje != null && viaje.aqui == i ? ": estás aquí" : viaje != null ? ": clic para elegirla" : "" : ": ve a reclamarla para poder volar aquí");
+                dice = q.zona > 0 ? "Parada de " + q.nombre() : q.nombre();
             }
         }
         for (AbstractClientPlayer p : minecraft.level.players()) {
-            if (p != minecraft.player && !p.isSpectator()) {
+            if (p != minecraft.player && !p.isSpectator() && Marcas.lugar(p.getUUID()) < 0) {
                 int x = (int) sx(p.getX());
                 int y = (int) sz(p.getZ());
                 g.fill(x - 6, y - 6, x + 6, y + 6, 0xFF15131C);
@@ -455,6 +460,7 @@ public final class PantallaMapa extends Screen {
                 dice = Math.abs(mx - x) < 7 && Math.abs(my - y) < 7 ? p.getGameProfile().getName() : dice;
             }
         }
+        dice = equipo(g, mx, my, dice);
         yo(g, ya);
 
         // arriba: título y cuántas van; abajo: cómo se usa
@@ -470,7 +476,12 @@ public final class PantallaMapa extends Screen {
             int x = 18 + i * (w - 20) / 9;
             g.fill(x, 40, x + (w - 20) / 9 - 2, 43, MapaCliente.DESCUBIERTAS.contains(i + 1) ? 0xFF000000 | CajaCliente.ZONAS[i + 1] : 0x55FFFFFF);
         }
-        Component ayuda = Pincel.fina("Arrastra para moverte   ·   Rueda para acercar   ·   M o Esc para cerrar");
+        int invitan = Marcas.equipo == null ? 0 : Marcas.equipo.invitan().size();
+        botonEquipo = new int[]{8, 54, w, 16};
+        if (Marcas.equipo != null) {
+            PanelViaje.boton(g, font, botonEquipo, invitan > 0 ? "¡Te invitan a un equipo!" : "Equipo", true, invitan > 0 ? 0xFF7BD66A : 0xFF6FC3E8, mx, my);
+        }
+        Component ayuda = Pincel.fina(viaje != null ? "Arrastra para moverte   ·   Rueda para acercar   ·   M o Esc para cerrar" : "Clic para marcar   ·   Arrastra para moverte   ·   Rueda para acercar   ·   M para cerrar");
         int wa = font.width(ayuda) + 16;
         Pincel.panel(g, (width - wa) / 2, height - 22, wa, 15, 0.9f * a);
         g.drawString(font, ayuda, (width - wa) / 2 + 8, height - 18, Pincel.alfa(Pincel.BLANCO, 0.8f * a), false);
@@ -497,6 +508,38 @@ public final class PantallaMapa extends Screen {
             g.drawString(font, c, x + 6, my - 12, Pincel.BLANCO, false);
             g.pose().popPose();
         }
+    }
+
+    /** Los del equipo y los marcadores, cada quien con su color. */
+    private String equipo(GuiGraphics g, int mx, int my, String dice) {
+        var e = Marcas.equipo;
+        if (e == null) {
+            return dice;
+        }
+        for (int i = 0; i < e.miembros().size(); i++) {
+            var m = e.miembros().get(i);
+            boolean yo = m.id().equals(minecraft.player.getUUID());
+            if (m.aqui() && !yo) {
+                var info = minecraft.getConnection().getPlayerInfo(m.id());
+                int x = (int) sx(m.x());
+                int y = (int) sz(m.z());
+                g.fill(x - 7, y - 7, x + 7, y + 7, 0xFF15131C);
+                g.fill(x - 6, y - 6, x + 6, y + 6, Marcas.color(i));
+                if (info != null) {
+                    PlayerFaceRenderer.draw(g, info.getSkin(), x - 5, y - 5, 10);
+                }
+                dice = Math.abs(mx - x) < 8 && Math.abs(my - y) < 8 ? m.nombre() : dice;
+            }
+            if (m.marca()) {
+                double x = sx(m.mx() + 0.5);
+                double y = sz(m.mz() + 0.5);
+                Marcas.pin(g, x, y, 1.5f, Marcas.color(i), 1);
+                if (Math.abs(mx - x) < 8 && my > y - 19 && my < y + 3) {
+                    dice = yo ? "Tu marcador" : "Marcador de " + m.nombre();
+                }
+            }
+        }
+        return dice;
     }
 
     private void titulo(GuiGraphics g, Component c, float y, float k, int color, float a) {
@@ -533,6 +576,7 @@ public final class PantallaMapa extends Screen {
         double x = sx(wx);
         double y = sz(wz);
         boolean si = crece > 0 && Math.abs(mx - x) < lado / 2.0 + 1 && Math.abs(my - y) < lado / 2.0 + 1;
+        bajo = si ? new double[]{wx, wz} : bajo;
         float s = lado / 16f * (si ? 1.25f : 1);
         g.pose().pushPose();
         g.pose().translate(x, y, 0);
@@ -571,6 +615,11 @@ public final class PantallaMapa extends Screen {
 
     @Override
     public boolean mouseClicked(double mx, double my, int b) {
+        clic = null;
+        if (b == 0 && Marcas.equipo != null && PanelViaje.dentro(botonEquipo, mx, my)) {
+            minecraft.setScreen(new PantallaEquipo(new PantallaMapa(viaje == null ? 0 : viaje.aqui)));
+            return true;
+        }
         if (viaje != null && b == 0) {
             if (viaje.encima(mx, my)) {
                 if (viaje.clic(mx, my)) {
@@ -586,7 +635,27 @@ public final class PantallaMapa extends Screen {
                 }
             }
         }
+        if (b == 0 && viaje == null) {
+            clic = new double[]{mx, my};
+        }
         return super.mouseClicked(mx, my, b);
+    }
+
+    /** Un clic sin arrastrar pone el marcador ahí; otro clic encima lo quita. */
+    @Override
+    public boolean mouseReleased(double mx, double my, int b) {
+        if (b == 0 && clic != null && Math.abs(mx - clic[0]) + Math.abs(my - clic[1]) < 4 && Marcas.equipo != null) {
+            var yo = Marcas.mio();
+            if (yo != null && yo.marca() && Math.abs(mx - sx(yo.mx() + 0.5)) < 8 && my > sz(yo.mz() + 0.5) - 19 && my < sz(yo.mz() + 0.5) + 4) {
+                Marcas.quitar();
+            } else {
+                double x = bajo != null ? bajo[0] : cx + (mx - width / 2.0) / zoom;
+                double z = bajo != null ? bajo[1] : cz + (my - height / 2.0) / zoom;
+                Marcas.poner((int) Math.floor(x), (int) Math.floor(z));
+            }
+        }
+        clic = null;
+        return super.mouseReleased(mx, my, b);
     }
 
     @Override

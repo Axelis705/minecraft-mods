@@ -84,6 +84,8 @@ public final class Lideres {
                 Permisos.ventanilla(c.player());
             } else if (r.id().equals("permiso")) {
                 Permisos.comprar(c.player(), Permisos.de(r.opcion()));
+            } else if (r.id().equals("equipo")) {
+                Equipos.pide(c.player(), r.opcion());
             } else if (r.id().equals("mapa")) {
                 Torres.pide(c.player(), r.opcion());
             } else if (r.id().equals("vuelo")) {
@@ -309,8 +311,26 @@ public final class Lideres {
     private static void medalla(ServerPlayer p, Entrenador t) {
         Medallas.cambiar(p, t.gimnasio, true);
         Datos.Cupula z = Datos.get().cupulas.get("zona" + (t.gimnasio + 1));
+        anunciar(p, t, z);
         if (z != null && Cupulas.falta(p, z) == null) {
             Aviso.mandar(p, "pase", Aviso.Icono.BROTE, Aviso.VERDE, "Camino abierto", "Ya puedes entrar a " + (z.titulo.isEmpty() ? "la zona " + (t.gimnasio + 1) : z.titulo), "");
+        }
+    }
+
+    /** A todos, en el chat: quién lo venció, hasta qué nivel puede entrenar ahora y a dónde puede ir. */
+    private static void anunciar(ServerPlayer p, Entrenador t, Datos.Cupula z) {
+        int n = t.gimnasio;
+        int[] tope = Config.actual.medallasTope;
+        var gris = net.minecraft.ChatFormatting.GRAY;
+        var oro = net.minecraft.ChatFormatting.GOLD;
+        var m = net.minecraft.network.chat.Component.literal("★ ").withStyle(oro)
+                .append(net.minecraft.network.chat.Component.literal(p.getGameProfile().getName()).withStyle(net.minecraft.ChatFormatting.WHITE, net.minecraft.ChatFormatting.BOLD))
+                .append(net.minecraft.network.chat.Component.literal(" venció a ").withStyle(gris)).append(net.minecraft.network.chat.Component.literal(t.nombre).withStyle(oro))
+                .append(net.minecraft.network.chat.Component.literal(" y ganó la medalla " + n + ". ¡Felicidades!").withStyle(gris));
+        p.server.getPlayerList().broadcastSystemMessage(m, false);
+        if (n <= tope.length) {
+            p.server.getPlayerList().broadcastSystemMessage(net.minecraft.network.chat.Component.literal("   Sus Pokémon ya pueden llegar al nivel " + tope[n - 1]
+                    + (z != null && !z.titulo.isEmpty() ? " y su próximo destino es " + z.titulo + "." : ".")).withStyle(gris), false);
         }
     }
 

@@ -39,7 +39,8 @@ public final class Lugares {
     static final Diseno DISENO = new Diseno("lugares.bin", false);
     private static final Deque<Long> COLA = new ArrayDeque<>();
     private static final long CAMPISTAS = Long.MIN_VALUE;
-    private static List<Lugar> todos;
+    private static volatile List<Lugar> todos;
+    private static volatile java.util.Set<Long> cofres;
 
     public static List<Lugar> todos() {
         if (todos == null) {
@@ -54,8 +55,18 @@ public final class Lugares {
     }
 
     /** ¿Es el cofre de una ruina? */
-    static boolean cofre(BlockPos p) {
-        return todos().stream().anyMatch(l -> l.cofre != null && l.cofre[0] == p.getX() && l.cofre[1] == p.getY() && l.cofre[2] == p.getZ());
+    public static boolean cofre(BlockPos p) {
+        return cofres().contains(p.asLong());
+    }
+
+    /** Dónde está el cofre de cada ruina. */
+    public static java.util.Set<Long> cofres() {
+        if (cofres == null) {
+            java.util.Set<Long> s = new java.util.HashSet<>();
+            todos().stream().filter(l -> l.cofre != null).forEach(l -> s.add(BlockPos.asLong(l.cofre[0], l.cofre[1], l.cofre[2])));
+            cofres = s;
+        }
+        return cofres;
     }
 
     static boolean pendiente(Datos d, long k) {
@@ -113,8 +124,8 @@ public final class Lugares {
                 if (p.distanceToSqr(l.x + 0.5, l.y, l.z + 0.5) < 20 * 20 && Datos.jugador(p.getUUID()).descubiertos.add(l.tipo + ":" + l.x + "," + l.z)) {
                     Datos.cambio();
                     switch (l.tipo) {
-                        case "campamento" -> Aviso.mandar(p, "lugar", Aviso.Icono.ESPADA, Aviso.AZUL, "Campamento de entrenadores", "Gánales y te pagan, una vez al día", "zona");
-                        case "ruina" -> Aviso.mandar(p, "lugar", Aviso.Icono.ESTRELLA, Aviso.ORO, "Ruinas antiguas", "Busca su cofre: lo que trae es solo tuyo", "zona");
+                        case "campamento" -> Aviso.mandar(p, "lugar", Aviso.Icono.ESPADA, Aviso.AZUL, "Campamento de entrenadores", "¿Te animas a pelear?", "zona");
+                        case "ruina" -> Aviso.mandar(p, "lugar", Aviso.Icono.ESTRELLA, Aviso.ORO, "Ruinas antiguas", "¿Qué habrá adentro?", "zona");
                         default -> Aviso.mandar(p, "lugar", Aviso.Icono.ESCUDO, Aviso.VERDE, "Ayuntamiento", "Aquí se compran los permisos para montar Pokémon", "zona");
                     }
                 }

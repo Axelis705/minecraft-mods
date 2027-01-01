@@ -93,6 +93,23 @@ public final class Config {
     public int pokeBallsIniciales = 5;
     /** Recetas que no existen en el servidor. */
     public java.util.List<String> recetasFuera = new java.util.ArrayList<>(java.util.List.of("cobblemon:healing_machine"));
+    /** Quitar también las de lo que da demasiado poder o se vende: megas, Z, Tera, Dynamax, fusiones, Master Ball, fósiles, celular... (ver serie/Crafteos). */
+    public boolean quitarRecetasFuertes = true;
+    /** Las que sí se quieren de esas: por su nombre o por lo que dan ("mega_showdown:mega_bracelet"). */
+    public java.util.List<String> recetasPermitidas = new java.util.ArrayList<>();
+    /** Un Pokémon raro (alfa, variocolor, legendario, inicial...) es del jugador al que le salió: solo él lo captura o pelea con él. */
+    public boolean rarosConDueno = true;
+    /** Minutos entre un raro y otro: para el mismo jugador y en todo el servidor (0 = sin freno). Los variocolor no esperan. */
+    public double rarosCadaJugador = 20;
+    public double rarosCadaServidor = 5;
+    /** Minutos entre un legendario salvaje y otro en todo el servidor. */
+    public double legendariosCada = 120;
+    /** El botón Bank de CobbleDollars: vender objetos a cambio de dinero. */
+    public boolean venderObjetos = false;
+    /** Lo que cuestan en el Poké Mart de la primera ciudad (0 = no se vende). */
+    public java.util.Map<String, Integer> tecnologia = new java.util.LinkedHashMap<>(java.util.Map.of("celular:phone", 2500, "cobblenav:pokenav_item_base", 4000, "cobblenav:pokefinder_item_red", 6000));
+    /** Cuántos caben en un equipo de jugadores. */
+    public int equipoMaximo = 4;
     /** Los Pokémon solo se curan en las máquinas de las ciudades (y con pociones): ni caminando, ni esperando, ni durmiendo. */
     public boolean curarSoloEnMaquinas = true;
     /** Los legendarios no salen mientras el máximo del día sea menor a esto. */
@@ -230,6 +247,9 @@ public final class Config {
             }
         }
         recetasFuera = recetasFuera == null ? base.recetasFuera : recetasFuera;
+        recetasPermitidas = recetasPermitidas == null ? base.recetasPermitidas : recetasPermitidas;
+        tecnologia = tecnologia == null ? base.tecnologia : tecnologia;
+        equipoMaximo = Math.clamp(equipoMaximo, 2, 8);
         teclasVistas = teclasVistas == null ? base.teclasVistas : teclasVistas;
         horaCambio = Math.floorMod(horaCambio, 24);
         tamanoTop = Math.max(1, Math.min(100, tamanoTop));

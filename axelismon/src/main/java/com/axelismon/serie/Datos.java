@@ -66,6 +66,7 @@ public final class Datos {
     public java.util.Set<Long> repasados = new java.util.HashSet<>();
     /** Sube cuando cambian los nombres o las reglas de la isla, para poner al día los mundos ya preparados. */
     public int version;
+    public java.util.List<Equipos.Equipo> equipos = new java.util.ArrayList<>();
 
     public static final class Jugador {
         public String nombre = "";

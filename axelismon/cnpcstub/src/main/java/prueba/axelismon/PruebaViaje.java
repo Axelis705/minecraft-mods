@@ -320,7 +320,10 @@ final class PruebaViaje {
                         System.out.println("[PRUEBA] FALLA: " + e);
                     }
                 }
-                if (v == 160) {
+                if (v > 160) {
+                    PruebaEquipo.tick(mc, v - 160, lugar(9));
+                }
+                if (v == 160 + 440) {
                     System.out.println("[PRUEBA] viaje terminado");
                     mc.stop();
                 }

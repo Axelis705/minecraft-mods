@@ -5,7 +5,9 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "DormirMixin",
-    "DespegueMixin"
+    "DespegueMixin",
+    "LunaMixin",
+    "VenderMixin"
   ],
   "injectors": {
     "defaultRequire": 0

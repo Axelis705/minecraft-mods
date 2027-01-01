@@ -87,6 +87,14 @@ public final class AxelismonClient implements ClientModInitializer {
             if (npc || screen instanceof InventoryScreen) {
                 PestanaVentana.cambiar(screen);
             }
+            if (!Config.actual.venderObjetos && screen.getClass().getName().equals("fr.harmex.cobbledollars.common.client.gui.screen.ShopScreen")) {
+                // el dinero se gana jugando, no vendiendo: sin el botón Bank (el servidor tampoco lo acepta, ver VenderMixin)
+                com.axelismon.client.mixin.PantallaAccesor q = (com.axelismon.client.mixin.PantallaAccesor) screen;
+                java.util.function.Predicate<Object> bank = o -> o.getClass().getName().endsWith(".BankButton");
+                q.axelismon$dibujables().removeIf(bank);
+                q.axelismon$hijos().removeIf(bank);
+                q.axelismon$narrables().removeIf(bank);
+            }
             if (npc && !(screen instanceof AbstractContainerScreen<?>)) {
                 // su libro de misiones también toma los colores del estilo elegido
                 ScreenEvents.beforeRender(screen).register((s, g, mx, my, dt) -> {
@@ -133,6 +141,8 @@ public final class AxelismonClient implements ClientModInitializer {
         Avisos.registrar();
         PantallaCharla.registrar();
         MapaCliente.registrar();
+        Marcas.registrar();
+        CofreRuina.registrar();
         NubesCliente.registrar();
         Teclas.registrar();
         CajaCliente.registrar();

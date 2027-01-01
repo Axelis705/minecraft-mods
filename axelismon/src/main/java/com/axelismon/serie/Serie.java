@@ -52,6 +52,7 @@ public final class Serie {
                 Tiendas.segundo(s);
                 Vuelos.segundo(s);
                 Lugares.segundo(s);
+                Equipos.segundo(s);
                 if (Lideres.hay) {
                     com.axelismon.compat.CobblemonVuelo.segundo(s);
                 }
@@ -81,6 +82,7 @@ public final class Serie {
         Mercado.registrar();
         Torres.registrar();
         Lugares.registrar();
+        Equipos.registrar();
         Repaso.registrar();
         Luz.registrar();
         if (FabricLoader.getInstance().isModLoaded("cobblemon")) {
@@ -89,6 +91,7 @@ public final class Serie {
                 com.axelismon.compat.CobblemonMisiones.registrar();
                 com.axelismon.compat.CobblemonLideres.registrar();
                 com.axelismon.compat.CobblemonVuelo.registrar();
+                com.axelismon.compat.CobblemonRaros.registrar();
                 Lideres.hay = true;
                 ServerLifecycleEvents.SERVER_STARTED.register(s -> Axelismon.LOG.info("[Axelismon] Pokémon con modelo: {} de {}",
                         com.cobblemon.mod.common.api.pokemon.PokemonSpecies.INSTANCE.getImplemented().size(), com.cobblemon.mod.common.api.pokemon.PokemonSpecies.INSTANCE.getSpecies().size()));
@@ -207,6 +210,7 @@ public final class Serie {
         Torres.comandos(d);
         Vuelos.comandos(d);
         Permisos.comandos(d);
+        Equipos.comandos(d);
     }
 
     private static int listo(CommandSourceStack s) {
