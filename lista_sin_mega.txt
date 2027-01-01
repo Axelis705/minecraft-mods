@@ -1,0 +1,15 @@
+MOD cobblemon 1.8.4F Cobblemon-fabric-1.8.4+1.21.1.jar 139966403 
+MOD fabric-api 0.116.19+1.21.1 fabric-api-0.116.19+1.21.1.jar 2453994 lo pide cobblemon
+MOD fabric-language-kotlin 1.14.4+kotlin.2.5.0 fabric-language-kotlin-1.14.4+kotlin.2.5.0.jar 8344584 
+MOD allthemons R5.0 AllTheMons [R5.0].jar 13992464 
+MOD cobblemon-alatias-fakemon-pack 2.0.2F Cobblemon AFP 2.0.2-1.21.1-Fabric.jar 121034692 
+MOD lively-mons 1.12.1+mod lively-mons-1.12.1.jar 30353879 
+MOD toons-mons 1.7.1+mod toons-mons-1.7.1.jar 21358164 
+MOD fakemon-iron-and-gold 3.1.1+mod fakemon-iron-and-gold-3.1.1.jar 6688972 
+MOD silents-minemons 4.6.3+mod silents-minemons-4.6.3.jar 4218987 
+MOD craftemon 1.9.1+mod craftemon-1.9.1.jar 2512144 
+MOD fais-mythical-monstrosities 0.1.9.1 fais-mythical-monstrosities-0.1.9.1.jar 19486822 
+MOD cobblemon-trunkified 1.0.1+mod cobblemon-trunkified-1.0.1.jar 666700 
+MOD extra-eeveelutions 1.2_ModVer. extra-eeveelutions-1.2.jar 809201 
+DATAPACK extra-paradox-mons Paradox_24.1 extra paradox mons 1.8.zip 4994520 
+DATAPACK cobblemon-seavls-bizarremons 1.2.2 Seavls Bizarremon 1.2.2v.zip 2848847 
