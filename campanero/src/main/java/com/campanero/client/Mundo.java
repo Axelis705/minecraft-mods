@@ -390,7 +390,7 @@ public final class Mundo {
         long n = System.nanoTime();
         float ms = (n - cuadro) / 1.0E6F;
         cuadro = n;
-        if (ms > 400) {
+        if (ms > 400 || com.axeliscore.video.client.Grabadora.ACTIVA) {          // al grabar, siempre completo
             return;
         }
         promedio += (ms - promedio) * 0.02F;
