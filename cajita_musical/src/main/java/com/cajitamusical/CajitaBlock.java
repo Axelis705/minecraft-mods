@@ -31,7 +31,7 @@ public class CajitaBlock extends BaseEntityBlock {
     /** Hacia dónde mira el frente (de donde sale el camino). */
     public static final DirectionProperty FRENTE = HorizontalDirectionalBlock.FACING;
     /** Cuánta luz da (solo cambia en el cliente, mientras se abre). */
-    public static final IntegerProperty LUZ = IntegerProperty.create("luz", 0, 4);
+    public static final IntegerProperty LUZ = IntegerProperty.create("luz", 0, 12);
     private static final VoxelShape X = Block.box(3, 0, 1.5, 13, 9, 14.5), Z = Block.box(1.5, 0, 3, 14.5, 9, 13);
 
     public CajitaBlock(Properties p) {

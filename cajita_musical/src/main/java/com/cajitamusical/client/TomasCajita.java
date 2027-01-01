@@ -126,6 +126,8 @@ final class TomasCajita {
 
     private static void todas(ClientTest.Script t) {
         t.add("registrar", 500, () -> {
+            // al grabar, los pedazos de mundo que cambian se preparan en el mismo cuadro
+            MC.options.prioritizeChunkUpdates().set(net.minecraft.client.PrioritizeChunkUpdates.NEARBY);
             MinecraftForge.EVENT_BUS.addListener(EventPriority.HIGHEST, (TickEvent.RenderTickEvent e) -> {
                 if (e.phase == TickEvent.Phase.START && MC.level != null && c != null) {
                     float s = s();

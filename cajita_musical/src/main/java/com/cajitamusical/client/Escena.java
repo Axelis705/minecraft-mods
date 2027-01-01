@@ -155,7 +155,8 @@ final class Escena {
             float k = c.lleva(p) / p.dura;
             ps.pushPose();
             ps.translate(p.pos.getX() - cam.x, p.pos.getY() - cam.y, p.pos.getZ() - cam.z);
-            una(c, p, Math.max(0, k), ps, buf);
+            // (ya puesto el bloque, se queda quieta encima un momento: el juego tarda unos cuadros en preparar el de verdad)
+            una(c, p, Mth.clamp(k, 0, 1), ps, buf);
             ps.popPose();
         }
     }
@@ -163,9 +164,6 @@ final class Escena {
     private static void una(Cuento c, Pieza p, float k, PoseStack ps, MultiBufferSource buf) {
         switch (p.tipo) {
             case Pieza.BRINCO -> {
-                if (k >= 1.0F) {
-                    return;             // ya está el de verdad
-                }
                 // sube y baja; la nieve se va adelgazando encima del pasto
                 float alto = (0.16F + 0.12F * p.azar) * (float) Math.sin(Math.PI * Tiempos.suave(0, 1, k)), nieve = 0.125F * (1 - Tiempos.suave(0.05F, 0.75F, k));
                 float e = 1.002F;
@@ -180,9 +178,6 @@ final class Escena {
                 }
             }
             case Pieza.CAMINO -> {
-                if (k >= 1.0F) {
-                    return;
-                }
                 float y = 0.30F * (float) Math.sin(Math.PI * Tiempos.suave(0, 1, k)), e = 0.55F + 0.452F * Tiempos.suave(0, 0.5F, k);
                 ps.translate(0.5, y + 0.002, 0.5);
                 ps.mulPose(new Quaternionf().rotationXYZ((p.azar - 0.5F) * 0.7F * (1 - Tiempos.suave(0, 0.9F, k)), 0, (0.5F - p.azar) * 0.6F * (1 - Tiempos.suave(0, 0.9F, k))));
@@ -191,9 +186,6 @@ final class Escena {
                 suelto(p.despues, p.pos, c.nivel, ps, buf);
             }
             case Pieza.BROTE -> {
-                if (p.estado == 1) {
-                    return;
-                }
                 float e = rebote(k) * Math.min(1, k * 4);
                 if (e <= 0.01F) {
                     return;
@@ -206,9 +198,6 @@ final class Escena {
                 bloque(p.despues, p.pos, c.nivel, ps, buf);
             }
             case Pieza.HOJA -> {
-                if (p.estado == 1) {
-                    return;
-                }
                 float e = rebote(k) * 0.999F;
                 if (e <= 0.02F) {
                     return;
@@ -219,9 +208,6 @@ final class Escena {
                 bloque(p.despues, p.pos, c.nivel, ps, buf);
             }
             case Pieza.TRONCO -> {
-                if (k >= 1) {
-                    return;
-                }
                 // la corteza nueva crece desde adentro
                 float e = 0.90F + 0.104F * Tiempos.suave(0, 1, k);
                 ps.translate(0.5, 0.5, 0.5);
@@ -244,9 +230,6 @@ final class Escena {
                 bloque(p.antes, p.pos, c.nivel, ps, buf);
             }
             case Pieza.VUELA -> {
-                if (p.estado == 1) {
-                    return;
-                }
                 float e = Tiempos.suave(0, 1, k), q = 1 - e, tam = Math.min(1, k * 3) * (0.35F + 0.649F * e);
                 Vec3 d = p.desde.subtract(Vec3.atLowerCornerOf(p.pos));
                 double g = q * 1.5;

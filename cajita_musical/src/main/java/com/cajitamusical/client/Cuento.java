@@ -382,7 +382,7 @@ final class Cuento {
                 p.puestoEn = brinco ? t - 100 : t;
             }
             // ya puesto el bloque de verdad, la pieza se queda un ratito encima mientras el juego lo prepara
-            if (p.estado == 1 && k >= 1 && t - p.puestoEn > 0.45F) {
+            if (p.estado == 1 && k >= 1 && t - p.puestoEn > 0.6F) {
                 p.estado = 2;
                 activas.set(i, activas.get(activas.size() - 1));
                 activas.remove(activas.size() - 1);
@@ -407,7 +407,7 @@ final class Cuento {
                 x.luz = luz;
             }
         }
-        int lc = Math.round(4 * Tiempos.suave(0.3F, 1.9F, t));
+        int lc = Math.round(12 * Tiempos.suave(0.3F, 1.9F, t));
         if (nivel.getBlockState(caja).is(CajitaMusical.CAJITA.get()) && nivel.getBlockState(caja).getValue(CajitaBlock.LUZ) != lc) {
             luzCaja = lc;
             nivel.setBlock(caja, nivel.getBlockState(caja).setValue(CajitaBlock.LUZ, lc), 18);

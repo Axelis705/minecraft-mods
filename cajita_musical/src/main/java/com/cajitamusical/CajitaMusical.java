@@ -44,7 +44,7 @@ public final class CajitaMusical {
     private static final DeferredRegister<CreativeModeTab> PESTANAS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
 
     public static final RegistryObject<Block> CAJITA = BLOQUES.register("cajita", () -> new CajitaBlock(BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_BROWN).strength(0.6F).sound(SoundType.WOOD).noOcclusion().lightLevel(s -> s.getValue(CajitaBlock.LUZ) * 3)
+            .mapColor(MapColor.COLOR_BROWN).strength(0.6F).sound(SoundType.WOOD).noOcclusion().lightLevel(s -> s.getValue(CajitaBlock.LUZ))
             .pushReaction(PushReaction.BLOCK)));
     // ---- los de la ilusión: nunca se ponen en el mundo de verdad (salvo el árbol seco, en el escenario)
     public static final RegistryObject<RamaBlock> RAMA = BLOQUES.register("rama", () -> new RamaBlock(madera().noOcclusion()));
