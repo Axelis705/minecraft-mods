@@ -293,7 +293,7 @@ vec4 sector() {
     vec3 c = col * (exp(-max(orilla, 0.0) * 9.0) * 0.9 + trazo(orilla - 0.10, 0.035) * 1.3) * A.z;
     c += col * llena * (0.20 + 0.16 * sin(y * 60.0 - Tiempo * 12.0)) * A.z + BLANCO * exp(-abs(y - A.x) * 60.0) * 1.2 * A.z;
     float n = nubes(vec2(x * 3.0 + y * 7.0, y * 9.0 - Tiempo * 3.0));
-    c += (BLANCO * 1.6 + ORO) * A.y * smoothstep(0.0, 0.4, n + A.y * 0.7 - 0.35) * smoothstep(0.0, 0.25, orilla);
+    c += (BLANCO * 0.55 + ORO * 0.85) * A.y * smoothstep(0.0, 0.4, n + A.y * 0.7 - 0.35) * smoothstep(0.0, 0.25, orilla);
     float gr = abs(ruido(vec2(x * 4.0, y * 16.0)) - 0.5);
     c += vec3(1.0, 0.42, 0.08) * exp(-gr * 26.0) * min(1.0, A.y * 2.2) * 1.3;
     float f = smoothstep(0.03, 0.10, y);
