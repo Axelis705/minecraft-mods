@@ -257,6 +257,25 @@ public final class MapaCliente {
                         }
                     }
                 }
+                // los puntos vacíos de la orilla llevan el color de su vecino (invisible): si no, al suavizar sale una raya oscura entre dos zonas
+                int mw = w / 4;
+                int mh = h / 4;
+                for (int z = 0; z < mh; z++) {
+                    for (int x = 0; x < mw; x++) {
+                        if (m.getPixelRGBA(x, z) != 0) {
+                            continue;
+                        }
+                        for (int j = 0; j < 9; j++) {
+                            int vx = x + j % 3 - 1;
+                            int vz = z + j / 3 - 1;
+                            int v = vx < 0 || vz < 0 || vx >= mw || vz >= mh ? 0 : m.getPixelRGBA(vx, vz);
+                            if (v >>> 24 != 0) {
+                                m.setPixelRGBA(x, z, v & 0xFFFFFF);
+                                break;
+                            }
+                        }
+                    }
+                }
                 Minecraft.getInstance().execute(() -> {
                     if (!DESCUBIERTAS.contains(zona)) {
                         n.close();
