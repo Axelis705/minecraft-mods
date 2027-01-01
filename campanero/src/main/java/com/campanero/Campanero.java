@@ -66,7 +66,7 @@ public class Campanero extends Jefe {
 
     // ------------------------------------------------------------------ sus ataques
 
-    private static final Ataque TAJO = new Ataque("tajo").clip("tajo").dura(68).golpe(49).distancia(0, 7.5F).peso(4).espera(50).despues(14).marca(true)
+    private static final Ataque TAJO = new Ataque("tajo").clip("tajo").dura(68).golpe(49).distancia(0, 9F).peso(5).espera(30).despues(14).marca(true)
             .mientras((j, o, t) -> {
                 if (t == 2 || t == 17) {
                     c(j).encarar(o, 50);
@@ -86,22 +86,24 @@ public class Campanero extends Jefe {
                     Fx.shakeNear(j, 24, 0.8F, 14);
                 }
             });
-    private static final Ataque ESTOCADA = new Ataque("estocada").clip("estocada").dura(44).golpe(23).distancia(7F, 22F).peso(4).espera(90).despues(16)
+    private static final Ataque ESTOCADA = new Ataque("estocada").clip("estocada").dura(44).golpe(23).distancia(7F, 24F).peso(2).espera(110).despues(16)
             .marca(true).alEmpezar((j, o) -> {
                 Aviso.linea(j.level(), j.position(), j.getYRot(), 17F, 3.2F, 23).color(ROJO).dano(j, j.dano(12)).empuje(0.9, 0.45).sonido("", 0, 0)
                         .particulas("").lanzar();
                 Combate.sonido(j.level(), j.position(), "campanero:cargar", 1.6F, 0.75F);
             }).alGolpe((j, o) -> {
                 Vec3 antes = j.position();
-                j.move(MoverType.SELF, Combate.adelante(j.getYRot()).scale(12));
+                j.move(MoverType.SELF, Combate.adelante(j.getYRot()).scale(c(j).hastaDonde(12)));
                 Combate.sonido(j.level(), antes, "campanero:estocada", 2F, 1F);
                 Suceso.poner(j.level(), Suceso.GRIETA, antes, j.getYRot(), 34, 15F, j.getRandom().nextFloat() * 50, 0);
                 Suceso.poner(j.level(), Suceso.DESTELLO, j.position().add(Combate.adelante(j.getYRot()).scale(5)).add(0, 2.4, 0), 0, 10, 5F, 0, 0);
                 Fx.shakeNear(j, 22, 0.6F, 10);
             });
     private static final Ataque CLAVAR = new Ataque("clavar").clip("clavar").dura(176).golpe(20).distancia(0, 15F).peso(3).espera(560).despues(20).marca(true)
-            .alEmpezar((j, o) -> Aviso.circulo(j.level(), j.position(), 5F, 20).color(ORO).dano(j, j.dano(10)).empuje(1.1, 0.5).sonido("", 0, 0)
-                    .particulas("").lanzar())
+            .alEmpezar((j, o) -> {
+                c(j).alCentro();
+                Aviso.circulo(j.level(), j.position(), 5F, 20).color(ORO).dano(j, j.dano(10)).empuje(1.1, 0.5).sonido("", 0, 0).particulas("").lanzar();
+            })
             .alGolpe((j, o) -> {
                 Combate.sonido(j.level(), j.position(), "campanero:clavar", 2.4F, 1F);
                 Fx.shakeNear(j, 28, 0.9F, 18);
@@ -150,7 +152,10 @@ public class Campanero extends Jefe {
             });
     /** Las doce. Se congela todo en el tick 40; si no le quitan {@link #PARA_ROMPER} de su vida, en el 220 cae. */
     private static final Ataque ULTIMA = new Ataque("ultima").clip("ultima").dura(280).golpe(CONGELA_EN).distancia(0, 64).espera(0).despues(20)
-            .alEmpezar((j, o) -> Combate.sonido(j.level(), j.position(), "campanero:congelar", 4F, 1.48F))
+            .alEmpezar((j, o) -> {
+                c(j).alCentro();
+                Combate.sonido(j.level(), j.position(), "campanero:congelar", 4F, 1.48F);
+            })
             .alGolpe((j, o) -> c(j).detener()).mientras((j, o, t) -> c(j).durante(t));
     private static final Ataque ROTO = new Ataque("roto").clip("roto").dura(140).golpe(10).distancia(0, 64).espera(0).despues(20).alGolpe((j, o) -> {
         Combate.sonido(j.level(), j.position(), "campanero:mandoble", 2F, 0.7F);
@@ -182,6 +187,13 @@ public class Campanero extends Jefe {
     private int paraSonar = 90, desdeDespertar = -1, fogonazo = -1;
     private float quitado;
     private Suceso caratula, cielo;
+    /** El centro de su reloj: ahí despertó, y de ahí no se aleja. */
+    private Vec3 centro;
+    private int solo;
+    /** (Pruebas) sin esto no vuelve a dormir aunque no haya con quién pelear. */
+    public boolean conIA = true;
+    /** Hasta dónde puede ir él, y desde dónde (y hasta dónde) el borde del reloj regresa a los que pelean. */
+    static final double LIMITE = 15, BORDE = 19, LIBRE = 27;
 
     /** (Cliente) fuerza del fogonazo de la campana (baja solo) y el filo de la manecilla. */
     public float brillo;
@@ -323,8 +335,67 @@ public class Campanero extends Jefe {
 
     void ponerCaratula() {
         if (caratula == null || caratula.isRemoved()) {
-            caratula = Suceso.poner(level(), Suceso.CARATULA, position(), 180F, 0, Suceso.RADIO, 0, 0).de(this);
+            caratula = Suceso.poner(level(), Suceso.CARATULA, centro == null ? position() : centro, 180F, 0, Suceso.RADIO, 0, 0).de(this);
         }
+    }
+
+    /** Da un paso en el tiempo y aparece en el centro de su reloj. */
+    private void alCentro() {
+        if (centro == null || position().distanceTo(centro) < 2) {
+            return;
+        }
+        Suceso.poner(level(), Suceso.DESTELLO, position().add(0, 3, 0), 0, 14, 6F, 0, 0);
+        teleportTo(centro.x, centro.y, centro.z);
+        setDeltaMovement(Vec3.ZERO);
+        Suceso.poner(level(), Suceso.DESTELLO, position().add(0, 3, 0), 0, 16, 7F, 0, 0);
+        Combate.sonido(level(), position(), "campanero:regreso", 2.5F, 0.7F);
+        encarar(getTarget(), 360);
+    }
+
+    /** Cuánto puede avanzar de frente sin salirse de su reloj. */
+    private double hastaDonde(double quiere) {
+        Vec3 f = Combate.adelante(getYRot());
+        double d = quiere;
+        while (centro != null && d > 2 && position().add(f.scale(d)).distanceTo(centro) > LIMITE) {
+            d -= 0.5;
+        }
+        return d;
+    }
+
+    /** El borde del reloj no deja salir a los que pelean (un empujón hacia adentro); quien logra pasarlo, queda libre. */
+    private void borde() {
+        for (ServerPlayer p : rivales(64)) {
+            double dx = centro.x - p.getX(), dz = centro.z - p.getZ(), d = Math.sqrt(dx * dx + dz * dz);
+            if (d > BORDE && d < LIBRE && Math.abs(p.getY() - centro.y) < 14) {
+                Vec3 v = p.getDeltaMovement();
+                double f = 0.35 + (d - BORDE) * 0.07;
+                p.setDeltaMovement(dx / d * f, Math.max(v.y, p.onGround() ? 0.22 : v.y), dz / d * f);
+                p.hurtMarked = true;
+                if (tickCount % 8 == 0) {
+                    Suceso.poner(level(), Suceso.DESTELLO, p.position().add(-dx / d, 1, -dz / d), 0, 12, 2.4F, 0, 0);
+                }
+            }
+        }
+    }
+
+    /** Si ya no queda nadie con quién pelear (murieron o se fueron), se cura, regresa a su lugar y vuelve a dormir. */
+    private void descansar() {
+        solo = 0;
+        hora(0);
+        regresos.clear();
+        pasos.clear();
+        paraSonar = 90;
+        entityData.set(DETENIDO, false);
+        setTarget(null);
+        setHealth(getMaxHealth());
+        forzarFase(0);
+        if (caratula != null) {
+            caratula.discard();
+            caratula = null;
+        }
+        alCentro();
+        getNavigation().stop();
+        dormir(true);
     }
 
     private void estallar() {
@@ -408,6 +479,8 @@ public class Campanero extends Jefe {
         super.despertarAhora();
         if (d && !level().isClientSide()) {
             desdeDespertar = 0;
+            centro = position();
+            solo = 0;
         }
     }
 
@@ -440,8 +513,22 @@ public class Campanero extends Jefe {
             Fx.shakeNear(this, 48, 1.1F, 26);
             fogonazo = -1;
         }
-        if (!dormido() && getTarget() != null) {
-            paraSonar--;
+        if (!dormido()) {
+            if (centro == null) {
+                centro = position();
+            }
+            if (getTarget() != null) {
+                paraSonar--;
+                borde();
+                if (ataqueActual() == null && position().distanceTo(centro) > LIMITE + 4) {
+                    alCentro();
+                }
+            }
+            solo = rivales(48).isEmpty() ? solo + 1 : 0;
+            if (solo > 240 && !isNoAi() && conIA) {
+                descansar();
+                return;
+            }
         }
         for (Player p : level().players()) {
             if (p.distanceTo(this) < 56) {

@@ -67,6 +67,7 @@ final class Escenario {
             Campanero j = Campanero.invocar(l, CENTRO, 0, dormido);
             j.goalSelector.removeAllGoals(g -> true);
             j.targetSelector.removeAllGoals(g -> true);
+            j.conIA = false;
             if (fase > 0) {
                 j.forzarFase(fase);
             }
@@ -170,6 +171,7 @@ final class Escenario {
         preparar(t);
         java.util.Set<String> vistos = new java.util.TreeSet<>();
         int[] max = {0};
+        double[] lejos = {0};
         t.add("aparece dormido", 1500, () -> mundo().getServer().execute(() -> {
             mundo().getEntitiesOfClass(Campanero.class, new AABB(BlockPos.containing(CENTRO)).inflate(90)).forEach(net.minecraft.world.entity.Entity::discard);
             Campanero.invocar(mundo(), CENTRO, 0, true);
@@ -188,6 +190,9 @@ final class Escenario {
             t.add("pelea fase " + f, 0, () -> fin[0] = System.currentTimeMillis() + 50000);
             t.waitFor("pelea solo, fase " + f, 60000, () -> {
                 Campanero j = jefe();
+                if (j != null) {
+                    lejos[0] = Math.max(lejos[0], j.position().distanceTo(CENTRO));
+                }
                 if (j != null && j.ataqueActual() != null) {
                     vistos.add(j.ataqueActual().id);
                     max[0] = Math.max(max[0], j.hora());
@@ -204,9 +209,15 @@ final class Escenario {
             t.check(max[0] >= 6, "el reloj avanza solo (llegó a las " + max[0] + ")");
             t.check(vistos.size() >= 6, "usa ataques distintos por su cuenta: " + vistos);
             t.check(jefe().fase() == 2, "pasó por sus tres fases");
+            t.check(vistos.contains("tajo"), "también usa los tajos");
+            t.check(lejos[0] < 20, "no se sale de su reloj (lo más lejos: " + Math.round(lejos[0]) + " bloques)");
         });
         t.waitFor("llega a las doce por su cuenta", 150000, () -> jefe() != null && jefe().detenido());
         t.shot2("solo_doce");
+        t.add("se van todos", 500, () -> t.cmd("gamemode spectator @a"));
+        t.waitFor("sin nadie con quién pelear, vuelve a dormir", 60000, () -> jefe() != null && jefe().dormido());
+        t.add("curado y en su lugar", 300, () -> t.check(jefe().getHealth() == jefe().getMaxHealth() && jefe().fase() == 0 && jefe().position().distanceTo(CENTRO) < 2,
+                "se curó y regresó al centro"));
     }
 
     static void pelea(ClientTest.Script t) {
