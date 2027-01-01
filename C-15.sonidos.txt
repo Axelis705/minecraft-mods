@@ -1,0 +1,11 @@
+20	minecraft:sounds/mob/slime/big1.ogg	0.800	0.813	-10.88	-60.00	33.63	false	LINEAR	10.39	-57.03	12.66	137.9	16.0	neutral
+28	campanero:sounds/molinete_1.ogg	2.400	1.000	0.50	-60.00	0.50	false	LINEAR	10.29	-57.06	12.81	138.1	115.2	hostile
+33	campanero:sounds/paso_4.ogg	0.900	0.999	0.50	-60.00	0.98	false	LINEAR	10.20	-57.09	12.95	138.2	32.0	hostile
+37	minecraft:sounds/step/grass1.ogg	0.150	1.000	-11.88	-60.00	33.75	false	LINEAR	10.15	-57.11	13.03	138.3	16.0	neutral
+37	minecraft:sounds/mob/slime/big3.ogg	0.800	1.272	-11.88	-60.00	33.75	false	LINEAR	10.15	-57.11	13.03	138.3	16.0	neutral
+49	campanero:sounds/paso_3.ogg	0.900	1.052	0.50	-60.00	4.10	false	LINEAR	9.90	-57.18	13.40	138.7	32.0	hostile
+64	campanero:sounds/paso_4.ogg	0.900	1.015	0.50	-60.00	6.80	false	LINEAR	9.58	-57.28	13.88	139.3	32.0	hostile
+98	minecraft:sounds/mob/slime/big4.ogg	0.800	0.828	-12.00	-60.00	33.75	false	LINEAR	8.89	-57.48	14.92	140.6	16.0	neutral
+115	minecraft:sounds/mob/slime/big2.ogg	0.800	1.249	-12.00	-60.00	34.75	false	LINEAR	8.63	-57.56	15.30	141.1	16.0	neutral
+121	minecraft:sounds/step/grass1.ogg	0.150	1.000	-12.00	-60.00	34.88	false	LINEAR	8.57	-57.58	15.40	141.2	16.0	neutral
+146	minecraft:sounds/mob/slime/big2.ogg	0.800	0.713	-12.00	-60.00	34.88	false	LINEAR	8.50	-57.60	15.50	141.3	16.0	neutral
