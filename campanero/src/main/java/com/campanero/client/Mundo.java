@@ -49,6 +49,8 @@ import java.util.concurrent.CompletableFuture;
 public final class Mundo {
     /** (Pruebas) Sin escenarios. */
     static boolean apagado;
+    /** (Grabaciones) Qué tan rápido cambia de época: 1 = como en el juego. */
+    static float rapidez = 1;
     private static final String[] NOMBRES = {null, "pasado", "futuro", "caida"};
     /** Cuántos ticks tarda en llegar cada una. */
     private static final float[] TARDA = {70, 84, 84, 50};
@@ -200,7 +202,7 @@ public final class Mundo {
 
     /** Qué tanto ya llegó (0..1). */
     private static float llego(float pt) {
-        return Mth.clamp((desde + pt) / TARDA[actual], 0, 1);
+        return Mth.clamp((desde + pt * rapidez) / TARDA[actual], 0, 1);
     }
 
     private static int quiere(Campanero j) {
@@ -238,7 +240,7 @@ public final class Mundo {
             }
         }
         quien = j;
-        desde++;
+        desde += rapidez;
         leer();
         if (!POR_SUBIR.isEmpty() && mc.player.tickCount % (j == null ? 5 : 2) == 0 && Malla.subirSiEsta(POR_SUBIR.peekFirst())) {
             POR_SUBIR.removeFirst();

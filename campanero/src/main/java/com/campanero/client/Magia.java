@@ -42,6 +42,8 @@ import java.util.WeakHashMap;
  */
 public final class Magia {
     private static final int CARATULA = 0, ONDA = 1, MANECILLA = 2, CORTINA = 3, MARCA = 4, TAJO = 5, DESTELLO = 6, COLUMNA = 7, LANZA = 8, GRIETA = 9, MOTA = 10, CARRIL = 11, DIANA = 12, SECTOR = 13, OLA = 14, CRATER = 15, HILO = 16, BARRERA = 17;
+    /** (Grabaciones) Qué tan fuertes van los destellos: 1 = como en el juego. */
+    static float tenue = 1;
     private static ShaderInstance magia, congelado;
     private static RenderTarget copia;
     private static final Matrix4f INVERSA = new Matrix4f();
@@ -90,7 +92,15 @@ public final class Magia {
         RenderSystem.blendFuncSeparate(GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA, GlStateManager.SourceFactor.ZERO,
                 GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA);
         RenderSystem.setShader(() -> magia);
+        float q = tenue >= 1 ? 1 : modo == DESTELLO || modo == COLUMNA ? tenue : modo == OLA || modo == ONDA || modo == CORTINA ? 0.4F + 0.6F * tenue : 1;
+        float[] k = RenderSystem.getShaderColor().clone();
+        if (q < 1) {
+            RenderSystem.setShaderColor(k[0] * q, k[1] * q, k[2] * q, k[3] * q);
+        }
         BufferUploader.drawWithShader(bb.end());
+        if (q < 1) {
+            RenderSystem.setShaderColor(k[0], k[1], k[2], k[3]);
+        }
     }
 
     /** Un cuadro acostado (uv de -1 a 1; el norte arriba). {@code volteado}: para verlo bien desde abajo. */

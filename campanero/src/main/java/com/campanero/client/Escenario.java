@@ -30,13 +30,14 @@ final class Escenario {
         if (ClientTest.enabled()) {
             net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(Escenario::mirar);
         }
+        Tomas.registrar();
         ClientTest.scenario("campanero_video", Escenario::video);
         ClientTest.scenario("campanero", Escenario::pelea);
         ClientTest.scenario("campanero_solo", Escenario::solo);
         ClientTest.scenario("campanero_probar", Escenario::probar);
     }
 
-    private static ServerLevel mundo() {
+    static ServerLevel mundo() {
         return Minecraft.getInstance().getSingleplayerServer().overworld();
     }
 
@@ -66,7 +67,7 @@ final class Escenario {
         return visto;
     }
 
-    private static void sv(Consumer<Campanero> c) {
+    static void sv(Consumer<Campanero> c) {
         Minecraft.getInstance().getSingleplayerServer().execute(() -> {
             Campanero j = jefe();
             if (j != null) {
@@ -145,7 +146,7 @@ final class Escenario {
     }
 
     /** Le deja un poquito de vida de esta fase y le pega: pasa a la que sigue. */
-    private static void aLaQueSigue(Campanero j) {
+    static void aLaQueSigue(Campanero j) {
         j.setHealth(j.getMaxHealth() * (j.fase() == 0 ? 0.665F : 0.335F));
         j.invulnerableTime = 0;
         j.hurt(j.level().damageSources().playerAttack(yo()), 300);
@@ -226,7 +227,7 @@ final class Escenario {
         t.add("fin", 500, () -> t.log("tomas listas"));
     }
 
-    private static ServerPlayer yo() {
+    static ServerPlayer yo() {
         return Minecraft.getInstance().getSingleplayerServer().getPlayerList().getPlayers().get(0);
     }
 
