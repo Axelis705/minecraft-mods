@@ -824,11 +824,10 @@ final class PruebaSerie {
         igual.accept("sin reclamar no se vuela", new Object[]{false, volar.invoke(null, p, 2)});
         igual.accept("reclama la de la zona 1", new Object[]{1, usar.invoke(null, p, poste[1])});
         igual.accept("a una no reclamada tampoco", new Object[]{false, volar.invoke(null, p, 2)});
-        p.setPos(centro[2][0] + 0.5, centro[2][1], centro[2][2] + 0.5);
         igual.accept("reclama la de la zona 2", new Object[]{2, usar.invoke(null, p, poste[2])});
-        cmd(con, "cupula cerrar zona1");
-        igual.accept("a una ciudad cerrada no", new Object[]{false, volar.invoke(null, p, 1)});
-        cmd(con, "cupula auto zona1");
+        cmd(con, "cupula cerrar zona2");
+        igual.accept("a una ciudad cerrada no", new Object[]{false, volar.invoke(null, p, 2)});
+        cmd(con, "cupula auto zona2");
         igual.accept("nada de esto cobró", new Object[]{500, cmd(con, "monedas ver PruebaVuelo")});
         p.setPos(centro[2][0] + 60, centro[2][1], centro[2][2]);
         igual.accept("lejos de la parada no", new Object[]{false, volar.invoke(null, p, 1)});

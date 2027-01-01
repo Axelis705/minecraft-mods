@@ -21,6 +21,15 @@ public abstract class CamaraMixin {
     @Shadow
     protected abstract void setRotation(float yaw, float pitch);
 
+    @Shadow
+    private Entity entity;
+
+    /** En el viaje rápido se ve desde más lejos, para que salga completo el Pokémon. */
+    @org.spongepowered.asm.mixin.injection.ModifyVariable(method = "getMaxZoom", at = @At("HEAD"), argsOnly = true)
+    private float axelismon$lejos(float d) {
+        return entity != null && entity.getVehicle() instanceof com.axelismon.Vuelo ? d * 2.3f : d;
+    }
+
     @Inject(method = "setup", at = @At("TAIL"))
     private void axelismon$tiembla(BlockGetter w, Entity e, boolean lejos, boolean espejo, float pt, CallbackInfo ci) {
         float f = ManoCliente.temblor(e, pt);

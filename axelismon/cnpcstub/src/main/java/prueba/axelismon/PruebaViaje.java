@@ -76,6 +76,31 @@ final class PruebaViaje {
         mc.gameMode.useItemOn(mc.player, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(poste[zona]), Direction.SOUTH, poste[zona], false));
     }
 
+    private static void abrirMapa(Minecraft mc) {
+        try {
+            var c = Class.forName("com.axelismon.client.PantallaMapa").getDeclaredConstructor();
+            c.setAccessible(true);
+            mc.setScreen((net.minecraft.client.gui.screens.Screen) c.newInstance());
+        } catch (ReflectiveOperationException e) {
+            System.out.println("[PRUEBA] FALLA: " + e);
+        }
+    }
+
+    /** La canasta sola en la parada 2, con el Pokémon de cada ciudad, para ver que a todos les quede. */
+    private static void canasta(Minecraft mc, int zona) {
+        MinecraftServer s = mc.getSingleplayerServer();
+        s.execute(() -> {
+            try {
+                Object q = Class.forName("com.axelismon.Paradas").getMethod("de", int.class).invoke(null, zona);
+                Object v = Class.forName("com.axelismon.Vuelo").getMethod("crear", net.minecraft.world.level.Level.class, int.class, int.class, String.class)
+                        .invoke(null, s.overworld(), 2, 2, (String) q.getClass().getField("pokemon").get(q));
+                s.overworld().addFreshEntity((net.minecraft.world.entity.Entity) v);
+            } catch (ReflectiveOperationException e) {
+                System.out.println("[PRUEBA] FALLA: " + e);
+            }
+        });
+    }
+
     static void registrar() {
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
             mc.getToasts().clear();
@@ -161,6 +186,33 @@ final class PruebaViaje {
                 }
                 if (t == 380) {
                     foto(mc, "viaje_f_de_regreso");
+                    orden(mc, "mapa dar @p 2", "mapa dar @p 3", "medalla quitar @p 1");
+                }
+                if (t > 380 && t < 560 && t % 20 == 0) {
+                    mc.setScreen(null);
+                }
+                if (t == 560) {
+                    abrirMapa(mc);
+                }
+                if (t == 600) {
+                    foto(mc, "viaje_g_candados");
+                    mc.screen.mouseScrolled(mc.screen.width / 2.0 - 150, mc.screen.height / 2.0, 0, 3);
+                }
+                if (t == 630) {
+                    foto(mc, "viaje_h_candados_cerca");
+                    mc.setScreen(null);
+                    mc.options.hideGui = true;
+                    orden(mc, "gamemode spectator @a", "tp @a " + (p[2][0] + 1) + " " + (p[2][1] + 1) + " " + (p[2][2] + 9) + " 175 -8");
+                }
+                for (int i = 0; i < 9; i++) {
+                    if (t == 660 + i * 150) {
+                        canasta(mc, i + 1);
+                    }
+                    if (t == 660 + i * 150 + 26) {
+                        foto(mc, "viaje_i_" + (i + 1));
+                    }
+                }
+                if (t == 660 + 9 * 150) {
                     System.out.println("[PRUEBA] viaje terminado");
                     mc.stop();
                 }

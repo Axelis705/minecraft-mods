@@ -411,7 +411,8 @@ public final class PantallaMapa extends Screen {
                 continue; // ya está su nombre en grande
             }
             if (si) {
-                letrero(g, Pincel.negra(MapaIsla.NOMBRE[i]), x, y - 26, 0xFF000000 | CajaCliente.ZONAS[i], a);
+                // el nombre, arriba de la ciudad: que no tape sus íconos
+                letrero(g, Pincel.negra(MapaIsla.NOMBRE[i]), x, y - Math.max(14, 175 * zoom) - 10, 0xFF000000 | CajaCliente.ZONAS[i], a);
                 String falta = MapaCliente.FALTA.get("z" + i);
                 if (falta != null) {
                     // ya se ve, pero todavía no se puede entrar
@@ -514,8 +515,11 @@ public final class PantallaMapa extends Screen {
     }
 
     private void letrero(GuiGraphics g, Component c, double x, double y, int color, float a) {
+        // de lejos, las letras se encogen para que no se encimen
+        float k = (float) Mth.clamp(zoom / 0.24, 0.62, 1);
         g.pose().pushPose();
-        g.pose().translate(x - font.width(c) / 2.0, y, 0);
+        g.pose().translate(x - font.width(c) * k / 2.0, y, 0);
+        g.pose().scale(k, k, 1);
         for (int i = 0; i < 4; i++) {
             g.drawString(font, c, i == 0 ? -1 : i == 1 ? 1 : 0, i == 2 ? -1 : i == 3 ? 1 : 0, Pincel.alfa(0xFF15131C, a * 0.9f), false);
         }

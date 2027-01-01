@@ -71,6 +71,9 @@ final class VueloCliente {
             mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
             Sonidos.grito(v.pokemon());
         }
+        if (v != null && v.edad < 8) {
+            mc.gui.setOverlayMessage(Component.empty(), false); // "presiona Mayús para desmontarte": aquí no aplica
+        }
         float quiere = 0;
         if (v != null) {
             perdido = 0;

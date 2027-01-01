@@ -31,6 +31,11 @@ final class VueloRender extends EntityRenderer<Vuelo> {
     /** A qué altura van los pies del Pokémon sobre la canasta. */
     private static final float ALTO = 2.55f;
 
+    /** Cuánto más arriba de sus pies queda el cuerpo de algunos mientras vuelan, en dieciseisavos. */
+    private static float sube(String especie) {
+        return 0;
+    }
+
     VueloRender(EntityRendererProvider.Context c) {
         super(c);
         shadowRadius = 1.1f;
@@ -61,7 +66,7 @@ final class VueloRender extends EntityRenderer<Vuelo> {
         for (int i = 0; i < 4; i++) {
             float x = (i & 1) == 0 ? -12 : 12;
             float z = i < 2 ? -14 : 14;
-            cuerda(ps, v, luz, x, 15, z, x * 0.22f, (ALTO + aleteo) * 16 + 4, z * 0.3f);
+            cuerda(ps, v, luz, x, 15, z, x * 0.16f, (ALTO + aleteo) * 16 + sube(e.pokemon()) + 9, z * 0.12f);
         }
         if (FabricLoader.getInstance().isModLoaded("cobblemon")) {
             ps.pushPose();

@@ -1,4 +1,4 @@
-name: Estudio de mods de Pokémon
+name: Mods de Pokémon juntos
 on:
   push:
     branches: [wip-axelismon]
@@ -6,11 +6,28 @@ on:
 permissions:
   contents: write
 jobs:
-  estudio:
+  juntos:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - nombre: sin_mega
+            mods: cobblemon fabric-api fabric-language-kotlin allthemons cobblemon-alatias-fakemon-pack lively-mons toons-mons fakemon-iron-and-gold silents-minemons craftemon fais-mythical-monstrosities cobblemon-trunkified extra-eeveelutions extra-paradox-mons cobblemon-seavls-bizarremons
+          - nombre: con_mega
+            mods: cobblemon fabric-api fabric-language-kotlin cobblemon-mega-showdown allthemons-x-mega-showdown-legacy cobblemon-alatias-fakemon-pack lively-mons toons-mons fakemon-iron-and-gold silents-minemons craftemon fais-mythical-monstrosities cobblemon-trunkified extra-eeveelutions extra-paradox-mons cobblemon-seavls-bizarremons lasers-fakemon-pack cobblemon-horizon-mons starlightfusion
     steps:
       - uses: actions/checkout@v4
-      - run: cd pokemones && python3 estudio.py 2>&1 | tee estudio.txt
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '21'}
+      - uses: gradle/actions/setup-gradle@v4
+        with: {gradle-version: '8.14.3'}
       - run: |
-          mkdir s && cp pokemones/estudio.* s/ && cd s && git init -q -b salida-pokemones && git add . && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm estudio
-          git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} salida-pokemones
+          cd axelismon && python3 prueba/bajar.py && gradle --no-daemon build -x test > c.log 2>&1 || tail -30 c.log
+          python3 ../pokemones/arranque.py j/mods j/world/datapacks ${{ matrix.mods }} | tee ../lista_${{ matrix.nombre }}.txt
+          cp $(ls build/libs/*.jar | grep -v sources) j/mods/
+          prueba/servidor_real.sh j arranque ../${{ matrix.nombre }}.log 500
+          grep -E 'Done \(|Pokémon con modelo|Axelismon' ../${{ matrix.nombre }}.log | head; grep -cE 'ERROR|WARN' ../${{ matrix.nombre }}.log || true
+      - run: |
+          mkdir s && cp lista_*.txt *.log s/ || true; cd s && git init -q -b salida-pokemones-${{ matrix.nombre }} && git add . && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm juntos
+          git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} salida-pokemones-${{ matrix.nombre }}

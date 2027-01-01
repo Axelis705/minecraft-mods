@@ -82,6 +82,8 @@ public final class Serie {
                 com.axelismon.compat.CobblemonLideres.registrar();
                 com.axelismon.compat.CobblemonVuelo.registrar();
                 Lideres.hay = true;
+                ServerLifecycleEvents.SERVER_STARTED.register(s -> Axelismon.LOG.info("[Axelismon] Pokémon con modelo: {} de {}",
+                        com.cobblemon.mod.common.api.pokemon.PokemonSpecies.INSTANCE.getImplemented().size(), com.cobblemon.mod.common.api.pokemon.PokemonSpecies.INSTANCE.getSpecies().size()));
             } catch (Throwable t) {
                 Axelismon.LOG.error("[Axelismon] No se pudo conectar con Cobblemon: {}", t.toString());
             }
