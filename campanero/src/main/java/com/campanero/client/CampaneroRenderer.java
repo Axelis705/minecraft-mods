@@ -105,7 +105,7 @@ public class CampaneroRenderer extends JefeRenderer<Campanero> {
         int luz = geo.bone("luz");
         if (luz >= 0 && !oculto[luz] && !este.dormido() && este.deathTime < 140) {
             f.mundo(luz).transformPosition(l.sitioFarol.set(0, 0, 0));
-            l.farol = (1.0F + 0.5F * fase + Math.min(2F, este.brillo * Magia.tenue) * 2.2F) * (0.92F + 0.08F * Mth.sin(t * 0.7F)) * este.prende(pt);
+            l.farol = (0.4F + 0.6F * Magia.tenue) * (1.0F + 0.5F * fase + Math.min(2F, este.brillo * Magia.tenue) * 2.2F) * (0.92F + 0.08F * Mth.sin(t * 0.7F)) * este.prende(pt);
         }
         malla.dibujar(m, l, buf);
         int ca = geo.bone("capa");
