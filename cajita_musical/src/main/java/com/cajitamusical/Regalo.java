@@ -71,7 +71,8 @@ public final class Regalo {
     }
 
     public static String fecha() {
-        return de("fecha", "14 de febrero");
+        String v = DATOS.get("fecha");        // vacía = sin fecha
+        return v == null ? "14 de febrero" : v;
     }
 
     /** banca, mascota, foto, o el nombre de un archivo .nbt (una construcción guardada con el bloque de estructura). */

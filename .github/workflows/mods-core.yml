@@ -162,7 +162,7 @@ jobs:
         run: bash tools/push_jar.sh ${{ matrix.mod }} ${{ matrix.mc }} $MOD/build/libs ${{ secrets.GITHUB_TOKEN }} ${{ github.repository }} ${{ github.sha }}
       # en la rama core-2.0 (el Core 2.0 todavía no está en main): el jar probado queda en jar-<mod>-<versión>-core2
       - name: Guardar el jar en una rama (Core 2.0)
-        if: github.ref == 'refs/heads/core-2.0'
+        if: github.ref == 'refs/heads/core-2.0' || github.ref == 'refs/heads/wip-cajita'
         run: bash tools/push_jar.sh ${{ matrix.mod }} ${{ matrix.mc }}-core2 $MOD/build/libs ${{ secrets.GITHUB_TOKEN }} ${{ github.repository }} ${{ github.sha }}
 
   # Lo que hará un jugador: todos los jars recién hechos (cada uno con el Core dentro) JUNTOS en un servidor Forge de verdad, más el

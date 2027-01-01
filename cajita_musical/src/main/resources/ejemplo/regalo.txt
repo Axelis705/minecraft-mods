@@ -38,3 +38,6 @@ carta = Gracias por ser mi lugar favorito.
 
 # La melodía: canon (la que trae el mod) o el nombre de un archivo .ogg de esta carpeta
 melodia = canon
+
+# Las luces y sombras bonitas del mod: si o no (pon "no" si la computadora va lenta)
+shaders = si

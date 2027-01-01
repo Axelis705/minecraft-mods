@@ -1,0 +1,8 @@
+forceload add -48 -48 48 48
+#pausa 5
+setblock 0 120 0 cajita_musical:cajita[facing=north]
+#expect Changed the block
+data get block 0 120 0
+#expect has the following block data
+setblock 0 121 0 cajita_musical:rama[grosor=1,viva=true]
+#expect Changed the block
