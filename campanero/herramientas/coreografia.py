@@ -501,7 +501,19 @@ def toma_muerte():
     return a
 
 
-TODAS = (quieto, caminar, dormido, despertar, tajo, estocada, clavar, campanada, eco, robo, ultima, ultima_2, ultima_3, roto, fase, molinete, pendulo, requiem, horas, engranes, herido, morir, toma_despierta, toma_muerte)
+def toma_reloj():
+    """Solo su reloj, suelto en el cielo y de frente (él queda abajo, fuera de cuadro): casi quieto, para ver los números y la manecilla."""
+    a = nueva("toma_reloj", 8.0, "hold")
+    a.pos("hips", k(0, [0, -130, 0], 8, [0, -130, 0]))
+    a.rot("halo", k(0, Z, 8, Z))
+    y = 265
+    a.suelta["halo"] = (-9, 1, _seis(0, [0, y, 0, -3, -7, 0], 4, ([0, y, 0, 3, 7, 0], S), 8, ([0, y, 0, -3, -7, 0], S)))
+    a.scale("halo", k(0, [1.5, 1.5, 1.2], 8, [1.5, 1.5, 1.2]))
+    a.ruido = 0
+    return a
+
+
+TODAS = (quieto, caminar, dormido, despertar, tajo, estocada, clavar, campanada, eco, robo, ultima, ultima_2, ultima_3, roto, fase, molinete, pendulo, requiem, horas, engranes, herido, morir, toma_despierta, toma_muerte, toma_reloj)
 
 
 def main():

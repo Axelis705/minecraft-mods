@@ -237,25 +237,29 @@ final class Tomas {
             }));
             t.add("en medio", 1200, () -> t.cmd("tp @a " + (C.x + sx) + " 171 " + (C.z + sz) + " 165 0"));
             t.add("viéndolo", 1500, () -> Protagonista.get().exacto().mirar(p(-sx * 9, 5, -sz * 9)));
-            toma(t, new Grabadora.Toma("C-04", 6.5F, riel(p(sx * 28, 7.2, sz * 28), p(sx * 26, 6.4, sz * 26), p(0, 6.2, 0), p(0, 5.6, 0), 0.5F, 6)).conJugador().fov(62).sinAvisos().sinDestellos()
+            toma(t, new Grabadora.Toma("C-04", 6.5F, riel(p(sx * 21.5, 5.9, sz * 21.5), p(sx * 20, 5.3, sz * 20), p(0, 5.8, 0), p(0, 5.5, 0), 0.8F, 6)).conJugador().fov(62).sinAvisos().sinDestellos()
                     .en(0.1F, () -> Escenario.ataque("requiem"))
-                    .en(1.95F, () -> Protagonista.get().mirarAdelante().correr(p(sx * 9.5, 0, sz * 9.5)))
+                    .en(1.85F, () -> Protagonista.get().mirarAdelante().correr(p(sx * 9, 0, sz * 9)))
                     .en(4.0F, () -> Protagonista.get().mirar(p(0, 5, 0))));
         }
         // C-05: se arrodilla, revienta su campana y su reloj sube y se deshace
         if (Grabadora.quiere("C-05")) {
             jefe(t, false, 2, 10000);
             jugador(t, 7, 5.5);
-            Grabadora.Camara cam = riel(p(0, 4.7, 17), p(0, 4.5, 16), p(0, 5.2, 0), p(0, 6.4, 0), 0.5F, 6);
+            Grabadora.Camara cam = riel(p(0, 4.7, 17), p(0, 4.5, 16), p(0, 4.9, 0), p(0, 5.4, 0), 0.5F, 6);
             Grabadora.Toma x = new Grabadora.Toma("C-05", 6F, s -> {
                 Trucos.muerte = compas(s) * 20;
-                Trucos.deshecho = Mth.clamp((s - 4.35F) / 1.4F, 0, 1);
+                Trucos.deshecho = Mth.clamp((s - 4.55F) / 1.25F, 0, 1);
                 return cam.en(s);
             }).conJugador().fov(62).sinAvisos().sinDestellos();
             x.en(0, () -> Escenario.sv(j -> {
                 j.hora(12);
                 j.playAction("toma_muerte");
             }));
+            t.add("sin encandilar", 100, () -> {
+                Magia.tenue = 0.14F;
+                Magia.chispas = 0.5F;
+            });
             x.en(0.86F, () -> {
                 sonido("cae", 4F, 1F);
                 suceso(Suceso.GOLPE, 0, 30, 4F, 0);
@@ -271,7 +275,7 @@ final class Tomas {
             }
             x.en(2.75F, () -> {
                 sonido("muerte", 7F, 1F);
-                suceso(Suceso.DESTELLO, 4.5, 40, 24F, 0);
+                suceso(Suceso.DESTELLO, 4.5, 24, 9F, 0);
                 suceso(Suceso.COLUMNA, 0, 70, 60F, 4.6F);
                 suceso(Suceso.ONDA, 0, 44, 1F, 0);
                 suceso(Suceso.GOLPE, 0, 44, 10F, 0);
@@ -279,7 +283,11 @@ final class Tomas {
             });
             x.en(4.4F, () -> sonido("final", 6F, 1F));
             toma(t, x);
-            t.add("fin muerte", 300, Trucos::nada);
+            t.add("fin muerte", 300, () -> {
+                Trucos.nada();
+                Magia.tenue = 0.3F;
+                Magia.chispas = 1;
+            });
         }
         // C-07: solo su barra
         if (Grabadora.quiere("C-07")) {
@@ -304,13 +312,13 @@ final class Tomas {
             t.add("fin barra", 300, () -> Barra.ficha = null);
             t.add("creativo", 300, () -> t.cmd("gamemode creative @a"));
         }
-        // C-08: el reloj de su espalda, de cerca. Se ve desde atrás, así que los números salen al revés: el video se voltea después
+        // C-08: el reloj de su espalda, de cerca y de frente (desde atrás los números salen al revés): suelto en el cielo, como cuando muere
         if (Grabadora.quiere("C-08")) {
             t.add("sin épocas", 100, () -> Mundo.apagado = true);
             jefe(t, false, 0, 5000);
             jugador(t, 9, 5.5);
             t.add("anochecer 2", 1500, () -> t.cmd("time set 13000"));
-            Grabadora.Camara cam = riel(p(0, 7.4, -9.2), p(0, 7.0, -7.9), p(0, 5.55, -1.2), p(0, 5.55, -1.2), 0, 4);
+            Grabadora.Camara cam = riel(p(0, 23.6, 17.6), p(0, 23.8, 16.5), p(0, 24, 0), p(0, 24, 0), 0, 4);
             Grabadora.Toma x = new Grabadora.Toma("C-08", 4F, s -> {
                 float v = vueltas(s) * 12;
                 Trucos.manecilla = v * 30;
@@ -321,12 +329,20 @@ final class Tomas {
                 }
                 ultimaHora = (int) v;
                 return cam.en(s);
-            }).conJugador().fov(50).sinAvisos().sinDestellos();
-            t.add("reloj", 300, () -> ultimaHora = 0);
+            }).conJugador().fov(46).sinAvisos().sinDestellos();
+            t.add("reloj", 900, () -> {
+                ultimaHora = 0;
+                Trucos.manecilla = 0;
+                Trucos.horas = 0;
+                Trucos.luz = 0.55F;
+                Minecraft.getInstance().options.cloudStatus().set(net.minecraft.client.CloudStatus.OFF);
+                Escenario.sv(j -> j.playAction("toma_reloj"));
+            });
             toma(t, x);
             t.add("fin reloj", 300, () -> {
                 Trucos.nada();
                 Mundo.apagado = false;
+                Minecraft.getInstance().options.cloudStatus().set(net.minecraft.client.CloudStatus.FANCY);
             });
         }
         // C-06: los corazones

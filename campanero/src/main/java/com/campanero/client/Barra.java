@@ -61,6 +61,12 @@ final class Barra {
             edad = 0;
             llena = 1;
             hora = ho;
+            if (ficha != null) {
+                // ya estaba ahí, llena
+                vista = atras = v;
+                edad = 9;
+                llena = 0;
+            }
         }
         edad += dt;
         if (fase != fa) {
@@ -74,7 +80,7 @@ final class Barra {
             vista = atras = v * Ui.ease(Mth.clamp(1 - llena, 0, 1));
         } else {
             if (v < vista - 0.0008F) {
-                espera = ficha != null ? 0.05F : 0.5F;
+                espera = ficha != null ? 0 : 0.5F;
                 golpe = Math.min(1, golpe + 0.35F);
             }
             vista += (v - vista) * Math.min(1, dt * 16);
@@ -83,7 +89,7 @@ final class Barra {
             }
             espera -= dt;
             if (espera < 0) {
-                atras += (vista - atras) * Math.min(1, dt * 3.4F);
+                atras += (vista - atras) * Math.min(1, dt * (ficha != null ? 11 : 3.4F));
             }
         }
         golpe = Math.max(0, golpe - dt * 3.5F);

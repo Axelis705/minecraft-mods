@@ -43,7 +43,7 @@ import java.util.WeakHashMap;
 public final class Magia {
     private static final int CARATULA = 0, ONDA = 1, MANECILLA = 2, CORTINA = 3, MARCA = 4, TAJO = 5, DESTELLO = 6, COLUMNA = 7, LANZA = 8, GRIETA = 9, MOTA = 10, CARRIL = 11, DIANA = 12, SECTOR = 13, OLA = 14, CRATER = 15, HILO = 16, BARRERA = 17;
     /** (Grabaciones) Qué tan fuertes van los destellos: 1 = como en el juego. */
-    static float tenue = 1;
+    static float tenue = 1, chispas = 1;
     private static ShaderInstance magia, congelado;
     private static RenderTarget copia;
     private static final Matrix4f INVERSA = new Matrix4f();
@@ -92,7 +92,7 @@ public final class Magia {
         RenderSystem.blendFuncSeparate(GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA, GlStateManager.SourceFactor.ZERO,
                 GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA);
         RenderSystem.setShader(() -> magia);
-        float q = tenue >= 1 ? 1 : modo == DESTELLO ? tenue * 0.5F : modo == COLUMNA ? tenue * 0.35F : modo == TAJO ? tenue : modo == MOTA || modo == CRATER ? 0.5F + 0.5F * tenue : modo == OLA || modo == ONDA || modo == CORTINA ? 0.4F + 0.6F * tenue : 1;
+        float q = tenue >= 1 ? 1 : modo == DESTELLO ? tenue * 0.5F : modo == COLUMNA ? tenue * 0.35F : modo == TAJO ? tenue : modo == MOTA ? (0.5F + 0.5F * tenue) * chispas : modo == CRATER ? 0.5F + 0.5F * tenue : modo == OLA || modo == ONDA || modo == CORTINA ? 0.4F + 0.6F * tenue : 1;
         float[] k = RenderSystem.getShaderColor().clone();
         if (q < 1) {
             RenderSystem.setShaderColor(k[0] * q, k[1] * q, k[2] * q, k[3] * q);

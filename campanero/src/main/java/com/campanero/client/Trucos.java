@@ -12,12 +12,15 @@ public final class Trucos {
     /** Cuántos grados lleva la manecilla de su espalda, y cuántas horas van encendidas (-1 = lo normal). */
     public static float manecilla = -1;
     public static int horas = -1;
+    /** Qué tanto lo alumbra su propia luz (1 = lo normal). */
+    static float luz = 1;
 
     private Trucos() {
     }
 
     static void nada() {
         muerte = deshecho = manecilla = horas = -1;
+        luz = 1;
     }
 
     /** El tick de su muerte (0 = vive). */

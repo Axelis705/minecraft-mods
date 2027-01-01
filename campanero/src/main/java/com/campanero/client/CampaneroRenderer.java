@@ -51,7 +51,7 @@ public class CampaneroRenderer extends JefeRenderer<Campanero> {
 
     @Override
     public boolean shouldRender(Campanero e, net.minecraft.client.renderer.culling.Frustum f, double x, double y, double z) {
-        return e.deathTime > 0 || super.shouldRender(e, f, x, y, z);
+        return e.deathTime > 0 || Trucos.manecilla >= 0 || super.shouldRender(e, f, x, y, z);
     }
 
     @Override
@@ -107,6 +107,8 @@ public class CampaneroRenderer extends JefeRenderer<Campanero> {
             f.mundo(luz).transformPosition(l.sitioFarol.set(0, 0, 0));
             l.farol = (0.4F + 0.6F * Magia.tenue) * (1.0F + 0.5F * fase + Math.min(2F, este.brillo * Magia.tenue) * 2.2F) * (0.92F + 0.08F * Mth.sin(t * 0.7F)) * este.prende(pt);
         }
+        l.farol *= Trucos.luz;
+        l.fuego *= Trucos.luz;
         malla.dibujar(m, l, buf);
         int ca = geo.bone("capa");
         if (ca >= 0 && !oculto[ca]) {
