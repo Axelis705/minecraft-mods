@@ -141,7 +141,7 @@ final class Escenario {
     static void video(ClientTest.Script t) {
         preparar(t);
         nuevo(t, "dormido", true, 0, 0, 2500);
-        toma(t, new Grabadora.Toma("C-01", 7.5F, viaje(p(5.5, 1.6, 9), p(-4.5, 2.2, 12.5), p(0, 2.6, 0), p(0, 4.2, 0), 7F)).fov(60).sinAvisos()
+        toma(t, new Grabadora.Toma("C-01", 10.5F, viaje(p(5.5, 1.6, 9), p(-4.5, 2.2, 13.5), p(0, 2.6, 0), p(0, 4.2, 0), 9F)).fov(60).sinAvisos()
                 .en(0.4F, () -> sv(Campanero::despertarAhora)));
         nuevo(t, "tajo", false, 0, 3, 2500);
         toma(t, new Grabadora.Toma("C-02", 4.2F, viaje(p(9, 2.2, 10), p(11, 3, 8), p(0, 3.2, 2.5), p(0, 3, 3.5), 4F)).fov(64).en(0.3F, () -> ataque("tajo")));
@@ -157,8 +157,18 @@ final class Escenario {
         nuevo(t, "ultima cae", false, 2, 12, 5500);
         toma(t, new Grabadora.Toma("C-07", 13.5F, orbita(15.5, 3.2, -30, 24, p(0, 6, 0), 13F)).fov(76).en(0.3F, () -> ataque("ultima")));
         nuevo(t, "muerte", false, 2, 12, 5500);
-        toma(t, new Grabadora.Toma("C-08", 8.6F, viaje(p(6, 2, 10), p(0, 3, 14), p(0, 3, 0), p(0, 5.5, 0), 7F)).fov(64)
+        toma(t, new Grabadora.Toma("C-08", 13.6F, viaje(p(7, 2, 12), p(-3, 3, 17), p(0, 3, 0), p(0, 5, 0), 11F)).fov(64)
                 .en(0.3F, () -> sv(j -> j.hurt(j.level().damageSources().fellOutOfWorld(), 99999))));
+        nuevo(t, "pendulo", false, 1, 6, 5500);
+        toma(t, new Grabadora.Toma("C-11", 11F, orbita(21, 5, 35, 75, p(0, 6, 0), 11F)).fov(76).en(0.3F, () -> ataque("pendulo")));
+        nuevo(t, "requiem", false, 1, 6, 5500);
+        toma(t, new Grabadora.Toma("C-12", 10F, viaje(p(-15, 2, 38), p(-11, 5, 44), p(0, 8, 14), p(0, 5, 24), 6F)).fov(74).en(0.3F, () -> ataque("requiem")));
+        nuevo(t, "horas", false, 1, 6, 5500);
+        toma(t, new Grabadora.Toma("C-13", 7.5F, orbita(20, 11, -20, 20, p(0, 5, 0), 7.5F)).fov(78).en(0.3F, () -> ataque("horas")));
+        nuevo(t, "engranes", false, 2, 6, 5500);
+        toma(t, new Grabadora.Toma("C-14", 7F, viaje(p(16, 6, 20), p(9, 5, 24), p(0, 3, 4), p(0, 3, 6), 6F)).fov(74).en(0.3F, () -> ataque("engranes")));
+        nuevo(t, "molinete", false, 1, 5, 5500);
+        toma(t, new Grabadora.Toma("C-15", 5F, viaje(p(10, 3, 12), p(8, 2.4, 15), p(0, 3, 1), p(0, 3, 5), 4.5F)).fov(66).en(0.3F, () -> ataque("molinete")));
         // con el jugador: salta la onda, y corre de su propio eco
         nuevo(t, "salto", false, 0, 4, 2500);
         t.add("al frente", 1200, () -> {
