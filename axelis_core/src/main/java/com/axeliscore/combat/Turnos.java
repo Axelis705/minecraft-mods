@@ -180,7 +180,8 @@ public final class Turnos {
         }
     }
 
-    void recibio(net.minecraft.world.entity.Entity de, float cuanto) {
+    /** (Core) Alguien le pegó. */
+    public void recibio(net.minecraft.world.entity.Entity de, float cuanto) {
         if (de instanceof ServerPlayer && cuanto > 0) {
             amenaza.merge(de.getUUID(), cuanto, Float::sum);
         }
