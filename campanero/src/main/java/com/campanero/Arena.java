@@ -12,7 +12,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /** La arena: la carátula de un reloj de torre, redonda, con doce pilares rotos (uno por hora) y campanas viejas colgando. */
 public final class Arena {
-    public static final int R = 23;
+    public static final int R = 26;
     private static int puestos;
 
     private Arena() {
@@ -40,12 +40,12 @@ public final class Arena {
         }
         // brasas entre las losas: una por hora en el aro de afuera y seis en el de adentro
         for (int k = 0; k < 18; k++) {
-            double a = Math.toRadians(k < 6 ? 60 * k : 30 * k), r = k < 6 ? 11.5 : 18.5;
+            double a = Math.toRadians(k < 6 ? 60 * k : 30 * k), r = k < 6 ? 13 : 21.5;
             poner(l, c.offset((int) Math.round(Math.sin(a) * r), 0, (int) Math.round(Math.cos(a) * r)), Blocks.OCHRE_FROGLIGHT.defaultBlockState());
         }
         for (int h = 1; h <= 12; h++) {
             double a = Math.toRadians(30 * h);
-            pilar(l, c.offset((int) Math.round(Math.sin(a) * 21), 0, (int) Math.round(-Math.cos(a) * 21)), h);
+            pilar(l, c.offset((int) Math.round(Math.sin(a) * 24), 0, (int) Math.round(-Math.cos(a) * 24)), h);
         }
         return puestos;
     }
@@ -55,10 +55,10 @@ public final class Arena {
         if (r > R - 0.9) {
             return Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState();
         }
-        if (Math.abs(r - 18.5) < 0.55 || Math.abs(r - 11.5) < 0.5) {
+        if (Math.abs(r - 21.5) < 0.55 || Math.abs(r - 13) < 0.5) {
             return Blocks.WAXED_CUT_COPPER.defaultBlockState();
         }
-        if (r > 12 && r < 18 && Math.abs(Math.toRadians(q) * r) < 0.6) {
+        if (r > 13.5 && r < 21 && Math.abs(Math.toRadians(q) * r) < 0.6) {
             return Blocks.POLISHED_DEEPSLATE.defaultBlockState();
         }
         if (r < 2.4) {

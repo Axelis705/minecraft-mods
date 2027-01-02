@@ -25,34 +25,37 @@ import java.util.UUID;
  * robada... Una sola entidad con un tipo; el dibujo está en {@code client/Magia}. No se guarda con el mundo.
  */
 public class Suceso extends Entity {
-    public static final int CARATULA = 0, ONDA = 1, MANECILLAS = 2, MARCA = 3, DESTELLO = 4, COLUMNA = 5, LANZA = 6, GRIETA = 7, CIELO = 8, PENDULO = 9, GRAN_CAMPANA = 10, SECTORES = 11, ENGRANE = 12, OLA_CIELO = 13, GOLPE = 14, CRISTAL = 15, SEGUNDERO = 16;
+    public static final int CARATULA = 0, ONDA = 1, MANECILLAS = 2, MARCA = 3, DESTELLO = 4, COLUMNA = 5, LANZA = 6, GRIETA = 7, CIELO = 8, PENDULO = 9, GRAN_CAMPANA = 10, SECTORES = 11, ENGRANE = 12, OLA_CIELO = 13, GOLPE = 14, CRISTAL = 15, SEGUNDERO = 16, SENTENCIA = 17;
     /** Estados de una campana de cristal: los golpes que le faltan (1..3), si ya se le puede pegar, rota, y apagada. */
     public static final int VIDAS_CRISTAL = 3, PRENDIDO = 4, ROTO = 8, APAGADO = 16;
     /** El segundero de las doce: cuánto avisa, su largo y qué tan alto hay que saltar. */
     public static final int SEGUNDERO_AVISA = 50;
-    public static final float SEGUNDERO_LARGO = 17F, SEGUNDERO_ALTO = 0.5F;
+    public static final float SEGUNDERO_LARGO = 20F, SEGUNDERO_ALTO = 0.5F;
     /** Lo que mide la carátula (y la arena). */
-    public static final float RADIO = 18F;
+    public static final float RADIO = 21F;
     /** Cuánto avanza la onda en cada tick, y cuánto hay que saltar para librarla. */
     public static final float VEL_ONDA = 0.62F, ALTO_ONDA = 0.65F;
     /** Las manecillas: la de los minutos es larga, rápida y baja (se salta); la de las horas, corta, lenta y alta (se rodea). Grados por tick. */
-    public static final float GIRO_MIN = 2.7F, GIRO_HORA = -1.15F, LARGO_MIN = 17F, LARGO_HORA = 10.5F, ALTO_MIN = 0.95F, ALTO_HORA = 3.4F;
+    public static final float GIRO_MIN = 2.7F, GIRO_HORA = -1.15F, LARGO_MIN = 20F, LARGO_HORA = 12.5F, ALTO_MIN = 0.95F, ALTO_HORA = 3.4F;
     public static final int AVISO_MANECILLAS = 16;
     /** Estados del CIELO (las manecillas colgadas de la última campanada). */
     public static final int CUELGAN = 0, CAEN = 1, ROTAS = 2;
 
     /** El péndulo: a qué altura está su eje, cuánto mide, cuánto abre (grados), cuándo empieza a caer y cada cuánto pasa por el centro. */
-    public static final float EJE = 34F, BRAZO = 33.4F, ABRE = 64F, HOJA = 6.3F, CARRIL = 11.2F;
+    public static final float EJE = 40F, BRAZO = 39.4F, ABRE = 64F, HOJA = 7.4F, CARRIL = 13.2F;
     public static final int PENDULO_BAJA = 34, PENDULO_PASO = 38, PENDULO_PASES = 5;
     /** La Gran Campana: cuándo fija el sitio, cuándo cae y cada cuánto repica ya en el piso. */
     public static final int CAMPANA_FIJA = 24, CAMPANA_CAE = 40, CAMPANA_TOCA = 32, CAMPANA_TOQUES = 3;
-    public static final float CAMPANA_RADIO = 5.9F, CAMPANA_ESCALA = 9F;
+    public static final float CAMPANA_RADIO = 7.2F, CAMPANA_ESCALA = 11F;
     /** Las horas del piso: cuándo revienta cada tanda y con cuánto aviso. */
     public static final int[] SECTOR_EN = {26, 50, 74};
     public static final int SECTOR_AVISO = 24;
     /** Los engranes: cuánto tardan en salir del piso, a qué velocidad ruedan, su radio y medio grueso. */
     public static final int ENGRANE_SALE = 22;
-    public static final float ENGRANE_VEL = 0.62F, ENGRANE_RADIO = 4.7F;
+    public static final float ENGRANE_VEL = 0.70F, ENGRANE_RADIO = 5.6F;
+    /** La sentencia (la manecilla del mundo se desploma de orilla a orilla): cuándo pega, cuándo revienta la herida que dejó, su largo y qué tan anchas son las dos. */
+    public static final int SENTENCIA_CAE = 36, SENTENCIA_REVIENTA = 68, SENTENCIA_DURA = 88;
+    public static final float SENTENCIA_LARGO = 50F, SENTENCIA_ANCHO = 2.5F, SENTENCIA_HERIDA = 1.6F;
 
     private static final EntityDataAccessor<Integer> TIPO = SynchedEntityData.defineId(Suceso.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> DURA = SynchedEntityData.defineId(Suceso.class, EntityDataSerializers.INT);
@@ -64,6 +67,9 @@ public class Suceso extends Entity {
 
     private Campanero jefe;
     private float dano;
+    /** A quién persigue la campana que cae, y la campana grande de la que no se encima. */
+    private UUID sigue;
+    private Suceso hermana;
     private final Map<UUID, Integer> tocados = new HashMap<>();
     private int golpeado = -99, seVa = -1;
     /** (Cliente) en qué tick le dieron cada golpe a la campana de cristal, y cuándo se prendió. */
@@ -95,6 +101,12 @@ public class Suceso extends Entity {
     Suceso de(Campanero j) {
         jefe = j;
         entityData.set(JEFE, j.getId());
+        return this;
+    }
+
+    Suceso sigue(Entity e, Suceso grande) {
+        sigue = e == null ? null : e.getUUID();
+        hermana = grande;
         return this;
     }
 
@@ -185,6 +197,8 @@ public class Suceso extends Entity {
             sectores();
         } else if (t == ENGRANE) {
             engrane();
+        } else if (t == SENTENCIA) {
+            sentencia();
         }
     }
 
@@ -216,7 +230,7 @@ public class Suceso extends Entity {
     /** ¿Es uno de sus ataques? (se apagan cuando cambia de fase) */
     boolean ataca(Campanero j) {
         int t = tipo();
-        return jefe == j && (t == ONDA || t == MANECILLAS || t == MARCA || t == LANZA || t == PENDULO || t == GRAN_CAMPANA || t == SECTORES || t == ENGRANE || t == SEGUNDERO);
+        return jefe == j && (t == ONDA || t == MANECILLAS || t == MARCA || t == LANZA || t == PENDULO || t == GRAN_CAMPANA || t == SECTORES || t == ENGRANE || t == SEGUNDERO || t == SENTENCIA);
     }
 
     @Override
@@ -368,18 +382,18 @@ public class Suceso extends Entity {
         }
         if (k == PENDULO_PASO / 2) {
             Fx.shakeNear(this, 30, 0.7F, 12);
-            poner(level(), GRIETA, position().add(f.scale(8)), planoPendulo(n) + 180F, 46, 16F, random.nextFloat() * 50, 0);
+            poner(level(), GRIETA, position().add(f.scale(8)), planoPendulo(n) + 180F, 46, 19F, random.nextFloat() * 50, 0);
         }
         // la hoja, entre el tick de antes y este
         for (int q = 0; q < 4; q++) {
             double a = Math.toRadians(anguloPendulo(t - 1 + (q + 1) / 4F));
             double largo = BRAZO - HOJA, lado = Math.sin(a) * largo, alto = EJE - Math.cos(a) * largo;
-            for (ServerPlayer p : level().getEntitiesOfClass(ServerPlayer.class, getBoundingBox().inflate(34, 30, 34))) {
+            for (ServerPlayer p : level().getEntitiesOfClass(ServerPlayer.class, getBoundingBox().inflate(38, 30, 38))) {
                 Vec3 d = p.position().subtract(position());
                 double x = d.x * f.x + d.z * f.z, z = Math.abs(d.x * f.z - d.z * f.x), y = d.y + 0.9;
                 // el carril marcado manda: por donde pasa el filo, corta (en las puntas va a dos palmos de la cabeza)
-                boolean carril = Math.abs(x) < CARRIL && Math.abs(x - lado) < 2.8 && y > 0 && y < 4;
-                if (z > 1.3 || !carril && Mth.square(x - lado) + Mth.square(y - alto) > HOJA * HOJA || !puede(p, 12)) {
+                boolean carril = Math.abs(x) < CARRIL && Math.abs(x - lado) < 3.3 && y > 0 && y < 4;
+                if (z > 1.55 || !carril && Mth.square(x - lado) + Mth.square(y - alto) > HOJA * HOJA || !puede(p, 12)) {
                     continue;
                 }
                 tocados.put(p.getUUID(), tickCount);
@@ -398,50 +412,67 @@ public class Suceso extends Entity {
         int t = tickCount;
         if (t <= CAMPANA_FIJA && jefe != null) {
             // persigue a alguien hasta que se decide
-            ServerPlayer p = null;
-            for (ServerPlayer q : jefe.rivales(40)) {
-                p = p == null || q.distanceTo(this) < p.distanceTo(this) ? q : p;
+            ServerPlayer p = sigue != null && level().getPlayerByUUID(sigue) instanceof ServerPlayer q && Combate.blanco(jefe, q) ? q : null;
+            if (p == null) {
+                for (ServerPlayer q : jefe.rivales(44)) {
+                    p = p == null || q.distanceTo(this) < p.distanceTo(this) ? q : p;
+                }
             }
             if (p != null) {
                 Vec3 c = jefe.centro(), d = p.position().subtract(c);
                 double l = Math.sqrt(d.x * d.x + d.z * d.z);
-                if (l > 14) {
-                    d = d.scale(14 / l);
+                if (l > 17) {
+                    d = d.scale(17 / l);
                 }
-                Vec3 v = new Vec3(c.x + d.x - getX(), 0, c.z + d.z - getZ()).scale(0.3);
+                Vec3 v = new Vec3(c.x + d.x, 0, c.z + d.z);
+                if (hermana != null && !hermana.isRemoved()) {
+                    // las chicas caen al lado de la grande, no encima
+                    Vec3 g = new Vec3(v.x - hermana.getX(), 0, v.z - hermana.getZ());
+                    if (g.length() < 10.5) {
+                        Vec3 u = g.length() < 1 ? Combate.adelante(giro()) : g.normalize();
+                        v = new Vec3(hermana.getX() + u.x * 10.5, 0, hermana.getZ() + u.z * 10.5);
+                    }
+                }
+                v = v.subtract(getX(), 0, getZ()).scale(0.3);
                 setPos(getX() + v.x, c.y, getZ() + v.z);
             }
         }
+        float radio = CAMPANA_RADIO * a();
+        boolean grande = a() >= 1;
         if (t == CAMPANA_CAE) {
-            Combate.sonido(level(), position(), "campanero:gran_campana", 8F, 1F);
-            Fx.shakeNear(this, 64, 1.7F, 34);
-            poner(level(), DESTELLO, position().add(0, 2, 0), 0, 22, 15F, 0, 0);
-            poner(level(), GOLPE, position(), 0, 40, CAMPANA_RADIO + 2.5F, 0, 0);
-            poner(level(), OLA_CIELO, position(), 0, 90, 1F, 0, 0);
+            Combate.sonido(level(), position(), "campanero:gran_campana", grande ? 8F : 4F, grande ? 1F : 1.35F);
+            Fx.shakeNear(this, 64, grande ? 1.9F : 1F, 34);
+            poner(level(), DESTELLO, position().add(0, 2, 0), 0, 22, 17F * a(), 0, 0);
+            poner(level(), GOLPE, position(), 0, 50, radio + 3F * a(), 0, 0);
+            if (grande) {
+                poner(level(), OLA_CIELO, position(), 0, 90, 1F, 0, 0);
+            }
             for (ServerPlayer p : level().getEntitiesOfClass(ServerPlayer.class, getBoundingBox().inflate(CAMPANA_RADIO + 1, 10, CAMPANA_RADIO + 1))) {
                 double d = Math.sqrt(Mth.square(p.getX() - getX()) + Mth.square(p.getZ() - getZ()));
-                if (d < CAMPANA_RADIO + 0.3 && puede(p, 0) && pegar(p, dano, "gran_campana")) {
+                if (d < radio + 0.3 && puede(p, 0) && pegar(p, dano, "gran_campana")) {
                     Combate.empujarDesde(p, position(), 2.0, 0.8);
                     Fx.flash(p, 0xB0FFE0A0, 14);
                 }
             }
-            poner(level(), ONDA, position(), 0, 44, 1F, 0, dano * 0.42F).de(jefe);
+            if (grande) {
+                poner(level(), ONDA, position(), 0, 50, 1F, 0, dano * 0.42F).de(jefe);
+            }
         }
         if (t > CAMPANA_CAE) {
             // ahí dentro no se puede estar: empuja hacia afuera
             for (ServerPlayer p : level().getEntitiesOfClass(ServerPlayer.class, getBoundingBox().inflate(CAMPANA_RADIO, 3, CAMPANA_RADIO))) {
                 double dx = p.getX() - getX(), dz = p.getZ() - getZ(), d = Math.sqrt(dx * dx + dz * dz);
-                if (d < CAMPANA_RADIO && !p.isSpectator() && !p.isCreative()) {
+                if (d < radio && !p.isSpectator() && !p.isCreative()) {
                     d = Math.max(d, 0.01);
                     p.setDeltaMovement(dx / d * 0.5, p.getDeltaMovement().y, dz / d * 0.5);
                     p.hurtMarked = true;
                 }
             }
             int k = t - CAMPANA_CAE;
-            if (k % CAMPANA_TOCA == 0 && k / CAMPANA_TOCA <= CAMPANA_TOQUES) {
+            if (grande && k % CAMPANA_TOCA == 0 && k / CAMPANA_TOCA <= CAMPANA_TOQUES) {
                 Combate.sonido(level(), position(), "campanero:gran_toque", 6F, 1F);
                 Fx.shakeNear(this, 50, 0.8F, 16);
-                poner(level(), ONDA, position(), 0, 44, 1F, 0, dano * 0.42F).de(jefe);
+                poner(level(), ONDA, position(), 0, 50, 1F, 0, dano * 0.42F).de(jefe);
                 poner(level(), OLA_CIELO, position(), 0, 80, 1F, 0, 0);
             }
         }
@@ -506,10 +537,10 @@ public class Suceso extends Entity {
         if (tickCount > ENGRANE_SALE && tickCount % 7 == 0) {
             Fx.shakeNear(this, 40, 0.28F, 8);
         }
-        for (ServerPlayer p : level().getEntitiesOfClass(ServerPlayer.class, getBoundingBox().inflate(44, 12, 44))) {
+        for (ServerPlayer p : level().getEntitiesOfClass(ServerPlayer.class, getBoundingBox().inflate(50, 13, 50))) {
             Vec3 d = p.position().subtract(c);
             double x = d.x * f.x + d.z * f.z, z = d.x * f.z - d.z * f.x, y = d.y + 0.9 - ENGRANE_RADIO;
-            if (Math.abs(z) > 1.25 || x * x + y * y > Mth.square(ENGRANE_RADIO + 0.2) || !puede(p, 20)) {
+            if (Math.abs(z) > 1.45 || x * x + y * y > Mth.square(ENGRANE_RADIO + 0.2) || !puede(p, 20)) {
                 continue;
             }
             tocados.put(p.getUUID(), tickCount);
@@ -517,6 +548,50 @@ public class Suceso extends Entity {
                 Vec3 lado = new Vec3(f.z, 0, -f.x).scale(z >= 0 ? 1 : -1);
                 Combate.empujarDesde(p, p.position().subtract(lado), 1.3, 0.6);
                 Fx.shake(p, 0.8F, 14);
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ la sentencia
+
+    /** La manecilla del mundo, parada en la orilla, se desploma y parte la arena. La herida que deja revienta un momento después. */
+    private void sentencia() {
+        int t = tickCount;
+        Vec3 f = Combate.adelante(giro()), medio = position().add(f.scale(24));
+        if (t == 2) {
+            Combate.sonido(level(), medio, "campanero:engrane_sale", 5F, 0.7F);
+        } else if (t == SENTENCIA_CAE - 15) {
+            Combate.sonido(level(), medio, "campanero:pendulo", 6F, 0.72F);
+        } else if (t == SENTENCIA_CAE) {
+            Combate.sonido(level(), medio, "campanero:gran_campana", 7F, 1.25F);
+            Combate.sonido(level(), medio, "campanero:mandoble", 5F, 0.6F);
+            Fx.shakeNear(this, 80, 1.8F, 26);
+            poner(level(), OLA_CIELO, medio, 0, 70, 1F, 0, 0);
+            enLinea(f, SENTENCIA_ANCHO, dano, "sentencia", 1.3, 0.7);
+        } else if (t == SENTENCIA_REVIENTA - 12) {
+            Combate.sonido(level(), medio, "campanero:marca_sector", 3F, 0.8F);
+        } else if (t == SENTENCIA_REVIENTA) {
+            Combate.sonido(level(), medio, "campanero:sector", 5F, 0.85F);
+            Fx.shakeNear(this, 64, 1F, 16);
+            enLinea(f, SENTENCIA_HERIDA, dano * 0.7F, "herida", 0.4, 0.9);
+        }
+    }
+
+    private void enLinea(Vec3 f, float ancho, float cuanto, String de, double empuja, double sube) {
+        if (jefe == null) {
+            return;
+        }
+        for (ServerPlayer p : jefe.rivales(60)) {
+            Vec3 d = p.position().subtract(position());
+            double largo = d.x * f.x + d.z * f.z, lado = d.x * f.z - d.z * f.x;
+            if (largo < -1 || largo > SENTENCIA_LARGO || Math.abs(lado) > ancho + 0.3 || d.y > 5 || d.y < -2) {
+                continue;
+            }
+            if (pegar(p, cuanto, de)) {
+                Vec3 x = new Vec3(f.z, 0, -f.x).scale(lado >= 0 ? 1 : -1);
+                Combate.empujarDesde(p, p.position().subtract(x), empuja, sube);
+                Fx.shake(p, 1F, 16);
+                Fx.flash(p, 0x80FFE0A0, 10);
             }
         }
     }

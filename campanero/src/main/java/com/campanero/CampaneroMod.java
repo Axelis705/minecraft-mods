@@ -49,5 +49,6 @@ public class CampaneroMod {
         ENTIDADES.register(bus);
         OBJETOS.register(bus);
         MinecraftForge.EVENT_BUS.addListener(Comandos::registrar);
+        Golpes.registrar();
     }
 }

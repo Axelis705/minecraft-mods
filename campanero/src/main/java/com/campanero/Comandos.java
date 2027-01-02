@@ -80,7 +80,7 @@ public final class Comandos {
         }
         // primero el jugador (carga esa parte del mundo), luego la arena y el jefe
         p.stopRiding();
-        p.teleportTo(l, c.getX() + 0.5, c.getY() + 1, c.getZ() + 17.5, 180F, 0F);
+        p.teleportTo(l, c.getX() + 0.5, c.getY() + 1, c.getZ() + 19.5, 180F, 0F);
         Arena.construir(l, c);
         l.getEntitiesOfClass(Campanero.class, new AABB(c).inflate(80)).forEach(Campanero::discard);
         if (l.getDifficulty() == Difficulty.PEACEFUL) {

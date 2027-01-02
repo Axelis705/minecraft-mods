@@ -73,52 +73,82 @@ public class Campanero extends Jefe {
 
     // ------------------------------------------------------------------ sus ataques
 
-    private static final Ataque TAJO = new Ataque("tajo").clip("tajo").dura(68).golpe(49).distancia(0, 9F).peso(5).espera(30).despues(14).marca(true)
-            .mientras((j, o, t) -> {
+    private static final Ataque TAJO = new Ataque("tajo").clip("tajo").dura(68).golpe(49).distancia(0, 10F).peso(5).espera(30).despues(14).marca(true)
+            .alEmpezar((j, o) -> c(j).turnos(o, 3, 13)).mientras((j, o, t) -> {
                 if (t == 2 || t == 17) {
-                    c(j).encarar(o, 50);
+                    // cada golpe del combo es para alguien distinto (si hay varios)
+                    c(j).encarar(c(j).turno(t == 2 ? 0 : 1, o), 60);
                     c(j).fijar(t == 2 ? 13 : 12);
-                    Aviso.cono(j.level(), j.position(), j.getYRot(), 8F, 150, t == 2 ? 13 : 12).color(ORO).dano(j, j.dano(9)).empuje(0.7, 0.25)
+                    Aviso.cono(j.level(), j.position(), j.getYRot(), 9.6F, 150, t == 2 ? 13 : 12).color(ORO).dano(j, j.dano(9)).empuje(0.7, 0.25)
                             .sonido("", 0, 0).particulas("").lanzar();
+                } else if (t == 15 || t == 16) {
+                    c(j).encarar(c(j).turno(1, o), 60);
+                } else if (t == 29 || t == 30) {
+                    c(j).encarar(c(j).turno(2, o), 60);
                 } else if (t == 14 || t == 28) {
                     Combate.sonido(j.level(), j.position(), "campanero:tajo", 1.6F, t == 14 ? 1F : 0.88F);
                     c(j).avanzar(0.55);
                 } else if (t == 31) {
-                    c(j).encarar(o, 70);
+                    c(j).encarar(c(j).turno(2, o), 90);
                     c(j).fijar(26);
-                    Aviso.linea(j.level(), j.position(), j.getYRot(), 15F, 3.6F, 18).color(ROJO).dano(j, j.dano(14)).empuje(0.5, 0.6)
+                    Aviso.linea(j.level(), j.position(), j.getYRot(), 21F, 5F, 18).color(ROJO).dano(j, j.dano(14)).empuje(0.5, 0.6)
                             .sonido("", 0, 0).particulas("").lanzar();
                     Combate.sonido(j.level(), j.position(), "campanero:cargar", 1.2F, 0.9F);
                 } else if (t == 49) {
                     Combate.sonido(j.level(), j.position(), "campanero:mandoble", 2F, 1F);
-                    Suceso.poner(j.level(), Suceso.GRIETA, j.position().add(Combate.adelante(j.getYRot()).scale(3)), j.getYRot(), 50, 13F, j.getRandom().nextFloat() * 50, 0);
-                    Fx.shakeNear(j, 24, 0.8F, 14);
+                    Vec3 f = Combate.adelante(j.getYRot());
+                    Suceso.poner(j.level(), Suceso.GOLPE, j.position().add(f.scale(6)), 0, 34, 5F, 0, 0);
+                    Suceso.poner(j.level(), Suceso.GRIETA, j.position().add(f.scale(3)), j.getYRot(), 54, 19F, j.getRandom().nextFloat() * 50, 0);
+                    Fx.shakeNear(j, 32, 1.1F, 16);
+                } else if (t == 51 || t == 53 || t == 55) {
+                    // el corte sigue caminando por el piso y sale en luz
+                    Suceso.poner(j.level(), Suceso.COLUMNA, j.position().add(Combate.adelante(j.getYRot()).scale(9 + (t - 51) * 2.6)), 0, 20, 9F + (t - 51), 1.5F, 0);
                 }
             });
-    private static final Ataque ESTOCADA = new Ataque("estocada").clip("estocada").dura(44).golpe(23).distancia(7F, 24F).peso(2).espera(110).despues(16)
+    private static final Ataque ESTOCADA = new Ataque("estocada").clip("estocada").dura(44).golpe(23).distancia(7F, 28F).peso(2).espera(110).despues(16)
             .marca(true).alEmpezar((j, o) -> {
                 c(j).encarar(o, 360);
                 c(j).fijar(40);
-                Aviso.linea(j.level(), j.position(), j.getYRot(), 17F, 3.2F, 23).color(ROJO).dano(j, j.dano(12)).empuje(0.9, 0.45).sonido("", 0, 0)
+                Aviso.linea(j.level(), j.position(), j.getYRot(), 21F, 3.8F, 23).color(ROJO).dano(j, j.dano(12)).empuje(0.9, 0.45).sonido("", 0, 0)
                         .particulas("").lanzar();
+                // la estocada se parte: una rama de luz para cada uno de los demás (si es uno solo, dos a los lados)
+                c(j).ramas.clear();
+                List<ServerPlayer> l = c(j).turnos(o, 4, 30);
+                for (ServerPlayer p : l) {
+                    float g = Combate.giro(j.position(), p.position());
+                    if (p != o && Math.abs(Mth.wrapDegrees(g - j.getYRot())) > 14) {
+                        c(j).ramas.add(g);
+                    }
+                }
+                if (c(j).ramas.isEmpty()) {
+                    c(j).ramas.add(j.getYRot() - 38);
+                    c(j).ramas.add(j.getYRot() + 38);
+                }
+                for (float g : c(j).ramas) {
+                    Aviso.linea(j.level(), j.position(), g, 18F, 2.4F, 26).color(ORO).dano(j, j.dano(9)).empuje(0.6, 0.4).sonido("", 0, 0).particulas("").lanzar();
+                }
                 Combate.sonido(j.level(), j.position(), "campanero:cargar", 1.6F, 0.75F);
             }).alGolpe((j, o) -> {
                 Vec3 antes = j.position();
-                j.move(MoverType.SELF, Combate.adelante(j.getYRot()).scale(c(j).hastaDonde(12)));
+                j.move(MoverType.SELF, Combate.adelante(j.getYRot()).scale(c(j).hastaDonde(15)));
                 Combate.sonido(j.level(), antes, "campanero:estocada", 2F, 1F);
-                Suceso.poner(j.level(), Suceso.GRIETA, antes, j.getYRot(), 34, 15F, j.getRandom().nextFloat() * 50, 0);
-                Suceso.poner(j.level(), Suceso.DESTELLO, j.position().add(Combate.adelante(j.getYRot()).scale(5)).add(0, 2.4, 0), 0, 10, 5F, 0, 0);
-                Fx.shakeNear(j, 22, 0.6F, 10);
+                Suceso.poner(j.level(), Suceso.GRIETA, antes, j.getYRot(), 40, 20F, j.getRandom().nextFloat() * 50, 0);
+                Suceso.poner(j.level(), Suceso.DESTELLO, j.position().add(Combate.adelante(j.getYRot()).scale(5)).add(0, 2.4, 0), 0, 10, 6F, 0, 0);
+                for (float g : c(j).ramas) {
+                    Suceso.poner(j.level(), Suceso.GRIETA, antes.add(Combate.adelante(g).scale(1.5)), g, 36, 16F, j.getRandom().nextFloat() * 50, 0);
+                }
+                Fx.shakeNear(j, 30, 0.8F, 12);
             });
-    private static final Ataque CLAVAR = new Ataque("clavar").clip("clavar").dura(176).golpe(20).distancia(0, 15F).peso(3).espera(560).despues(20).marca(true)
+    private static final Ataque CLAVAR = new Ataque("clavar").clip("clavar").dura(176).golpe(20).distancia(0, 18F).peso(3).espera(560).despues(20).marca(true)
             .alEmpezar((j, o) -> {
                 c(j).alCentro();
                 c(j).fijar(170);
-                Aviso.circulo(j.level(), j.position(), 5F, 20).color(ORO).dano(j, j.dano(10)).empuje(1.1, 0.5).sonido("", 0, 0).particulas("").lanzar();
+                Aviso.circulo(j.level(), j.position(), 6.6F, 20).color(ORO).dano(j, j.dano(10)).empuje(1.1, 0.5).sonido("", 0, 0).particulas("").lanzar();
             })
             .alGolpe((j, o) -> {
                 Combate.sonido(j.level(), j.position(), "campanero:clavar", 2.4F, 1F);
-                Fx.shakeNear(j, 28, 0.9F, 18);
+                Fx.shakeNear(j, 32, 1.1F, 18);
+                Suceso.poner(j.level(), Suceso.GOLPE, j.position(), 0, 40, 6.6F, 0, 0);
                 float hacia = o == null ? j.getYRot() : Combate.giro(j.position(), o.position());
                 float sentido = j.getRandom().nextBoolean() ? 1 : -1;
                 Suceso.poner(j.level(), Suceso.MANECILLAS, j.position(), hacia - 100 * sentido, 142, 1F, sentido, j.dano(9)).de(c(j));
@@ -127,28 +157,34 @@ public class Campanero extends Jefe {
                     Combate.sonido(j.level(), j.position(), (t - 36) / 11 % 2 == 0 ? "campanero:tic" : "campanero:tac", 2.2F, 0.8F);
                 }
             });
-    /** Gira dos vueltas con la manecilla extendida, avanzando hacia ti. */
-    private static final Ataque MOLINETE = new Ataque("molinete").clip("molinete").dura(54).golpe(17).distancia(0, 11F).peso(4).espera(150).despues(14).marca(true)
+    /** Gira dos vueltas con la manecilla extendida: la primera hacia uno, la segunda hacia otro. */
+    private static final Ataque MOLINETE = new Ataque("molinete").clip("molinete").dura(54).golpe(17).distancia(0, 12F).peso(4).espera(150).despues(14).marca(true)
             .alEmpezar((j, o) -> {
+                c(j).turnos(o, 2, 18);
                 Combate.sonido(j.level(), j.position(), "campanero:cargar", 1.6F, 1F);
-                Aviso.circulo(j.level(), j.position(), 7.2F, 17).color(ROJO).dano(j, j.dano(9)).empuje(0.8, 0.3).sonido("", 0, 0).particulas("").lanzar();
+                Aviso.circulo(j.level(), j.position(), 8.6F, 17).color(ROJO).dano(j, j.dano(9)).empuje(0.8, 0.3).sonido("", 0, 0).particulas("").lanzar();
             }).mientras((j, o, t) -> {
                 if (t == 13) {
                     Combate.sonido(j.level(), j.position(), "campanero:molinete", 2.4F, 1F);
                 }
-                if (t > 12 && t < 34 && o != null) {
-                    Vec3 d = o.position().subtract(j.position()).multiply(1, 0, 1);
+                LivingEntity q = c(j).turno(t < 24 ? 0 : 1, o);
+                if (t > 12 && t < 36 && q != null) {
+                    Vec3 d = q.position().subtract(j.position()).multiply(1, 0, 1);
                     if (d.lengthSqr() > 4 && (c(j).centro == null || j.position().add(d.normalize()).distanceTo(c(j).centro) < Campanero.LIMITE)) {
-                        Vec3 v = d.normalize().scale(0.30);
+                        Vec3 v = d.normalize().scale(0.36);
                         j.move(MoverType.SELF, v);
                     }
                 }
                 if (t == 25 || t == 32) {
-                    c(j).barrer(7.2, j.dano(9), "molinete");
+                    c(j).barrer(8.6, j.dano(9), "molinete");
+                }
+                if (t == 17 || t == 32) {
+                    Suceso.poner(j.level(), Suceso.GOLPE, j.position(), 0, 30, t == 17 ? 5F : 7.5F, 0, 0);
+                    Fx.shakeNear(j, 30, 0.7F, 12);
                 }
             });
     /** Jala del cielo un péndulo enorme que corta la arena por una hora distinta en cada pase. Mientras, él sigue peleando. */
-    private static final Ataque PENDULO = new Ataque("pendulo").clip("pendulo").dura(66).golpe(30).distancia(0, 40F).peso(3).espera(700).despues(20)
+    private static final Ataque PENDULO = new Ataque("pendulo").clip("pendulo").dura(66).golpe(30).distancia(0, 44F).peso(3).espera(700).despues(20)
             .alEmpezar((j, o) -> Combate.sonido(j.level(), j.position(), "campanero:cargar", 2F, 0.7F)).alGolpe((j, o) -> {
                 Combate.sonido(j.level(), j.position(), "campanero:pendulo_baja", 5F, 1F);
                 Vec3 q = c(j).centro();
@@ -157,20 +193,43 @@ public class Campanero extends Jefe {
                 Suceso.poner(j.level(), Suceso.OLA_CIELO, q, 0, 90, 1F, 0, 0);
                 Fx.shakeNear(j, 48, 0.9F, 20);
             });
-    /** Llama a la Gran Campana: cae donde estés, y se queda repicando. */
-    private static final Ataque REQUIEM = new Ataque("requiem").clip("requiem").dura(104).golpe(28).distancia(0, 40F).peso(3).espera(620).despues(16)
+    /** Llama a la Gran Campana: cae sobre uno, con una campana más chica para cada uno de los demás. La grande se queda repicando. */
+    private static final Ataque REQUIEM = new Ataque("requiem").clip("requiem").dura(104).golpe(28).distancia(0, 44F).peso(3).espera(620).despues(16)
             .alGolpe((j, o) -> {
                 Combate.sonido(j.level(), j.position(), "campanero:gran_campana_baja", 5F, 0.95F);
-                Vec3 q = o == null ? c(j).centro() : new Vec3(o.getX(), c(j).centro().y, o.getZ());
-                Suceso.poner(j.level(), Suceso.GRAN_CAMPANA, q, j.getRandom().nextFloat() * 360, Suceso.CAMPANA_CAE + Suceso.CAMPANA_TOCA * Suceso.CAMPANA_TOQUES + 34, 1F, 0, j.dano(16)).de(c(j));
+                Vec3 c = c(j).centro();
+                List<ServerPlayer> l = c(j).turnos(o, 4, 44);
+                Vec3 q = l.isEmpty() ? c : new Vec3(l.get(0).getX(), c.y, l.get(0).getZ());
+                Suceso g = Suceso.poner(j.level(), Suceso.GRAN_CAMPANA, q, j.getRandom().nextFloat() * 360, Suceso.CAMPANA_CAE + Suceso.CAMPANA_TOCA * Suceso.CAMPANA_TOQUES + 34, 1F, 0, j.dano(16)).de(c(j))
+                        .sigue(l.isEmpty() ? null : l.get(0), null);
+                for (int i = 1; i < l.size(); i++) {
+                    Suceso.poner(j.level(), Suceso.GRAN_CAMPANA, new Vec3(l.get(i).getX(), c.y, l.get(i).getZ()), i * 130F, Suceso.CAMPANA_CAE + 46, 0.58F, 0, j.dano(12)).de(c(j)).sigue(l.get(i), g);
+                }
                 Suceso.poner(j.level(), Suceso.OLA_CIELO, q, 0, 90, 1F, 0, 0);
             }).mientras((j, o, t) -> {
                 if (t == 68) {
                     Fx.shakeNear(j, 40, 0.8F, 16);
                 }
             });
+    /**
+     * La sentencia: alza su manecilla y la del mundo, de cincuenta bloques, se para en la orilla y se desploma sobre la arena. Tres cortes, cada uno
+     * sobre alguien distinto; las heridas que dejan revientan después.
+     */
+    private static final Ataque SENTENCIA = new Ataque("sentencia").clip("sentencia").dura(136).golpe(14).distancia(0, 44F).peso(4).espera(680).despues(18)
+            .alEmpezar((j, o) -> {
+                c(j).turnos(o, 4, 44);
+                Combate.sonido(j.level(), j.position(), "campanero:cargar", 3F, 0.6F);
+            }).mientras((j, o, t) -> {
+                if (t == 14 || t == 42 || t == 70) {
+                    int i = (t - 14) / 28;
+                    c(j).sentenciar(c(j).turno(i, o));
+                    if (i == 2 && c(j).lista.size() > 3) {
+                        c(j).sentenciar(c(j).lista.get(3));
+                    }
+                }
+            });
     /** Hunde la manecilla en el centro: las doce horas del piso revientan por turnos. La aguja del cielo dice cuáles. */
-    private static final Ataque HORAS = new Ataque("horas").clip("horas").dura(128).golpe(32).distancia(0, 40F).peso(3).espera(640).despues(18)
+    private static final Ataque HORAS = new Ataque("horas").clip("horas").dura(128).golpe(32).distancia(0, 44F).peso(3).espera(640).despues(18)
             .alEmpezar((j, o) -> {
                 c(j).alCentro();
                 c(j).fijar(124);
@@ -181,16 +240,17 @@ public class Campanero extends Jefe {
                 Suceso.poner(j.level(), Suceso.SECTORES, c(j).centro(), 0, 100, 1F, j.getRandom().nextInt(12), j.dano(13)).de(c(j));
             });
     /** Arranca los engranes del mundo: salen de la orilla y cruzan la arena rodando, primero dos y luego tres, atravesados. */
-    private static final Ataque ENGRANES = new Ataque("engranes").clip("engranes").dura(72).golpe(34).distancia(0, 40F).peso(4).espera(560).despues(16)
+    private static final Ataque ENGRANES = new Ataque("engranes").clip("engranes").dura(72).golpe(34).distancia(0, 44F).peso(4).espera(560).despues(16)
             .mientras((j, o, t) -> {
                 if (t == 20) {
                     Combate.sonido(j.level(), j.position(), "campanero:mandoble", 2.4F, 0.8F);
                     Suceso.poner(j.level(), Suceso.GOLPE, j.position(), 0, 30, 6F, 0, 0);
                     Fx.shakeNear(j, 40, 1F, 18);
                 } else if (t == 34) {
-                    c(j).rodar(o, 0, 2);
+                    c(j).turnos(o, 2, 44);
+                    c(j).rodar(c(j).turno(0, o), 0, 2);
                 } else if (t == 64) {
-                    c(j).rodar(o, 90, 3);
+                    c(j).rodar(c(j).turno(1, o), 90, 3);
                 }
             });
     /** No sale en la lista de ataques: la pide el reloj ({@link #elegir}). */
@@ -199,35 +259,40 @@ public class Campanero extends Jefe {
                 int n = (t - 22) / 11;
                 if (t > 22 && (t - 22) % 11 == 0 && n <= j.fase()) {
                     Combate.sonido(j.level(), j.position(), "campanero:campanada", 3F, 1.1F + 0.08F * n);
-                    Suceso.poner(j.level(), Suceso.ONDA, j.position(), 0, 36, 1F, 0, j.dano(7)).de(c(j));
+                    Suceso.poner(j.level(), Suceso.ONDA, j.position(), 0, 42, 1F, 0, j.dano(7)).de(c(j));
                 }
             });
-    private static final Ataque ECO = new Ataque("eco").clip("eco").dura(46).golpe(20).distancia(0, 30F).peso(3).espera(440).despues(12).alGolpe((j, o) -> {
+    private static final Ataque ECO = new Ataque("eco").clip("eco").dura(46).golpe(20).distancia(0, 36F).peso(3).espera(440).despues(12).alGolpe((j, o) -> {
         Combate.sonido(j.level(), j.position(), "campanero:eco", 2F, 1F);
-        for (ServerPlayer p : c(j).rivales(34)) {
+        for (ServerPlayer p : c(j).rivales(40)) {
             Eco.soltar(c(j), p);
         }
     });
-    private static final Ataque ROBO = new Ataque("robo").clip("robo").dura(42).golpe(22).distancia(0, 30F).peso(3).espera(300).despues(10).alGolpe((j, o) -> {
+    private static final Ataque ROBO = new Ataque("robo").clip("robo").dura(42).golpe(22).distancia(0, 36F).peso(3).espera(300).despues(10).alGolpe((j, o) -> {
         Combate.sonido(j.level(), j.position(), "campanero:robo", 2F, 1F);
-        for (ServerPlayer p : c(j).rivales(34)) {
+        for (ServerPlayer p : c(j).rivales(40)) {
             Vec3 q = Combate.alSuelo(j.level(), p.position());
             c(j).regresos.add(new Regreso(p.getUUID(), q, j.tickCount + 50));
             Suceso.poner(j.level(), Suceso.MARCA, q, 0, 50, 1.7F, 0, 0).de(c(j));
         }
     });
-    private static final Ataque LLUVIA = new Ataque("lluvia").clip("eco").dura(74).golpe(20).distancia(0, 34F).peso(4).espera(260).despues(14).marca(true)
+    private static final Ataque LLUVIA = new Ataque("lluvia").clip("eco").dura(74).golpe(20).distancia(0, 38F).peso(4).espera(260).despues(14).marca(true)
             .mientras((j, o, t) -> {
                 if (t < 18 || t > 62 || t % 5 != 0) {
                     return;
                 }
-                for (ServerPlayer p : c(j).rivales(36)) {
+                for (ServerPlayer p : c(j).rivales(40)) {
                     Vec3 v = p.getDeltaMovement();
                     double r = j.getRandom().nextDouble() * 3.2, a = j.getRandom().nextDouble() * Math.PI * 2;
                     Vec3 q = Combate.alSuelo(j.level(), p.position().add(v.x * 9 + Math.cos(a) * r, 0.5, v.z * 9 + Math.sin(a) * r));
-                    Aviso.circulo(j.level(), q, 1.8F, 20).color(ORO).dano(j, j.dano(7)).empuje(0.4, 0.3).sonido("campanero:tajo", 0.8F, 1.4F).particulas("").lanzar();
+                    Aviso.circulo(j.level(), q, 2.4F, 20).color(ORO).dano(j, j.dano(7)).empuje(0.4, 0.3).sonido("campanero:tajo", 0.8F, 1.4F).particulas("").lanzar();
                     Suceso.poner(j.level(), Suceso.LANZA, q, j.getRandom().nextFloat() * 360, 34, 20F, 0, 0).de(c(j));
                 }
+                // y unas que caen por toda la arena, para nadie en especial
+                double g = j.getRandom().nextDouble() * Math.PI * 2, d = 20 * Math.sqrt(j.getRandom().nextDouble());
+                Vec3 q = Combate.alSuelo(j.level(), c(j).centro().add(Math.cos(g) * d, 0.5, Math.sin(g) * d));
+                Aviso.circulo(j.level(), q, 2.4F, 20).color(ORO).dano(j, j.dano(7)).empuje(0.4, 0.3).sonido("campanero:tajo", 0.8F, 1.4F).particulas("").lanzar();
+                Suceso.poner(j.level(), Suceso.LANZA, q, 0, 34, 20F, 0, 0).de(c(j));
             });
     /**
      * Las doce. En el tick 40 se congela todo y a él no le entra ningún golpe: del cielo bajan campanas de cristal y hay que romperlas, una tras
@@ -256,11 +321,11 @@ public class Campanero extends Jefe {
             new Fase(0.66F).color(BossEvent.BossBarColor.YELLOW).nombre(Component.translatable("campanero.fase2"))
                     .titulo(Component.translatable("campanero.fase2.titulo"), 0xFFB43A).subtitulo(Component.translatable("campanero.fase2.sub"))
                     .entrada("phase", 72).sonidoEntrada("campanero:fase").dano(1.35F).rapidez(1.25F).caminar(1.1F).aspecto(1).musica("campanero:musica.2")
-                    .alEntrar(j -> c(j).estallar()).ataque(TAJO).ataque(ESTOCADA).ataque(CLAVAR).ataque(MOLINETE).ataque(PENDULO).ataque(REQUIEM).ataque(HORAS).ataque(ECO).ataque(ROBO),
+                    .alEntrar(j -> c(j).estallar()).ataque(TAJO).ataque(ESTOCADA).ataque(CLAVAR).ataque(MOLINETE).ataque(PENDULO).ataque(REQUIEM).ataque(SENTENCIA).ataque(HORAS).ataque(ECO).ataque(ROBO),
             new Fase(0.33F).color(BossEvent.BossBarColor.RED).nombre(Component.translatable("campanero.fase3"))
                     .titulo(Component.translatable("campanero.fase3.titulo"), 0xFF6A2E).subtitulo(Component.translatable("campanero.fase3.sub"))
                     .entrada("phase", 72).sonidoEntrada("campanero:fase").dano(1.55F).rapidez(1.5F).caminar(1.25F).aspecto(2).musica("campanero:musica.3")
-                    .alEntrar(j -> c(j).estallar()).ataque(TAJO).ataque(ESTOCADA).ataque(CLAVAR).ataque(MOLINETE).ataque(PENDULO).ataque(REQUIEM).ataque(HORAS).ataque(ENGRANES).ataque(ECO).ataque(ROBO).ataque(LLUVIA));
+                    .alEntrar(j -> c(j).estallar()).ataque(TAJO).ataque(ESTOCADA).ataque(CLAVAR).ataque(MOLINETE).ataque(PENDULO).ataque(REQUIEM).ataque(SENTENCIA).ataque(HORAS).ataque(ENGRANES).ataque(ECO).ataque(ROBO).ataque(LLUVIA));
 
     private static final Despertar DESPERTAR = new Despertar("sleep", "awaken", 200).distancia(12F)
             .titulo(Component.translatable("entity.campanero.campanero"), Component.translatable("campanero.lema"), 0xFFB43A);
@@ -292,7 +357,7 @@ public class Campanero extends Jefe {
     /** (Pruebas) sin esto no vuelve a dormir aunque no haya con quién pelear. */
     public boolean conIA = true;
     /** Hasta dónde puede ir él, y desde dónde (y hasta dónde) el borde del reloj regresa a los que pelean. */
-    static final double LIMITE = 15, BORDE = 19, PARED = 21.5;
+    static final double LIMITE = 17.5, BORDE = 22, PARED = 24.5;
 
     /** (Cliente) fuerza del fogonazo de la campana (baja solo) y el filo de la manecilla. */
     public float brillo;
@@ -398,6 +463,107 @@ public class Campanero extends Jefe {
         return l;
     }
 
+    // ------------------------------------------------------------------ a quién le toca
+
+    /** Cuándo le tocó a cada quien por última vez, y a quiénes va el ataque de ahora. */
+    private final Map<UUID, Integer> atendido = new HashMap<>();
+    private final List<ServerPlayer> lista = new ArrayList<>();
+    private final List<Float> ramas = new ArrayList<>();
+    private boolean atacaba;
+    /** Hasta qué tick no le pega a nadie, y cuándo fue su último tick de verdad (para saber si el servidor se trabó). */
+    private int gracia;
+    private long latido;
+
+    /** Él escoge a quién: los instintos de siempre de Minecraft se quedan con el primero que ven (o con el último que les pegó). */
+    @Override
+    protected void registerGoals() {
+        super.registerGoals();
+        targetSelector.removeAllGoals(g -> true);
+    }
+
+    /** Cuánto lleva sin tocarle a ese jugador. */
+    private int esperando(Player p) {
+        return Math.min(600, tickCount - atendido.getOrDefault(p.getUUID(), tickCount - 600));
+    }
+
+    /** El que lleva más tiempo sin que le toque (a iguales, el más cercano). */
+    private ServerPlayer leToca(double lejos, List<ServerPlayer> menos) {
+        ServerPlayer mejor = null;
+        double m = 0;
+        for (ServerPlayer p : rivales(lejos)) {
+            double v = esperando(p) - p.distanceTo(this) * 2.5 + getRandom().nextDouble() * 20;
+            if (!menos.contains(p) && (mejor == null || v > m)) {
+                mejor = p;
+                m = v;
+            }
+        }
+        return mejor;
+    }
+
+    /** Cambia de objetivo cada que termina un ataque, si el que tenía ya no sirve o si lleva rato persiguiéndolo sin alcanzarlo. */
+    private void apuntar() {
+        boolean ataca = ataqueActual() != null;
+        boolean sirve = getTarget() instanceof ServerPlayer p && p.isAlive() && p.level() == level() && p.distanceTo(this) < 52 && Combate.blanco(this, p);
+        if (!sirve || !ataca && (atacaba || esperando((Player) getTarget()) > 90)) {
+            ServerPlayer p = leToca(52, List.of());
+            if (p != null) {
+                atendido.put(p.getUUID(), tickCount);
+                setTarget(p);
+            } else if (!sirve) {
+                setTarget(null);
+            }
+        }
+        atacaba = ataca;
+    }
+
+    /** Hasta {@code n} jugadores para este ataque: primero el objetivo y luego los que llevan más tiempo esperando. A todos se les apunta su turno. */
+    private List<ServerPlayer> turnos(LivingEntity o, int n, double lejos) {
+        lista.clear();
+        if (o instanceof ServerPlayer p && Combate.blanco(this, p)) {
+            lista.add(p);
+        }
+        while (lista.size() < n) {
+            ServerPlayer p = leToca(lejos, lista);
+            if (p == null) {
+                break;
+            }
+            lista.add(p);
+        }
+        for (ServerPlayer p : lista) {
+            atendido.put(p.getUUID(), tickCount);
+        }
+        return List.copyOf(lista);
+    }
+
+    /** El que sigue en la lista (da la vuelta); si no hay lista, {@code si}. Se salta a los que ya murieron. */
+    private LivingEntity turno(int i, LivingEntity si) {
+        lista.removeIf(p -> !p.isAlive() || p.isRemoved());
+        return lista.isEmpty() ? si : lista.get(i % lista.size());
+    }
+
+    /** Murió en la pelea: su reloj ya no lo retiene (si no, al reaparecer cerca lo regresaba a la arena, sin nada puesto). */
+    void murio(ServerPlayer p) {
+        adentro.remove(p.getUUID());
+        pasos.remove(p.getUUID());
+        regresos.removeIf(r -> r.de.equals(p.getUUID()));
+        lista.remove(p);
+    }
+
+    /** ¿El servidor se acaba de trabar? Entonces sus golpes no cuentan: nadie pudo moverse. */
+    boolean enGracia() {
+        return tickCount < gracia;
+    }
+
+    /** Si pasó más de un segundo entre dos ticks, el juego estuvo congelado para todos: dos segundos de gracia. */
+    private void pulso() {
+        long ya = System.nanoTime();
+        if (latido != 0 && ya - latido > 1_000_000_000L && !dormido()) {
+            gracia = tickCount + 40;
+            CampaneroMod.LOGGER.warn("CAMPANERO_TRABON el juego estuvo detenido {} ms (trabón o pausa): nadie recibe daño por dos segundos", (ya - latido) / 1_000_000L);
+        }
+        latido = ya;
+    }
+
     /** Dónde estaba ese jugador hace cinco segundos: {x, y, z, giro}. */
     double[] pasado(UUID u) {
         ArrayDeque<double[]> d = u == null ? null : pasos.get(u);
@@ -430,7 +596,7 @@ public class Campanero extends Jefe {
         }
         hora(hora() + 1);
         Combate.sonido(level(), position(), "campanero:campanada", 4F, 0.84F + hora() * 0.022F);
-        Suceso.poner(level(), Suceso.ONDA, position(), 0, 36, 1F, 0, dano(7)).de(this);
+        Suceso.poner(level(), Suceso.ONDA, position(), 0, 42, 1F, 0, dano(7)).de(this);
         Fx.shakeNear(this, 40, 0.7F, 16);
         Suceso.poner(level(), Suceso.OLA_CIELO, centro(), 0, 80, 1F, 0, 0);
         ponerCaratula();
@@ -458,18 +624,53 @@ public class Campanero extends Jefe {
         }
     }
 
-    /** Suelta {@code n} engranes en carriles parejos, uno de ellos sobre el jugador. */
+    /** Suelta {@code n} engranes: un carril por cada jugador que se pueda (sin encimarse), y los que sobren, donde haya más lugar. */
     private void rodar(LivingEntity o, float tuerce, int n) {
         Vec3 c = centro();
         float g = (o == null ? getYRot() : Combate.giro(c, o.position())) + 90 + tuerce;
         Vec3 f = Combate.adelante(g), lado = new Vec3(f.z, 0, -f.x);
-        double en = o == null ? 0 : Mth.clamp(o.position().subtract(c).dot(lado), -11, 11), sep = n == 2 ? 9 : 8.2;
-        for (int i = 0; i < n; i++) {
-            double x = n == 2 ? en + (i == 0 ? 0 : en > 0 ? -sep : sep) : (i - 1) * sep + Mth.clamp(en, -3, 3);
-            boolean alReves = i % 2 == 1;
-            Vec3 p = c.add(lado.scale(x)).add(f.scale(alReves ? 17 : -17));
-            Suceso.poner(level(), Suceso.ENGRANE, p, alReves ? g + 180 : g, Suceso.ENGRANE_SALE + 66, 1F, 0, dano(12)).de(this);
+        List<LivingEntity> l = new ArrayList<>();
+        if (o != null) {
+            l.add(o);
         }
+        l.addAll(rivales(44));
+        List<Double> van = new ArrayList<>();
+        for (LivingEntity p : l) {
+            double x = Mth.clamp(p.position().subtract(c).dot(lado), -14, 14);
+            if (van.size() < n && van.stream().allMatch(y -> Math.abs(y - x) >= 7.5)) {
+                van.add(x);
+            }
+        }
+        while (van.size() < n) {
+            double mejor = 0, lejos = -1;
+            for (double x = -13; x <= 13; x += 1) {
+                double d = 99;
+                for (double y : van) {
+                    d = Math.min(d, Math.abs(y - x));
+                }
+                if (d > lejos) {
+                    lejos = d;
+                    mejor = x;
+                }
+            }
+            van.add(mejor);
+        }
+        for (int i = 0; i < n; i++) {
+            boolean alReves = i % 2 == 1;
+            Vec3 p = c.add(lado.scale(van.get(i))).add(f.scale(alReves ? 20 : -20));
+            Suceso.poner(level(), Suceso.ENGRANE, p, alReves ? g + 180 : g, Suceso.ENGRANE_SALE + 68, 1F, 0, dano(12)).de(this);
+        }
+    }
+
+    /** Para la manecilla del mundo en la orilla, apuntada a que pase por encima de él. */
+    private void sentenciar(LivingEntity o) {
+        Vec3 c = centro(), q = o == null ? c : o.position();
+        double a = getRandom().nextDouble() * Math.PI * 2;
+        Vec3 orilla = c.add(Math.cos(a) * 25, 0, Math.sin(a) * 25);
+        if (orilla.distanceTo(q) < 14) {
+            orilla = c.subtract(Math.cos(a) * 25, 0, Math.sin(a) * 25);        // nace del otro lado: que se vea venir
+        }
+        Suceso.poner(level(), Suceso.SENTENCIA, new Vec3(orilla.x, c.y, orilla.z), Combate.giro(orilla, q), Suceso.SENTENCIA_DURA, 1F, 0, dano(14)).de(this);
     }
 
     /** Más o menos dónde está su campana (en el servidor no hay huesos). */
@@ -520,7 +721,7 @@ public class Campanero extends Jefe {
                 continue;
             }
             if (d > PARED || y < -4 || y > 24) {
-                double k = Math.min(d, 16) / Math.max(d, 0.01);
+                double k = Math.min(d, 18.5) / Math.max(d, 0.01);
                 Suceso.poner(level(), Suceso.DESTELLO, p.position().add(0, 1, 0), 0, 12, 3F, 0, 0);
                 if (p.isPassenger()) {
                     p.stopRiding();
@@ -613,7 +814,7 @@ public class Campanero extends Jefe {
         fogonazo = 44;
         fijo = 0;
         quitarCristales(false);
-        primero = fase() == 1 ? "requiem" : "engranes";
+        primero = fase() == 1 ? "requiem" : "sentencia";
         hora(Math.min(hora(), 7));
         if (cielo != null) {
             cielo.estado(Suceso.ROTAS);
@@ -636,7 +837,7 @@ public class Campanero extends Jefe {
         // las campanas de cristal: cada una lejos de la que sigue
         float g = getRandom().nextFloat() * 360, paso = (n == 3 ? 125 : n == 4 ? 98 : 76) * (getRandom().nextBoolean() ? 1 : -1);
         for (int i = 0; i < n; i++) {
-            Vec3 p = centro().add(Combate.adelante(g + i * paso).scale(12.5));
+            Vec3 p = centro().add(Combate.adelante(g + i * paso).scale(14.5));
             cristales.add(Suceso.poner(level(), Suceso.CRISTAL, p, g + i * paso + 180, PLAZO[f] + 60, i, n, 0).de(this));
         }
         siguiente = 0;
@@ -677,7 +878,7 @@ public class Campanero extends Jefe {
             Fx.shakeNear(this, 64, 1.5F, 40);
             Suceso.poner(level(), Suceso.DESTELLO, position().add(0, 2, 0), 0, 30, 17F, 0, 0);
             Suceso.poner(level(), Suceso.COLUMNA, position(), 0, 44, 34F, 3F, 0);
-            Suceso.poner(level(), Suceso.ONDA, position(), 0, 36, 1F, 0, 0);
+            Suceso.poner(level(), Suceso.ONDA, position(), 0, 42, 1F, 0, 0);
             for (ServerPlayer p : rivales(40)) {
                 Fx.flash(p, 0xC0FFE6B0, 20);
                 herir(p, pega, "las_doce");
@@ -745,7 +946,7 @@ public class Campanero extends Jefe {
         hora(0);
         Combate.sonido(level(), position(), "campanero:romper", 4F, 1F);
         Suceso.poner(level(), Suceso.DESTELLO, campana(), 0, 26, 13F, 0, 0);
-        Suceso.poner(level(), Suceso.ONDA, position(), 0, 36, 1F, 0, 0).de(this);
+        Suceso.poner(level(), Suceso.ONDA, position(), 0, 42, 1F, 0, 0).de(this);
         Fx.shakeNear(this, 48, 1.1F, 22);
         for (ServerPlayer p : rivales(48)) {
             Fx.flash(p, 0xA0FFF2D0, 14);
@@ -864,6 +1065,12 @@ public class Campanero extends Jefe {
 
     @Override
     public void aiStep() {
+        if (!level().isClientSide()) {
+            pulso();
+            if (conIA && !isNoAi() && !dormido() && !isDeadOrDying()) {
+                apuntar();
+            }
+        }
         super.aiStep();
         if (level().isClientSide()) {
             enCliente();
@@ -899,7 +1106,7 @@ public class Campanero extends Jefe {
 
                 Combate.sonido(level(), position(), "campanero:ultima", 6F, 1F);
                 Combate.sonido(level(), position(), "minecraft:block.bell.use", 4F, 0.5F);
-                Suceso.poner(level(), Suceso.ONDA, position(), 0, 36, 1F, 0, 0).de(this);
+                Suceso.poner(level(), Suceso.ONDA, position(), 0, 42, 1F, 0, 0).de(this);
                 Suceso.poner(level(), Suceso.OLA_CIELO, position(), 0, 120, 1F, 1F, 0);
                 Suceso.poner(level(), Suceso.DESTELLO, campana(), 0, 26, 12F, 0, 0);
                 Fx.shakeNear(this, 40, 1F, 24);
@@ -910,7 +1117,7 @@ public class Campanero extends Jefe {
         if (fogonazo >= 0 && --fogonazo == 0) {
             Suceso.poner(level(), Suceso.DESTELLO, campana(), 0, 22, 11F, 0, 0);
             Suceso.poner(level(), Suceso.COLUMNA, position(), 0, 40, 26F, 2.4F, 0);
-            Suceso.poner(level(), Suceso.ONDA, position(), 0, 36, 1F, 0, 0).de(this);
+            Suceso.poner(level(), Suceso.ONDA, position(), 0, 42, 1F, 0, 0).de(this);
             Fx.shakeNear(this, 48, 1.1F, 26);
             fogonazo = -1;
         }
