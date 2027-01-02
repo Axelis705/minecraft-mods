@@ -1,0 +1,1133 @@
+[02Jan2027 09:54:26.031] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeclientuserdev, --version, MOD_DEV, --assetIndex, 5, --assetsDir, /home/runner/.gradle/caches/forge_gradle/assets, --gameDir, ., --fml.forgeVersion, 47.4.10, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, --mixin.config, axelis_core.mixins.json, --quickPlaySingleplayer, prueba, --width, 1280, --height, 720]
+[02Jan2027 09:54:26.035] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1024-azure
+[02Jan2027 09:54:26.100] [main/WARN] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Configuration file /home/runner/work/minecraft-mods/minecraft-mods/axelis_core/run/config/fml.toml is not correct. Correcting
+[02Jan2027 09:54:26.101] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowHeight] was corrected from null to 480
+[02Jan2027 09:54:26.101] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [versionCheck] was corrected from null to true
+[02Jan2027 09:54:26.102] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowFBScale] was corrected from null to 1
+[02Jan2027 09:54:26.103] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowProvider] was corrected from null to fmlearlywindow
+[02Jan2027 09:54:26.103] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowWidth] was corrected from null to 854
+[02Jan2027 09:54:26.104] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowMaximized] was corrected from null to false
+[02Jan2027 09:54:26.104] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [defaultConfigPath] was corrected from null to defaultconfigs
+[02Jan2027 09:54:26.104] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [disableOptimizedDFU] was corrected from null to true
+[02Jan2027 09:54:26.105] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[02Jan2027 09:54:26.105] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowLogHelpMessage] was corrected from null to true
+[02Jan2027 09:54:26.106] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [maxThreads] was corrected from null to -1
+[02Jan2027 09:54:26.106] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[02Jan2027 09:54:26.106] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[02Jan2027 09:54:26.124] [main/INFO] [net.minecraftforge.fml.loading.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because splash screen is disabled
+[02Jan2027 09:54:26.166] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/home/runner/.gradle/caches/modules-2/files-2.1/org.spongepowered/mixin/0.8.5/9d1c0c3a304ae6697ecd477218fa61b850bf57fc/mixin-0.8.5.jar%23116!/ Service=ModLauncher Env=CLIENT
+[02Jan2027 09:54:26.425] [main/WARN] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Mod file /home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/javafmllanguage/1.20.1-47.4.10/ccc533c7dd67e0983217197d7549c8b49e7ab453/javafmllanguage-1.20.1-47.4.10.jar is missing mods.toml file
+[02Jan2027 09:54:26.426] [main/WARN] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Mod file /home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/lowcodelanguage/1.20.1-47.4.10/e9a2879fe3612ea34b9728ec2633304a1e67d480/lowcodelanguage-1.20.1-47.4.10.jar is missing mods.toml file
+[02Jan2027 09:54:26.427] [main/WARN] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Mod file /home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/mclanguage/1.20.1-47.4.10/ec5cefbbc65c67302b8fac317010faab85fa14b9/mclanguage-1.20.1-47.4.10.jar is missing mods.toml file
+[02Jan2027 09:54:26.429] [main/WARN] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Mod file /home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/fmlcore/1.20.1-47.4.10/94dae566be650566ea9115a1414ab76bfcf5a804/fmlcore-1.20.1-47.4.10.jar is missing mods.toml file
+[02Jan2027 09:54:26.474] [main/INFO] [net.minecraftforge.fml.loading.moddiscovery.JarInJarDependencyLocator/]: No dependencies to load found. Skipping!
+[02Jan2027 09:54:27.771] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[02Jan2027 09:54:27.777] [main/INFO] [cpw.mods.modlauncher.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeclientuserdev' with arguments [--version, MOD_DEV, --gameDir, ., --assetsDir, /home/runner/.gradle/caches/forge_gradle/assets, --assetIndex, 5, --quickPlaySingleplayer, prueba, --width, 1280, --height, 720]
+[02Jan2027 09:54:31.007] [Datafixer Bootstrap/INFO] [com.mojang.datafixers.DataFixerBuilder/]: 188 Datafixer optimizations took 250 milliseconds
+[02Jan2027 09:54:32.379] [Render thread/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/home/runner/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.20.1-47.4.10_mapped_official_1.20.1/forge-1.20.1-47.4.10_mapped_official_1.20.1.jar%23181!/assets/.mcassetsroot' uses unexpected schema
+[02Jan2027 09:54:32.379] [Render thread/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/home/runner/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.20.1-47.4.10_mapped_official_1.20.1/forge-1.20.1-47.4.10_mapped_official_1.20.1.jar%23181!/data/.mcassetsroot' uses unexpected schema
+[02Jan2027 09:54:32.391] [Render thread/INFO] [com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService/]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[02Jan2027 09:54:32.395] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Setting user: Dev
+[02Jan2027 09:54:32.558] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Backend library: LWJGL version 3.3.1 build 7
+[02Jan2027 09:54:33.870] [modloading-worker-0/INFO] [net.minecraftforge.common.ForgeMod/FORGEMOD]: Forge mod loading, version 47.4.10, for MC 1.20.1 with MCP 20230612.114412
+[02Jan2027 09:54:33.870] [modloading-worker-0/INFO] [net.minecraftforge.common.MinecraftForge/FORGE]: MinecraftForge v47.4.10 Initialized
+[02Jan2027 09:54:33.989] [modloading-worker-0/INFO] [com.axeliscore.AxelisCore/]: Axelis Core 2.1.4 (API 27)
+[02Jan2027 09:54:34.600] [Render thread/INFO] [net.minecraftforge.gametest.ForgeGameTestHooks/]: Enabled Gametest Namespaces: [axelis_core]
+[02Jan2027 09:54:34.923] [Render thread/INFO] [net.minecraft.server.packs.resources.ReloadableResourceManager/]: Reloading ResourceManager: vanilla, mod_resources
+[02Jan2027 09:54:34.944] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Configuration file /home/runner/work/minecraft-mods/minecraft-mods/axelis_core/run/config/forge-client.toml is not correct. Correcting
+[02Jan2027 09:54:34.945] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client was corrected from null to its default, SimpleCommentedConfig:{}. 
+[02Jan2027 09:54:34.945] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.alwaysSetupTerrainOffThread was corrected from null to its default, false. 
+[02Jan2027 09:54:34.945] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.experimentalForgeLightPipelineEnabled was corrected from null to its default, false. 
+[02Jan2027 09:54:34.945] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.showLoadWarnings was corrected from null to its default, true. 
+[02Jan2027 09:54:34.946] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.useCombinedDepthStencilAttachment was corrected from null to its default, false. 
+[02Jan2027 09:54:34.946] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.compressLanIPv6Addresses was corrected from null to its default, true. 
+[02Jan2027 09:54:34.946] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.calculateAllNormals was corrected from null to its default, false. 
+[02Jan2027 09:54:34.946] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.stabilizeDirectionGetNearest was corrected from null to its default, true. 
+[02Jan2027 09:54:34.946] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.allowMipmapLowering was corrected from null to its default, false. 
+[02Jan2027 09:54:35.093] [Worker-Main-2/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_all_no_pua-15.0.06.hex, loading
+[02Jan2027 09:54:35.981] [Forge Version Check/INFO] [net.minecraftforge.fml.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[02Jan2027 09:54:36.251] [Forge Version Check/INFO] [net.minecraftforge.fml.VersionChecker/]: [forge] Found status: OUTDATED Current: 47.4.10 Target: 47.4.32
+[02Jan2027 09:54:37.714] [Worker-Main-2/INFO] [com.axeliscore.AxelisCore/]: Rendimiento: 23936 estados de bloques comparten su lista de vecinos (0 se dejaron igual) en 26 ms
+[02Jan2027 09:54:38.060] [Worker-Main-2/INFO] [com.axeliscore.AxelisCore/]: AXCORE_MEMORIA estados: 24698 KB menos
+[02Jan2027 09:54:39.036] [Render thread/WARN] [net.minecraft.client.sounds.SoundEngine/]: Missing sound for event: minecraft:item.goat_horn.play
+[02Jan2027 09:54:39.037] [Render thread/WARN] [net.minecraft.client.sounds.SoundEngine/]: Missing sound for event: minecraft:entity.goat.screaming.horn_break
+[02Jan2027 09:54:39.061] [Render thread/ERROR] [net.minecraft.client.sounds.SoundEngine/SOUNDS]: Error starting SoundSystem. Turning off sounds & music
+java.lang.IllegalStateException: Failed to open OpenAL device
+	at com.mojang.blaze3d.audio.Library.openDeviceOrFallback(Library.java:283) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?]
+	at com.mojang.blaze3d.audio.Library.init(Library.java:153) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?]
+	at net.minecraft.client.sounds.SoundEngine.loadLibrary(SoundEngine.java:104) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?]
+	at net.minecraft.client.sounds.SoundEngine.reload(SoundEngine.java:96) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?]
+	at net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:125) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?]
+	at net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:40) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?]
+	at net.minecraft.server.packs.resources.SimplePreparableReloadListener.lambda$reload$1(SimplePreparableReloadListener.java:13) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?]
+	at java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:718) ~[?:?]
+	at java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:482) ~[?:?]
+	at net.minecraft.server.packs.resources.SimpleReloadInstance.lambda$new$3(SimpleReloadInstance.java:69) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?]
+	at net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:156) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?]
+	at net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:23) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?]
+	at net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:130) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?]
+	at net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:115) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?]
+	at net.minecraft.client.Minecraft.runTick(Minecraft.java:1106) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?]
+	at net.minecraft.client.Minecraft.run(Minecraft.java:718) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?]
+	at net.minecraft.client.main.Main.main(Main.java:218) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?]
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:?]
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[?:?]
+	at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:?]
+	at java.lang.reflect.Method.invoke(Method.java:569) ~[?:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:111) ~[fmlloader-1.20.1-47.4.10.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:99) ~[fmlloader-1.20.1-47.4.10.jar:?]
+	at net.minecraftforge.fml.loading.targets.ForgeClientUserdevLaunchHandler.devService(ForgeClientUserdevLaunchHandler.java:19) ~[fmlloader-1.20.1-47.4.10.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonDevLaunchHandler.lambda$makeService$7(CommonDevLaunchHandler.java:135) ~[fmlloader-1.20.1-47.4.10.jar:?]
+	at cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.Launcher.run(Launcher.java:108) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.Launcher.main(Launcher.java:78) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:141) ~[bootstraplauncher-1.1.2.jar:?]
+[02Jan2027 09:54:39.285] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x512x4 minecraft:textures/atlas/blocks.png-atlas
+[02Jan2027 09:54:39.300] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x4 minecraft:textures/atlas/signs.png-atlas
+[02Jan2027 09:54:39.301] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x4 minecraft:textures/atlas/shield_patterns.png-atlas
+[02Jan2027 09:54:39.302] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x4 minecraft:textures/atlas/banner_patterns.png-atlas
+[02Jan2027 09:54:39.303] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x1024x4 minecraft:textures/atlas/armor_trims.png-atlas
+[02Jan2027 09:54:39.308] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 128x64x4 minecraft:textures/atlas/decorated_pot.png-atlas
+[02Jan2027 09:54:39.308] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x4 minecraft:textures/atlas/chest.png-atlas
+[02Jan2027 09:54:39.309] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x4 minecraft:textures/atlas/shulker_boxes.png-atlas
+[02Jan2027 09:54:39.309] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x4 minecraft:textures/atlas/beds.png-atlas
+[02Jan2027 09:54:39.790] [Render thread/INFO] [com.axeliscore.AxelisCore/]: Rendimiento: 29712 de 73256 caras de modelos comparten sus datos (4178 KB menos) en 32 ms
+[02Jan2027 09:54:40.173] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_MEMORIA modelos: 3798 KB menos
+[02Jan2027 09:54:40.344] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader rendertype_entity_translucent_emissive could not find sampler named Sampler2 in the specified shader program.
+[02Jan2027 09:54:40.925] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_cosa_solida could not find sampler named Escena in the specified shader program.
+[02Jan2027 09:54:40.925] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_cosa_solida could not find sampler named Fondo in the specified shader program.
+[02Jan2027 09:54:40.925] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_cosa_solida could not find uniform named PasadaMat in the specified shader program.
+[02Jan2027 09:54:40.925] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_cosa_solida could not find uniform named PasadaInv in the specified shader program.
+[02Jan2027 09:54:40.925] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_cosa_solida could not find uniform named Camara in the specified shader program.
+[02Jan2027 09:54:40.930] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_cosa_recorte could not find sampler named Escena in the specified shader program.
+[02Jan2027 09:54:40.930] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_cosa_recorte could not find sampler named Fondo in the specified shader program.
+[02Jan2027 09:54:40.930] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_cosa_recorte could not find uniform named PasadaMat in the specified shader program.
+[02Jan2027 09:54:40.930] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_cosa_recorte could not find uniform named PasadaInv in the specified shader program.
+[02Jan2027 09:54:40.930] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_cosa_recorte could not find uniform named Camara in the specified shader program.
+[02Jan2027 09:54:40.936] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_cosa_armadura could not find sampler named Escena in the specified shader program.
+[02Jan2027 09:54:40.936] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_cosa_armadura could not find sampler named Fondo in the specified shader program.
+[02Jan2027 09:54:40.936] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_cosa_armadura could not find uniform named PasadaMat in the specified shader program.
+[02Jan2027 09:54:40.936] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_cosa_armadura could not find uniform named PasadaInv in the specified shader program.
+[02Jan2027 09:54:40.936] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_cosa_armadura could not find uniform named Camara in the specified shader program.
+[02Jan2027 09:54:40.957] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_u_nubes could not find uniform named SolDir in the specified shader program.
+[02Jan2027 09:54:40.957] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_u_nubes could not find uniform named SolColor in the specified shader program.
+[02Jan2027 09:54:40.957] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_u_nubes could not find uniform named SolBrillo in the specified shader program.
+[02Jan2027 09:54:40.957] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_u_nubes could not find uniform named NeblinaColor in the specified shader program.
+[02Jan2027 09:54:40.957] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_u_nubes could not find uniform named SombraFuerza in the specified shader program.
+[02Jan2027 09:54:40.957] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_u_nubes could not find uniform named Dim in the specified shader program.
+[02Jan2027 09:54:40.957] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_u_nubes could not find uniform named AireFuerza in the specified shader program.
+[02Jan2027 09:54:40.957] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_u_nubes could not find uniform named Ojo in the specified shader program.
+[02Jan2027 09:54:40.957] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_u_nubes could not find uniform named EnAgua in the specified shader program.
+[02Jan2027 09:54:40.957] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_u_nubes could not find uniform named Fase in the specified shader program.
+[02Jan2027 09:54:41.010] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_u_cielo could not find uniform named SolColor in the specified shader program.
+[02Jan2027 09:54:41.010] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_u_cielo could not find uniform named SolBrillo in the specified shader program.
+[02Jan2027 09:54:41.010] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_u_cielo could not find uniform named SombraFuerza in the specified shader program.
+[02Jan2027 09:54:41.010] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_u_cielo could not find uniform named Nubes in the specified shader program.
+[02Jan2027 09:54:41.025] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_u_aire could not find uniform named Nubes in the specified shader program.
+[02Jan2027 09:54:41.025] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_u_aire could not find uniform named Fase in the specified shader program.
+[02Jan2027 09:54:41.046] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_u_escena could not find uniform named SolDir in the specified shader program.
+[02Jan2027 09:54:41.046] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_u_escena could not find uniform named SolColor in the specified shader program.
+[02Jan2027 09:54:41.046] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_u_escena could not find uniform named SombraFuerza in the specified shader program.
+[02Jan2027 09:54:41.046] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_u_escena could not find uniform named Nubes in the specified shader program.
+[02Jan2027 09:54:41.046] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_u_escena could not find uniform named Fase in the specified shader program.
+[02Jan2027 09:54:41.059] [Render thread/INFO] [com.axeliscore.AxelisCore/]: Shaders del Core: listos (13 propios, 13 de Minecraft que se pueden cambiar)
+[02Jan2027 09:54:41.090] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x0 minecraft:textures/atlas/particles.png-atlas
+[02Jan2027 09:54:41.091] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x0 minecraft:textures/atlas/paintings.png-atlas
+[02Jan2027 09:54:41.092] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 128x128x0 minecraft:textures/atlas/mob_effects.png-atlas
+[02Jan2027 09:54:41.252] [Render thread/INFO] [net.minecraftforge.registries.GameData/REGISTRIES]: Injecting existing registry data into this CLIENT instance
+[02Jan2027 09:54:42.251] [Render thread/INFO] [com.axeliscore.AxelisCore/]: DIAG_AXCORE_REGISTRO INTEGRATED
+[02Jan2027 09:54:42.257] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_COMANDOS galeria* criaturas* probar emocion ir efecto datos* combate npc estudio* vestir desvestir luces* particulas
+[02Jan2027 09:54:42.641] [Render thread/INFO] [net.minecraft.world.item.crafting.RecipeManager/]: Loaded 7 recipes
+[02Jan2027 09:54:42.755] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 1271 advancements
+[02Jan2027 09:54:43.142] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Starting integrated minecraft server version 1.20.1
+[02Jan2027 09:54:43.142] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Generating keypair
+[02Jan2027 09:54:43.446] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Preparing start region for dimension minecraft:overworld
+[02Jan2027 09:54:45.547] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 0%
+[02Jan2027 09:54:45.548] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 0%
+[02Jan2027 09:54:45.548] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 0%
+[02Jan2027 09:54:45.548] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 0%
+[02Jan2027 09:54:45.548] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 0%
+[02Jan2027 09:54:45.983] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 2%
+[02Jan2027 09:54:46.484] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 84%
+[02Jan2027 09:54:46.497] [Server thread/INFO] [net.minecraftforge.server.permission.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[02Jan2027 09:54:46.519] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Time elapsed: 3050 ms
+[02Jan2027 09:54:46.578] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Changing view distance to 6, from 10
+[02Jan2027 09:54:46.581] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Changing simulation distance to 5, from 0
+[02Jan2027 09:54:46.627] [Render thread/WARN] [io.netty.util.internal.SystemPropertyUtil/]: Unable to parse the boolean system property 'java.net.preferIPv6Addresses':system - using the default value: false
+[02Jan2027 09:54:47.052] [Netty Local Client IO #0/INFO] [net.minecraftforge.network.NetworkHooks/]: Connected to a modded server.
+[02Jan2027 09:54:47.119] [Server thread/INFO] [net.minecraft.server.players.PlayerList/]: Dev[local:E:a2971efb] logged in with entity id 1 at (-1.5, -60.0, 8.5)
+[02Jan2027 09:54:47.155] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev joined the game
+[02Jan2027 09:54:47.570] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST inicio pasos=263
+[02Jan2027 09:54:47.583] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Set Dev's game mode to Creative Mode
+[02Jan2027 09:54:47.619] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 2 advancements
+[02Jan2027 09:54:47.622] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Your game mode has been updated to Creative Mode
+[02Jan2027 09:54:48.041] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_ESTUDIO recargado modelos=0 animaciones=0 texturas=0 errores=0
+[02Jan2027 09:54:57.617] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Set the time to 6000
+[02Jan2027 09:54:57.617] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Set the weather to clear
+[02Jan2027 09:54:57.635] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Killed 70 entities
+[02Jan2027 09:54:57.639] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GALERIA 5
+[02Jan2027 09:54:57.641] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Galería de Axelis Core
+[02Jan2027 09:54:57.643] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 0.500000, -60.000000, -2.500000
+[02Jan2027 09:55:05.793] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_1_botones
+[02Jan2027 09:55:07.098] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_2_lista
+[02Jan2027 09:55:08.389] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_3_barras
+[02Jan2027 09:55:09.716] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_4_tarjetas
+[02Jan2027 09:55:10.977] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_5_ajustes
+[02Jan2027 09:55:12.190] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_6_temas
+[02Jan2027 09:55:12.662] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_7_abriendo
+[02Jan2027 09:55:13.517] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 0.500000, -60.000000, -6.500000
+[02Jan2027 09:55:14.594] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_8_juego
+[02Jan2027 09:55:15.849] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_8_avisos
+[02Jan2027 09:55:16.168] [Server thread/INFO] [net.minecraft.world.entity.LivingEntity/]: Named entity Persona['Mara'/142, l='ServerLevel[world]', x=4.50, y=-60.00, z=3.50] died: Mara was killed
+[02Jan2027 09:55:16.169] [Server thread/INFO] [net.minecraft.world.entity.LivingEntity/]: Named entity Persona['Iker'/143, l='ServerLevel[world]', x=2.50, y=-60.00, z=3.50] died: Iker was killed
+[02Jan2027 09:55:16.169] [Server thread/INFO] [net.minecraft.world.entity.LivingEntity/]: Named entity Persona['Lu'/144, l='ServerLevel[world]', x=0.50, y=-60.00, z=3.50] died: Lu was killed
+[02Jan2027 09:55:16.170] [Server thread/INFO] [net.minecraft.world.entity.LivingEntity/]: Named entity Persona['Nilo'/145, l='ServerLevel[world]', x=-1.50, y=-60.00, z=3.50] died: Nilo was killed
+[02Jan2027 09:55:16.170] [Server thread/INFO] [net.minecraft.world.entity.LivingEntity/]: Named entity Persona['Sol'/146, l='ServerLevel[world]', x=-3.50, y=-60.00, z=3.50] died: Sol was killed
+[02Jan2027 09:55:16.184] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Killed 161 entities
+[02Jan2027 09:55:16.188] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No items were found on player Dev
+[02Jan2027 09:55:16.195] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Gave 28 [Emerald] to Dev
+[02Jan2027 09:55:16.196] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Se borraron tus misiones, amistades y compras
+[02Jan2027 09:55:16.197] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Listo: Mara vive y trabaja aquí (cambia con /axeliscore npc casa|trabajo)
+[02Jan2027 09:55:16.198] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 0.500000, -60.000000, 1.000000
+[02Jan2027 09:55:16.231] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 3 advancements
+[02Jan2027 09:55:17.973] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Modified entity data of Mara
+[02Jan2027 09:55:17.974] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Mara to 0.500000, -60.000000, 4.500000
+[02Jan2027 09:55:19.170] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 1.900000, -60.000000, 1.900000
+[02Jan2027 09:55:20.445] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_9_personaje
+[02Jan2027 09:55:20.772] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 0.900000, -60.000000, 2.900000
+[02Jan2027 09:55:21.951] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_9_cara_feliz
+[02Jan2027 09:55:22.324] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: la emoción del NPC llega al cliente
+[02Jan2027 09:55:23.647] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_9_cara_contento
+[02Jan2027 09:55:25.105] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_9_cara_alegre
+[02Jan2027 09:55:26.574] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_9_cara_apenado
+[02Jan2027 09:55:28.104] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_9_cara_enojado
+[02Jan2027 09:55:29.609] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_9_cara_sorprendido
+[02Jan2027 09:55:31.100] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_9_cara_triste
+[02Jan2027 09:55:32.551] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_9_cara_pensativo
+[02Jan2027 09:55:32.869] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Listo: Lu vive y trabaja aquí (cambia con /axeliscore npc casa|trabajo)
+[02Jan2027 09:55:32.871] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Listo: Nilo vive y trabaja aquí (cambia con /axeliscore npc casa|trabajo)
+[02Jan2027 09:55:32.872] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Listo: Iker vive y trabaja aquí (cambia con /axeliscore npc casa|trabajo)
+[02Jan2027 09:55:34.406] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Modified entity data of Lu
+[02Jan2027 09:55:34.406] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Modified entity data of Nilo
+[02Jan2027 09:55:34.407] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Modified entity data of Iker
+[02Jan2027 09:55:34.407] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Mara to 0.500000, -60.000000, 4.500000
+[02Jan2027 09:55:34.408] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Lu to -1.500000, -60.000000, 4.500000
+[02Jan2027 09:55:34.408] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Nilo to 2.500000, -60.000000, 4.500000
+[02Jan2027 09:55:34.408] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Iker to 4.500000, -60.000000, 4.500000
+[02Jan2027 09:55:34.408] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 1.400000, -60.000000, 0.400000
+[02Jan2027 09:55:35.943] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_9_personajes
+[02Jan2027 09:55:36.255] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_PROBAR shrug personajes=4
+[02Jan2027 09:55:37.000] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_9_gesto
+[02Jan2027 09:55:37.307] [Server thread/INFO] [net.minecraft.world.entity.LivingEntity/]: Named entity Npc['Lu'/879, l='ServerLevel[world]', x=-1.50, y=-60.00, z=4.50] died: Lu was killed
+[02Jan2027 09:55:37.308] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Killed Lu
+[02Jan2027 09:55:37.308] [Server thread/INFO] [net.minecraft.world.entity.LivingEntity/]: Named entity Npc['Nilo'/880, l='ServerLevel[world]', x=2.50, y=-60.00, z=4.50] died: Nilo was killed
+[02Jan2027 09:55:37.308] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Killed Nilo
+[02Jan2027 09:55:37.309] [Server thread/INFO] [net.minecraft.world.entity.LivingEntity/]: Named entity Npc['Iker'/881, l='ServerLevel[world]', x=4.50, y=-60.00, z=4.50] died: Iker was killed
+[02Jan2027 09:55:37.309] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Killed Iker
+[02Jan2027 09:55:37.708] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Modified entity data of Mara
+[02Jan2027 09:55:37.709] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 0.500000, -60.000000, 1.000000
+[02Jan2027 09:55:39.859] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_9_npc_tienda
+[02Jan2027 09:55:41.908] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_9_npc_tienda_2
+[02Jan2027 09:55:43.090] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_9_npc_misiones
+[02Jan2027 09:55:45.012] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_9_npc_hablar
+[02Jan2027 09:55:46.109] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_9_npc_amistad
+[02Jan2027 09:55:46.922] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_MISION aceptar axelis_core:pan
+[02Jan2027 09:55:47.869] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to -1.200000, -60.000000, 0.200000
+[02Jan2027 09:55:48.859] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_9_rastreador
+[02Jan2027 09:55:54.368] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_9_diario
+[02Jan2027 09:55:54.719] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el diario sale con el estilo Axelis
+[02Jan2027 09:55:55.061] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_EFECTO dialogo_axelis jugadores=1
+[02Jan2027 09:55:56.406] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_9_dialogo_escribiendo
+[02Jan2027 09:56:00.347] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_9_dialogo_respuestas
+[02Jan2027 09:56:01.016] [Server thread/INFO] [net.minecraft.world.entity.LivingEntity/]: Named entity Npc['Mara'/498, l='ServerLevel[world]', x=0.50, y=-60.00, z=4.50] died: Mara was killed
+[02Jan2027 09:56:01.036] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Killed 215 entities
+[02Jan2027 09:56:01.041] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: El Coloso duerme: acércate (o pégale) para despertarlo.
+[02Jan2027 09:56:01.042] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 3.000000, -59.000000, -3.200000
+[02Jan2027 09:56:04.043] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_10_jefe_dormido
+[02Jan2027 09:56:04.349] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el Coloso empieza dormido y no despierta mientras el jugador está lejos
+[02Jan2027 09:56:04.455] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_JEFE_DESPIERTA Crystal Colossus
+[02Jan2027 09:56:06.949] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_10_jefe_despierta
+[02Jan2027 09:56:07.257] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 3.000000, -59.000000, -1.200000
+[02Jan2027 09:56:09.101] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_10_jefe
+[02Jan2027 09:56:10.502] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_10_jefe_martillazo
+[02Jan2027 09:56:13.072] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_JEFE_FASE Crystal Colossus fase=1
+[02Jan2027 09:56:13.565] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_10_jefe_fase2_titulo
+[02Jan2027 09:56:16.510] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Applied 45.0 damage to Crystal Colossus
+[02Jan2027 09:56:16.797] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_10_jefe_golpe
+[02Jan2027 09:56:17.118] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el Coloso usa la barra del estilo Axelis y está en la fase 2
+[02Jan2027 09:56:17.191] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el Core cambia el tamaño de la interfaz al momento (2 y de vuelta a 3)
+[02Jan2027 09:56:17.191] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: la regla del daño proporcional da las partes esperadas
+[02Jan2027 09:56:17.325] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_PROPORCIONAL jugador=790.0 jefe=270.0->242.4
+[02Jan2027 09:56:18.823] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: con 1000 de vida y la mejor armadura el Coloso quita el 21 %, y un golpe de 5000 le quita como mucho el 10 % al Coloso
+[02Jan2027 09:56:18.972] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_JEFE_FASE Crystal Colossus fase=2
+[02Jan2027 09:56:22.576] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_10_jefe_fase3
+[02Jan2027 09:56:22.911] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Killed 188 entities
+[02Jan2027 09:56:22.915] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Ash Beast
+[02Jan2027 09:56:22.917] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 1.600000, -59.700000, 0.600000
+[02Jan2027 09:56:24.729] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Applied 6.0 damage to Ash Beast
+[02Jan2027 09:56:25.143] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_11_criatura_golpe
+[02Jan2027 09:56:25.470] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Killed 173 entities
+[02Jan2027 09:56:25.470] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Set Dev's game mode to Survival Mode
+[02Jan2027 09:56:25.490] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Your game mode has been updated to Survival Mode
+[02Jan2027 09:56:26.722] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 0.500000, -60.000000, 0.500000
+[02Jan2027 09:56:27.669] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_12_estados
+[02Jan2027 09:56:28.012] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el jugador tiene estados (se ven sus fichas)
+[02Jan2027 09:56:28.014] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Set Dev's game mode to Creative Mode
+[02Jan2027 09:56:28.034] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Your game mode has been updated to Creative Mode
+[02Jan2027 09:56:31.387] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_13_juego_barra
+[02Jan2027 09:56:34.947] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_13_juego_aguja
+[02Jan2027 09:56:38.555] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_13_juego_ritmo
+[02Jan2027 09:56:41.956] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_13_juego_secuencia
+[02Jan2027 09:56:42.631] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Killed 237 entities
+[02Jan2027 09:56:42.634] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Removed 28 item(s) from player Dev
+[02Jan2027 09:56:42.635] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Gave 1 [Crystal Crossbow] to Dev
+[02Jan2027 09:56:42.636] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 0.500000, -60.000000, 0.500000
+[02Jan2027 09:56:44.262] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: la ballesta de cristal está en la mano
+[02Jan2027 09:56:44.803] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_14_arma
+[02Jan2027 09:56:45.113] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Husk
+[02Jan2027 09:56:46.136] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_14_arma_disparo
+[02Jan2027 09:56:46.451] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el proyectil del arma avisa al tirador que pegó (marca en la mira)
+[02Jan2027 09:56:47.095] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_14_arma_recarga
+[02Jan2027 09:56:47.401] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el arma de un mod con el estilo trae su cuadro
+[02Jan2027 09:56:48.863] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_14_arma_tarjeta
+[02Jan2027 09:56:49.310] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev has made the advancement [Monster Hunter]
+[02Jan2027 09:56:49.315] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Killed 210 entities
+[02Jan2027 09:56:49.317] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Removed 1 item(s) from player Dev
+[02Jan2027 09:56:49.319] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Probando los moldes de ataques (unos 30 segundos)...
+[02Jan2027 09:56:49.319] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 31.000000, -57.500000, 5.500000
+[02Jan2027 09:56:49.337] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev has made the advancement [Monster Hunter]
+[02Jan2027 09:56:49.412] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 34 advancements
+[02Jan2027 09:57:17.857] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_MOLDES ok=7/7
+[02Jan2027 09:57:22.317] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: los siete moldes de ataques funcionan (7/7)
+[02Jan2027 09:57:22.468] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported 171 entities to 0.500000, -400.000000, 0.500000
+[02Jan2027 09:57:22.479] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Killed 171 entities
+[02Jan2027 09:57:22.480] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ¡Ahí viene el Coloso!
+[02Jan2027 09:57:22.480] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 3.000000, -59.000000, -3.200000
+[02Jan2027 09:57:25.799] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_15_molde_embestida
+[02Jan2027 09:57:27.767] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported 83 entities to 0.500000, -400.000000, 0.500000
+[02Jan2027 09:57:27.770] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Killed 83 entities
+[02Jan2027 09:57:27.771] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ¡Ahí viene el Coloso!
+[02Jan2027 09:57:27.771] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 3.000000, -59.000000, -3.200000
+[02Jan2027 09:57:30.899] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_15_molde_salto
+[02Jan2027 09:57:32.805] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported 70 entities to 0.500000, -400.000000, 0.500000
+[02Jan2027 09:57:32.807] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Killed 70 entities
+[02Jan2027 09:57:32.808] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ¡Ahí viene el Coloso!
+[02Jan2027 09:57:32.808] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 3.000000, -59.000000, -3.200000
+[02Jan2027 09:57:36.960] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_15_molde_invocar
+[02Jan2027 09:57:38.919] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported 73 entities to 0.500000, -400.000000, 0.500000
+[02Jan2027 09:57:38.926] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Killed 73 entities
+[02Jan2027 09:57:38.927] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Stalker
+[02Jan2027 09:57:38.928] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 2.200000, -59.600000, -0.600000
+[02Jan2027 09:57:41.161] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Applied 6.0 damage to Stalker
+[02Jan2027 09:57:41.700] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_16_enemigo
+[02Jan2027 09:57:42.364] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_16_enemigo_brinco
+[02Jan2027 09:57:44.204] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el enemigo de muestra está, no es jefe (sin barra grande) y recibe daño
+[02Jan2027 09:57:44.611] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_16_enemigo_mordida
+[02Jan2027 09:57:47.145] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_17_ajustes
+[02Jan2027 09:57:47.470] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: se abre la ventana de ajustes
+[02Jan2027 09:57:47.807] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el estilo Axelis no se queda encendido fuera de sus pantallas
+[02Jan2027 09:57:47.807] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: la letra Negra se cargó (es más ancha que la de Minecraft)
+[02Jan2027 09:57:47.807] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: la letra Fina se cargó (mide distinto que la de Minecraft)
+[02Jan2027 09:57:47.810] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Killed 82 entities
+[02Jan2027 09:57:48.118] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: de fábrica el Core no toca la pantalla ni la interfaz
+[02Jan2027 09:57:48.120] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: lo que escribió un Core viejo no cuenta
+[02Jan2027 09:57:48.121] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: lo que se escoge en F8 sí cuenta
+[02Jan2027 09:57:48.122] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: se encuentra la opción de pantalla completa de Minecraft
+[02Jan2027 09:57:49.299] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_ajustes_general
+[02Jan2027 09:57:49.966] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_PANTALLA modo 1 puesto
+[02Jan2027 09:57:49.967] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: se puede poner la pantalla completa en ventana
+[02Jan2027 09:57:50.502] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_PANTALLA modo 1 listo (1920x1080)
+[02Jan2027 09:57:50.925] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: la ventana queda sin bordes y del tamaño del monitor
+[02Jan2027 09:57:51.674] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_PANTALLA modo 3 puesto
+[02Jan2027 09:57:53.177] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_PANTALLA modo 1 puesto
+[02Jan2027 09:57:53.688] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_PANTALLA modo 1 listo (1920x1080)
+[02Jan2027 09:57:54.678] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: de pantalla completa a completa en ventana también queda del tamaño del monitor
+[02Jan2027 09:57:55.401] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_PANTALLA modo 2 puesto
+[02Jan2027 09:57:55.401] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: se puede volver a ventana
+[02Jan2027 09:57:55.402] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: de vuelta en ventana ya no está sin bordes
+[02Jan2027 09:57:55.892] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_PANTALLA modo 2 listo (1440x810)
+[02Jan2027 09:57:56.711] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Reloading!
+[02Jan2027 09:57:56.722] [Server thread/INFO] [com.axeliscore.AxelisCore/]: DIAG_AXCORE_REGISTRO INTEGRATED
+[02Jan2027 09:57:56.723] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_COMANDOS galeria* criaturas* probar emocion ir efecto datos* combate npc estudio* vestir desvestir luces* particulas
+[02Jan2027 09:57:56.961] [Server thread/INFO] [net.minecraft.world.item.crafting.RecipeManager/]: Loaded 7 recipes
+[02Jan2027 09:57:57.006] [Server thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 1271 advancements
+[02Jan2027 09:57:57.489] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 34 advancements
+[02Jan2027 09:58:02.710] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Gamerule doMobSpawning is now set to: false
+[02Jan2027 09:58:02.711] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Gamerule doDaylightCycle is now set to: false
+[02Jan2027 09:58:02.711] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Gamerule doWeatherCycle is now set to: false
+[02Jan2027 09:58:02.712] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Gamerule randomTickSpeed is now set to: 0
+[02Jan2027 09:58:02.712] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Set the time to 3000
+[02Jan2027 09:58:02.712] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Set the weather to clear
+[02Jan2027 09:58:02.719] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Killed 173 entities
+[02Jan2027 09:58:02.749] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 1292 block(s)
+[02Jan2027 09:58:02.760] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 323 block(s)
+[02Jan2027 09:58:02.814] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 585 block(s)
+[02Jan2027 09:58:02.815] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 35 block(s)
+[02Jan2027 09:58:02.823] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at -2, -63, 21
+[02Jan2027 09:58:02.855] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at -3, -63, 23
+[02Jan2027 09:58:02.858] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at -6, -62, 22
+[02Jan2027 09:58:02.865] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 290 block(s)
+[02Jan2027 09:58:02.866] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 5 block(s)
+[02Jan2027 09:58:02.866] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 5 block(s)
+[02Jan2027 09:58:02.871] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 121 block(s)
+[02Jan2027 09:58:02.874] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 4 block(s)
+[02Jan2027 09:58:02.874] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 6 block(s)
+[02Jan2027 09:58:02.874] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 15, -60, 14
+[02Jan2027 09:58:02.874] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 15, -59, 14
+[02Jan2027 09:58:02.874] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 14, -57, 13
+[02Jan2027 09:58:02.874] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 16, -57, 13
+[02Jan2027 09:58:02.875] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 13, -56, 18
+[02Jan2027 09:58:02.881] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 7, -60, 12
+[02Jan2027 09:58:02.883] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 20, -60, 12
+[02Jan2027 09:58:02.884] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 12 block(s)
+[02Jan2027 09:58:02.884] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 5, -60, 13
+[02Jan2027 09:58:02.884] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 5, -59, 13
+[02Jan2027 09:58:02.884] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at -16, -60, 4
+[02Jan2027 09:58:02.885] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Unknown block type 'minecraft:short_grass'
+[02Jan2027 09:58:02.885] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ... -9 -60 6 minecraft:short_grass<--[HERE]
+[02Jan2027 09:58:02.885] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at -2, -60, 8
+[02Jan2027 09:58:02.886] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 5, -60, 10
+[02Jan2027 09:58:02.889] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 12, -60, 12
+[02Jan2027 09:58:02.892] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 19, -60, 5
+[02Jan2027 09:58:02.892] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at -14, -60, 7
+[02Jan2027 09:58:02.893] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Unknown block type 'minecraft:short_grass'
+[02Jan2027 09:58:02.893] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ... -7 -60 9 minecraft:short_grass<--[HERE]
+[02Jan2027 09:58:02.893] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 0, -60, 11
+[02Jan2027 09:58:02.893] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 7, -60, 4
+[02Jan2027 09:58:02.893] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 14, -60, 6
+[02Jan2027 09:58:02.893] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 21, -60, 8
+[02Jan2027 09:58:02.893] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at -12, -60, 10
+[02Jan2027 09:58:02.893] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Unknown block type 'minecraft:short_grass'
+[02Jan2027 09:58:02.893] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ...-5 -60 12 minecraft:short_grass<--[HERE]
+[02Jan2027 09:58:02.893] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 2, -60, 5
+[02Jan2027 09:58:02.894] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 9, -60, 7
+[02Jan2027 09:58:02.894] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 16, -60, 9
+[02Jan2027 09:58:02.894] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 23, -60, 11
+[02Jan2027 09:58:02.894] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at -10, -60, 4
+[02Jan2027 09:58:02.894] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Unknown block type 'minecraft:short_grass'
+[02Jan2027 09:58:02.894] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ... -3 -60 6 minecraft:short_grass<--[HERE]
+[02Jan2027 09:58:02.894] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 4, -60, 8
+[02Jan2027 09:58:02.894] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 11, -60, 10
+[02Jan2027 09:58:02.894] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 18, -60, 12
+[02Jan2027 09:58:02.895] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at -15, -60, 5
+[02Jan2027 09:58:02.895] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at -8, -60, 7
+[02Jan2027 09:58:02.895] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Unknown block type 'minecraft:short_grass'
+[02Jan2027 09:58:02.895] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ... -1 -60 9 minecraft:short_grass<--[HERE]
+[02Jan2027 09:58:02.895] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 6, -60, 11
+[02Jan2027 09:58:02.898] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 13, -60, 4
+[02Jan2027 09:58:02.898] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 20, -60, 6
+[02Jan2027 09:58:02.899] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at -13, -60, 8
+[02Jan2027 09:58:02.899] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at -6, -60, 10
+[02Jan2027 09:58:02.899] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Unknown block type 'minecraft:short_grass'
+[02Jan2027 09:58:02.899] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ... 1 -60 12 minecraft:short_grass<--[HERE]
+[02Jan2027 09:58:02.899] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 8, -60, 5
+[02Jan2027 09:58:02.899] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 15, -60, 7
+[02Jan2027 09:58:02.899] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 22, -60, 9
+[02Jan2027 09:58:02.899] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at -11, -60, 11
+[02Jan2027 09:58:02.899] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at -4, -60, 4
+[02Jan2027 09:58:02.899] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Unknown block type 'minecraft:short_grass'
+[02Jan2027 09:58:02.899] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ...k 3 -60 6 minecraft:short_grass<--[HERE]
+[02Jan2027 09:58:02.900] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 10, -60, 8
+[02Jan2027 09:58:02.900] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 17, -60, 10
+[02Jan2027 09:58:02.900] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at -3, -60, 12
+[02Jan2027 09:58:02.900] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at -3, -59, 12
+[02Jan2027 09:58:02.900] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at -1, -60, 12
+[02Jan2027 09:58:02.900] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at -1, -59, 12
+[02Jan2027 09:58:02.900] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 1, -60, 12
+[02Jan2027 09:58:02.900] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 1, -59, 12
+[02Jan2027 09:58:02.900] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 3, -60, 12
+[02Jan2027 09:58:02.901] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 3, -59, 12
+[02Jan2027 09:58:02.901] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 5, -60, 12
+[02Jan2027 09:58:02.901] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 5, -59, 12
+[02Jan2027 09:58:02.906] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 7, -60, 12
+[02Jan2027 09:58:02.917] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 7, -59, 12
+[02Jan2027 09:58:03.003] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Placed "minecraft:oak" at -14, -60, 11
+[02Jan2027 09:58:03.028] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Placed "minecraft:birch" at -17, -60, 20
+[02Jan2027 09:58:03.036] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Placed "minecraft:fancy_oak" at 5, -60, 27
+[02Jan2027 09:58:03.041] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Placed "minecraft:spruce" at 21, -60, 27
+[02Jan2027 09:58:03.048] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Placed "minecraft:oak" at 1, -60, 33
+[02Jan2027 09:58:03.054] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Placed "minecraft:birch" at -8, -60, 33
+[02Jan2027 09:58:03.056] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Cow
+[02Jan2027 09:58:03.133] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Villager
+[02Jan2027 09:58:03.175] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 847 block(s)
+[02Jan2027 09:58:03.203] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 450 block(s)
+[02Jan2027 09:58:03.209] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 30, -60, 12
+[02Jan2027 09:58:03.210] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 2.500000, -58.000000, -3.500000
+[02Jan2027 09:58:08.534] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_0_sin_shaders
+[02Jan2027 09:58:13.905] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST FPS sin shaders = 52.6
+[02Jan2027 09:58:14.119] [Render thread/INFO] [com.axeliscore.AxelisCore/]: Shaders del Core: Minecraft declara mezcla en sus shaders
+[02Jan2027 09:58:14.774] [Render thread/INFO] [com.axeliscore.AxelisCore/]: Shaders del Core: 283 dibujos de bloques reconocidos (62 dan luz) de un atlas de 1024x512 en 28 ms
+[02Jan2027 09:58:19.335] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 09:58:19.336] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:58:19.584] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 09:58:19.584] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:58:19.622] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_escena could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:58:20.006] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_final could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:58:20.211] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 09:58:20.211] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:58:20.228] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 09:58:20.228] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:58:20.233] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_escena could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:58:20.262] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_final could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:58:26.085] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: los shaders están prendidos y sin fallos
+[02Jan2027 09:58:26.086] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: salen cuadros completos (56)
+[02Jan2027 09:58:26.086] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST pedazos en el mapa de sombras: 97
+[02Jan2027 09:58:29.219] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_final could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:58:34.156] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST FPS con shaders (patata) = 26.0
+[02Jan2027 09:58:34.344] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 09:58:34.344] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:58:34.365] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 09:58:34.365] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:58:34.367] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_escena could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:58:34.487] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:58:34.487] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:58:34.883] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:58:34.883] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:58:35.229] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:58:35.229] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:58:35.229] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:58:35.229] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:58:35.229] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:58:35.229] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:58:35.229] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:58:35.230] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:58:35.265] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 09:58:35.265] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:58:35.278] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 09:58:35.278] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:58:35.280] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_escena could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:58:35.304] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_final could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:58:41.832] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST FPS con shaders (media) = 9.9
+[02Jan2027 09:58:43.409] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 09:58:43.410] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:58:44.807] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 09:58:44.807] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:58:44.840] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 09:58:44.840] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:58:49.491] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST FPS con shaders (ultra) = 2.8
+[02Jan2027 09:58:49.873] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_final could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:58:49.951] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_final could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:58:50.760] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_1_dia_patata
+[02Jan2027 09:58:51.191] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 09:58:51.191] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:58:51.203] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 09:58:51.203] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:58:51.205] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_escena could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:58:51.312] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:58:51.312] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:58:51.312] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:58:51.312] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:58:51.312] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:58:51.312] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:58:51.312] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:58:51.312] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:58:51.312] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:58:51.312] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:58:51.313] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:58:51.313] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:58:51.348] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 09:58:51.348] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:58:51.360] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 09:58:51.360] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:58:51.362] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_escena could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:58:51.383] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_final could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:58:52.093] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_1_dia_media
+[02Jan2027 09:58:52.828] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 09:58:52.828] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:58:53.361] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 09:58:53.361] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:58:53.394] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 09:58:53.394] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:58:57.397] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_1_dia_ultra
+[02Jan2027 09:58:57.732] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 2.500000, -58.000000, -3.500000
+[02Jan2027 09:58:57.789] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_final could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:58:57.908] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_final could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:58:59.762] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_1_nubes_patata
+[02Jan2027 09:59:00.236] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 09:59:00.236] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:00.247] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 09:59:00.247] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:00.249] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_escena could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:00.356] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:00.356] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:00.356] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:00.356] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:00.356] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:00.357] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:00.357] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:00.357] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:00.357] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:00.357] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:00.357] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:00.357] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:00.389] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 09:59:00.389] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:00.406] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 09:59:00.406] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:00.449] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_escena could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:00.471] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_final could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:01.146] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_1_nubes_media
+[02Jan2027 09:59:01.869] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 09:59:01.869] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:02.365] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 09:59:02.365] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:02.390] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 09:59:02.390] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:06.252] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_1_nubes_ultra
+[02Jan2027 09:59:06.575] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 13.500000, -58.500000, 5.500000
+[02Jan2027 09:59:06.617] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_final could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:06.721] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_final could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:08.602] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_2_casa_patata
+[02Jan2027 09:59:09.297] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 09:59:09.297] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:09.310] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 09:59:09.310] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:09.312] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_escena could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:09.426] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:09.427] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:09.427] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:09.427] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:09.427] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:09.427] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:09.427] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:09.427] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:09.427] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:09.427] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:09.427] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:09.427] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:09.427] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:09.427] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:09.849] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 09:59:09.849] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:09.863] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 09:59:09.863] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:09.865] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_escena could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:09.888] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_final could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:09.984] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_2_casa_media
+[02Jan2027 09:59:10.832] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 09:59:10.832] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:11.359] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 09:59:11.359] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:11.396] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 09:59:11.396] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:15.103] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_2_casa_ultra
+[02Jan2027 09:59:15.457] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Horse
+[02Jan2027 09:59:15.457] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Sheep
+[02Jan2027 09:59:15.458] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 7, -60, 11
+[02Jan2027 09:59:15.458] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 7.000000, -58.600000, 3.500000
+[02Jan2027 09:59:15.511] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_final could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:15.707] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_final could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:17.768] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_2_criaturas_patata
+[02Jan2027 09:59:18.617] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 09:59:18.617] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:18.631] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 09:59:18.631] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:18.633] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_escena could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:18.702] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:18.702] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:19.192] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:19.192] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:19.192] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:19.192] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:19.192] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:19.193] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:19.193] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:19.193] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:19.193] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:19.193] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:19.193] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:19.193] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:19.193] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:19.193] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:19.193] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:19.193] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:19.193] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:19.193] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:19.193] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:19.193] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:19.193] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:19.194] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:19.251] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 09:59:19.251] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:19.265] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 09:59:19.265] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:19.268] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_escena could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:19.291] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_final could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:19.387] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_2_criaturas_media
+[02Jan2027 09:59:19.834] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:19.834] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:20.155] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 09:59:20.155] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:20.403] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:20.403] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:20.706] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 09:59:20.707] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:20.746] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 09:59:20.747] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:24.433] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_2_criaturas_ultra
+[02Jan2027 09:59:24.784] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to -5.000000, -58.800000, 12.000000
+[02Jan2027 09:59:24.823] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_final could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:24.908] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_final could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:26.812] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_3_lago_patata
+[02Jan2027 09:59:27.311] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 09:59:27.314] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:27.334] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 09:59:27.334] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:27.336] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_escena could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:27.377] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:27.377] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:27.434] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:27.434] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:27.434] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:27.434] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:27.434] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:27.434] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:27.434] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:27.434] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:27.434] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:27.434] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:27.435] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:27.435] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:27.435] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:27.435] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:27.435] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:27.435] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:27.435] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:27.435] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:27.435] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:27.435] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:27.435] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:27.435] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:27.474] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 09:59:27.475] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:27.500] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 09:59:27.500] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:27.502] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_escena could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:27.524] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_final could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:28.187] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_3_lago_media
+[02Jan2027 09:59:28.633] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:28.633] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:28.944] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 09:59:28.944] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:29.235] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:29.235] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:29.533] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 09:59:29.534] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:29.618] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 09:59:29.618] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:33.192] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_3_lago_ultra
+[02Jan2027 09:59:33.632] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to -5.000000, -63.000000, 18.000000
+[02Jan2027 09:59:34.042] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 43 advancements
+[02Jan2027 09:59:35.259] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_3_bajo_el_agua
+[02Jan2027 09:59:35.578] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 31.000000, -60.000000, 5.500000
+[02Jan2027 09:59:37.094] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_4_cueva
+[02Jan2027 09:59:37.422] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 15.500000, -59.000000, 20.500000
+[02Jan2027 09:59:37.467] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_final could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:37.554] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_final could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:39.409] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_4_dentro_casa_patata
+[02Jan2027 09:59:39.856] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 09:59:39.856] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:39.873] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 09:59:39.873] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:39.875] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_escena could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:39.931] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:39.931] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:39.998] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:39.998] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:39.998] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:39.998] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:39.998] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:39.998] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:39.998] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:39.998] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:39.998] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:39.998] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:39.998] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:39.998] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:39.999] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:39.999] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:39.999] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:39.999] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:39.999] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:39.999] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:39.999] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:39.999] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:40.000] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:40.000] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:40.045] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 09:59:40.045] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:40.059] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 09:59:40.060] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:40.062] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_escena could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:40.083] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_final could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:40.826] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_4_dentro_casa_media
+[02Jan2027 09:59:41.204] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:41.205] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:41.490] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 09:59:41.490] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:41.733] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:41.733] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:42.042] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 09:59:42.042] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:42.085] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 09:59:42.086] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:45.798] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_4_dentro_casa_ultra
+[02Jan2027 09:59:46.213] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Set the time to 12200
+[02Jan2027 09:59:46.214] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 10.000000, -58.000000, 8.500000
+[02Jan2027 09:59:46.259] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_final could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:46.349] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_final could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:48.864] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_5_atardecer_patata
+[02Jan2027 09:59:49.331] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 09:59:49.331] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:49.342] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 09:59:49.342] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:49.344] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_escena could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:49.394] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:49.394] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:49.442] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:49.443] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:49.443] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:49.443] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:49.443] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:49.443] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:49.443] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:49.443] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:49.443] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:49.443] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:49.443] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:49.443] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:49.443] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:49.443] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:49.444] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:49.444] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:49.444] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:49.444] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:49.444] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:49.444] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:49.444] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:49.444] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:49.488] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 09:59:49.488] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:49.499] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 09:59:49.499] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:49.501] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_escena could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:49.525] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_final could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:50.199] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_5_atardecer_media
+[02Jan2027 09:59:50.599] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:50.600] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:50.873] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 09:59:50.873] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:51.110] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:51.110] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:51.384] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 09:59:51.385] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:51.424] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 09:59:51.425] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:55.452] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_5_atardecer_ultra
+[02Jan2027 09:59:55.857] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Set the time to 11000
+[02Jan2027 09:59:55.857] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to -7.000000, -59.000000, 13.500000
+[02Jan2027 09:59:55.904] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_final could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:55.983] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_final could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:58.466] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_5_contraluz_patata
+[02Jan2027 09:59:58.939] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 09:59:58.939] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:58.952] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 09:59:58.953] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:58.954] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_escena could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:59.007] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:59.007] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:59.078] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:59.078] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:59.078] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:59.078] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:59.078] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:59.078] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:59.078] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:59.078] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:59.078] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:59.078] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:59.079] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:59.079] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:59.079] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:59.079] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 09:59:59.127] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 09:59:59.127] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:59.142] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 09:59:59.142] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:59.144] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_escena could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:59.170] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_final could not find uniform named InSize in the specified shader program.
+[02Jan2027 09:59:59.897] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_5_contraluz_media
+[02Jan2027 10:00:00.301] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 10:00:00.301] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 10:00:00.561] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 10:00:00.561] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find uniform named InSize in the specified shader program.
+[02Jan2027 10:00:00.817] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 10:00:00.818] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 10:00:01.083] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 10:00:01.083] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find uniform named InSize in the specified shader program.
+[02Jan2027 10:00:01.128] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 10:00:01.128] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find uniform named InSize in the specified shader program.
+[02Jan2027 10:00:05.115] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_5_contraluz_ultra
+[02Jan2027 10:00:05.499] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Set the time to 12200
+[02Jan2027 10:00:05.500] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 6.500000, -59.500000, 22.000000
+[02Jan2027 10:00:07.228] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_5_atardecer_lago
+[02Jan2027 10:00:07.660] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Set the time to 18000
+[02Jan2027 10:00:07.660] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 10.000000, -58.000000, 2.500000
+[02Jan2027 10:00:07.713] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_final could not find uniform named InSize in the specified shader program.
+[02Jan2027 10:00:07.835] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_final could not find uniform named InSize in the specified shader program.
+[02Jan2027 10:00:10.244] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_6_noche_patata
+[02Jan2027 10:00:10.684] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 10:00:10.684] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find uniform named InSize in the specified shader program.
+[02Jan2027 10:00:10.699] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 10:00:10.699] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find uniform named InSize in the specified shader program.
+[02Jan2027 10:00:10.700] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_escena could not find uniform named InSize in the specified shader program.
+[02Jan2027 10:00:10.741] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 10:00:10.741] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 10:00:10.794] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 10:00:10.794] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 10:00:10.795] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 10:00:10.795] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 10:00:10.795] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 10:00:10.795] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 10:00:10.795] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 10:00:10.795] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 10:00:10.795] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 10:00:10.795] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 10:00:10.795] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 10:00:10.795] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 10:00:10.795] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 10:00:10.795] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 10:00:10.795] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 10:00:10.795] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 10:00:10.795] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 10:00:10.795] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 10:00:10.795] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 10:00:10.796] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 10:00:10.796] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 10:00:10.796] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 10:00:10.836] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 10:00:10.836] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find uniform named InSize in the specified shader program.
+[02Jan2027 10:00:10.852] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 10:00:10.852] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find uniform named InSize in the specified shader program.
+[02Jan2027 10:00:10.854] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_escena could not find uniform named InSize in the specified shader program.
+[02Jan2027 10:00:10.875] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_final could not find uniform named InSize in the specified shader program.
+[02Jan2027 10:00:11.646] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_6_noche_media
+[02Jan2027 10:00:12.043] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 10:00:12.043] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 10:00:12.334] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 10:00:12.335] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find uniform named InSize in the specified shader program.
+[02Jan2027 10:00:12.569] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 10:00:12.569] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 10:00:12.858] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 10:00:12.858] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find uniform named InSize in the specified shader program.
+[02Jan2027 10:00:12.894] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 10:00:12.894] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find uniform named InSize in the specified shader program.
+[02Jan2027 10:00:16.851] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_6_noche_ultra
+[02Jan2027 10:00:17.220] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Set the time to 6000
+[02Jan2027 10:00:17.221] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Set the weather to rain
+[02Jan2027 10:00:17.221] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 2.500000, -58.000000, -3.500000
+[02Jan2027 10:00:17.257] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_final could not find uniform named InSize in the specified shader program.
+[02Jan2027 10:00:17.384] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_final could not find uniform named InSize in the specified shader program.
+[02Jan2027 10:00:24.053] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_7_lluvia_patata
+[02Jan2027 10:00:24.504] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 10:00:24.504] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find uniform named InSize in the specified shader program.
+[02Jan2027 10:00:24.530] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 10:00:24.530] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find uniform named InSize in the specified shader program.
+[02Jan2027 10:00:24.532] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_escena could not find uniform named InSize in the specified shader program.
+[02Jan2027 10:00:24.594] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 10:00:24.594] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 10:00:24.668] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 10:00:24.668] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 10:00:24.668] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 10:00:24.668] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 10:00:24.668] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 10:00:24.669] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 10:00:24.669] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 10:00:24.669] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 10:00:24.669] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 10:00:24.669] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 10:00:24.669] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 10:00:24.669] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 10:00:24.669] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 10:00:24.669] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 10:00:24.669] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 10:00:24.669] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 10:00:24.669] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 10:00:24.670] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 10:00:24.670] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 10:00:24.670] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 10:00:24.707] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 10:00:24.707] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find uniform named InSize in the specified shader program.
+[02Jan2027 10:00:24.734] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 10:00:24.734] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find uniform named InSize in the specified shader program.
+[02Jan2027 10:00:24.737] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_escena could not find uniform named InSize in the specified shader program.
+[02Jan2027 10:00:24.759] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_final could not find uniform named InSize in the specified shader program.
+[02Jan2027 10:00:25.380] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_7_lluvia_media
+[02Jan2027 10:00:25.815] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 10:00:25.815] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 10:00:26.159] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 10:00:26.160] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find uniform named InSize in the specified shader program.
+[02Jan2027 10:00:26.426] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 10:00:26.426] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[02Jan2027 10:00:26.777] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 10:00:26.777] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find uniform named InSize in the specified shader program.
+[02Jan2027 10:00:26.835] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 10:00:26.835] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find uniform named InSize in the specified shader program.
+[02Jan2027 10:00:30.448] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_7_lluvia_ultra
+[02Jan2027 10:00:30.881] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Set the weather to clear
+[02Jan2027 10:00:36.023] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev has made the advancement [We Need to Go Deeper]
+[02Jan2027 10:00:36.718] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev has made the advancement [We Need to Go Deeper]
+[02Jan2027 10:00:38.437] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 0.500000, 61.000000, -3.500000
+[02Jan2027 10:00:38.437] [Server thread/WARN] [net.minecraft.server.MinecraftServer/]: Can't keep up! Is the server overloaded? Running 2391ms or 47 ticks behind
+[02Jan2027 10:00:38.515] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 71 advancements
+[02Jan2027 10:00:41.976] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 71 advancements
+[02Jan2027 10:00:45.263] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 4477 block(s)
+[02Jan2027 10:00:45.277] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 609 block(s)
+[02Jan2027 10:00:45.283] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 195 block(s)
+[02Jan2027 10:00:45.286] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 6, 63, 12
+[02Jan2027 10:00:45.287] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 0.500000, 61.000000, -3.500000
+[02Jan2027 10:00:45.833] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 10:00:45.833] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find uniform named InSize in the specified shader program.
+[02Jan2027 10:00:45.903] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 10:00:45.904] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find uniform named InSize in the specified shader program.
+[02Jan2027 10:00:48.819] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_9_nether
+[02Jan2027 10:00:49.206] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 10.500000, -58.000000, 2.500000
+[02Jan2027 10:00:49.232] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Set the time to 18000
+[02Jan2027 10:00:49.234] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot on Dev with [Torch]
+[02Jan2027 10:00:49.647] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Saving and pausing game...
+[02Jan2027 10:00:49.652] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[02Jan2027 10:00:49.661] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[02Jan2027 10:00:49.661] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[02Jan2027 10:00:54.511] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_9_mano
+[02Jan2027 10:00:56.639] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_9_ajustes
+[02Jan2027 10:00:57.333] [Render thread/INFO] [net.minecraft.server.packs.resources.ReloadableResourceManager/]: Reloading ResourceManager: vanilla, mod_resources
+[02Jan2027 10:00:57.338] [Worker-Main-3/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_all_no_pua-15.0.06.hex, loading
+[02Jan2027 10:00:58.049] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Saving and pausing game...
+[02Jan2027 10:00:58.053] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[02Jan2027 10:00:58.063] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[02Jan2027 10:00:58.063] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[02Jan2027 10:00:59.376] [Render thread/WARN] [net.minecraft.client.sounds.SoundEngine/]: Missing sound for event: minecraft:item.goat_horn.play
+[02Jan2027 10:00:59.376] [Render thread/WARN] [net.minecraft.client.sounds.SoundEngine/]: Missing sound for event: minecraft:entity.goat.screaming.horn_break
+[02Jan2027 10:00:59.377] [Render thread/ERROR] [net.minecraft.client.sounds.SoundEngine/SOUNDS]: Error starting SoundSystem. Turning off sounds & music
+java.lang.IllegalStateException: Failed to open OpenAL device
+	at com.mojang.blaze3d.audio.Library.openDeviceOrFallback(Library.java:283) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?]
+	at com.mojang.blaze3d.audio.Library.init(Library.java:153) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?]
+	at net.minecraft.client.sounds.SoundEngine.loadLibrary(SoundEngine.java:104) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?]
+	at net.minecraft.client.sounds.SoundEngine.reload(SoundEngine.java:96) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?]
+	at net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:125) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?]
+	at net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:40) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?]
+	at net.minecraft.server.packs.resources.SimplePreparableReloadListener.lambda$reload$1(SimplePreparableReloadListener.java:13) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?]
+	at java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:718) ~[?:?]
+	at java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:482) ~[?:?]
+	at net.minecraft.server.packs.resources.SimpleReloadInstance.lambda$new$3(SimpleReloadInstance.java:69) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?]
+	at net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:156) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?]
+	at net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:23) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?]
+	at net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:130) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?]
+	at net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:115) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?]
+	at net.minecraft.client.Minecraft.runTick(Minecraft.java:1106) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?]
+	at net.minecraft.client.Minecraft.run(Minecraft.java:718) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?]
+	at net.minecraft.client.main.Main.main(Main.java:218) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?]
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:?]
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[?:?]
+	at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:?]
+	at java.lang.reflect.Method.invoke(Method.java:569) ~[?:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:111) ~[fmlloader-1.20.1-47.4.10.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:99) ~[fmlloader-1.20.1-47.4.10.jar:?]
+	at net.minecraftforge.fml.loading.targets.ForgeClientUserdevLaunchHandler.devService(ForgeClientUserdevLaunchHandler.java:19) ~[fmlloader-1.20.1-47.4.10.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonDevLaunchHandler.lambda$makeService$7(CommonDevLaunchHandler.java:135) ~[fmlloader-1.20.1-47.4.10.jar:?]
+	at cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.Launcher.run(Launcher.java:108) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.Launcher.main(Launcher.java:78) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:141) ~[bootstraplauncher-1.1.2.jar:?]
+[02Jan2027 10:00:59.485] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x512x4 minecraft:textures/atlas/blocks.png-atlas
+[02Jan2027 10:00:59.493] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x4 minecraft:textures/atlas/signs.png-atlas
+[02Jan2027 10:00:59.493] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x4 minecraft:textures/atlas/shield_patterns.png-atlas
+[02Jan2027 10:00:59.493] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x4 minecraft:textures/atlas/banner_patterns.png-atlas
+[02Jan2027 10:00:59.494] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x1024x4 minecraft:textures/atlas/armor_trims.png-atlas
+[02Jan2027 10:00:59.496] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 128x64x4 minecraft:textures/atlas/decorated_pot.png-atlas
+[02Jan2027 10:00:59.497] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x4 minecraft:textures/atlas/chest.png-atlas
+[02Jan2027 10:00:59.497] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x4 minecraft:textures/atlas/shulker_boxes.png-atlas
+[02Jan2027 10:00:59.497] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x4 minecraft:textures/atlas/beds.png-atlas
+[02Jan2027 10:01:00.163] [Render thread/INFO] [com.axeliscore.AxelisCore/]: Rendimiento: 29712 de 73256 caras de modelos comparten sus datos (4178 KB menos) en 16 ms
+[02Jan2027 10:01:00.754] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_MEMORIA modelos: 4095 KB menos
+[02Jan2027 10:01:00.782] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader rendertype_entity_translucent_emissive could not find sampler named Sampler2 in the specified shader program.
+[02Jan2027 10:01:00.890] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_cosa_solida could not find sampler named Escena in the specified shader program.
+[02Jan2027 10:01:00.890] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_cosa_solida could not find sampler named Fondo in the specified shader program.
+[02Jan2027 10:01:00.890] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_cosa_solida could not find uniform named PasadaMat in the specified shader program.
+[02Jan2027 10:01:00.890] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_cosa_solida could not find uniform named PasadaInv in the specified shader program.
+[02Jan2027 10:01:00.890] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_cosa_solida could not find uniform named Camara in the specified shader program.
+[02Jan2027 10:01:00.896] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_cosa_recorte could not find sampler named Escena in the specified shader program.
+[02Jan2027 10:01:00.896] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_cosa_recorte could not find sampler named Fondo in the specified shader program.
+[02Jan2027 10:01:00.896] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_cosa_recorte could not find uniform named PasadaMat in the specified shader program.
+[02Jan2027 10:01:00.896] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_cosa_recorte could not find uniform named PasadaInv in the specified shader program.
+[02Jan2027 10:01:00.896] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_cosa_recorte could not find uniform named Camara in the specified shader program.
+[02Jan2027 10:01:00.901] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_cosa_armadura could not find sampler named Escena in the specified shader program.
+[02Jan2027 10:01:00.901] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_cosa_armadura could not find sampler named Fondo in the specified shader program.
+[02Jan2027 10:01:00.901] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_cosa_armadura could not find uniform named PasadaMat in the specified shader program.
+[02Jan2027 10:01:00.901] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_cosa_armadura could not find uniform named PasadaInv in the specified shader program.
+[02Jan2027 10:01:00.901] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_cosa_armadura could not find uniform named Camara in the specified shader program.
+[02Jan2027 10:01:00.905] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_u_nubes could not find uniform named SolDir in the specified shader program.
+[02Jan2027 10:01:00.905] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_u_nubes could not find uniform named SolColor in the specified shader program.
+[02Jan2027 10:01:00.905] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_u_nubes could not find uniform named SolBrillo in the specified shader program.
+[02Jan2027 10:01:00.905] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_u_nubes could not find uniform named NeblinaColor in the specified shader program.
+[02Jan2027 10:01:00.906] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_u_nubes could not find uniform named SombraFuerza in the specified shader program.
+[02Jan2027 10:01:00.906] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_u_nubes could not find uniform named Dim in the specified shader program.
+[02Jan2027 10:01:00.906] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_u_nubes could not find uniform named AireFuerza in the specified shader program.
+[02Jan2027 10:01:00.906] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_u_nubes could not find uniform named Ojo in the specified shader program.
+[02Jan2027 10:01:00.906] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_u_nubes could not find uniform named EnAgua in the specified shader program.
+[02Jan2027 10:01:00.906] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_u_nubes could not find uniform named Fase in the specified shader program.
+[02Jan2027 10:01:00.912] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_u_cielo could not find uniform named SolColor in the specified shader program.
+[02Jan2027 10:01:00.912] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_u_cielo could not find uniform named SolBrillo in the specified shader program.
+[02Jan2027 10:01:00.912] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_u_cielo could not find uniform named SombraFuerza in the specified shader program.
+[02Jan2027 10:01:00.912] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_u_cielo could not find uniform named Nubes in the specified shader program.
+[02Jan2027 10:01:00.915] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_u_aire could not find uniform named Nubes in the specified shader program.
+[02Jan2027 10:01:00.915] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_u_aire could not find uniform named Fase in the specified shader program.
+[02Jan2027 10:01:00.918] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_u_escena could not find uniform named SolDir in the specified shader program.
+[02Jan2027 10:01:00.918] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_u_escena could not find uniform named SolColor in the specified shader program.
+[02Jan2027 10:01:00.918] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_u_escena could not find uniform named SombraFuerza in the specified shader program.
+[02Jan2027 10:01:00.918] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_u_escena could not find uniform named Nubes in the specified shader program.
+[02Jan2027 10:01:00.918] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_u_escena could not find uniform named Fase in the specified shader program.
+[02Jan2027 10:01:00.920] [Render thread/INFO] [com.axeliscore.AxelisCore/]: Shaders del Core: listos (13 propios, 13 de Minecraft que se pueden cambiar)
+[02Jan2027 10:01:00.973] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x0 minecraft:textures/atlas/particles.png-atlas
+[02Jan2027 10:01:00.974] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x0 minecraft:textures/atlas/paintings.png-atlas
+[02Jan2027 10:01:00.974] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 128x128x0 minecraft:textures/atlas/mob_effects.png-atlas
+[02Jan2027 10:01:01.080] [Render thread/INFO] [com.axeliscore.AxelisCore/]: Shaders del Core: Minecraft declara mezcla en sus shaders
+[02Jan2027 10:01:02.060] [Render thread/INFO] [com.axeliscore.AxelisCore/]: Shaders del Core: 283 dibujos de bloques reconocidos (62 dan luz) de un atlas de 1024x512 en 18 ms
+[02Jan2027 10:01:02.225] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 10:01:02.225] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find uniform named InSize in the specified shader program.
+[02Jan2027 10:01:02.260] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find sampler named DiffuseSampler in the specified shader program.
+[02Jan2027 10:01:02.260] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find uniform named InSize in the specified shader program.
+[02Jan2027 10:01:12.576] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: siguen activos después de recargar los recursos
+[02Jan2027 10:01:12.576] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Set the time to 6000
+[02Jan2027 10:01:12.577] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Removed 1 item(s) from player Dev
+[02Jan2027 10:01:15.344] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_9_recargado
+[02Jan2027 10:01:15.755] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to -5.000000, -58.800000, 12.000000
+[02Jan2027 10:01:21.056] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_9_fabulosos
+[02Jan2027 10:01:24.704] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: llegaron al final sin fallos
+[02Jan2027 10:01:24.705] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Set the time to 3000
+[02Jan2027 10:01:24.706] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No items were found on player Dev
+[02Jan2027 10:01:24.706] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 2.500000, -58.000000, -3.500000
+[02Jan2027 10:01:27.845] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto shaders_9_apagados
+[02Jan2027 10:01:28.164] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST AXCORE_AUTOTEST_FIN fotos=94 fallos=0
+[02Jan2027 10:01:28.181] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Stopping!
+[02Jan2027 10:01:28.198] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Dev lost connection: Disconnected
+[02Jan2027 10:01:28.198] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev left the game
+[02Jan2027 10:01:28.202] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Stopping singleplayer server as player logged out
+[02Jan2027 10:01:28.247] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Stopping server
+[02Jan2027 10:01:28.247] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving players
+[02Jan2027 10:01:28.247] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving worlds
+[02Jan2027 10:01:28.786] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[02Jan2027 10:01:28.824] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[02Jan2027 10:01:28.824] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[02Jan2027 10:01:28.837] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (prueba): All chunks are saved
+[02Jan2027 10:01:28.837] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[02Jan2027 10:01:28.837] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[02Jan2027 10:01:28.837] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage: All dimensions are saved
