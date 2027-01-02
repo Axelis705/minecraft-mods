@@ -282,7 +282,8 @@ vec3 pisoPasado(vec2 q, vec3 n, vec3 d, float h, float cal, float aa, float t) {
     a = mix(a, a * 0.35, ju * (1.0 - oro));
     a = mix(a, vec3(0.80, 0.50, 0.17) * (0.75 + 0.5 * ve), oro);
     if (h > 0.01) {                                                     // por dentro: mampostería y tierra vieja
-        a = mix(vec3(0.50, 0.37, 0.28), vec3(0.20, 0.13, 0.12), h * 1.5) * (0.7 + 0.6 * azar(floor(q * 16.0)));
+        // en la orilla, las losas rotas y manchadas; más abajo, la mampostería
+        a = mix(a * (0.45 + 0.35 * azar(floor(q * 16.0))), mix(vec3(0.50, 0.37, 0.28), vec3(0.20, 0.13, 0.12), h * 1.5) * (0.7 + 0.6 * azar(floor(q * 16.0))), smoothstep(0.10, 0.26, h));
         br = 0.0;
     }
     float e, y, so = entreArcos(q, Sol.xyz, e, y);
@@ -329,7 +330,7 @@ vec3 pisoFuturo(vec2 q, vec3 n, vec3 d, float h, float cal, float aa, float t) {
         re += (M * exp(-pow(w / (0.28 + gr), 2.0)) * step(1.6, y) * 1.3 + C * exp(-pow((w - 1.0) / (0.10 + gr), 2.0)) * 1.2) * smoothstep(12.0, 10.5, y);
     }
     if (h > 0.01) {
-        c = mix(vec3(0.05, 0.06, 0.11), vec3(0.010, 0.010, 0.022), h * 1.5) * (0.6 + 0.8 * azar(floor(q * 16.0)));
+        c = mix(c * 0.6, mix(vec3(0.05, 0.06, 0.11), vec3(0.010, 0.010, 0.022), h * 1.5) * (0.6 + 0.8 * azar(floor(q * 16.0))), smoothstep(0.06, 0.20, h));
         // los cables y las capas cortadas
         neo += mix(C, M, step(0.5, fract(h * 5.0))) * smoothstep(0.35, 0.0, abs(fract(h * 9.0) - 0.5)) * 0.45 * (1.0 - n.y * 0.7);
         fr *= 0.15;
@@ -399,9 +400,10 @@ vec3 vestida(float e, vec3 c, vec3 n, vec3 w, vec3 d, float t, float lejos) {
     if (e < 0.5) return c;
     bool arriba = n.y > 0.5 && abs(w.y) < 0.6;
     if (!arriba) {
-        // los faroles y sus cadenas se quedan como son; lo de piedra, no
-        float l = dot(c, vec3(0.3, 0.55, 0.15));
-        return w.y > 3.0 && length(w.xz) < 22.3 ? max(luz(e, c, n, w, t), c * step(0.62, l)) : muro(e, w, n, d, t);
+        // los faroles y sus cadenas se quedan como son (sus caras no llegan a la orilla del bloque); lo de piedra, no
+        float l = dot(c, vec3(0.3, 0.55, 0.15)), k = abs(n.y) > 0.5 ? w.y : abs(n.x) > 0.5 ? w.x + 0.5 : w.z + 0.5;
+        bool farol = w.y > 2.0 && abs(k - floor(k + 0.5)) > 0.03 + lejos * 0.0006;
+        return farol ? max(luz(e, c, n, w, t), c * step(0.5, l) * 1.3) : muro(e, w, n, d, t);
     }
     vec3 m;
     vec2 q = w.xz;

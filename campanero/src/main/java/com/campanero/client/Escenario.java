@@ -206,6 +206,16 @@ final class Escenario {
         toma(t, new Grabadora.Toma("C-18", 15F, orbita(17.5, 4.5, -50, 30, p(0, 3.5, 0), 15F)).fov(74).en(0.3F, () -> ataque("ultima"))
                 .en(4.6F, Escenario::golpeCristal).en(5.3F, Escenario::golpeCristal).en(6.0F, Escenario::golpeCristal).en(7.4F, Escenario::golpeCristal).en(8.0F, Escenario::golpeCristal).en(8.6F, Escenario::golpeCristal)
                 .en(10.0F, Escenario::golpeCristal).en(10.6F, Escenario::golpeCristal).en(11.2F, Escenario::golpeCristal));
+        for (int k = 0; k < 3; k++) {
+            int f = k;
+            nuevo(t, "sentencia " + f, false, f, 5, 9000);
+            toma(t, new Grabadora.Toma("C-2" + f, 7.5F, f == 1 ? orbita(19, 13, -30, 10, p(0, 1, 0), 7.5F) : viaje(p(-13, 2.2, 15), p(-15, 4.5, 15), p(2, 4.5, 0), p(1, 3.5, 0), 7F)).fov(78).en(0.3F, () -> ataque(f == 0 ? "tajo" : "sentencia"))
+                    .en(4F, () -> {
+                        if (f == 0) {
+                            ataque("molinete");
+                        }
+                    }));
+        }
         // con el jugador: salta la onda, y corre de su propio eco
         nuevo(t, "salto", false, 0, 4, 2500);
         t.add("al frente", 1200, () -> {

@@ -24,7 +24,7 @@ void main() {
         float r = length(uv), a = atan(uv.y, uv.x);
         vec2 v = vec2(cos(a), sin(a));
         float bo = 0.56 + 0.24 * (ruido(v * 2.3 + s) - 0.5) + 0.12 * (ruido(v * 6.1 + s) - 0.5);
-        h = smoothstep(bo, bo * 0.30, r) * 0.85 + 0.15 * step(r, bo);
+        h = pow(smoothstep(bo, bo * 0.12, r), 0.8) * 0.9 + 0.10 * step(r, bo);
         c = smoothstep(bo * 1.25, bo * 0.3, r);
         float n = 8.0 + floor(fract(s * 0.37) * 5.0), k = a / TAU * n + (ruido(vec2(r * 6.0, s)) - 0.5) * 0.95 + (ruido(vec2(r * 19.0, s + 9.0)) - 0.5) * 0.25, id = mod(floor(k), n);
         float x = abs(fract(k) - 0.5) / n * TAU * r, la = 0.66 + 0.34 * azar(vec2(id, s));

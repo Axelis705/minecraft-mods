@@ -167,6 +167,7 @@ final class Varios {
                 j.conIA = false;
                 j.setTarget(null);
             }));
+            t.add("lugar " + a, 400, () -> t.cmd("tp @a 0.5 -60 19.5 180 -8"));
             t.add("foto " + a, a.equals("sentencia") ? 2100 : a.equals("requiem") ? 2700 : a.equals("engranes") ? 2600 : 1250, () -> Escenario.sv(j -> j.empezar(j.buscarAtaque(a), Escenario.yo())));
             t.shot2("varios_" + a);
             t.add("sigue " + a, a.equals("sentencia") ? 1500 : 600, () -> {

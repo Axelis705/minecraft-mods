@@ -73,7 +73,7 @@ public class Campanero extends Jefe {
 
     // ------------------------------------------------------------------ sus ataques
 
-    private static final Ataque TAJO = new Ataque("tajo").clip("tajo").dura(68).golpe(49).distancia(0, 10F).peso(5).espera(30).despues(14).marca(true)
+    private static final Ataque TAJO = new Ataque("tajo").clip("tajo").dura(68).golpe(49).distancia(0, 10F).peso(7).espera(30).despues(14).marca(true)
             .alEmpezar((j, o) -> c(j).turnos(o, 3, 13)).mientras((j, o, t) -> {
                 if (t == 2 || t == 17) {
                     // cada golpe del combo es para alguien distinto (si hay varios)
@@ -472,9 +472,8 @@ public class Campanero extends Jefe {
     private boolean atacaba;
     /** A cuántos ataques le ha tocado a cada quien. */
     private final Map<UUID, Integer> veces = new HashMap<>();
-    /** Hasta qué tick no le pega a nadie, y cuándo fue su último tick de verdad (para saber si el servidor se trabó). */
-    private int gracia;
-    private long latido;
+    /** Hasta cuándo no le pega a nadie, y cuándo fue su último tick (en tiempo de verdad: al destrabarse, el servidor corre los ticks atrasados de golpe). */
+    private long gracia, latido;
 
     /** Él escoge a quién: los instintos de siempre de Minecraft se quedan con el primero que ven (o con el último que les pegó). */
     @Override
@@ -574,14 +573,14 @@ public class Campanero extends Jefe {
 
     /** ¿El servidor se acaba de trabar? Entonces sus golpes no cuentan: nadie pudo moverse. */
     boolean enGracia() {
-        return tickCount < gracia;
+        return gracia != 0 && System.nanoTime() < gracia;
     }
 
     /** Si pasó más de un segundo entre dos ticks, el juego estuvo congelado para todos: dos segundos de gracia. */
     private void pulso() {
         long ya = System.nanoTime();
         if (latido != 0 && ya - latido > 1_000_000_000L && !dormido()) {
-            gracia = tickCount + 40;
+            gracia = ya + 2_000_000_000L;
             CampaneroMod.LOGGER.warn("CAMPANERO_TRABON el juego estuvo detenido {} ms (trabón o pausa): nadie recibe daño por dos segundos", (ya - latido) / 1_000_000L);
         }
         latido = ya;

@@ -153,6 +153,12 @@ public final class Escombros {
         }
     }
 
+    /** La luz de un pedazo: nunca a oscuras (la época que se ve alumbra más que la noche de verdad). */
+    private static int luz(double x, double y, double z) {
+        int l = LevelRenderer.getLightColor(Minecraft.getInstance().level, BlockPos.containing(x, y, z));
+        return Mundo.vestida() ? Math.max(l & 0xFFFF, 12 << 4) | Math.max(l >> 16 & 0xFFFF, 6 << 4) << 16 : l;
+    }
+
     static void circulo(Vec3 c, float r) {
         Destrozo.circulo(c, r, Math.min(1, 0.55F + r * 0.07F));
         if (r >= 4.5F) {
@@ -230,7 +236,7 @@ public final class Escombros {
                     ps.mulPose(Axis.YP.rotationDegrees(u.gy));
                     ps.scale(u.tam, u.tam * 0.8F, u.tam);
                     ps.translate(-0.5, -0.5, -0.5);
-                    mc.getBlockRenderer().renderSingleBlock(u.b, ps, buf, LevelRenderer.getLightColor(mc.level, BlockPos.containing(u.x, u.piso + 0.2, u.z)), OverlayTexture.NO_OVERLAY, ModelData.EMPTY, RenderType.solid());
+                    mc.getBlockRenderer().renderSingleBlock(u.b, ps, buf, luz(u.x, u.piso + 0.2, u.z), OverlayTexture.NO_OVERLAY, ModelData.EMPTY, RenderType.solid());
                     ps.popPose();
                     continue;
                 }
@@ -241,7 +247,7 @@ public final class Escombros {
                 ps.mulPose(Axis.YP.rotationDegrees(u.gy));
                 ps.scale(q, q, q);
                 ps.translate(-0.5, -0.5, -0.5);
-                int luz = LevelRenderer.getLightColor(mc.level, BlockPos.containing(u.x, Math.max(u.y, u.piso) + 0.2, u.z));
+                int luz = luz(u.x, Math.max(u.y, u.piso) + 0.2, u.z);
                 mc.getBlockRenderer().renderSingleBlock(u.b, ps, buf, luz, OverlayTexture.NO_OVERLAY, ModelData.EMPTY, RenderType.solid());
                 ps.popPose();
             }
