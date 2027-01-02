@@ -223,9 +223,9 @@ public final class Magia {
         if (c == null || j.dormido() || j.deathTime > 0 || j.despiertoHace < Campanero.CAMPANADA_ENTRADA || mc.player == null) {
             return;
         }
-        double dx = mc.player.getX() - c.x, dz = mc.player.getZ() - c.z, d = Math.sqrt(dx * dx + dz * dz), r = 20.4;
-        float f = suave(13.5F, 18.5F, (float) d);
-        if (f <= 0.01F || d > 26) {
+        double dx = mc.player.getX() - c.x, dz = mc.player.getZ() - c.z, d = Math.sqrt(dx * dx + dz * dz), r = 23.4;
+        float f = suave(16.5F, 21.5F, (float) d);
+        if (f <= 0.01F || d > 29) {
             return;
         }
         double a0 = Math.atan2(dz, dx);
@@ -339,6 +339,7 @@ public final class Magia {
                     terminar(DESTELLO, t, 1 - (e - 19) / 11F, s.getId(), 0, 0, 0);
                     if (s.estadoVisto == 0) {
                         s.estadoVisto = -1;
+                        Destrozo.circulo(p, 2.2, 0.8F);
                         Chispas.soltar(p.add(0, 0.2, 0), 26, 0.1, 0.28, 0.4, 0.03F, 20, 0.12F, 0xFFC25A);
                     }
                 }
@@ -349,22 +350,22 @@ public final class Magia {
                     Escombros.linea(p, Combate.adelante(s.giro()), s.a());
                 }
                 empezar();
-                tira(p.add(0, 0.06, 0), Combate.adelante(s.giro()), s.a(), 1.7);
-                terminar(GRIETA, t, suave(0, 5, e) * 1.02F, 1.2F * (1 - suave(0.45F, 1, k)), s.a() / 1.7F, 0, s.b());
+                tira(p.add(0, 0.06, 0), Combate.adelante(s.giro()), s.a(), 2.1);
+                terminar(GRIETA, t, suave(0, 5, e) * 1.02F, (Mundo.vestida() ? 0.75F : 1.2F) * (1 - suave(0.45F, 1, k)), s.a() / 2.1F, 0, s.b());
             }
             case Suceso.CIELO -> cielo(s, p, e, pt, t);
             case Suceso.PENDULO -> pendulo(s, p, e, dura, t, dt);
             case Suceso.GRAN_CAMPANA -> {
                 float cae = Mth.clamp(e / Suceso.CAMPANA_CAE, 0, 1), fuera = 1 - suave(dura - 26, dura, e);
                 empezar();
-                plano(p.add(0, 0.07, 0), Suceso.CAMPANA_RADIO * 1.12, false);
+                plano(p.add(0, 0.07, 0), Suceso.CAMPANA_RADIO * s.a() * 1.12, false);
                 terminar(DIANA, t, cae, suave(0, 8, e) * fuera, e > Suceso.CAMPANA_CAE ? 1 : 0, 0, 0);
                 empezar();
-                plano(p.add(0, 33, 0), 19, true);
+                plano(p.add(0, 33, 0), 21 * s.a(), true);
                 terminar(CARATULA, t, 12, suave(0, 18, e) * (1 - suave(56, 84, e)), 1, 0.5F, 1);
                 if (e < Suceso.CAMPANA_CAE) {
                     empezar();
-                    parado(p, 2.6, 34);
+                    parado(p, 3.0 * s.a(), 34);
                     terminar(COLUMNA, t, 13, 0.30F * suave(6, 20, e), 0.10F, 0, 0);
                 }
             }
@@ -373,14 +374,20 @@ public final class Magia {
                 float aviso = suave(0, 6, e) * (1 - suave(Suceso.ENGRANE_SALE + 46, Suceso.ENGRANE_SALE + 58, e));
                 Vec3 f = Combate.adelante(s.giro());
                 empezar();
-                tira(p.add(0, 0.065, 0), f, 34, 1.5);
-                terminar(CARRIL, t, 34 / 1.5F, 0.9F * aviso, suave(6, Suceso.ENGRANE_SALE + 4, e), 0, 0);
+                tira(p.add(0, 0.065, 0), f, 40, 1.75);
+                terminar(CARRIL, t, 40 / 1.75F, 0.9F * aviso, suave(6, Suceso.ENGRANE_SALE + 4, e), 0, 0);
                 Vec3 c = p.add(f.scale(Suceso.rodado(e)));
                 if (e < Suceso.ENGRANE_SALE + 2) {
                     empezar();
-                    plano(c.add(0, 0.08, 0), 4.2, false);
+                    plano(c.add(0, 0.08, 0), 5, false);
                     terminar(CRATER, t, suave(0, 12, e), 1.1F * suave(0, 4, e) * (1 - suave(Suceso.ENGRANE_SALE - 2, Suceso.ENGRANE_SALE + 2, e)), s.getId() % 13, 0, 0);
                 } else if (dt > 0 && e < dura - 10) {
+                    // va dejando su huella
+                    if (s.estadoVisto > -1 - s.tickCount / 2) {
+                        s.estadoVisto = -1 - s.tickCount / 2;
+                        Destrozo.circulo(c.add(f.scale(-1)), 1.9, 0.75F);
+                        Escombros.linea(c.add(f.scale(-1.5)), f, 2.5F);
+                    }
                     Chispas.soltar(c.add(0, 0.15, 0), R.nextFloat() < dt * 4 ? 5 : 0, 0.25, 0.26, 0.42, 0.035F, 18, 0.12F, 0xFFC25A);
                 }
             }
@@ -402,6 +409,7 @@ public final class Magia {
                     terminar(CORTINA, t, Suceso.SEGUNDERO_LARGO, q * 1.1F, 1, 0, 0);
                 }
             }
+            case Suceso.SENTENCIA -> sentencia(s, p, e, t, dt);
             case Suceso.OLA_CIELO -> {
                 double alto = s.b() > 1.5F ? 44 : 33;
                 empezar();
@@ -411,7 +419,7 @@ public final class Magia {
             case Suceso.GOLPE -> {
                 empezar();
                 plano(p.add(0, 0.075, 0), s.a(), false);
-                terminar(CRATER, t, suave(0, 5, e) * 1.1F, 1.25F * (1 - suave(0.4F, 1, k)), s.getId() % 23 + 0.4F, 0, 0);
+                terminar(CRATER, t, suave(0, 5, e) * 1.1F, (Mundo.vestida() ? 0.7F : 1.25F) * (1 - suave(0.4F, 1, k)), s.getId() % 23 + 0.4F, 0, 0);
                 if (s.estadoVisto == 0) {
                     s.estadoVisto = -1;
                     Escombros.circulo(p, s.a());
@@ -424,11 +432,77 @@ public final class Magia {
         }
     }
 
+    /** La manecilla del mundo: el carril por donde va a caer, el golpe de orilla a orilla y la herida, que se calienta hasta reventar. */
+    private static void sentencia(Suceso s, Vec3 p, float e, float t, float dt) {
+        Vec3 f = Combate.adelante(s.giro());
+        float largo = Suceso.SENTENCIA_LARGO, cae = Suceso.SENTENCIA_CAE, q = e - cae, rev = Suceso.SENTENCIA_REVIENTA;
+        if (q < 2) {
+            empezar();
+            tira(p.add(0, 0.065, 0), f, largo, Suceso.SENTENCIA_ANCHO * 1.1);
+            terminar(CARRIL, t, largo / (Suceso.SENTENCIA_ANCHO * 1.1F), suave(0, 7, e) * 1.05F, suave(0, cae, e), 0, 0);
+            empezar();
+            plano(p.add(0, 0.08, 0), 5, false);
+            terminar(CRATER, t, suave(0, 12, e), 1.1F * suave(0, 4, e), s.getId() % 13, 0, 0);
+            return;
+        }
+        if (s.estadoVisto == 0) {
+            s.estadoVisto = -1;
+            Escombros.partir(p, f, largo);
+            Destrozo.linea(p, f, largo, 4.6, 1);
+            for (int i = 3; i < largo; i += 5) {
+                Destrozo.circulo(p.add(f.scale(i + R.nextDouble() * 2)), 2 + R.nextDouble() * 1.6, 0.9F);
+                Chispas.soltar(p.add(f.scale(i)).add(0, 0.3, 0), 26, 1.6, 0.34, 0.5, 0.03F, 30, 0.15F, 0xFFC25A);
+            }
+        }
+        // el golpe levanta una cortina de luz a los dos lados
+        float g = (float) Math.exp(-q * 0.20F);
+        if (g > 0.03F) {
+            Vec3 l = new Vec3(-f.z, 0, f.x);
+            for (int i = -1; i <= 1; i += 2) {
+                Vec3 o = p.add(l.scale(i * (Suceso.SENTENCIA_ANCHO + q * 0.42))), x = o.add(f.scale(largo));
+                double alto = 1.2 + 4.5 * g;
+                empezar();
+                v(o, 0, 0);
+                v(x, 1, 0);
+                v(x.add(0, alto, 0), 1, 1);
+                v(o.add(0, alto, 0), 0, 1);
+                terminar(CORTINA, t, largo, 1.5F * g, 0, 0, 0);
+            }
+            for (int i = 0; i < 5; i++) {
+                empezar();
+                frente(p.add(f.scale(6 + i * 9.5)).add(0, 0.8, 0), 7 + 3 * g);
+                terminar(DESTELLO, t, 1.1F * g, i * 1.3F + t, 0, 0, 0);
+            }
+        }
+        float h = e - rev, ca = h < 0 ? 0.35F + 0.95F * suave(cae + 6, rev, e) : 1.3F * (1 - suave(4, 20, h));
+        empezar();
+        tira(p.add(0, 0.066, 0), f, largo, Suceso.SENTENCIA_HERIDA * 1.35);
+        terminar(GRIETA, t, 1.02F, ca, largo / (Suceso.SENTENCIA_HERIDA * 1.35F), 0, s.getId() % 50);
+        if (h >= 0 && h < 20) {
+            for (int i = 0; i < 10; i++) {
+                float w = h - i * 0.5F, a = w < 0 ? 0 : 1 - suave(3, 15, w);
+                if (a <= 0.01F) {
+                    continue;
+                }
+                empezar();
+                parado(p.add(f.scale(2.5 + i * 5)), 1.9, 10 + 5 * ((i * 7) % 3));
+                terminar(COLUMNA, t + i, 6, 1.1F * a, 0.34F * a, 0, 0);
+            }
+            if (s.estadoVisto == -1) {
+                s.estadoVisto = -2;
+                Escombros.linea(p, f, largo);
+                for (int i = 2; i < largo; i += 4) {
+                    Chispas.soltar(p.add(f.scale(i)).add(0, 0.3, 0), 14, 0.7, 0.2, 0.85, 0.03F, 32, 0.15F, 0xFFC25A);
+                }
+            }
+        }
+    }
+
     /** El péndulo: el reloj de donde cuelga, el carril que va a cortar y la estela de su hoja (la pieza la dibuja SucesoRenderer). */
     private static void pendulo(Suceso s, Vec3 p, float e, float dura, float t, float dt) {
         float fin = Suceso.PENDULO_BAJA + Suceso.PENDULO_PASO * Suceso.PENDULO_PASES, f = suave(0, 16, e) * (1 - suave(fin + 2, dura, e));
         empezar();
-        plano(p.add(0, Suceso.EJE + 1.5, 0), 21, true);
+        plano(p.add(0, Suceso.EJE + 1.5, 0), 25, true);
         terminar(CARATULA, t, 12, f, 1, 0.4F, 1);
         int n = Suceso.pasePendulo(e);
         float k = (e - Suceso.PENDULO_BAJA) / Suceso.PENDULO_PASO - n;
@@ -440,8 +514,8 @@ public final class Magia {
             }
             Vec3 d = Combate.adelante(s.planoPendulo(q));
             empezar();
-            tira(p.add(d.scale(11.5)).add(0, 0.065, 0), d.scale(-1), 23, 1.45);
-            terminar(CARRIL, t, 23 / 1.45F, 0.95F * a * f, q == n ? suave(-0.7F, 0.40F, k) : 0, 0, 0);
+            tira(p.add(d.scale(Suceso.CARRIL + 0.3)).add(0, 0.065, 0), d.scale(-1), Suceso.CARRIL * 2 + 0.6, 1.75);
+            terminar(CARRIL, t, (Suceso.CARRIL * 2 + 0.6F) / 1.75F, 0.95F * a * f, q == n ? suave(-0.7F, 0.40F, k) : 0, 0, 0);
         }
         if (k > 0.02F && e < fin) {
             empezar();
@@ -453,10 +527,10 @@ public final class Magia {
                 }
                 float xa = 1 - i / (float) m, xb = 1 - (i + 1) / (float) m;
                 float va = Math.min(1, Math.abs(Mth.sin(Mth.clamp((ta - Suceso.PENDULO_BAJA) / Suceso.PENDULO_PASO - Suceso.pasePendulo(ta), 0, 1) * Mth.PI)) * 1.25F);
-                v(hoja(s, p, ta, Suceso.BRAZO - 9), xa, 0, 1, 1, 1, va);
+                v(hoja(s, p, ta, Suceso.BRAZO - 10.5), xa, 0, 1, 1, 1, va);
                 v(hoja(s, p, ta, Suceso.BRAZO + 0.1), xa, 1, 1, 1, 1, va);
                 v(hoja(s, p, tb, Suceso.BRAZO + 0.1), xb, 1, 1, 1, 1, va);
-                v(hoja(s, p, tb, Suceso.BRAZO - 9), xb, 0, 1, 1, 1, va);
+                v(hoja(s, p, tb, Suceso.BRAZO - 10.5), xb, 0, 1, 1, 1, va);
             }
             terminar(TAJO, t, 1, 1.5F, 0, 0, 0);
             if (dt > 0 && Math.abs(Suceso.anguloPendulo(e)) < 17) {
@@ -503,7 +577,7 @@ public final class Magia {
                 if (q >= 0) {
                     double m = Math.toRadians(h * 30);
                     for (int i = 0; i < 3; i++) {
-                        double rr = 4.5 + i * 5.4;
+                        double rr = 5 + i * 6.3;
                         float g = 1 - suave(3 + i * 1.5F, 15 + i * 1.5F, q);
                         if (g <= 0.01F || q < i * 1.2F) {
                             continue;
@@ -514,14 +588,16 @@ public final class Magia {
                     }
                     if (q < 1.5F && dt > 0) {
                         for (int i = 0; i < 3; i++) {
-                            Chispas.soltar(p.add(Math.sin(m) * (4 + i * 5), 0.3, -Math.cos(m) * (4 + i * 5)), 12, 1.0, 0.2, 0.8, 0.03F, 30, 0.15F, 0xFFC25A);
+                            Chispas.soltar(p.add(Math.sin(m) * (4 + i * 6), 0.3, -Math.cos(m) * (4 + i * 6)), 12, 1.0, 0.2, 0.8, 0.03F, 30, 0.15F, 0xFFC25A);
                         }
                         if (s.estadoVisto != -10 - k) {
                             s.estadoVisto = -10 - k;
                             for (int z = 0; z < 12; z++) {
                                 if (s.sector(k, z)) {
                                     double y = Math.toRadians(z * 30);
-                                    Escombros.linea(p.add(Math.sin(y) * 3, 0, -Math.cos(y) * 3), new Vec3(Math.sin(y), 0, -Math.cos(y)), 13);
+                                    Escombros.linea(p.add(Math.sin(y) * 3, 0, -Math.cos(y) * 3), new Vec3(Math.sin(y), 0, -Math.cos(y)), 16);
+                                    Destrozo.circulo(p.add(Math.sin(y) * 15.5, 0, -Math.cos(y) * 15.5), 4.4, 0.9F);
+                                    Destrozo.circulo(p.add(Math.sin(y) * 8, 0, -Math.cos(y) * 8), 2.6, 0.9F);
                                 }
                             }
                         }
@@ -554,7 +630,7 @@ public final class Magia {
             if (sale <= 0) {
                 continue;
             }
-            double a = i * 2.39996 + s.b(), r = 2.5 + 16 * Math.sqrt((i + 0.5) / n), az = Mth.frac(Math.sin(i * 12.9898) * 43758.5453);
+            double a = i * 2.39996 + s.b(), r = 2.5 + 18.5 * Math.sqrt((i + 0.5) / n), az = Mth.frac(Math.sin(i * 12.9898) * 43758.5453);
             double y = 7.5 + az * 5 + Math.sin(t * 0.8 + i) * 0.12 + (1 - sale) * 6;
             float fu = sale, rojo = suave(0.55F, 1, falta) * (0.6F + 0.4F * Mth.sin(t * 14 + i));
             if (est == Suceso.CAEN) {
@@ -570,6 +646,10 @@ public final class Magia {
                 continue;
             }
             Vec3 q = p.add(Math.cos(a) * r, y, Math.sin(a) * r);
+            if (est == Suceso.CAEN && u > 5 && s.estadoVisto == Suceso.CAEN && (s.cuando[i / 32] >> i % 32 & 1) != 0 && y < 1.5) {
+                s.cuando[i / 32] &= ~(1 << i % 32);                            // cada lanza, un solo hoyo
+                Destrozo.circulo(new Vec3(q.x, p.y, q.z), 2.4 + az * 1.6, 0.95F);
+            }
             empezar();
             parado(q, 0.62, 4.8);
             terminar(LANZA, t, 7.7F, fu, rojo, i % 7, 0);

@@ -470,6 +470,8 @@ public class Campanero extends Jefe {
     private final List<ServerPlayer> lista = new ArrayList<>();
     private final List<Float> ramas = new ArrayList<>();
     private boolean atacaba;
+    /** A cuántos ataques le ha tocado a cada quien. */
+    private final Map<UUID, Integer> veces = new HashMap<>();
     /** Hasta qué tick no le pega a nadie, y cuándo fue su último tick de verdad (para saber si el servidor se trabó). */
     private int gracia;
     private long latido;
@@ -531,6 +533,9 @@ public class Campanero extends Jefe {
         }
         for (ServerPlayer p : lista) {
             atendido.put(p.getUUID(), tickCount);
+            if (p != o) {
+                veces.merge(p.getUUID(), 1, Integer::sum);                     // al objetivo lo cuenta empezar()
+            }
         }
         return List.copyOf(lista);
     }
@@ -547,6 +552,24 @@ public class Campanero extends Jefe {
         pasos.remove(p.getUUID());
         regresos.removeIf(r -> r.de.equals(p.getUUID()));
         lista.remove(p);
+    }
+
+    @Override
+    public void empezar(Ataque a, LivingEntity t) {
+        if (t != null && !SUELTOS.contains(a)) {
+            veces.merge(t.getUUID(), 1, Integer::sum);
+        }
+        super.empezar(a, t);
+    }
+
+    /** (Pruebas) A cuántos ataques le ha tocado. */
+    public int veces(UUID u) {
+        return veces.getOrDefault(u, 0);
+    }
+
+    /** (Pruebas) ¿Su reloj no lo deja salir? */
+    public boolean retiene(UUID u) {
+        return adentro.contains(u);
     }
 
     /** ¿El servidor se acaba de trabar? Entonces sus golpes no cuentan: nadie pudo moverse. */

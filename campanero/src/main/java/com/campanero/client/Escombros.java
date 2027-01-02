@@ -13,6 +13,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
@@ -36,12 +37,13 @@ public final class Escombros {
         BlockState b;
         double x, y, z, vx, vy, vz, piso;
         float espera, edad, tam, gx, gy, vgx, vgy;
-        boolean enSuLugar;
+        boolean enSuLugar, losa;
+        float hacia, ladeo, dura;
     }
 
     private static final List<Uno> VIVOS = new ArrayList<>();
     private static final RandomSource R = RandomSource.create();
-    private static final int MAX = 420;
+    private static final int MAX = 620;
 
     private Escombros() {
     }
@@ -58,7 +60,7 @@ public final class Escombros {
         }
         boolean brinca = R.nextFloat() < 0.62F;
         Uno u = new Uno();
-        u.b = b;
+        u.b = deEpoca(b);
         u.espera = espera;
         u.enSuLugar = brinca;
         u.piso = p.getY() + 1;
@@ -84,7 +86,78 @@ public final class Escombros {
         VIVOS.add(u);
     }
 
+    private static final BlockState[][] PIEDRAS = {
+            {Blocks.SMOOTH_SANDSTONE.defaultBlockState(), Blocks.SMOOTH_SANDSTONE.defaultBlockState(), Blocks.CUT_SANDSTONE.defaultBlockState(), Blocks.CALCITE.defaultBlockState(), Blocks.RAW_GOLD_BLOCK.defaultBlockState()},
+            {Blocks.GRAY_CONCRETE.defaultBlockState(), Blocks.BLACK_CONCRETE.defaultBlockState(), Blocks.BLACK_CONCRETE.defaultBlockState(), Blocks.CYAN_CONCRETE.defaultBlockState(), Blocks.MAGENTA_CONCRETE.defaultBlockState()},
+            {Blocks.BLACKSTONE.defaultBlockState(), Blocks.DEEPSLATE.defaultBlockState(), Blocks.BASALT.defaultBlockState(), Blocks.MAGMA_BLOCK.defaultBlockState(), Blocks.GILDED_BLACKSTONE.defaultBlockState()}};
+
+    /** Los pedazos son del piso que se ve: mármol en el pasado, vidrio negro en el futuro, piedra quemada en la caída. */
+    private static BlockState deEpoca(BlockState b) {
+        if (!Mundo.vestida()) {
+            return b;
+        }
+        BlockState[] l = PIEDRAS[Mundo.epocaActual() - 1];
+        return l[R.nextInt(l.length)];
+    }
+
+    /** Una losa que se levanta de canto hacia ese lado, se queda parada y al rato vuelve a acostarse. */
+    private static void levantar(Vec3 p, double hacia, float espera, float tam, float ladeo) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.level == null || VIVOS.size() >= MAX) {
+            return;
+        }
+        BlockPos q = BlockPos.containing(p.x, p.y - 0.5, p.z);
+        BlockState b = mc.level.getBlockState(q);
+        if (b.isAir() || b.getRenderShape() != RenderShape.MODEL || !mc.level.getBlockState(q.above()).isAir()) {
+            return;
+        }
+        Uno u = new Uno();
+        u.b = deEpoca(b);
+        u.losa = true;
+        u.x = p.x;
+        u.z = p.z;
+        u.piso = q.getY() + 1;
+        u.espera = espera;
+        u.hacia = (float) Math.toDegrees(hacia);
+        u.ladeo = ladeo;
+        u.tam = tam;
+        u.dura = 90 + R.nextFloat() * 60;
+        u.gy = (R.nextFloat() - 0.5F) * 40;
+        VIVOS.add(u);
+    }
+
+    /** La corona de losas alrededor de un golpe grande. */
+    private static void corona(Vec3 c, float r) {
+        int n = (int) (r * 2.1F);
+        double a0 = R.nextDouble() * 6;
+        for (int i = 0; i < n; i++) {
+            double a = a0 + (i + R.nextDouble() * 0.6) / n * Math.PI * 2, d = r * (0.62 + R.nextDouble() * 0.20);
+            levantar(c.add(Math.cos(a) * d, 0, Math.sin(a) * d), Math.atan2(Math.cos(a), Math.sin(a)), (float) d * 0.4F, 0.9F + R.nextFloat() * 0.9F, 24 + R.nextFloat() * 34);
+        }
+    }
+
+    /** La arena partida de lado a lado: losas paradas en las dos orillas de la herida. */
+    static void partir(Vec3 o, Vec3 f, float largo) {
+        Vec3 l = new Vec3(-f.z, 0, f.x);
+        for (float d = 1; d < largo; d += 1.15F) {
+            for (int s = -1; s <= 1; s += 2) {
+                if (R.nextFloat() < 0.72F) {
+                    Vec3 p = o.add(f.scale(d + R.nextDouble())).add(l.scale(s * (1.5 + R.nextDouble() * 0.9)));
+                    levantar(p, Math.atan2(l.x * s, l.z * s), d * 0.03F, 0.9F + R.nextFloat() * 1.1F, 26 + R.nextFloat() * 38);
+                }
+            }
+        }
+        for (int i = 0; i < largo * 3; i++) {
+            double d = R.nextDouble() * largo, x = R.nextGaussian() * 1.5;
+            poner(o.x + f.x * d + l.x * x, o.y, o.z + f.z * d + l.z * x, (float) d * 0.03F, 1.35F);
+        }
+    }
+
     static void circulo(Vec3 c, float r) {
+        Destrozo.circulo(c, r, Math.min(1, 0.55F + r * 0.07F));
+        if (r >= 4.5F) {
+            corona(c, r);
+        }
         int n = (int) Math.min(150, r * r * 1.5F);
         for (int i = 0; i < n; i++) {
             double a = R.nextDouble() * Math.PI * 2, d = Math.sqrt(R.nextDouble()) * r;
@@ -93,6 +166,7 @@ public final class Escombros {
     }
 
     static void linea(Vec3 o, Vec3 f, float largo) {
+        Destrozo.linea(o, f, largo, 2.6, 0.95F);
         for (int i = 0; i < largo * 2.4F; i++) {
             double d = R.nextDouble() * largo, l = R.nextGaussian() * 0.8;
             poner(o.x + f.x * d - f.z * l, o.y, o.z + f.z * d + f.x * l, (float) d * 0.35F, 0.95F);
@@ -119,6 +193,9 @@ public final class Escombros {
                     return false;
                 }
                 u.edad += dt;
+                if (u.losa) {
+                    return u.edad > u.dura;
+                }
                 u.vy -= 0.045 * dt;
                 u.x += u.vx * dt;
                 u.y += u.vy * dt;
@@ -140,6 +217,21 @@ public final class Escombros {
             });
             for (Uno u : VIVOS) {
                 if (u.espera > 0) {
+                    continue;
+                }
+                if (u.losa) {
+                    // sale de un tirón, se pasa tantito y se queda; al final se hunde despacio
+                    float k = Math.min(1, u.edad / 5), sube = 1 + 1.7F * (float) Math.pow(k - 1, 3) + 0.7F * (k - 1) * (k - 1), baja = Mth.clamp((u.dura - u.edad) / 26, 0, 1);
+                    float g = sube * baja * baja * (3 - 2 * baja);
+                    ps.pushPose();
+                    ps.translate(u.x - cam.x, u.piso - 0.5 * u.tam - 0.05 + 0.42 * u.tam * g - cam.y, u.z - cam.z);
+                    ps.mulPose(Axis.YP.rotationDegrees(u.hacia));
+                    ps.mulPose(Axis.XP.rotationDegrees(u.ladeo * g));
+                    ps.mulPose(Axis.YP.rotationDegrees(u.gy));
+                    ps.scale(u.tam, u.tam * 0.8F, u.tam);
+                    ps.translate(-0.5, -0.5, -0.5);
+                    mc.getBlockRenderer().renderSingleBlock(u.b, ps, buf, LevelRenderer.getLightColor(mc.level, BlockPos.containing(u.x, u.piso + 0.2, u.z)), OverlayTexture.NO_OVERLAY, ModelData.EMPTY, RenderType.solid());
+                    ps.popPose();
                     continue;
                 }
                 float q = u.enSuLugar ? u.tam : u.tam * Mth.clamp((44 - u.edad) / 10, 0, 1);

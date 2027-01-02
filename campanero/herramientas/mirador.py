@@ -44,6 +44,8 @@ def suave(a, b, x):
 
 def matriz(q, t, entra, sale, epoca, rumbo):
     """Lo mismo que Mundo.java."""
+    if q.get("fijo"):
+        rumbo = 0
     az = q["az"] + q.get("orbita", 0) * t
     y = q["y"]
     if "sube" in q:
@@ -87,6 +89,10 @@ class Mirador:
         self.fb = self.c.framebuffer([self.c.texture((W * 2, H * 2), 4)], self.c.depth_texture((W * 2, H * 2)))
         self.esc = self.c.framebuffer([self.c.texture((W * 2, H * 2), 4)], self.c.depth_texture((W * 2, H * 2)))
         self.T, self.mal = {}, {}
+        self.hu = self.c.program(vertex_shader=sh("huella.vsh"), fragment_shader=sh("huella.fsh"))
+        self.mapa = self.c.framebuffer([self.c.texture((1024, 1024), 4)])
+        self.mapa.color_attachments[0].filter = moderngl.NEAREST, moderngl.NEAREST
+        self.mapa.clear()
 
     def tex(self, t, l):
         k = ("entity/enseres" if t == "enseres" else "epocas/" + t) + ("_luz" if l else "")
@@ -94,6 +100,23 @@ class Mirador:
             im = Image.open(os.path.join(R, "textures", k + ".png")).convert("RGB")
             x = self.c.texture(im.size, 3, im.tobytes()); x.build_mipmaps(); self.T[k] = x
         return self.T[k]
+
+    def golpear(self, circulos=(), rayas=()):
+        """circulos: (x, z, radio, azar); rayas: (x, z, giro, largo, medio ancho, azar). Como Destrozo.java."""
+        v = []
+        def cuadro(ps, uv, col):                                                                 # noqa: E306
+            for i in (0, 1, 2, 0, 2, 3):
+                v.append([ps[i][0] / 32, ps[i][1] / 32, 0, *uv[i], *col])
+        for x, z, r, s in circulos:
+            R_ = r * 1.5
+            cuadro([(x - R_, z - R_), (x + R_, z - R_), (x + R_, z + R_), (x - R_, z + R_)], [(-1, -1), (1, -1), (1, 1), (-1, 1)], (0, s, 1, 1))
+        for x, z, g, L, w, s in rayas:
+            f = adelante(g); l = (-f[2] * w, f[0] * w)
+            a, b = (x, z), (x + f[0] * L, z + f[2] * L)
+            cuadro([(a[0] - l[0], a[1] - l[1]), (a[0] + l[0], a[1] + l[1]), (b[0] + l[0], b[1] + l[1]), (b[0] - l[0], b[1] - l[1])], [(0, -1), (0, 1), (L, 1), (L, -1)], (.5, s, 1, L / 64))
+        self.mapa.use(); self.c.disable(moderngl.DEPTH_TEST); self.c.enable(moderngl.BLEND); self.c.blend_equation = moderngl.MAX
+        self.c.vertex_array(self.hu, self.c.buffer(np.array(v, "f4").tobytes()), "Position", "UV0", "Color").render()
+        self.c.blend_equation = moderngl.FUNC_ADD; self.c.disable(moderngl.BLEND)
 
     def malla(self, n):
         if n not in self.mal:
@@ -123,11 +146,11 @@ class Mirador:
         for i in range(96):
             a, b = i / 96 * math.tau, (i + 1) / 96 * math.tau
             k = .13 + .03 * (i % 2)
-            for x in ((0, 0, 0), (math.sin(a) * 23, 0, math.cos(a) * 23), (math.sin(b) * 23, 0, math.cos(b) * 23)):
+            for x in ((0, 0, 0), (math.sin(a) * 26.3, 0, math.cos(a) * 26.3), (math.sin(b) * 26.3, 0, math.cos(b) * 26.3)):
                 g.append([*x, k, k, k * 1.1])
         for i in range(12):
             a = i / 12 * math.tau
-            x0, z0, al = math.sin(a) * 21, math.cos(a) * 21, 13 if i % 3 == 0 else 7
+            x0, z0, al = math.floor(math.sin(a) * 24 + .5), math.floor(math.cos(a) * 24 + .5), 13 if i % 3 == 0 else 7
             for f in range(4):
                 u = [(-1, -1), (1, -1), (1, 1), (-1, 1)]
                 (ax, az), (bx, bz) = u[f], u[(f + 1) % 4]
@@ -138,9 +161,10 @@ class Mirador:
         self.c.enable(moderngl.DEPTH_TEST); self.c.depth_func = "1"
         self.esc.color_attachments[0].use(0); self.esc.depth_attachment.compare_func = ""; self.esc.depth_attachment.use(1)
         C = self.ci
-        C["Escena"], C["Profundo"] = 0, 1
+        C["Escena"], C["Profundo"], C["Mapa"] = 0, 1, 2
+        self.mapa.color_attachments[0].use(2)
         C["Inversa"].write(np.linalg.inv(pr @ vr).T.astype("f4").tobytes())
-        self.pon(C, "Camara", (*cam, 24.5)); self.pon(C, "Epoca", (float(epoca), float(antes), float(entra), float(t))); self.pon(C, "Sol", (*s, sol_w)); self.pon(C, "Hacia", (*h, rayo))
+        self.pon(C, "Camara", (*cam, 27.5)); self.pon(C, "Epoca", (float(epoca), float(antes), float(entra), float(t))); self.pon(C, "Sol", (*s, sol_w)); self.pon(C, "Hacia", (*h, rayo))
         self.c.vertex_array(C, self.c.buffer(np.array([[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 0, 0], [1, 1, 0], [0, 1, 0]], "f4").tobytes()), "Position").render()
         self.c.depth_func = "<="
         E = self.ep
@@ -159,16 +183,13 @@ class Mirador:
 
 if __name__ == "__main__":
     ep = int(sys.argv[2])
-    v = Mirador(640, 360)
-    ce = []
-    for az in (0, 90, 180, 270):                                          # de pie en la orilla, mirando al centro y más allá
-        a = adelante(az) * 12
-        ce.append(v.foto(ep, (a[0], 1.7, a[2]), (0, 6, 0), t=float(sys.argv[3]) if len(sys.argv) > 3 else 20))
-    a = adelante(20) * 38
-    ce.append(v.foto(ep, (a[0], 20, a[2]), (0, 2, 0), t=22))
-    a = adelante(0) * 15
-    ce.append(v.foto(ep, (a[0], 1.7, a[2]), (0, 14, 0), t=3, entra=.55, antes=ep - 1))
-    o = Image.new("RGB", (1280, 1080))
+    v = Mirador(960, 540)
+    if len(sys.argv) > 4:
+        v.golpear([(3, 7, 6.6, .3), (-9, 3, 4, .6), (-4, -10, 7, .8), (12, -4, 2.4, .1), (10, 12, 2.4, .9)], [(-20, 15, -70, 50, 5, .4), (2, 2, 200, 19, 3, .7)])
+    t = float(sys.argv[3]) if len(sys.argv) > 3 else 20
+    ce = [v.foto(ep, (*(adelante(20) * 17)[:1], 1.7, (adelante(20) * 17)[2]), (0, 2.5, 0), t=t), v.foto(ep, (0, 9, -20), (0, 0, 2), t=t), v.foto(ep, (-15, 1.7, 6), (6, 1, -4), t=t),
+          v.foto(ep, (*(adelante(40) * 44)[:1], 26, (adelante(40) * 44)[2]), (0, 0, 0), t=t)]
+    o = Image.new("RGB", (1920, 1080))
     for i, c in enumerate(ce):
-        o.paste(c, (i % 2 * 640, i // 2 * 360))
+        o.paste(c, (i % 2 * 960, i // 2 * 540))
     o.save(sys.argv[1])

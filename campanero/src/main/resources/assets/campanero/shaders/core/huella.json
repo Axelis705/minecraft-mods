@@ -1,0 +1,8 @@
+{
+  "blend": {"func": "max", "srcrgb": "one", "dstrgb": "one"},
+  "vertex": "campanero:huella",
+  "fragment": "campanero:huella",
+  "attributes": ["Position", "UV0", "Color"],
+  "samplers": [],
+  "uniforms": []
+}

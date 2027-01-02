@@ -21,7 +21,7 @@ import java.util.function.Consumer;
  * con un jugador de verdad (la onda pega en el piso y no en el aire, el reloj llega a las doce, la campanada se rompe, muere).
  */
 final class Escenario {
-    private static final Vec3 CENTRO = new Vec3(0.5, -60, 0.5);
+    static final Vec3 CENTRO = new Vec3(0.5, -60, 0.5);
 
     private Escenario() {
     }
@@ -35,6 +35,7 @@ final class Escenario {
         ClientTest.scenario("campanero", Escenario::pelea);
         ClientTest.scenario("campanero_solo", Escenario::solo);
         ClientTest.scenario("campanero_probar", Escenario::probar);
+        ClientTest.scenario("campanero_varios", Varios::varios);
     }
 
     static ServerLevel mundo() {
@@ -63,7 +64,7 @@ final class Escenario {
         cuantosHay = n;
     }
 
-    private static Campanero jefe() {
+    static Campanero jefe() {
         return visto;
     }
 
@@ -83,7 +84,7 @@ final class Escenario {
         });
     }
 
-    private static void nuevo(ClientTest.Script t, String nombre, boolean dormido, int fase, int hora, int ms) {
+    static void nuevo(ClientTest.Script t, String nombre, boolean dormido, int fase, int hora, int ms) {
         t.add("jefe " + nombre, ms, () -> Minecraft.getInstance().getSingleplayerServer().execute(() -> {
             ServerLevel l = mundo();
             l.getEntitiesOfClass(Campanero.class, new AABB(BlockPos.containing(CENTRO)).inflate(90)).forEach(net.minecraft.world.entity.Entity::discard);
@@ -100,7 +101,7 @@ final class Escenario {
         }));
     }
 
-    private static void preparar(ClientTest.Script t) {
+    static void preparar(ClientTest.Script t) {
         t.add("preparar", 2000, () -> {
             t.cmd("gamerule doDaylightCycle false");
             t.cmd("gamerule doWeatherCycle false");
@@ -268,7 +269,7 @@ final class Escenario {
         t.add("todo listo", 300, () -> {
             var p = yo();
             t.check(jefe() != null && jefe().dormido(), "el jefe aparece dormido");
-            t.check(Math.abs(p.distanceTo(jefe()) - 17) < 2, "a 17 bloques del jugador (" + p.distanceTo(jefe()) + ")");
+            t.check(Math.abs(p.distanceTo(jefe()) - 19) < 2, "a 19 bloques del jugador (" + p.distanceTo(jefe()) + ")");
             t.check(p.onGround() && p.getY() > 150, "de pie en la arena del cielo (y=" + p.getY() + ")");
             t.check(!p.isCreative() && mundo().getDifficulty() != net.minecraft.world.Difficulty.PEACEFUL, "en supervivencia y no en pacífico");
             t.check(p.getArmorValue() == 20 && p.getMainHandItem().is(net.minecraft.world.item.Items.DIAMOND_SWORD), "con el kit de diamante puesto (armadura " + p.getArmorValue() + ")");
@@ -279,7 +280,7 @@ final class Escenario {
         t.add("kit otra vez", 800, () -> t.cmd("execute as @p run kit"));
         t.add("sin duplicar", 300, () -> t.check(cuantos(net.minecraft.world.item.Items.DIAMOND_SWORD) == 1 && cuantos(net.minecraft.world.item.Items.GOLDEN_APPLE) == 8
                 && cuantos(net.minecraft.world.item.Items.ELYTRA) == 1, "pedir el kit otra vez no lo duplica"));
-        t.add("acercarse", 4500, () -> t.cmd("execute as @p at @s run tp @s ~ ~ ~-7"));
+        t.add("acercarse", 4500, () -> t.cmd("execute as @p at @s run tp @s ~ ~ ~-9"));
         t.add("despierta", 300, () -> t.check(!jefe().dormido(), "despierta al acercarse"));
         t.shot2("entrada");
         t.add("que termine de entrar", 9500, () -> {
@@ -375,7 +376,7 @@ final class Escenario {
             t.shot2("solo_fase" + f);
             if (f == 1) {
                 t.add("tratar de irse", 1500, () -> t.cmd("tp @a 0.5 -60 60.5 0 0"));
-                t.add("no lo deja", 300, () -> t.check(yo().position().distanceTo(CENTRO) < 22, "la barrera no deja salir (quedó a " + Math.round(yo().position().distanceTo(CENTRO)) + " bloques)"));
+                t.add("no lo deja", 300, () -> t.check(yo().position().distanceTo(CENTRO) < 25.5, "la barrera no deja salir (quedó a " + Math.round(yo().position().distanceTo(CENTRO)) + " bloques)"));
                 t.add("tratar de volar", 1500, () -> t.cmd("tp @a 0.5 -10 0.5"));
                 t.add("no lo deja 2", 300, () -> t.check(yo().getY() < -35, "tampoco por arriba (y=" + Math.round(yo().getY()) + ")"));
                 t.add("de vuelta a pelear", 300, () -> t.cmd("tp @a 0.5 -60 8.5 180 0"));
@@ -391,7 +392,7 @@ final class Escenario {
             t.check(jefe().fase() == 2, "pasó por sus tres fases");
             t.check(vistos.contains("tajo"), "también usa los tajos");
             t.check(Mundo.masLadeo > 0.4F && Mundo.masLadeo < 1.8F, "en la caída la cámara se mece, poquito (lo más: " + Mundo.masLadeo + " grados)");
-            t.check(lejos[0] < 20, "no se sale de su reloj (lo más lejos: " + Math.round(lejos[0]) + " bloques)");
+            t.check(lejos[0] < 22.5, "no se sale de su reloj (lo más lejos: " + Math.round(lejos[0]) + " bloques)");
         });
         t.waitFor("llega a las doce por su cuenta", 150000, () -> jefe() != null && jefe().detenido());
         t.shot2("solo_doce");
@@ -513,7 +514,7 @@ final class Escenario {
             t.check(d.horizontalDistance() > 3 && Math.abs(net.minecraft.util.Mth.wrapDegrees(g - rumbo[0])) < 4, "la estocada sale por donde se marcó (marcó " + rumbo[0] + ", salió " + g + ", " + d.horizontalDistance() + " bloques)");
         });
         // cada ataque enorme: se ve y pega
-        String[][] enormes = {{"pendulo", "2600", "1300", "900", "800"}, {"requiem", "1900", "1700", "600", "1900"}, {"horas", "2300", "900", "1000", "1200"}, {"engranes", "2300", "1100", "1200", "1300"}, {"molinete", "900", "350", "350", "500"}};
+        String[][] enormes = {{"pendulo", "2600", "1300", "900", "800"}, {"requiem", "1900", "1700", "600", "1900"}, {"horas", "2300", "900", "1000", "1200"}, {"engranes", "2300", "1100", "1200", "1300"}, {"molinete", "900", "350", "350", "500"}, {"sentencia", "1900", "700", "500", "1500", "1300", "1500"}};
         for (String[] a : enormes) {
             nuevo(t, a[0], false, 2, 7, 5500);
             t.add("modo " + a[0], 900, () -> {

@@ -55,7 +55,7 @@ public final class Mundo {
     /** Cuántos ticks tarda en llegar cada una. */
     private static final float[] TARDA = {70, 84, 84, 50};
     /** Radio de la arena que se queda. */
-    static final float RADIO = 24.5F;
+    static final float RADIO = 27.5F;
     private static ShaderInstance cielo, epoca;
     private static RenderTarget copia;
     private static boolean hecho;
@@ -83,7 +83,7 @@ public final class Mundo {
         String m, t;
         float az, d, y, s, giro, vel, desde, tarda, br, orbita, ladea, incl, tumba, rueda, sube, eje, azar;
         float[] mece, tramo, corte, crece;
-        boolean cuelga;
+        boolean cuelga, fijo;
     }
 
     private static final List<List<Pieza>> PIEZAS = new ArrayList<>(List.of(List.of(), List.of(), List.of(), List.of()));
@@ -146,6 +146,7 @@ public final class Mundo {
                     p.corte = v(o, "corte");
                     p.crece = v(o, "crece");
                     p.cuelga = o.has("cuelga");
+                    p.fijo = o.has("fijo");
                     p.azar = l.size() * 1.7F;
                     l.add(p);
                     if (!POR_SUBIR.contains(p.m)) {
@@ -179,7 +180,7 @@ public final class Mundo {
         for (String t : new String[] {"campanero", "campanero_luz1", "campanero_luz2", "campanero_luz3"}) {
             mc.getTextureManager().preload(new ResourceLocation(CampaneroMod.MODID, "textures/entity/" + t + ".png"), Util.backgroundExecutor());
         }
-        for (String t : new String[] {"enseres", "pasado", "futuro", "caida"}) {
+        for (String t : new String[] {"enseres", "pasado", "futuro", "caida", "arena"}) {
             for (boolean b : new boolean[] {false, true}) {
                 mc.getTextureManager().preload(textura(t, b), Util.backgroundExecutor());
             }
@@ -189,6 +190,7 @@ public final class Mundo {
     static void registrar(RegisterShadersEvent e) throws IOException {
         leidas = false;
         POR_SUBIR.clear();
+        Destrozo.registrar(e);
         e.registerShader(new ShaderInstance(e.getResourceProvider(), new ResourceLocation(CampaneroMod.MODID, "cielo"), DefaultVertexFormat.POSITION), s -> cielo = s);
         e.registerShader(new ShaderInstance(e.getResourceProvider(), new ResourceLocation(CampaneroMod.MODID, "epoca"), Malla.formato()), s -> epoca = s);
     }
@@ -253,6 +255,9 @@ public final class Mundo {
         }
         if (pendiente != actual && espera-- <= 0) {
             anterior = desde < TARDA[actual] * 0.4F ? anterior : actual;
+            if (actual == 0) {
+                Destrozo.borrar();
+            }
             actual = pendiente;
             desde = 0;
             enEpoca = 0;
@@ -282,7 +287,7 @@ public final class Mundo {
         if (actual == 3 && anda > 0.5F) {
             // el aire que pasa volando hacia arriba
             for (int i = 0; i < 3; i++) {
-                double a = mc.level.random.nextDouble() * Math.PI * 2, r = 6 + mc.level.random.nextDouble() * 20;
+                double a = mc.level.random.nextDouble() * Math.PI * 2, r = 6 + mc.level.random.nextDouble() * 23;
                 Chispas.soltar(centro.add(Math.cos(a) * r, -2 + mc.level.random.nextDouble() * 4, Math.sin(a) * r), 1, 0.2, 0.02, 1.2, 0F, 16, 0.055F, mc.level.random.nextBoolean() ? 0xFFC27A : 0xA9BCFF);
             }
         }
@@ -378,6 +383,8 @@ public final class Mundo {
         }
         medir();
         Medidor.empieza(Medidor.CIELO);
+        // al cambiar de época, y cuando se rompen las doce, el piso se cura deprisa: el tiempo echó para atrás
+        Destrozo.alDia(centro, dt * 20 * anda, llego(pt) < 1 ? 7 : 1);
         fondo(mc, e, pt, dir);
         Medidor.acaba(Medidor.CIELO);
         Medidor.empieza(Medidor.EDIFICIOS);
@@ -403,6 +410,11 @@ public final class Mundo {
             ligero = true;
             CampaneroMod.LOGGER.info("CAMPANERO_EPOCAS ligero: {} ms por cuadro, tarjeta {} ms", Math.round(promedio), Math.round(gpu));
         }
+    }
+
+    /** ¿Se está viendo la arena de otra época? (con los shaders de otros mods, no) */
+    static boolean vestida() {
+        return hay(1) && actual > 0;
     }
 
     static boolean ligero() {
@@ -440,6 +452,7 @@ public final class Mundo {
         INVERSA.set(e.getProjectionMatrix()).mul(VISTA).invert();
         cielo.setSampler("Escena", copia.getColorTextureId());
         cielo.setSampler("Profundo", copia.getDepthTextureId());
+        cielo.setSampler("Mapa", Destrozo.textura());
         cielo.safeGetUniform("Inversa").set(INVERSA);
         cielo.safeGetUniform("Camara").set((float) c.x, (float) c.y, (float) c.z, RADIO);
         cielo.safeGetUniform("Epoca").set((float) actual, (float) anterior, llego(pt), (float) (reloj % 4000));
@@ -519,7 +532,7 @@ public final class Mundo {
 
     /** Dónde está una pieza en ese momento (las mismas cuentas que {@code herramientas/mirador.py}). */
     private static void matriz(Pieza p, double t, float entra, float sale, Vec3 o, Matrix4f m) {
-        double az = rumbo + p.az + p.orbita * t, y = p.y;
+        double az = (p.fijo ? 0 : rumbo) + p.az + p.orbita * t, y = p.y;
         if (p.tramo != null) {
             y = p.tramo[0] + Mth.positiveModulo(p.y - p.tramo[0] + p.sube * t, p.tramo[1]);
         }

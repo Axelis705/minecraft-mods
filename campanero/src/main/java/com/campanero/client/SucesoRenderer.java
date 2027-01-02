@@ -55,7 +55,7 @@ public class SucesoRenderer extends EntityRenderer<Suceso> {
             cristal(s, pt, ps, buf, luz);
             return;
         }
-        if (t != Suceso.PENDULO && t != Suceso.GRAN_CAMPANA && t != Suceso.SECTORES && t != Suceso.ENGRANE) {
+        if (t != Suceso.PENDULO && t != Suceso.GRAN_CAMPANA && t != Suceso.SECTORES && t != Suceso.ENGRANE && t != Suceso.SENTENCIA) {
             return;
         }
         float e = s.tickCount + pt, dura = s.dura();
@@ -78,7 +78,7 @@ public class SucesoRenderer extends EntityRenderer<Suceso> {
                     .rotateX(Mth.sin(k * 0.9F) * 0.035F * tiembla).rotateZ(Mth.cos(k * 1.1F) * 0.03F * tiembla);
             float ap = q >= 0 && q < 7 ? 1 - 0.10F * Mth.sin(q / 7 * Mth.PI) : 1, ancho = 1 + Mth.sin(k * 2.2F) * 0.02F * tiembla;
             m.scale(ancho * (2 - ap), ap, ancho * (2 - ap));
-            parar(m, Suceso.CAMPANA_ESCALA);
+            parar(m, Suceso.CAMPANA_ESCALA * s.a());
             l.deshecho = Math.max(1 - suave(2, 20, e), suave(dura - 28, dura - 2, e));
             l.fuego = 0.8F + 2.0F * (float) Math.exp(-k * 0.16F);
         } else if (t == Suceso.SECTORES) {
@@ -87,10 +87,22 @@ public class SucesoRenderer extends EntityRenderer<Suceso> {
             float a = 30 * ((int) s.b() + 1), g;
             float u1 = suave(0, Suceso.SECTOR_EN[0], e), u2 = suave(Suceso.SECTOR_EN[0] + 2, Suceso.SECTOR_EN[1], e), u3 = suave(Suceso.SECTOR_EN[1] + 2, Suceso.SECTOR_EN[1] + 14, e);
             g = a - 720 + u1 * 360 + u2 * 180 + u3 * 180;
-            m.translate(0, 13.5F + Mth.sin(e * 0.08F) * 0.3F, 0).rotateY((float) Math.toRadians(-g)).translate(0, 0, -18.2F).rotateX((float) Math.toRadians(90)).rotateY((float) Math.toRadians(90));
-            parar(m, 3.4F);
+            m.translate(0, 13.5F + Mth.sin(e * 0.08F) * 0.3F, 0).rotateY((float) Math.toRadians(-g)).translate(0, 0, -21.2F).rotateX((float) Math.toRadians(90)).rotateY((float) Math.toRadians(90));
+            parar(m, 3.97F);
             l.deshecho = Math.max(1 - suave(0, 14, e), suave(dura - 18, dura - 2, e));
             l.fuego = 2.2F;
+        } else if (t == Suceso.SENTENCIA) {
+            cual = "aguja";
+            // nace parada en la orilla, se echa tantito para atrás y se desploma; rebota apenas y se va deshaciendo clavada en la arena
+            float nace = suave(0, 14, e), u = Mth.clamp((e - 15) / (Suceso.SENTENCIA_CAE - 15), 0, 1), q = e - Suceso.SENTENCIA_CAE;
+            float g = q < 0 ? -7 * suave(4, 15, e) * (1 - u) + 90 * (float) Math.pow(u, 2.7) : 90 - 2.6F * (float) Math.exp(-q * 0.28F) * Math.abs(Mth.sin(q * 0.55F));
+            Vec3 f = Combate.adelante(s.giro());
+            m.translate(0, (1 - nace) * -16 + (q < 0 ? 0 : 0.35F), 0).rotateY((float) Math.atan2(-f.z, f.x)).rotateZ((float) Math.toRadians(-g));
+            m.rotateY(Mth.sin(e * 0.9F) * 0.02F * (1 - u));
+            m.scale(1, 1, 0.68F);
+            parar(m, Suceso.SENTENCIA_LARGO / 6.19F);
+            l.deshecho = Math.max(1 - nace, suave(Suceso.SENTENCIA_CAE + 8, Suceso.SENTENCIA_REVIENTA - 4, e));
+            l.fuego = 1.3F + 1.2F * u + 2.2F * (q < 0 ? 0 : (float) Math.exp(-q * 0.2F));
         } else {
             cual = "engrane";
             float d = Suceso.rodado(e), sale = suave(0, Suceso.ENGRANE_SALE - 4, e), mete = suave(dura - 16, dura, e), R = Suceso.ENGRANE_RADIO;
@@ -98,7 +110,7 @@ public class SucesoRenderer extends EntityRenderer<Suceso> {
             float tr = e < Suceso.ENGRANE_SALE ? Mth.sin(e * 3.1F) * 0.06F * sale : 0;
             m.translate((float) (f.x * d) + tr, Mth.lerp(sale * (1 - mete), -R - 0.6F, R - 0.25F), (float) (f.z * d)).rotateY((float) Math.atan2(-f.z, f.x)).rotateZ(-d / R - (1 - sale) * 2.2F);
             m.rotateX(Mth.sin(e * 0.5F) * 0.02F);
-            parar(m, 3.2F);
+            parar(m, 3.81F);
             l.fuego = 1.6F;
             l.deshecho = suave(dura - 14, dura, e) * 0.8F;
         }

@@ -9,9 +9,22 @@ RES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "mai
 
 
 def p(m, t, az, d, y, s, **k):
-    r = dict(m=m, t=t, az=round(az, 1), d=round(d, 1), y=round(y, 1), s=round(s, 2))
+    d = d + 3 if 0 < d < 60 and "fijo" not in k else d                     # la arena creció tres bloques: lo de cerca se recorre
+    r = dict(m=m, t=t, az=round(az, 2), d=round(d, 2), y=round(y, 1), s=round(s, 2))
+    if "t_" in k:
+        r["t"] = k.pop("t_")
+    if "sobre_" in k:
+        r["y"] = round(k.pop("sobre_"), 1)
     r.update({a: (round(b, 2) if isinstance(b, float) else b) for a, b in k.items()})
     return r
+
+
+def pilares():
+    """Dónde están los doce pilares de verdad (Arena.java los pone en bloques enteros): (hora, az, distancia, alto)."""
+    for h in range(1, 13):
+        a = np.radians(30 * h)
+        x, z = np.floor(np.sin(a) * 24 + .5), np.floor(-np.cos(a) * 24 + .5)
+        yield h, float(np.degrees(np.arctan2(-x, z))), float(np.hypot(x, z))
 
 
 def pasado():
@@ -39,6 +52,10 @@ def pasado():
         L.append(p("engrane", "enseres", az, d, y, s, rueda=float(v), desde=120, tarda=.35, br=1.4))
     for az, d, y, s in ((146, 47, 27, 4.4), (218, 44, 32, 3.8), (-40, 46, 30, 4.2), (30, 50, 25, 4.8), (-120, 60, 36, 5.4)):
         L.append(p("gran_campana", "enseres", az, d, y, s, mece=[14, float(r.uniform(5, 7.5))], cuelga=1, desde=-90, tarda=float(r.uniform(.3, .7)), br=1.3))
+    # la arena, entera: los pilares con sus arcos y sus lámparas (fijo = no gira con el rumbo del jefe; giro = az para quedar derechos como los bloques)
+    for h, az, d in pilares():
+        T("columna", az, d, 0, 2, giro=az, fijo=1, desde=26, tarda=round(h / 12 * .5, 2), br=1.3, t_="arena")
+        T("arcada", 180 + 30 * h + 15, 23.18, 0, 2, giro=180, fijo=1, desde=26, tarda=round(.2 + h / 12 * .5, 2), br=1.4, t_="arena")
     return L
 
 
@@ -64,6 +81,8 @@ def futuro():
         d = float(r.choice([30, 36, 44, 74, 82, 118]))
         se = 1 if int(d) % 4 == 0 else -1
         T("nave", r.uniform(0, 360), d + r.uniform(-2, 2), {30: 12, 36: -7, 44: 19, 74: 6, 82: 34, 118: 20}[int(d)] + r.uniform(-2, 2), r.uniform(2.2, 3.4), orbita=float(se * r.uniform(.85, 1.2) * 1500 / d), giro=90 * se, ladea=-10 * se, desde=0, tarda=.75, br=2.0)
+    for h, az, d in pilares():
+        T("pilon", az, d, 0, 2, giro=az, fijo=1, desde=30, tarda=round(h / 12 * .5, 2), br=1.7, t_="arena")
     return L
 
 
@@ -93,6 +112,13 @@ def caida():
         suelto("engrane", "enseres", r.uniform(32, 44), float(r.uniform(4, 8)), r.uniform(14, 24), br=1.5)
     for i in range(2):
         suelto("aguja", "enseres", r.uniform(33, 40), 4.0, r.uniform(16, 24), br=1.8)
+    # lo que queda de la arena: muñones de columna que arden por arriba y pedazos que van despegando
+    for h, az, d in pilares():
+        a = float(r.uniform(3.6, 5.2) if h % 3 else r.uniform(6.4, 7.4))
+        T("columna", "arena", az, d, 0, 2, giro=az, fijo=1, desde=40, corte=[-.2, a, .9, 1.0], tarda=0, br=1.2)
+        b = a + float(r.uniform(.5, 1.0))
+        if b < 7.4:
+            T("columna", "arena", az, d + .8, 0, 2, giro=az + float(r.uniform(-12, 12)), fijo=1, desde=60, corte=[b, b + float(r.uniform(1.0, 1.8)), .7, 1.0], eje=b, ladea=float(r.uniform(-14, 14)), mece=[float(r.uniform(5, 11)), float(r.uniform(5, 9))], tarda=.1, br=1.3, sobre_=2 * b + float(r.uniform(.6, 2.2)))
     return L
 
 

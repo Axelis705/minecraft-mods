@@ -486,6 +486,103 @@ def escalera(M, g="escalera"):
     tubo("sh", [[math.sin(q) * 16, k * 3.1 + 12.6, -math.cos(q) * 16] for k, q in enumerate(b)], .6, M["oro"], "todo", 5, grupo=g)
 
 
+# ------------------------------------------------------------------ la arena, en cada época (16 medidas = 1 bloque a escala 1; van a escala 2)
+def columna(M, g="columna"):
+    """Un pilar de la arena cuando estaba entero. Por dentro caben los bloques de verdad (3 x 3)."""
+    SIM[g], SIM[g + "_c"] = 4, 1
+    P, L = M["caliza"], M["caliza_l"]
+    w = 12.6
+    pieza("pf", [[-w, 0, -w], [w, 0, -w], [w, 118, -w], [-w, 118, -w]], [(0, 1, 2, 3)], P, "todo", liso=False, grupo=g, doble=True, afuera=(0, 0, -1))
+    # medias cañas al frente y en la esquina
+    for x in (-7.2, 0, 7.2):
+        torno(f"pc{x}", [(2.9, 8), (2.9, 11), (2.1, 13), (2.1, 98), (3.0, 100), (3.0, 103), (2.2, 104)], [x, 0, -w - .2], L, "todo", 8, grupo=g)
+        torno(f"pa{x}", [(2.1, 52), (2.9, 53), (2.9, 56), (2.1, 57)], [x, 0, -w - .2], M["oro"], "todo", 8, grupo=g)
+    torno("pe", [(4.4, 6), (4.4, 12), (3.2, 14), (3.2, 100), (4.6, 103), (4.6, 107), (3.4, 110), (3.4, 120), (4.2, 121), (4.2, 124), (0, 146)], [-w, 0, -w], P, "todo", 8, grupo=g, liso=False)
+    torno("pg", [(0, 144), (1.1, 145.4), (.5, 147), (1.3, 149), (0, 154)], [-w, 0, -w], M["oro"], "todo", 6, grupo=g)
+    torno("ph", [(3.2, 52), (4.1, 53), (4.1, 56), (3.2, 57)], [-w, 0, -w], M["oro"], "todo", 8, grupo=g)
+    for y, e, h in ((0, 4.2, 5), (5, 2.8, 3), (104, 2.6, 3), (117, 3.4, 4.4)):
+        q = w + e
+        pieza(f"pl{y}", [[-q, y, -q], [q, y, -q], [q, y + h * .7, -q], [-q, y + h * .7, -q], [-(q - 1), y + h, -(q - 1)], [q - 1, y + h, -(q - 1)], [-(w - 2), y + h, -(w - 2)], [w - 2, y + h, -(w - 2)], [-(w - 2), y, -(w - 2)], [w - 2, y, -(w - 2)]],
+              [(0, 1, 2, 3), (3, 2, 5, 4), (4, 5, 7, 6), (8, 9, 1, 0)], L, "todo", liso=False, grupo=g, doble=True, afuera=(0, .3, -1))
+    # el friso: la hora de bronce en cada cara
+    placa("pr", Point(0, 110.6).buffer(3.6, 8), 1.2, M["bronce"], "todo", frente(-w - 1.2), .2, grupo=g)
+    placa("ps", Point(0, 110.6).buffer(4.4, 10).difference(Point(0, 110.6).buffer(3.5, 10)), 1.8, M["oro"], "todo", frente(-w - 1.2), .2, grupo=g)
+    placa("pt", unary_union([affinity.rotate(box(-.45, 110.6, .45, 113.6), 40, origin=(0, 110.6)), affinity.rotate(box(-.35, 110.6, .35, 113.9), -60, origin=(0, 110.6))]), .6, M["luz"], "todo", frente(-w - 2.5), 0, grupo=g)
+    # arriba, un templete con su campana
+    for s in (-1, 1):
+        torno(f"pq{s}", [(1.5, 121), (1.5, 140), (2.1, 141), (2.1, 143)], [8 * s, 0, -8], L, "todo", 8, grupo=g)
+    f = ojiva(0, 121, 12, 19)
+    placa("pu", box(-10, 121, 10, 145).difference(f), 2, P, "todo", frente(-8.6), .2, grupo=g)
+    placa("pv", f.buffer(.9).difference(f.buffer(-.1)).intersection(box(-40, 121, 40, 200)), 1, L, "todo", frente(-10.4), .2, grupo=g)
+    pieza("pw", [[-11, 145, -11], [11, 145, -11], [.3, 172, -.3], [-.3, 172, -.3]], [(0, 1, 2, 3)], M["tejas"], "todo", liso=False, grupo=g, doble=True, afuera=(0, .3, -1))
+    tubo("px", [[-11, 145, -11], [0, 172, 0]], .6, M["oro"], "todo", 5, grupo=g)
+    caja("py", [-11.6, 143.4, -11.6], [23.2, 2, 11.6], L, "todo", .3, grupo=g)
+    c = g + "_c"
+    E.campana_("pcam", [0, 122, 0], .42, M["bronce"], M["dentro"], "todo", 16, c, 8)
+    caja("pcb", [-12, 119.6, -12], [24, 1.4, 24], L, "todo", .1, grupo=c)
+    torno("pcf", [(.5, 170), (1.3, 173), (.5, 175), (1.8, 177.6), (.4, 180), (0, 190)], [0, 0, 0], M["oro"], "todo", 8, grupo=c)
+
+
+def arcada(M, g="arcada"):
+    """El arco apuntado que une dos pilares (12.4 bloques de eje a eje), con su tracería y su lámpara colgada."""
+    SIM[g], SIM[g + "_c"] = 2, 1
+    P, L = M["caliza"], M["caliza_l"]
+    W = 40
+    f = ojiva(0, 34, 66, 62)
+    cu = [ojiva(x, 99, 8, 12) for x in (-33, -22, 22, 33)]
+    ro = Point(0, 106).buffer(6.4, 10)
+    V_ = []
+    muro = box(-W, 52, W, 116).difference(unary_union([f, ro] + cu))
+    import shapely
+    for q in shapely.constrained_delaunay_triangles(muro).geoms:          # a mano: una cara con tantos huecos sale con las caras volteadas
+        muros_ = [(u, v, -3.4) for u, v in list(q.exterior.coords)[:3]]
+        V_.extend(muros_)
+    pieza("am", V_, [(k, k + 1, k + 2) if (V_[k + 1][0] - V_[k][0]) * (V_[k + 2][1] - V_[k][1]) > (V_[k + 2][0] - V_[k][0]) * (V_[k + 1][1] - V_[k][1]) else (k, k + 2, k + 1) for k in range(0, len(V_), 3)], P, "todo", liso=False, grupo=g, doble=True, afuera=(0, 0, -1))
+    placa("ar", f.buffer(2.0).difference(f.buffer(-.2)).intersection(box(-W, 52, W, 200)), 2.2, L, "todo", frente(-3.2), .4, grupo=g)
+    placa("ao", f.buffer(2.9).difference(f.buffer(2.2)).intersection(box(-W, 52, W, 200)), 1.0, M["oro"], "todo", frente(-3.6), .2, grupo=g)
+    placa("arr", ro.buffer(1.3).difference(ro.buffer(-.3)), 1.6, L, "todo", frente(-3.2), .3, grupo=g)
+    placa("arv", ro.buffer(.4), .5, M["vitral"], "todo", frente(-2.5), 0, grupo=g)
+    for i, q in enumerate(cu):
+        placa(f"ac{i}", q.buffer(.8).difference(q.buffer(-.1)), 1.0, L, "todo", frente(-3.4), .2, grupo=g)
+        placa(f"av{i}", q.buffer(.3), .5, M["vitral"], "todo", frente(-2.5), 0, grupo=g)
+    pt = [(u, v) for u, v in f.exterior.coords if v >= 52]
+    pieza("ai", [[u, v, z] for z in (-3.4, 0) for u, v in pt], [(k, k + 1, len(pt) + k + 1, len(pt) + k) for k in range(len(pt) - 1)], P, "todo", liso=False, grupo=g, doble=True, afuera=(0, -1, 0))
+    caja("ah", [-W, 115, -5.4], [2 * W, 3.4, 5.4], L, "todo", .4, grupo=g)
+    for k in range(11):
+        caja(f"ad{k}", [-W + 1.6 + k * 7.2, 118.4, -5], [4.4, 5, 2.4], L, "todo", .3, grupo=g)
+    c = g + "_c"
+    tubo("al", [[0, 96, 0], [0, 78, 0]], .35, M["oro"], "todo", 5, grupo=c)
+    torno("am2", [(0, 68), (1.2, 69), (2.8, 71), (2.8, 76), (1.2, 78), (0, 79)], [0, 0, 0], M["luz"], "todo", 8, grupo=c, liso=False)
+    torno("an", [(3.4, 70.4), (3.9, 70.8), (3.9, 71.6), (3.2, 72)], [0, 0, 0], M["oro"], "todo", 8, grupo=c, liso=False)
+    torno("ap", [(3.2, 75.4), (3.6, 76), (1.4, 79), (.4, 80)], [0, 0, 0], M["oro"], "todo", 8, grupo=c, liso=False)
+
+
+def pilon(M, g="pilon"):
+    """El mismo pilar, en el futuro: una antena de titanio con un núcleo de luz abierto en canal y dos anillos que flotan."""
+    SIM[g], SIM[g + "_c"] = 4, 1
+    t = M["titanio"]
+    pe = [(15.5, 0), (15.5, 5), (13.4, 8), (13.0, 96), (14.6, 100), (14.6, 108), (10, 124), (4, 168)]
+    for i in range(len(pe) - 1):
+        (a, y0), (b, y1) = pe[i], pe[i + 1]
+        pieza(f"qf{i}", [[-a, y0, -a], [a, y0, -a], [b, y1, -b], [-b, y1, -b]], [(0, 1, 2, 3)], t, "todo", liso=False, grupo=g, doble=True, afuera=(0, 0, -1))
+    # aristas biseladas con su filo de luz
+    for s in (-1, 1):
+        placa(f"qa{s}", Polygon([(s * 13.6, 8), (s * 8.4, 12), (s * 8.4, 92), (s * 13.6, 98)]), 1.6, t, "todo", frente(-13.0), .3, grupo=g)
+        placa(f"qn{s}", Polygon([(s * 8.2, 12.6), (s * 7.4, 13.4), (s * 7.4, 90), (s * 8.2, 91)]), .8, M["neon_c"], "todo", frente(-13.3), 0, grupo=g)
+    placa("qk", box(-2.2, 16, 2.2, 88), .7, M["neon_m"], "todo", frente(-13.1), 0, grupo=g)
+    for y in (24, 40, 56, 72):
+        placa(f"qb{y}", Polygon([(-7.4, y), (0, y - 4), (7.4, y), (7.4, y + 3), (0, y - 1), (-7.4, y + 3)]), 1.6, t, "todo", frente(-13.0), .2, grupo=g)
+    placa("qc", box(-13, 102.6, 13, 104.6), .7, M["neon_o"], "todo", frente(-14.6), 0, grupo=g)
+    placa("qd", box(-14, 1.6, 14, 3), .6, M["neon_c"], "todo", frente(-15.5), 0, grupo=g)
+    pieza("qe", [[9.6, 128, -9.6], [10.6, 128, -10.6], [4.9, 168, -4.9], [4.0, 168, -4.0]], [(0, 1, 2, 3)], M["neon_c"], "todo", liso=False, grupo=g, doble=True, afuera=(1, 0, -1))
+    c = g + "_c"
+    for k, (y, r, m) in enumerate(((118, 21, "neon_c"), (138, 15, "neon_m"))):
+        torno(f"qr{k}", [(r, y - 1.2), (r + 2.4, y - .8), (r + 2.4, y + .8), (r, y + 1.2), (r, y - 1.2)], [0, 0, 0], t, "todo", 24, grupo=c, liso=False)
+        torno(f"qs{k}", [(r + 2.5, y - .45), (r + 3.0, y - .45), (r + 3.0, y + .45), (r + 2.5, y + .45)], [0, 0, 0], M[m], "todo", 24, grupo=c)
+    torno("qt", [(3.0, 168), (1.4, 180), (.5, 204), (0, 205)], [0, 0, 0], t, "todo", 8, grupo=c)
+    torno("qu", [(0, 203), (1.3, 205), (0, 207.6)], [0, 0, 0], M["neon_m"], "todo", 6, grupo=c)
+
+
 # ------------------------------------------------------------------ la campana de cristal (con sus pedazos)
 GAJOS = 9
 
@@ -523,7 +620,7 @@ def cristal(M, g="cristal"):
         placa(f"kr{k}", Polygon([(-.5, 0), (.5, 0), (0, 2.6)]), .5, M["oro"], "marco", lambda u, v, w, a=a: np.stack([math.sin(a) * (11.2 + v) + math.cos(a) * u, w, -math.cos(a) * (11.2 + v) + math.sin(a) * u], -1), 0, grupo=g)
 
 
-EPOCAS = {"pasado": (torre, aguja_g, viaducto, grua), "futuro": (rasca_a, rasca_b, rasca_d, nave, anillo), "caida": (aro, isla, escalera), "cristal": (cristal,)}
+EPOCAS = {"pasado": (torre, aguja_g, viaducto, grua), "futuro": (rasca_a, rasca_b, rasca_d, nave, anillo), "caida": (aro, isla, escalera), "cristal": (cristal,), "arena": (columna, arcada, pilon)}
 CRECE = {"nave": .8, "grua": .8, "torre_c": .6, "aguja_g": .9, "escalera": .8}
 
 
