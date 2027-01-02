@@ -45,7 +45,7 @@ vec4 escenaUltra(vec2 s, vec3 niebla) {
     vec3 mira = v / max(lejos, 0.001);
     if (!esCielo(z)) {
         float propio = 1.0 - clamp(c.a, 0.0, 1.0);
-        float o = mix(1.0, texture(Oclusion, t).r, OclusionFuerza * (1.0 - propio));
+        float o = mix(1.0, texture(Oclusion, t).r, OclusionFuerza * (1.0 - propio) * smoothstep(0.6, 2.2, lejos));   // (muy de cerca, la mancha se veía enorme)
         // los rincones se van a un tono frío (cálido en el Nether), no a gris
         vec3 hondo = Dim > 0.5 && Dim < 1.5 ? vec3(0.62, 0.52, 0.56) : vec3(0.60, 0.65, 0.80);
         c.rgb *= mix(hondo * o, vec3(1.0), o);

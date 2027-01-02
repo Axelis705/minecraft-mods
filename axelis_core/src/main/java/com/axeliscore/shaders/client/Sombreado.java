@@ -80,7 +80,9 @@ public final class Sombreado {
     private static float fuerzaSol, deDia, alSol;
     private static boolean esteCuadro, conMapa;
     private static int vuelta;
-    private static final long INICIO = System.nanoTime();
+    private static final long INICIO = com.axeliscore.plat.Reloj.nanos();
+    /** Hacia dónde queda el sol, en radianes (0 = como en Minecraft). Lo usan los mods que arman una escena mirando a cierto lado. */
+    public static float giroSol;
 
     /** El mapa de sombras que se usa: {@link #fijo} o, si hay criaturas cerca, {@link #conCriaturas}. */
     private static TextureTarget mapa, copia;
@@ -288,6 +290,9 @@ public final class Sombreado {
         boolean conSol = w.dimensionType().hasSkyLight() && !w.dimensionType().hasCeiling() && !w.dimensionType().hasFixedTime();
         float a = w.getTimeOfDay(parcial) * (float) (Math.PI * 2);
         sol.set(-(float) Math.sin(a), (float) Math.cos(a), 0);
+        if (giroSol != 0) {
+            sol.rotateY(giroSol);
+        }
         solReal.set(sol);
         lugarDeAhora(w, cam, parcial);
         boolean dia = sol.y > 0;
@@ -298,7 +303,11 @@ public final class Sombreado {
         float altura = sol.y;
         alSol = dia ? suave(-0.02F, 0.08F, altura) : 0;
         // un poco inclinado: las sombras no caen justo sobre las líneas de los bloques
-        sol.z = 0.28F;
+        if (giroSol == 0) {
+            sol.z = 0.28F;
+        } else {
+            sol.add(0.28F * (float) Math.sin(giroSol), 0, 0.28F * (float) Math.cos(giroSol));
+        }
         sol.normalize();
         float lluvia = w.getRainLevel(parcial);
         fuerzaSol = conSol ? suave(0.03F, 0.16F, altura) * (1 - lluvia * 0.85F) : 0;
@@ -614,7 +623,9 @@ public final class Sombreado {
         }
         Vec3 ancla = Tono.ancla(cam);
         boolean nuevo = false;
-        if (fijo == null || listo.ancla.distanceToSqr(ancla) > 30 * 30 || listo.radio != radio || listo.sol.dot(sol) < 0.9996F) {
+        if (fijo == null || listo.ancla.distanceToSqr(ancla) > 30 * 30 || listo.radio != radio || listo.sol.dot(sol) < 0.9996F
+                // al grabar un video no hay prisa: siempre completo, para que ninguna sombra llegue tarde o a brincos
+                || com.axeliscore.plat.Reloj.detenido() && (!listo.ancla.equals(ancla) || listo.sol.distanceSquared(sol) > 1e-9F || cambio())) {
             // recién empieza, se teletransportó o cambió la hora de golpe: completo de una vez
             empezarMapa(area, cam, ancla, radio, lado, n);
             seguirMapa(Integer.MAX_VALUE, parcial);
@@ -1038,7 +1049,7 @@ public final class Sombreado {
         // el mapa pudo dibujarse hace un cuadro, desde otro lugar: se corrige la diferencia
         Matrix4f m = new Matrix4f(mapaMat).translate((float) (cam.x - mapaDesde.x), (float) (cam.y - mapaDesde.y), (float) (cam.z - mapaDesde.z));
         mapaAhora.set(m);
-        float tiempo = Tono.tiempo(System.nanoTime() - INICIO);
+        float tiempo = Tono.tiempo(com.axeliscore.plat.Reloj.nanos() - INICIO);
         float cx = (float) (cam.x - Math.floor(cam.x / 512) * 512), cy = (float) (cam.y - Math.floor(cam.y / 512) * 512), cz = (float) (cam.z - Math.floor(cam.z / 512) * 512);
         float[] bloque = Tono.BLOQUE;
         int mascara = Mascara.id();
@@ -1056,6 +1067,9 @@ public final class Sombreado {
         if (nubesAntes == null) {
             conNubes = mc.options.getCloudsType() != net.minecraft.client.CloudStatus.OFF;
         }
+        // donde nieva no hay charcos
+        BlockPos aqui = BlockPos.containing(cam);
+        boolean nieva = w.getRainLevel(parcial) > 0 && w.getBiome(aqui).value().getPrecipitationAt(aqui) == net.minecraft.world.level.biome.Biome.Precipitation.SNOW;
         for (ShaderInstance s : NUESTROS.values()) {
             s.setSampler("Mascara", mascara);
             s.setSampler("MapaSombra", conMapa ? mapa.getDepthTextureId() : mascara);
@@ -1070,7 +1084,7 @@ public final class Sombreado {
             s.safeGetUniform("SombraFuerza").set(conMapa || ShadersCore.calidad() == ShadersCore.PATATA ? fuerzaSol : 0F);
             s.safeGetUniform("Camara").set(cx, cy, cz);
             s.safeGetUniform("Tiempo").set(tiempo);
-            s.safeGetUniform("Lluvia").set(w.getRainLevel(parcial));
+            s.safeGetUniform("Lluvia").set(nieva && !s.getName().contains("ax_u_") ? 0F : w.getRainLevel(parcial));
             s.safeGetUniform("VistaInv").set(vistaInversa);
             s.safeGetUniform("Pixel").set(conMapa ? 1F / mapa.width : 0.001F);
             if (ShadersCore.calidad() > ShadersCore.PATATA) {
