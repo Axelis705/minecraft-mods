@@ -36,7 +36,7 @@ void main() {
         // una raya: uv.x en bloques a lo largo, uv.y de -1 a 1 a lo ancho
         float u = uv.x, L = tinte.a * 64.0, pu = smoothstep(0.0, 1.6, u) * smoothstep(0.0, 2.4, L - u);
         float o = (ruido(vec2(u * 0.55, s)) - 0.5) * 0.34 + (ruido(vec2(u * 1.9, s + 3.0)) - 0.5) * 0.16;
-        float w = (0.17 + 0.16 * ruido(vec2(u * 1.3, s + 7.0))) * pu, x = abs(uv.y - o);
+        float w = (0.23 + 0.20 * ruido(vec2(u * 1.3, s + 7.0))) * pu, x = abs(uv.y - o);
         h = smoothstep(w, w * 0.30, x);
         c = smoothstep(w * 1.9, w * 0.3, x);
         for (int i = 0; i < 2; i++) {

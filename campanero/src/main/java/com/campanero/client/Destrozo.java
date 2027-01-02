@@ -85,8 +85,8 @@ final class Destrozo {
             mapa.setFilterMode(GL11.GL_NEAREST);
             limpiar = true;
         }
-        cura += dt * 0.72F * prisa;
-        enfria += dt * 2.3F * prisa;
+        cura += dt * 0.55F * prisa;
+        enfria += dt * 1.15F * prisa;
         int c = (int) cura, e = (int) enfria;
         boolean cierra = e >= 4 || c >= 2;
         if (!limpiar && !cierra && COLA.isEmpty()) {
