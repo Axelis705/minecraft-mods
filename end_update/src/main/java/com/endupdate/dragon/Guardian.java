@@ -962,6 +962,12 @@ public class Guardian extends Jefe {
         return presa();
     }
 
+    /** Él lleva sus propios turnos ({@link #presa}): que el Core no escoja por él. */
+    @Override
+    protected boolean reparte() {
+        return false;
+    }
+
     /** De pie, cambia de enemigo cada uno o dos ataques; y si persigue a alguien que no se deja alcanzar, se va contra el que tenga más cerca. */
     private void turnarse(LivingEntity t) {
         boolean ataca = ataqueActual() != null;

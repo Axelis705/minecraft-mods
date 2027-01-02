@@ -40,7 +40,7 @@ import java.util.Map;
  *     protected List&lt;Fase&gt; fases() { return FASES; }
  * }
  * </pre>
- * La IA de moverse y buscar objetivo es la de Minecraft (se puede cambiar en {@code registerGoals}).
+ * La IA de moverse es la de Minecraft (se puede cambiar en {@code registerGoals}). Con varios jugadores va cambiando de objetivo: {@link Turnos}.
  */
 public abstract class Jefe extends CoreMob implements Estados.Resiste {
     private static final EntityDataAccessor<Integer> FASE = SynchedEntityData.defineId(Jefe.class, EntityDataSerializers.INT);
@@ -54,6 +54,8 @@ public abstract class Jefe extends CoreMob implements Estados.Resiste {
     private Ataque actual;
     private LivingEntity objetivoAtaque;
     private final Map<String, Integer> esperas = new HashMap<>();
+    /** (se hace al pedirlo: Minecraft llama a {@code registerGoals} antes de que existan los campos) */
+    private Turnos turnos;
 
     protected Jefe(EntityType<? extends PathfinderMob> type, Level level) {
         super(type, level);
@@ -122,6 +124,27 @@ public abstract class Jefe extends CoreMob implements Estados.Resiste {
      */
     public boolean esJefe() {
         return true;
+    }
+
+    /**
+     * true (lo normal en los jefes): con varios jugadores va cambiando de objetivo ({@link Turnos}) en vez de quedarse con uno, como hace la IA de
+     * Minecraft. false: el mod escoge a quién atacar. Los {@link Enemigo} comunes no reparten.
+     */
+    protected boolean reparte() {
+        return esJefe();
+    }
+
+    /** Hasta cuántos bloques busca a quién le toca. */
+    protected double alcanceTurnos() {
+        return Math.max(24, getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.FOLLOW_RANGE));
+    }
+
+    /** A quién le toca: para los ataques que van contra varios. */
+    public Turnos turnos() {
+        if (turnos == null) {
+            turnos = new Turnos(this);
+        }
+        return turnos;
     }
 
     /** ¿Sus ataques dibujan la marca en el suelo? Los jefes sí; los {@link Enemigo} comunes no (cada {@link Ataque#marca} puede cambiarlo). */
@@ -276,9 +299,16 @@ public abstract class Jefe extends CoreMob implements Estados.Resiste {
 
     @Override
     public void aiStep() {
+        boolean reparte = !level().isClientSide() && reparte() && !isNoAi() && !dormido() && isAlive();
+        if (reparte) {
+            turnos().antes();
+        }
         super.aiStep();
         if (level().isClientSide()) {
             return;
+        }
+        if (reparte && isAlive()) {
+            turnos().despues();
         }
         barra.setProgress(Math.max(0, getHealth() / getMaxHealth()));
         if (isNoAi() || deathTime > 0 || showcasing()) {
@@ -409,6 +439,7 @@ public abstract class Jefe extends CoreMob implements Estados.Resiste {
     public void empezar(Ataque a, LivingEntity t) {
         actual = a;
         objetivoAtaque = t;
+        turnos().empezo(t);
         desdeAtaque = 0;
         ocupado = a.dura;
         golpeEn = a.golpe;
