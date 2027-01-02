@@ -43,10 +43,10 @@ public final class Arena {
             double a = Math.toRadians(k < 6 ? 60 * k : 30 * k), r = k < 6 ? 13 : 21.5;
             poner(l, c.offset((int) Math.round(Math.sin(a) * r), 0, (int) Math.round(Math.cos(a) * r)), Blocks.OCHRE_FROGLIGHT.defaultBlockState());
         }
-        // luz que no se ve, para que de noche se distingan los jugadores (y no solo él)
-        for (int k = 0; k < 12; k++) {
-            double a = Math.toRadians(k < 4 ? 90 * k + 45 : 45 * k), r = k < 4 ? 7 : 17;
-            poner(l, c.offset((int) Math.round(Math.sin(a) * r), 7, (int) Math.round(Math.cos(a) * r)), Blocks.LIGHT.defaultBlockState().setValue(net.minecraft.world.level.block.LightBlock.LEVEL, 14));
+        // luz que no se ve, para que de noche se distingan los jugadores y no solo él (de 9: desde 10, el Core le dibuja un resplandor)
+        for (int k = 0; k < 18; k++) {
+            double a = Math.toRadians(k < 6 ? 60 * k + 30 : 30 * k), r = k < 6 ? 7 : 16;
+            poner(l, c.offset((int) Math.round(Math.sin(a) * r), 3, (int) Math.round(Math.cos(a) * r)), Blocks.LIGHT.defaultBlockState().setValue(net.minecraft.world.level.block.LightBlock.LEVEL, 9));
         }
         for (int h = 1; h <= 12; h++) {
             double a = Math.toRadians(30 * h);
