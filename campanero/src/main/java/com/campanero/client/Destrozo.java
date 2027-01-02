@@ -17,6 +17,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.client.event.RegisterShadersEvent;
 import org.lwjgl.opengl.GL11;
+import org.lwjgl.opengl.GL14;
 import org.lwjgl.opengl.GL30;
 
 import java.io.IOException;
@@ -116,6 +117,7 @@ final class Destrozo {
             b.vertex(1, -1, 0).uv(1, 0).color(255, y, g, 255).endVertex();
             b.vertex(1, 1, 0).uv(1, 1).color(255, y, g, 255).endVertex();
             b.vertex(-1, 1, 0).uv(0, 1).color(255, y, g, 255).endVertex();
+            mezcla(GL14.GL_FUNC_REVERSE_SUBTRACT);
             RenderSystem.setShader(() -> cerrar);
             BufferUploader.drawWithShader(b.end());
         }
@@ -131,9 +133,11 @@ final class Destrozo {
                 b.vertex((q[6] - cx) / MITAD, (q[7] - cz) / MITAD, 0).uv(q[8], q[11]).color(x, s, f, l).endVertex();
             }
             COLA.clear();
+            mezcla(GL14.GL_MAX);
             RenderSystem.setShader(() -> huella);
             BufferUploader.drawWithShader(b.end());
         }
+        RenderSystem.blendEquation(GL14.GL_FUNC_ADD);
         RenderSystem.setShaderColor(k[0], k[1], k[2], k[3]);
         RenderSystem.depthMask(true);
         RenderSystem.enableDepthTest();
@@ -141,6 +145,13 @@ final class Destrozo {
         Malla.mezclaDeSiempre();
         GlStateManager._glBindFramebuffer(GL30.GL_FRAMEBUFFER, lienzo);
         RenderSystem.viewport(v[0], v[1], v[2], v[3]);
+    }
+
+    /** La misma mezcla que trae el json: Minecraft se la salta si cree que ya está puesta (aunque alguien la haya cambiado en medio). */
+    private static void mezcla(int como) {
+        RenderSystem.enableBlend();
+        RenderSystem.blendEquation(como);
+        RenderSystem.blendFunc(GL11.GL_ONE, GL11.GL_ONE);
     }
 
     /** La textura del mapa, para el shader. */

@@ -485,8 +485,8 @@ public final class Magia {
                     continue;
                 }
                 empezar();
-                parado(p.add(f.scale(2.5 + i * 5)), 1.9, 10 + 5 * ((i * 7) % 3));
-                terminar(COLUMNA, t + i, 6, 1.1F * a, 0.34F * a, 0, 0);
+                parado(p.add(f.scale(2.5 + i * 5)), 1.6, 9 + 4 * ((i * 7) % 3));
+                terminar(COLUMNA, t + i, 7, 0.75F * a, 0.26F * a, 0, 0);
             }
             if (s.estadoVisto == -1) {
                 s.estadoVisto = -2;

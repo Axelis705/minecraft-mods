@@ -99,7 +99,7 @@ public class SucesoRenderer extends EntityRenderer<Suceso> {
             Vec3 f = Combate.adelante(s.giro());
             m.translate(0, (1 - nace) * -16 + (q < 0 ? 0 : 0.35F), 0).rotateY((float) Math.atan2(-f.z, f.x)).rotateZ((float) Math.toRadians(-g));
             m.rotateY(Mth.sin(e * 0.9F) * 0.02F * (1 - u));
-            m.scale(1, 1, 0.68F);
+            m.scale(1, 1, 0.68F).translate(0, Suceso.SENTENCIA_LARGO, 0).rotateZ((float) Math.PI);       // con la punta hacia arriba: es la que cae
             parar(m, Suceso.SENTENCIA_LARGO / 6.19F);
             l.deshecho = Math.max(1 - nace, suave(Suceso.SENTENCIA_CAE + 8, Suceso.SENTENCIA_REVIENTA - 4, e));
             l.fuego = 1.3F + 1.2F * u + 2.2F * (q < 0 ? 0 : (float) Math.exp(-q * 0.2F));

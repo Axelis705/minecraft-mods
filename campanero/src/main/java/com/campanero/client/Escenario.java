@@ -209,7 +209,7 @@ final class Escenario {
         for (int k = 0; k < 3; k++) {
             int f = k;
             nuevo(t, "sentencia " + f, false, f, 5, 9000);
-            toma(t, new Grabadora.Toma("C-2" + f, 7.5F, f == 1 ? orbita(19, 13, -30, 10, p(0, 1, 0), 7.5F) : viaje(p(-13, 2.2, 15), p(-15, 4.5, 15), p(2, 4.5, 0), p(1, 3.5, 0), 7F)).fov(78).en(0.3F, () -> ataque(f == 0 ? "tajo" : "sentencia"))
+            toma(t, new Grabadora.Toma("C-2" + f, 7.5F, f == 1 ? orbita(19, 13, -30, 10, p(0, 1, 0), 7.5F) : viaje(p(-9, 6, 17), p(-12, 8, 15), p(1, 2, 2), p(1, 1, 2), 7F)).fov(78).en(0.3F, () -> ataque(f == 0 ? "tajo" : "sentencia"))
                     .en(4F, () -> {
                         if (f == 0) {
                             ataque("molinete");

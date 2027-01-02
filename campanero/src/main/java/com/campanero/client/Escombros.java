@@ -88,7 +88,7 @@ public final class Escombros {
 
     private static final BlockState[][] PIEDRAS = {
             {Blocks.SMOOTH_SANDSTONE.defaultBlockState(), Blocks.SMOOTH_SANDSTONE.defaultBlockState(), Blocks.CUT_SANDSTONE.defaultBlockState(), Blocks.CALCITE.defaultBlockState(), Blocks.RAW_GOLD_BLOCK.defaultBlockState()},
-            {Blocks.GRAY_CONCRETE.defaultBlockState(), Blocks.BLACK_CONCRETE.defaultBlockState(), Blocks.BLACK_CONCRETE.defaultBlockState(), Blocks.CYAN_CONCRETE.defaultBlockState(), Blocks.MAGENTA_CONCRETE.defaultBlockState()},
+            {Blocks.GRAY_CONCRETE.defaultBlockState(), Blocks.BLACK_CONCRETE.defaultBlockState(), Blocks.BLACK_CONCRETE.defaultBlockState(), Blocks.CRYING_OBSIDIAN.defaultBlockState(), Blocks.OBSIDIAN.defaultBlockState()},
             {Blocks.BLACKSTONE.defaultBlockState(), Blocks.DEEPSLATE.defaultBlockState(), Blocks.BASALT.defaultBlockState(), Blocks.MAGMA_BLOCK.defaultBlockState(), Blocks.GILDED_BLACKSTONE.defaultBlockState()}};
 
     /** Los pedazos son del piso que se ve: mármol en el pasado, vidrio negro en el futuro, piedra quemada en la caída. */
