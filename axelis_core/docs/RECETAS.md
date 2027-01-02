@@ -80,6 +80,9 @@ public class MiJefe extends Jefe {
   lluvia, **embestida**, **salto** e **invocar ayudantes**:
   `static final Ataque CARGA = Moldes.embestida("carga", "charge", 40, 16, 12F, 3F, 9F).peso(2).espera(120);`
   Un jefe bueno mezcla de los tres tipos: de cerca (círculo, cono), de lejos (abanico, lluvia) y de movimiento (embestida, salto).
+- **Con varios jugadores cambia de objetivo solo** (`Turnos`, desde el Core 2.1.4): al acabar cada ataque va contra el que lleva más tiempo sin que le
+  toque, y cuenta quién le pega más y quién está cerca. Para un ataque contra varios: `j.turnos().para(o, 3, 30)` al empezar y `j.turnos().turno(1, o)`
+  durante el ataque. Si el jefe lleva sus propios turnos, `reparte()` false.
 - Probar: `/axeliscore combate jefe`, `combate jefe dormido`, `combate despertar`, `combate molde <nombre>`.
 
 ## 5. Un enemigo común

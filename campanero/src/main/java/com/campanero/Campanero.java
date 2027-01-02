@@ -74,22 +74,22 @@ public class Campanero extends Jefe {
     // ------------------------------------------------------------------ sus ataques
 
     private static final Ataque TAJO = new Ataque("tajo").clip("tajo").dura(68).golpe(49).distancia(0, 10F).peso(7).espera(30).despues(14).marca(true)
-            .alEmpezar((j, o) -> c(j).turnos(o, 3, 13)).mientras((j, o, t) -> {
+            .alEmpezar((j, o) -> j.turnos().para(o, 3, 13)).mientras((j, o, t) -> {
                 if (t == 2 || t == 17) {
                     // cada golpe del combo es para alguien distinto (si hay varios)
-                    c(j).encarar(c(j).turno(t == 2 ? 0 : 1, o), 60);
+                    c(j).encarar(j.turnos().turno(t == 2 ? 0 : 1, o), 60);
                     c(j).fijar(t == 2 ? 13 : 12);
                     Aviso.cono(j.level(), j.position(), j.getYRot(), 9.6F, 150, t == 2 ? 13 : 12).color(ORO).dano(j, j.dano(9)).empuje(0.7, 0.25)
                             .sonido("", 0, 0).particulas("").lanzar();
                 } else if (t == 15 || t == 16) {
-                    c(j).encarar(c(j).turno(1, o), 60);
+                    c(j).encarar(j.turnos().turno(1, o), 60);
                 } else if (t == 29 || t == 30) {
-                    c(j).encarar(c(j).turno(2, o), 60);
+                    c(j).encarar(j.turnos().turno(2, o), 60);
                 } else if (t == 14 || t == 28) {
                     Combate.sonido(j.level(), j.position(), "campanero:tajo", 1.6F, t == 14 ? 1F : 0.88F);
                     c(j).avanzar(0.55);
                 } else if (t == 31) {
-                    c(j).encarar(c(j).turno(2, o), 90);
+                    c(j).encarar(j.turnos().turno(2, o), 90);
                     c(j).fijar(26);
                     Aviso.linea(j.level(), j.position(), j.getYRot(), 21F, 5F, 18).color(ROJO).dano(j, j.dano(14)).empuje(0.5, 0.6)
                             .sonido("", 0, 0).particulas("").lanzar();
@@ -113,7 +113,7 @@ public class Campanero extends Jefe {
                         .particulas("").lanzar();
                 // la estocada se parte: una rama de luz para cada uno de los demás (si es uno solo, dos a los lados)
                 c(j).ramas.clear();
-                List<ServerPlayer> l = c(j).turnos(o, 4, 30);
+                List<ServerPlayer> l = j.turnos().para(o, 4, 30);
                 for (ServerPlayer p : l) {
                     float g = Combate.giro(j.position(), p.position());
                     if (p != o && Math.abs(Mth.wrapDegrees(g - j.getYRot())) > 14) {
@@ -160,14 +160,14 @@ public class Campanero extends Jefe {
     /** Gira dos vueltas con la manecilla extendida: la primera hacia uno, la segunda hacia otro. */
     private static final Ataque MOLINETE = new Ataque("molinete").clip("molinete").dura(54).golpe(17).distancia(0, 12F).peso(4).espera(150).despues(14).marca(true)
             .alEmpezar((j, o) -> {
-                c(j).turnos(o, 2, 18);
+                j.turnos().para(o, 2, 18);
                 Combate.sonido(j.level(), j.position(), "campanero:cargar", 1.6F, 1F);
                 Aviso.circulo(j.level(), j.position(), 8.6F, 17).color(ROJO).dano(j, j.dano(9)).empuje(0.8, 0.3).sonido("", 0, 0).particulas("").lanzar();
             }).mientras((j, o, t) -> {
                 if (t == 13) {
                     Combate.sonido(j.level(), j.position(), "campanero:molinete", 2.4F, 1F);
                 }
-                LivingEntity q = c(j).turno(t < 24 ? 0 : 1, o);
+                LivingEntity q = j.turnos().turno(t < 24 ? 0 : 1, o);
                 if (t > 12 && t < 36 && q != null) {
                     Vec3 d = q.position().subtract(j.position()).multiply(1, 0, 1);
                     if (d.lengthSqr() > 4 && (c(j).centro == null || j.position().add(d.normalize()).distanceTo(c(j).centro) < Campanero.LIMITE)) {
@@ -198,7 +198,7 @@ public class Campanero extends Jefe {
             .alGolpe((j, o) -> {
                 Combate.sonido(j.level(), j.position(), "campanero:gran_campana_baja", 5F, 0.95F);
                 Vec3 c = c(j).centro();
-                List<ServerPlayer> l = c(j).turnos(o, 4, 44);
+                List<ServerPlayer> l = j.turnos().para(o, 4, 44);
                 Vec3 q = l.isEmpty() ? c : new Vec3(l.get(0).getX(), c.y, l.get(0).getZ());
                 Suceso g = Suceso.poner(j.level(), Suceso.GRAN_CAMPANA, q, j.getRandom().nextFloat() * 360, Suceso.CAMPANA_CAE + Suceso.CAMPANA_TOCA * Suceso.CAMPANA_TOQUES + 34, 1F, 0, j.dano(16)).de(c(j))
                         .sigue(l.isEmpty() ? null : l.get(0), null);
@@ -217,14 +217,14 @@ public class Campanero extends Jefe {
      */
     private static final Ataque SENTENCIA = new Ataque("sentencia").clip("sentencia").dura(136).golpe(14).distancia(0, 44F).peso(4).espera(680).despues(18)
             .alEmpezar((j, o) -> {
-                c(j).turnos(o, 4, 44);
+                j.turnos().para(o, 4, 44);
                 Combate.sonido(j.level(), j.position(), "campanero:cargar", 3F, 0.6F);
             }).mientras((j, o, t) -> {
                 if (t == 14 || t == 42 || t == 70) {
                     int i = (t - 14) / 28;
-                    c(j).sentenciar(c(j).turno(i, o));
-                    if (i == 2 && c(j).lista.size() > 3) {
-                        c(j).sentenciar(c(j).lista.get(3));
+                    c(j).sentenciar(j.turnos().turno(i, o));
+                    if (i == 2 && j.turnos().lista().size() > 3) {
+                        c(j).sentenciar(j.turnos().lista().get(3));
                     }
                 }
             });
@@ -247,10 +247,10 @@ public class Campanero extends Jefe {
                     Suceso.poner(j.level(), Suceso.GOLPE, j.position(), 0, 30, 6F, 0, 0);
                     Fx.shakeNear(j, 40, 1F, 18);
                 } else if (t == 34) {
-                    c(j).turnos(o, 2, 44);
-                    c(j).rodar(c(j).turno(0, o), 0, 2);
+                    j.turnos().para(o, 2, 44);
+                    c(j).rodar(j.turnos().turno(0, o), 0, 2);
                 } else if (t == 64) {
-                    c(j).rodar(c(j).turno(1, o), 90, 3);
+                    c(j).rodar(j.turnos().turno(1, o), 90, 3);
                 }
             });
     /** No sale en la lista de ataques: la pide el reloj ({@link #elegir}). */
@@ -463,86 +463,15 @@ public class Campanero extends Jefe {
         return l;
     }
 
-    // ------------------------------------------------------------------ a quién le toca
+    // ------------------------------------------------------------------ a quién le toca (los turnos los lleva el Core)
 
-    /** Cuándo le tocó a cada quien por última vez, y a quiénes va el ataque de ahora. */
-    private final Map<UUID, Integer> atendido = new HashMap<>();
-    private final List<ServerPlayer> lista = new ArrayList<>();
     private final List<Float> ramas = new ArrayList<>();
-    private boolean atacaba;
-    /** A cuántos ataques le ha tocado a cada quien. */
-    private final Map<UUID, Integer> veces = new HashMap<>();
     /** Hasta cuándo no le pega a nadie, y cuándo fue su último tick (en tiempo de verdad: al destrabarse, el servidor corre los ticks atrasados de golpe). */
     private long gracia, latido;
 
-    /** Él escoge a quién: los instintos de siempre de Minecraft se quedan con el primero que ven (o con el último que les pegó). */
     @Override
-    protected void registerGoals() {
-        super.registerGoals();
-        targetSelector.removeAllGoals(g -> true);
-    }
-
-    /** Cuánto lleva sin tocarle a ese jugador. */
-    private int esperando(Player p) {
-        return Math.min(600, tickCount - atendido.getOrDefault(p.getUUID(), tickCount - 600));
-    }
-
-    /** El que lleva más tiempo sin que le toque (a iguales, el más cercano). */
-    private ServerPlayer leToca(double lejos, List<ServerPlayer> menos) {
-        ServerPlayer mejor = null;
-        double m = 0;
-        for (ServerPlayer p : rivales(lejos)) {
-            double v = esperando(p) - p.distanceTo(this) * 2.5 + getRandom().nextDouble() * 20;
-            if (!menos.contains(p) && (mejor == null || v > m)) {
-                mejor = p;
-                m = v;
-            }
-        }
-        return mejor;
-    }
-
-    /** Cambia de objetivo cada que termina un ataque, si el que tenía ya no sirve o si lleva rato persiguiéndolo sin alcanzarlo. */
-    private void apuntar() {
-        boolean ataca = ataqueActual() != null;
-        boolean sirve = getTarget() instanceof ServerPlayer p && p.isAlive() && p.level() == level() && p.distanceTo(this) < 52 && Combate.blanco(this, p);
-        if (!sirve || !ataca && (atacaba || esperando((Player) getTarget()) > 90)) {
-            ServerPlayer p = leToca(52, List.of());
-            if (p != null) {
-                atendido.put(p.getUUID(), tickCount);
-                setTarget(p);
-            } else if (!sirve) {
-                setTarget(null);
-            }
-        }
-        atacaba = ataca;
-    }
-
-    /** Hasta {@code n} jugadores para este ataque: primero el objetivo y luego los que llevan más tiempo esperando. A todos se les apunta su turno. */
-    private List<ServerPlayer> turnos(LivingEntity o, int n, double lejos) {
-        lista.clear();
-        if (o instanceof ServerPlayer p && Combate.blanco(this, p)) {
-            lista.add(p);
-        }
-        while (lista.size() < n) {
-            ServerPlayer p = leToca(lejos, lista);
-            if (p == null) {
-                break;
-            }
-            lista.add(p);
-        }
-        for (ServerPlayer p : lista) {
-            atendido.put(p.getUUID(), tickCount);
-            if (p != o) {
-                veces.merge(p.getUUID(), 1, Integer::sum);                     // al objetivo lo cuenta empezar()
-            }
-        }
-        return List.copyOf(lista);
-    }
-
-    /** El que sigue en la lista (da la vuelta); si no hay lista, {@code si}. Se salta a los que ya murieron. */
-    private LivingEntity turno(int i, LivingEntity si) {
-        lista.removeIf(p -> !p.isAlive() || p.isRemoved());
-        return lista.isEmpty() ? si : lista.get(i % lista.size());
+    protected double alcanceTurnos() {
+        return 52;
     }
 
     /** Murió en la pelea: su reloj ya no lo retiene (si no, al reaparecer cerca lo regresaba a la arena, sin nada puesto). */
@@ -550,20 +479,6 @@ public class Campanero extends Jefe {
         adentro.remove(p.getUUID());
         pasos.remove(p.getUUID());
         regresos.removeIf(r -> r.de.equals(p.getUUID()));
-        lista.remove(p);
-    }
-
-    @Override
-    public void empezar(Ataque a, LivingEntity t) {
-        if (t != null && !SUELTOS.contains(a)) {
-            veces.merge(t.getUUID(), 1, Integer::sum);
-        }
-        super.empezar(a, t);
-    }
-
-    /** (Pruebas) A cuántos ataques le ha tocado. */
-    public int veces(UUID u) {
-        return veces.getOrDefault(u, 0);
     }
 
     /** (Pruebas) ¿Su reloj no lo deja salir? */
@@ -785,6 +700,7 @@ public class Campanero extends Jefe {
         paraSonar = 90;
         entityData.set(DETENIDO, false);
         setTarget(null);
+        turnos().olvidar();
         setHealth(getMaxHealth());
         forzarFase(0);
         if (caratula != null) {
@@ -1089,9 +1005,6 @@ public class Campanero extends Jefe {
     public void aiStep() {
         if (!level().isClientSide()) {
             pulso();
-            if (conIA && !isNoAi() && !dormido() && !isDeadOrDying()) {
-                apuntar();
-            }
         }
         super.aiStep();
         if (level().isClientSide()) {

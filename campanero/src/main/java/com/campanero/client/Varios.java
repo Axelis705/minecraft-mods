@@ -155,7 +155,7 @@ final class Varios {
             List<ServerPlayer> todos = new ArrayList<>(MUNECOS);
             todos.add(Escenario.yo());
             for (ServerPlayer q : todos) {
-                int n = j.veces(q.getUUID());
+                int n = j.turnos().veces(q.getUUID());
                 min = Math.min(min, n);
                 max = Math.max(max, n);
                 l.add(q.getGameProfile().getName() + "=" + n);
@@ -165,6 +165,7 @@ final class Varios {
         for (String a : new String[] {"sentencia", "requiem", "engranes", "estocada"}) {
             t.add("para la foto " + a, 7000, () -> Escenario.sv(j -> {
                 j.conIA = false;
+                j.targetSelector.removeAllGoals(g -> true);
                 j.setTarget(null);
             }));
             t.add("lugar " + a, 400, () -> t.cmd("tp @a 0.5 -60 19.5 180 -8"));
@@ -174,6 +175,49 @@ final class Varios {
             });
             t.shot2("varios_" + a + "_2");
         }
+        // 4. un jefe cualquiera del Core, sin nada propio para varios jugadores: también reparte
+        com.axeliscore.combat.Jefe[] otro = {null};
+        t.add("el Coloso", 1500, () -> enServidor(() -> {
+            ServerLevel l = Escenario.mundo();
+            l.getEntitiesOfClass(Campanero.class, new net.minecraft.world.phys.AABB(net.minecraft.core.BlockPos.containing(c)).inflate(90)).forEach(Entity::discard);
+            Vec3[] v = {c.add(-7, 0, 2), c.add(7, 0, -1), c.add(1, 0, -8)};
+            for (int i = 0; i < 3; i++) {
+                MUNECOS.get(i).moveTo(v[i].x, v[i].y, v[i].z, 180, 0);
+                MUNECOS.get(i).setHealth(20);
+            }
+            var e = net.minecraft.world.entity.EntityType.byString("axelis_core:coloso").map(x -> x.create(l)).orElse(null);
+            if (e instanceof com.axeliscore.combat.Jefe j) {
+                j.moveTo(c.x, c.y, c.z, 0, 0);
+                j.dormir(false);
+                l.addFreshEntity(j);
+                otro[0] = j;
+            }
+            Escenario.yo().teleportTo(c.x, c.y, c.z + 8);
+        }));
+        t.add("contra el Coloso", 0, () -> fin[0] = System.currentTimeMillis() + 90000);
+        t.waitFor("minuto y medio contra cuatro", 110000, () -> System.currentTimeMillis() > fin[0]);
+        t.shot2("coloso");
+        t.add("el Coloso reparte", 300, () -> {
+            if (otro[0] == null) {
+                t.log("sin Coloso (los ejemplos del Core están apagados)");
+                return;
+            }
+            List<String> l = new ArrayList<>();
+            int min = 999;
+            List<ServerPlayer> todos = new ArrayList<>(MUNECOS);
+            todos.add(Escenario.yo());
+            for (ServerPlayer q : todos) {
+                int n = otro[0].turnos().veces(q.getUUID());
+                min = Math.min(min, n);
+                l.add(q.getGameProfile().getName() + "=" + n);
+            }
+            t.check(min >= 2, "el Coloso, un jefe normal del Core, también ataca a los cuatro: " + l);
+        });
+        t.add("quitar al Coloso", 500, () -> enServidor(() -> {
+            if (otro[0] != null) {
+                otro[0].discard();
+            }
+        }));
         t.add("fin", 500, () -> enServidor(() -> quitar(Escenario.mundo())));
     }
 }
