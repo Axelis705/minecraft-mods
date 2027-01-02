@@ -43,8 +43,8 @@ void main() {
             float la = i == 0 ? 1.0 : -1.0, q = u / 2.3 + float(i) * 0.5, id = floor(q), z = (uv.y - o) * la;
             float lg = 0.35 + 0.6 * azar(vec2(id, s + float(i) * 5.0)), xx = abs((fract(q) - 0.15) * 2.3 - z * (0.9 + azar(vec2(id, s))) - (ruido(vec2(z * 7.0, id + s)) - 0.5) * 0.35);
             float g = smoothstep(0.10, 0.03, xx / (1.0 + z)) * step(0.0, z) * smoothstep(lg, lg * 0.5, z) * pu;
-            h = max(h, g * 0.55);
-            c = max(c, g * 0.9);
+            h = max(h, g * 0.35);
+            c = max(c, g * 0.5);
         }
     }
     fragColor = vec4(h * tinte.b, c * tinte.b, 0.0, 1.0);

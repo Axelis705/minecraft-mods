@@ -25,7 +25,7 @@ import java.util.UUID;
  * robada... Una sola entidad con un tipo; el dibujo está en {@code client/Magia}. No se guarda con el mundo.
  */
 public class Suceso extends Entity {
-    public static final int CARATULA = 0, ONDA = 1, MANECILLAS = 2, MARCA = 3, DESTELLO = 4, COLUMNA = 5, LANZA = 6, GRIETA = 7, CIELO = 8, PENDULO = 9, GRAN_CAMPANA = 10, SECTORES = 11, ENGRANE = 12, OLA_CIELO = 13, GOLPE = 14, CRISTAL = 15, SEGUNDERO = 16, SENTENCIA = 17;
+    public static final int CARATULA = 0, ONDA = 1, MANECILLAS = 2, MARCA = 3, DESTELLO = 4, COLUMNA = 5, LANZA = 6, GRIETA = 7, CIELO = 8, PENDULO = 9, GRAN_CAMPANA = 10, SECTORES = 11, ENGRANE = 12, OLA_CIELO = 13, GOLPE = 14, CRISTAL = 15, SEGUNDERO = 16;
     /** Estados de una campana de cristal: los golpes que le faltan (1..3), si ya se le puede pegar, rota, y apagada. */
     public static final int VIDAS_CRISTAL = 3, PRENDIDO = 4, ROTO = 8, APAGADO = 16;
     /** El segundero de las doce: cuánto avisa, su largo y qué tan alto hay que saltar. */
@@ -36,8 +36,8 @@ public class Suceso extends Entity {
     /** Cuánto avanza la onda en cada tick, y cuánto hay que saltar para librarla. */
     public static final float VEL_ONDA = 0.62F, ALTO_ONDA = 0.65F;
     /** Las manecillas: la de los minutos es larga, rápida y baja (se salta); la de las horas, corta, lenta y alta (se rodea). Grados por tick. */
-    public static final float GIRO_MIN = 2.7F, GIRO_HORA = -1.15F, LARGO_MIN = 20F, LARGO_HORA = 12.5F, ALTO_MIN = 0.95F, ALTO_HORA = 3.4F;
-    public static final int AVISO_MANECILLAS = 16;
+    public static final float GIRO_MIN = 2.7F, GIRO_HORA = -1.15F, LARGO_MIN = 24.5F, LARGO_HORA = 12.5F, ALTO_MIN = 0.95F, ALTO_HORA = 3.4F;
+    public static final int AVISO_MANECILLAS = 22;
     /** Estados del CIELO (las manecillas colgadas de la última campanada). */
     public static final int CUELGAN = 0, CAEN = 1, ROTAS = 2;
 
@@ -53,10 +53,6 @@ public class Suceso extends Entity {
     /** Los engranes: cuánto tardan en salir del piso, a qué velocidad ruedan, su radio y medio grueso. */
     public static final int ENGRANE_SALE = 22;
     public static final float ENGRANE_VEL = 0.70F, ENGRANE_RADIO = 5.6F;
-    /** La sentencia (la manecilla del mundo se desploma de orilla a orilla): cuándo pega, cuándo revienta la herida que dejó, su largo y qué tan anchas son las dos. */
-    public static final int SENTENCIA_CAE = 36, SENTENCIA_REVIENTA = 68, SENTENCIA_DURA = 88;
-    public static final float SENTENCIA_LARGO = 50F, SENTENCIA_ANCHO = 2.5F, SENTENCIA_HERIDA = 1.6F;
-
     private static final EntityDataAccessor<Integer> TIPO = SynchedEntityData.defineId(Suceso.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> DURA = SynchedEntityData.defineId(Suceso.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> ESTADO = SynchedEntityData.defineId(Suceso.class, EntityDataSerializers.INT);
@@ -197,8 +193,6 @@ public class Suceso extends Entity {
             sectores();
         } else if (t == ENGRANE) {
             engrane();
-        } else if (t == SENTENCIA) {
-            sentencia();
         }
     }
 
@@ -230,7 +224,7 @@ public class Suceso extends Entity {
     /** ¿Es uno de sus ataques? (se apagan cuando cambia de fase) */
     boolean ataca(Campanero j) {
         int t = tipo();
-        return jefe == j && (t == ONDA || t == MANECILLAS || t == MARCA || t == LANZA || t == PENDULO || t == GRAN_CAMPANA || t == SECTORES || t == ENGRANE || t == SEGUNDERO || t == SENTENCIA);
+        return jefe == j && (t == ONDA || t == MANECILLAS || t == MARCA || t == LANZA || t == PENDULO || t == GRAN_CAMPANA || t == SECTORES || t == ENGRANE || t == SEGUNDERO);
     }
 
     @Override
@@ -552,50 +546,6 @@ public class Suceso extends Entity {
         }
     }
 
-    // ------------------------------------------------------------------ la sentencia
-
-    /** La manecilla del mundo, parada en la orilla, se desploma y parte la arena. La herida que deja revienta un momento después. */
-    private void sentencia() {
-        int t = tickCount;
-        Vec3 f = Combate.adelante(giro()), medio = position().add(f.scale(24));
-        if (t == 2) {
-            Combate.sonido(level(), medio, "campanero:engrane_sale", 5F, 0.7F);
-        } else if (t == SENTENCIA_CAE - 15) {
-            Combate.sonido(level(), medio, "campanero:pendulo", 6F, 0.72F);
-        } else if (t == SENTENCIA_CAE) {
-            Combate.sonido(level(), medio, "campanero:gran_campana", 7F, 1.25F);
-            Combate.sonido(level(), medio, "campanero:mandoble", 5F, 0.6F);
-            Fx.shakeNear(this, 80, 1.8F, 26);
-            poner(level(), OLA_CIELO, medio, 0, 70, 1F, 0, 0);
-            enLinea(f, SENTENCIA_ANCHO, dano, "sentencia", 1.3, 0.7);
-        } else if (t == SENTENCIA_REVIENTA - 12) {
-            Combate.sonido(level(), medio, "campanero:marca_sector", 3F, 0.8F);
-        } else if (t == SENTENCIA_REVIENTA) {
-            Combate.sonido(level(), medio, "campanero:sector", 5F, 0.85F);
-            Fx.shakeNear(this, 64, 1F, 16);
-            enLinea(f, SENTENCIA_HERIDA, dano * 0.7F, "herida", 0.4, 0.9);
-        }
-    }
-
-    private void enLinea(Vec3 f, float ancho, float cuanto, String de, double empuja, double sube) {
-        if (jefe == null) {
-            return;
-        }
-        for (ServerPlayer p : jefe.rivales(60)) {
-            Vec3 d = p.position().subtract(position());
-            double largo = d.x * f.x + d.z * f.z, lado = d.x * f.z - d.z * f.x;
-            if (largo < -1 || largo > SENTENCIA_LARGO || Math.abs(lado) > ancho + 0.3 || d.y > 5 || d.y < -2) {
-                continue;
-            }
-            if (pegar(p, cuanto, de)) {
-                Vec3 x = new Vec3(f.z, 0, -f.x).scale(lado >= 0 ? 1 : -1);
-                Combate.empujarDesde(p, p.position().subtract(x), empuja, sube);
-                Fx.shake(p, 1F, 16);
-                Fx.flash(p, 0x80FFE0A0, 10);
-            }
-        }
-    }
-
     private boolean pegar(ServerPlayer p, float n, String de) {
         return jefe != null ? jefe.herir(p, n, de) : Combate.danar(p, Combate.fuente(level(), null), n);
     }
@@ -605,18 +555,27 @@ public class Suceso extends Entity {
     }
 
     /** Hacia dónde apunta una manecilla en ese momento (grados, como el giro de Minecraft). */
-    public float angulo(boolean horas, float t) {
+    public float angulo(boolean horas, int cual, float t) {
         float u = Math.max(0, t - AVISO_MANECILLAS);
         float arranca = u < 20 ? u * u / 40F : u - 10F;                       // empieza despacio
-        return giro() + (horas ? 180F : 0F) + b() * arranca * (horas ? GIRO_HORA : GIRO_MIN);
+        int n = cuantas(horas);
+        // las de daño se reparten parejo; con cinco van un poco más lento, para que dé tiempo de saltarlas
+        return giro() + (horas ? 180F / n : 0F) + 360F * cual / n + b() * arranca * (horas ? GIRO_HORA : GIRO_MIN * (n > 3 ? 0.80F : n > 1 ? 0.92F : 1F));
+    }
+
+    /** Cuántas manecillas trae este reloj: {@code a} = las de daño x 10 + las que son como pared. */
+    public int cuantas(boolean horas) {
+        int v = Math.round(a());
+        return Math.max(1, horas ? v % 10 : v / 10);
     }
 
     private void manecillas() {
         for (ServerPlayer p : level().getEntitiesOfClass(ServerPlayer.class, getBoundingBox().inflate(LARGO_MIN + 1, 6, LARGO_MIN + 1))) {
             Vec3 d = p.position().subtract(position());
-            for (int k = 0; k < 2; k++) {
-                boolean h = k == 1;
-                Vec3 f = Combate.adelante(angulo(h, tickCount));
+            int min = cuantas(false), todas = min + cuantas(true);
+            for (int k = 0; k < todas; k++) {
+                boolean h = k >= min;
+                Vec3 f = Combate.adelante(angulo(h, h ? k - min : k, tickCount));
                 double largo = d.x * f.x + d.z * f.z, lado = Math.abs(d.x * f.z - d.z * f.x);
                 if (largo < 1.5 || largo > (h ? LARGO_HORA : LARGO_MIN) || lado > (h ? 0.95 : 0.7) || d.y > (h ? ALTO_HORA : ALTO_MIN) - 0.2 || d.y < -2) {
                     continue;

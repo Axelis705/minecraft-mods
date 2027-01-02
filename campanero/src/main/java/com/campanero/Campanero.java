@@ -66,6 +66,8 @@ public class Campanero extends Jefe {
     /** Minecraft no deja pasar de 1024 de vida: con esto, sus 1000 aguantan como 1800. */
     private static final float AGUANTE = 1000F / 1800F;
     private static final int CONGELA_EN = 40;
+    /** Cuánta vida más tiene cada fase por cada jugador de más (su vida no puede pasar de 1024: se reparte en lo que le quita cada golpe). */
+    private static final float VIDA_POR_PERSONA = 0.30F;
 
     private static Campanero c(Jefe j) {
         return (Campanero) j;
@@ -151,7 +153,7 @@ public class Campanero extends Jefe {
                 Suceso.poner(j.level(), Suceso.GOLPE, j.position(), 0, 40, 6.6F, 0, 0);
                 float hacia = o == null ? j.getYRot() : Combate.giro(j.position(), o.position());
                 float sentido = j.getRandom().nextBoolean() ? 1 : -1;
-                Suceso.poner(j.level(), Suceso.MANECILLAS, j.position(), hacia - 100 * sentido, 142, 1F, sentido, j.dano(9)).de(c(j));
+                Suceso.poner(j.level(), Suceso.MANECILLAS, j.position(), hacia - 30 * sentido, 148, new int[] {11, 32, 53}[Mth.clamp(j.fase(), 0, 2)], sentido, j.dano(9)).de(c(j));
             }).mientras((j, o, t) -> {
                 if (t > 36 && t < 160 && (t - 36) % 11 == 0) {
                     Combate.sonido(j.level(), j.position(), (t - 36) / 11 % 2 == 0 ? "campanero:tic" : "campanero:tac", 2.2F, 0.8F);
@@ -189,9 +191,16 @@ public class Campanero extends Jefe {
                 Combate.sonido(j.level(), j.position(), "campanero:pendulo_baja", 5F, 1F);
                 Vec3 q = c(j).centro();
                 float g = o == null ? j.getYRot() : Combate.giro(q, o.position());
-                Suceso.poner(j.level(), Suceso.PENDULO, q, g, Suceso.PENDULO_BAJA + Suceso.PENDULO_PASO * Suceso.PENDULO_PASES + 26, 1F, 0, j.dano(12)).de(c(j));
+                c(j).pendulo(0, g);
                 Suceso.poner(j.level(), Suceso.OLA_CIELO, q, 0, 90, 1F, 0, 0);
                 Fx.shakeNear(j, 48, 0.9F, 20);
+            }).mientras((j, o, t) -> {
+                // uno por fase: los otros llegan un poco después y cortan por otro lado
+                int i = (t - 30) / 13;
+                if (t > 30 && (t - 30) % 13 == 0 && i <= j.fase()) {
+                    Combate.sonido(j.level(), j.position(), "campanero:pendulo_baja", 4F, 1F + 0.08F * i);
+                    c(j).pendulo(i, c(j).giroPendulo + i * 180F / (j.fase() + 1));
+                }
             });
     /** Llama a la Gran Campana: cae sobre uno, con una campana más chica para cada uno de los demás. La grande se queda repicando. */
     private static final Ataque REQUIEM = new Ataque("requiem").clip("requiem").dura(104).golpe(28).distancia(0, 44F).peso(3).espera(620).despues(16)
@@ -209,23 +218,6 @@ public class Campanero extends Jefe {
             }).mientras((j, o, t) -> {
                 if (t == 68) {
                     Fx.shakeNear(j, 40, 0.8F, 16);
-                }
-            });
-    /**
-     * La sentencia: alza su manecilla y la del mundo, de cincuenta bloques, se para en la orilla y se desploma sobre la arena. Tres cortes, cada uno
-     * sobre alguien distinto; las heridas que dejan revientan después.
-     */
-    private static final Ataque SENTENCIA = new Ataque("sentencia").clip("sentencia").dura(136).golpe(14).distancia(0, 44F).peso(4).espera(680).despues(18)
-            .alEmpezar((j, o) -> {
-                j.turnos().para(o, 4, 44);
-                Combate.sonido(j.level(), j.position(), "campanero:cargar", 3F, 0.6F);
-            }).mientras((j, o, t) -> {
-                if (t == 14 || t == 42 || t == 70) {
-                    int i = (t - 14) / 28;
-                    c(j).sentenciar(j.turnos().turno(i, o));
-                    if (i == 2 && j.turnos().lista().size() > 3) {
-                        c(j).sentenciar(j.turnos().lista().get(3));
-                    }
                 }
             });
     /** Hunde la manecilla en el centro: las doce horas del piso revientan por turnos. La aguja del cielo dice cuáles. */
@@ -317,15 +309,15 @@ public class Campanero extends Jefe {
 
     private static final List<Fase> FASES = List.of(
             new Fase(1F).color(BossEvent.BossBarColor.YELLOW).nombre(Component.translatable("campanero.fase1")).musica("campanero:musica.1").caminar(1F)
-                    .ataque(TAJO).ataque(ESTOCADA).ataque(CLAVAR).ataque(MOLINETE).ataque(PENDULO).dano(1.15F),
+                    .ataque(TAJO).ataque(ESTOCADA).ataque(CLAVAR).ataque(MOLINETE).ataque(PENDULO).dano(1.0F),
             new Fase(0.66F).color(BossEvent.BossBarColor.YELLOW).nombre(Component.translatable("campanero.fase2"))
                     .titulo(Component.translatable("campanero.fase2.titulo"), 0xFFB43A).subtitulo(Component.translatable("campanero.fase2.sub"))
-                    .entrada("phase", 72).sonidoEntrada("campanero:fase").dano(1.35F).rapidez(1.25F).caminar(1.1F).aspecto(1).musica("campanero:musica.2")
-                    .alEntrar(j -> c(j).estallar()).ataque(TAJO).ataque(ESTOCADA).ataque(CLAVAR).ataque(MOLINETE).ataque(PENDULO).ataque(REQUIEM).ataque(SENTENCIA).ataque(HORAS).ataque(ECO).ataque(ROBO),
+                    .entrada("phase", 72).sonidoEntrada("campanero:fase").dano(1.18F).rapidez(1.25F).caminar(1.1F).aspecto(1).musica("campanero:musica.2")
+                    .alEntrar(j -> c(j).estallar()).ataque(TAJO).ataque(ESTOCADA).ataque(CLAVAR).ataque(MOLINETE).ataque(PENDULO).ataque(REQUIEM).ataque(HORAS).ataque(ECO).ataque(ROBO),
             new Fase(0.33F).color(BossEvent.BossBarColor.RED).nombre(Component.translatable("campanero.fase3"))
                     .titulo(Component.translatable("campanero.fase3.titulo"), 0xFF6A2E).subtitulo(Component.translatable("campanero.fase3.sub"))
-                    .entrada("phase", 72).sonidoEntrada("campanero:fase").dano(1.55F).rapidez(1.5F).caminar(1.25F).aspecto(2).musica("campanero:musica.3")
-                    .alEntrar(j -> c(j).estallar()).ataque(TAJO).ataque(ESTOCADA).ataque(CLAVAR).ataque(MOLINETE).ataque(PENDULO).ataque(REQUIEM).ataque(SENTENCIA).ataque(HORAS).ataque(ENGRANES).ataque(ECO).ataque(ROBO).ataque(LLUVIA));
+                    .entrada("phase", 72).sonidoEntrada("campanero:fase").dano(1.36F).rapidez(1.5F).caminar(1.25F).aspecto(2).musica("campanero:musica.3")
+                    .alEntrar(j -> c(j).estallar()).ataque(TAJO).ataque(ESTOCADA).ataque(CLAVAR).ataque(MOLINETE).ataque(PENDULO).ataque(REQUIEM).ataque(HORAS).ataque(ENGRANES).ataque(ECO).ataque(ROBO).ataque(LLUVIA));
 
     private static final Despertar DESPERTAR = new Despertar("sleep", "awaken", 200).distancia(12F)
             .titulo(Component.translatable("entity.campanero.campanero"), Component.translatable("campanero.lema"), 0xFFB43A);
@@ -481,6 +473,13 @@ public class Campanero extends Jefe {
         regresos.removeIf(r -> r.de.equals(p.getUUID()));
     }
 
+    /** Contra cuántos pelea en esta fase. */
+    private int personas = 1;
+
+    public int personas() {
+        return personas;
+    }
+
     /** (Pruebas) ¿Su reloj no lo deja salir? */
     public boolean retiene(UUID u) {
         return adentro.contains(u);
@@ -599,15 +598,13 @@ public class Campanero extends Jefe {
         }
     }
 
-    /** Para la manecilla del mundo en la orilla, apuntada a que pase por encima de él. */
-    private void sentenciar(LivingEntity o) {
-        Vec3 c = centro(), q = o == null ? c : o.position();
-        double a = getRandom().nextDouble() * Math.PI * 2;
-        Vec3 orilla = c.add(Math.cos(a) * 25, 0, Math.sin(a) * 25);
-        if (orilla.distanceTo(q) < 14) {
-            orilla = c.subtract(Math.cos(a) * 25, 0, Math.sin(a) * 25);        // nace del otro lado: que se vea venir
+    private float giroPendulo;
+
+    private void pendulo(int i, float giro) {
+        if (i == 0) {
+            giroPendulo = giro;
         }
-        Suceso.poner(level(), Suceso.SENTENCIA, new Vec3(orilla.x, c.y, orilla.z), Combate.giro(orilla, q), Suceso.SENTENCIA_DURA, 1F, 0, dano(14)).de(this);
+        Suceso.poner(level(), Suceso.PENDULO, centro(), giro, Suceso.PENDULO_BAJA + Suceso.PENDULO_PASO * Suceso.PENDULO_PASES + 26, 1F, i, dano(12)).de(this);
     }
 
     /** Más o menos dónde está su campana (en el servidor no hay huesos). */
@@ -701,6 +698,7 @@ public class Campanero extends Jefe {
         entityData.set(DETENIDO, false);
         setTarget(null);
         turnos().olvidar();
+        personas = 1;
         setHealth(getMaxHealth());
         forzarFase(0);
         if (caratula != null) {
@@ -745,6 +743,7 @@ public class Campanero extends Jefe {
             romper();
         }
         limpiarArena();
+        personas = Math.max(1, rivales(48).size());                                // cada fase cuenta a los que siguen
         super.cambiarFase(n);
     }
 
@@ -752,7 +751,7 @@ public class Campanero extends Jefe {
         fogonazo = 44;
         fijo = 0;
         quitarCristales(false);
-        primero = fase() == 1 ? "requiem" : "sentencia";
+        primero = fase() == 1 ? "requiem" : "engranes";
         hora(Math.min(hora(), 7));
         if (cielo != null) {
             cielo.estado(Suceso.ROTAS);
@@ -962,7 +961,7 @@ public class Campanero extends Jefe {
         }
         n = super.alRecibirDano(s, n);
         if (!s.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) {
-            n *= AGUANTE;
+            n *= AGUANTE / (1 + VIDA_POR_PERSONA * (personas - 1));
         }
         Ataque a = ataqueActual();
         if (n > 0 && a == ROTO) {
@@ -1074,7 +1073,9 @@ public class Campanero extends Jefe {
                     alCentro();
                 }
             }
-            solo = rivales(48).isEmpty() ? solo + 1 : 0;
+            int hay = rivales(48).size();
+            personas = Math.max(personas, hay);
+            solo = hay == 0 ? solo + 1 : 0;
             if (solo > 240 && !isNoAi() && conIA) {
                 descansar();
                 return;

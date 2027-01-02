@@ -208,10 +208,10 @@ final class Escenario {
                 .en(10.0F, Escenario::golpeCristal).en(10.6F, Escenario::golpeCristal).en(11.2F, Escenario::golpeCristal));
         for (int k = 0; k < 3; k++) {
             int f = k;
-            nuevo(t, "sentencia " + f, false, f, 5, 9000);
-            toma(t, new Grabadora.Toma("C-2" + f, 7.5F, f == 1 ? orbita(19, 13, -30, 10, p(0, 1, 0), 7.5F) : viaje(p(-9, 6, 17), p(-12, 8, 15), p(1, 2, 2), p(1, 1, 2), 7F)).fov(78).en(0.3F, () -> ataque(f == 0 ? "tajo" : "sentencia"))
+            nuevo(t, "relojes " + f, false, f, 5, 9000);
+            toma(t, new Grabadora.Toma("C-2" + f, 7.5F, f == 1 ? orbita(19, 13, -30, 10, p(0, 1, 0), 7.5F) : viaje(p(-9, 6, 17), p(-12, 8, 15), p(1, 2, 2), p(1, 1, 2), 7F)).fov(78).en(0.3F, () -> ataque("clavar"))
                     .en(4F, () -> {
-                        if (f == 0) {
+                        if (f < 0) {
                             ataque("molinete");
                         }
                     }));
@@ -524,7 +524,7 @@ final class Escenario {
             t.check(d.horizontalDistance() > 3 && Math.abs(net.minecraft.util.Mth.wrapDegrees(g - rumbo[0])) < 4, "la estocada sale por donde se marcó (marcó " + rumbo[0] + ", salió " + g + ", " + d.horizontalDistance() + " bloques)");
         });
         // cada ataque enorme: se ve y pega
-        String[][] enormes = {{"pendulo", "2600", "1300", "900", "800"}, {"requiem", "1900", "1700", "600", "1900"}, {"horas", "2300", "900", "1000", "1200"}, {"engranes", "2300", "1100", "1200", "1300"}, {"molinete", "900", "350", "350", "500"}, {"sentencia", "1900", "700", "500", "1500", "1300", "1500"}};
+        String[][] enormes = {{"pendulo", "2600", "1300", "900", "800"}, {"requiem", "1900", "1700", "600", "1900"}, {"horas", "2300", "900", "1000", "1200"}, {"engranes", "2300", "1100", "1200", "1300"}, {"molinete", "900", "350", "350", "500"}};
         for (String[] a : enormes) {
             nuevo(t, a[0], false, 2, 7, 5500);
             t.add("modo " + a[0], 900, () -> {

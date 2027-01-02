@@ -61,7 +61,7 @@ public final class Kit {
         arco.enchant(Enchantments.POWER_ARROWS, 3);
         arco.enchant(Enchantments.INFINITY_ARROWS, 1);
         PotionUtils.setPotion(vida, Potions.STRONG_HEALING);
-        ItemStack[] barra = {espada, arco, de(Items.GOLDEN_APPLE, 8), vida, vida.copy(), vida.copy(), vida.copy(), de(Items.COOKED_BEEF, 32), de(Items.ARROW, 1)};
+        ItemStack[] barra = {espada, arco, de(Items.ENCHANTED_GOLDEN_APPLE, 1), de(Items.GOLDEN_APPLE, 8), vida, vida.copy(), vida.copy(), vida.copy(), de(Items.COOKED_BEEF, 32), de(Items.ARROW, 1)};
         for (int i = 0; i < barra.length; i++) {
             ItemStack antes = inv.getItem(i);
             inv.setItem(i, barra[i]);

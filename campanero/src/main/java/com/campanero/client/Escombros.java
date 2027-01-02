@@ -128,28 +128,11 @@ public final class Escombros {
 
     /** La corona de losas alrededor de un golpe grande. */
     private static void corona(Vec3 c, float r) {
-        int n = (int) (r * 2.1F);
+        int n = (int) (r * 1.25F);                                            // pocas: que se vea la marca del piso
         double a0 = R.nextDouble() * 6;
         for (int i = 0; i < n; i++) {
             double a = a0 + (i + R.nextDouble() * 0.6) / n * Math.PI * 2, d = r * (0.62 + R.nextDouble() * 0.20);
-            levantar(c.add(Math.cos(a) * d, 0, Math.sin(a) * d), Math.atan2(Math.cos(a), Math.sin(a)), (float) d * 0.4F, 0.9F + R.nextFloat() * 0.9F, 24 + R.nextFloat() * 34);
-        }
-    }
-
-    /** La arena partida de lado a lado: losas paradas en las dos orillas de la herida. */
-    static void partir(Vec3 o, Vec3 f, float largo) {
-        Vec3 l = new Vec3(-f.z, 0, f.x);
-        for (float d = 1; d < largo; d += 1.15F) {
-            for (int s = -1; s <= 1; s += 2) {
-                if (R.nextFloat() < 0.72F) {
-                    Vec3 p = o.add(f.scale(d + R.nextDouble())).add(l.scale(s * (1.5 + R.nextDouble() * 0.9)));
-                    levantar(p, Math.atan2(l.x * s, l.z * s), d * 0.03F, 0.9F + R.nextFloat() * 1.1F, 26 + R.nextFloat() * 38);
-                }
-            }
-        }
-        for (int i = 0; i < largo * 3; i++) {
-            double d = R.nextDouble() * largo, x = R.nextGaussian() * 1.5;
-            poner(o.x + f.x * d + l.x * x, o.y, o.z + f.z * d + l.z * x, (float) d * 0.03F, 1.35F);
+            levantar(c.add(Math.cos(a) * d, 0, Math.sin(a) * d), Math.atan2(Math.cos(a), Math.sin(a)), (float) d * 0.4F, 0.8F + R.nextFloat() * 0.6F, 24 + R.nextFloat() * 34);
         }
     }
 
@@ -164,7 +147,7 @@ public final class Escombros {
         if (r >= 4.5F) {
             corona(c, r);
         }
-        int n = (int) Math.min(150, r * r * 1.5F);
+        int n = (int) Math.min(100, r * r);
         for (int i = 0; i < n; i++) {
             double a = R.nextDouble() * Math.PI * 2, d = Math.sqrt(R.nextDouble()) * r;
             poner(c.x + Math.cos(a) * d, c.y, c.z + Math.sin(a) * d, (float) (d * 0.9), (float) (1.15 - d / r * 0.5));
@@ -173,7 +156,7 @@ public final class Escombros {
 
     static void linea(Vec3 o, Vec3 f, float largo) {
         Destrozo.linea(o, f, largo, 2.6, 0.95F);
-        for (int i = 0; i < largo * 2.4F; i++) {
+        for (int i = 0; i < largo * 1.6F; i++) {
             double d = R.nextDouble() * largo, l = R.nextGaussian() * 0.8;
             poner(o.x + f.x * d - f.z * l, o.y, o.z + f.z * d + f.x * l, (float) d * 0.35F, 0.95F);
         }

@@ -162,16 +162,17 @@ final class Varios {
             }
             t.check(min >= 3 && max <= min * 2.2F + 1, "a los cuatro les toca parecido: " + l + " con " + vistos);
         });
-        for (String a : new String[] {"sentencia", "requiem", "engranes", "estocada"}) {
+        t.add("vida por persona", 300, () -> t.check(Escenario.jefe().personas() == 4, "cuenta a los cuatro para su vida: " + Escenario.jefe().personas()));
+        for (String a : new String[] {"clavar", "pendulo", "requiem", "engranes", "estocada"}) {
             t.add("para la foto " + a, 7000, () -> Escenario.sv(j -> {
                 j.conIA = false;
                 j.targetSelector.removeAllGoals(g -> true);
                 j.setTarget(null);
             }));
             t.add("lugar " + a, 400, () -> t.cmd("tp @a 0.5 -60 19.5 180 -8"));
-            t.add("foto " + a, a.equals("sentencia") ? 2100 : a.equals("requiem") ? 2700 : a.equals("engranes") ? 2600 : 1250, () -> Escenario.sv(j -> j.empezar(j.buscarAtaque(a), Escenario.yo())));
+            t.add("foto " + a, a.equals("pendulo") ? 2100 : a.equals("requiem") ? 2700 : a.equals("engranes") ? 2600 : 1250, () -> Escenario.sv(j -> j.empezar(j.buscarAtaque(a), Escenario.yo())));
             t.shot2("varios_" + a);
-            t.add("sigue " + a, a.equals("sentencia") ? 1500 : 600, () -> {
+            t.add("sigue " + a, a.equals("pendulo") ? 1500 : 600, () -> {
             });
             t.shot2("varios_" + a + "_2");
         }

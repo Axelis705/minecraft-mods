@@ -276,12 +276,14 @@ public final class Magia {
             }
             case Suceso.MANECILLAS -> {
                 float f = suave(0, Suceso.AVISO_MANECILLAS, e) * (1 - suave(dura - 10, dura, e));
-                for (int m = 0; m < 2; m++) {
-                    boolean h = m == 1;
+                int min = s.cuantas(false), todas = min + s.cuantas(true);
+                for (int z = 0; z < todas; z++) {
+                    boolean h = z >= min;
+                    int m = h ? 1 : 0, cual = h ? z - min : z;
                     double largo = h ? Suceso.LARGO_HORA : Suceso.LARGO_MIN, ancho = h ? 2.3 : 1.8;
                     float crece = h ? 1 : 1;
-                    for (int c = 3; c >= 0; c--) {
-                        Vec3 d = Combate.adelante(s.angulo(h, e - c * 0.9F));
+                    for (int c = todas > 2 ? 1 : 3; c >= 0; c--) {
+                        Vec3 d = Combate.adelante(s.angulo(h, cual, e - c * 0.9F));
                         float q = f * (c == 0 ? 1 : 0.24F / c) * crece;
                         empezar();
                         tira(p.add(0, 0.07 + 0.01 * c, 0), d, largo, ancho);
@@ -296,7 +298,7 @@ public final class Magia {
                         terminar(CORTINA, t, (float) largo, q * 1.15F, m, 0, 0);
                     }
                     if (dt > 0 && e > Suceso.AVISO_MANECILLAS) {
-                        Vec3 d = Combate.adelante(s.angulo(h, e));
+                        Vec3 d = Combate.adelante(s.angulo(h, cual, e));
                         for (int i = 0; i < 2; i++) {
                             Chispas.soltar(p.add(d.scale(2 + R.nextDouble() * (largo - 2))).add(0, 0.2, 0), R.nextFloat() < dt ? 1 : 0, 0.1, 0.03, 0.12, 0.004F, 20, 0.11F,
                                     h ? 0x9DB4FF : 0xFFC25A);
@@ -351,7 +353,7 @@ public final class Magia {
                 }
                 empezar();
                 tira(p.add(0, 0.06, 0), Combate.adelante(s.giro()), s.a(), 2.1);
-                terminar(GRIETA, t, suave(0, 5, e) * 1.02F, (Mundo.vestida() ? 0.75F : 1.2F) * (1 - suave(0.45F, 1, k)), s.a() / 2.1F, 0, s.b());
+                terminar(GRIETA, t, suave(0, 5, e) * 1.02F, (Mundo.vestida() ? 0.6F : 1.2F) * (1 - (Mundo.vestida() ? suave(0.15F, 0.65F, k) : suave(0.45F, 1, k))), s.a() / 2.1F, 0, s.b());
             }
             case Suceso.CIELO -> cielo(s, p, e, pt, t);
             case Suceso.PENDULO -> pendulo(s, p, e, dura, t, dt);
@@ -409,7 +411,6 @@ public final class Magia {
                     terminar(CORTINA, t, Suceso.SEGUNDERO_LARGO, q * 1.1F, 1, 0, 0);
                 }
             }
-            case Suceso.SENTENCIA -> sentencia(s, p, e, t, dt);
             case Suceso.OLA_CIELO -> {
                 double alto = s.b() > 1.5F ? 44 : 33;
                 empezar();
@@ -419,7 +420,7 @@ public final class Magia {
             case Suceso.GOLPE -> {
                 empezar();
                 plano(p.add(0, 0.075, 0), s.a(), false);
-                terminar(CRATER, t, suave(0, 5, e) * 1.1F, (Mundo.vestida() ? 0.7F : 1.25F) * (1 - suave(0.4F, 1, k)), s.getId() % 23 + 0.4F, 0, 0);
+                terminar(CRATER, t, suave(0, 5, e) * 1.1F, (Mundo.vestida() ? 0.45F : 1.25F) * (1 - (Mundo.vestida() ? suave(0.15F, 0.6F, k) : suave(0.4F, 1, k))), s.getId() % 23 + 0.4F, 0, 0);
                 if (s.estadoVisto == 0) {
                     s.estadoVisto = -1;
                     Escombros.circulo(p, s.a());
@@ -432,78 +433,14 @@ public final class Magia {
         }
     }
 
-    /** La manecilla del mundo: el carril por donde va a caer, el golpe de orilla a orilla y la herida, que se calienta hasta reventar. */
-    private static void sentencia(Suceso s, Vec3 p, float e, float t, float dt) {
-        Vec3 f = Combate.adelante(s.giro());
-        float largo = Suceso.SENTENCIA_LARGO, cae = Suceso.SENTENCIA_CAE, q = e - cae, rev = Suceso.SENTENCIA_REVIENTA;
-        if (q < 2) {
-            empezar();
-            tira(p.add(0, 0.065, 0), f, largo, Suceso.SENTENCIA_ANCHO * 1.1);
-            terminar(CARRIL, t, largo / (Suceso.SENTENCIA_ANCHO * 1.1F), suave(0, 7, e) * 1.05F, suave(0, cae, e), 0, 0);
-            empezar();
-            plano(p.add(0, 0.08, 0), 5, false);
-            terminar(CRATER, t, suave(0, 12, e), 1.1F * suave(0, 4, e), s.getId() % 13, 0, 0);
-            return;
-        }
-        if (s.estadoVisto == 0) {
-            s.estadoVisto = -1;
-            Escombros.partir(p, f, largo);
-            Destrozo.linea(p, f, largo, 4.6, 1);
-            for (int i = 3; i < largo; i += 5) {
-                Destrozo.circulo(p.add(f.scale(i + R.nextDouble() * 2)), 2 + R.nextDouble() * 1.6, 0.9F);
-                Chispas.soltar(p.add(f.scale(i)).add(0, 0.3, 0), 26, 1.6, 0.34, 0.5, 0.03F, 30, 0.15F, 0xFFC25A);
-            }
-        }
-        // el golpe levanta una cortina de luz a los dos lados
-        float g = (float) Math.exp(-q * 0.20F);
-        if (g > 0.03F) {
-            Vec3 l = new Vec3(-f.z, 0, f.x);
-            for (int i = -1; i <= 1; i += 2) {
-                Vec3 o = p.add(l.scale(i * (Suceso.SENTENCIA_ANCHO + q * 0.42))), x = o.add(f.scale(largo));
-                double alto = 1.2 + 4.5 * g;
-                empezar();
-                v(o, 0, 0);
-                v(x, 1, 0);
-                v(x.add(0, alto, 0), 1, 1);
-                v(o.add(0, alto, 0), 0, 1);
-                terminar(CORTINA, t, largo, 1.5F * g, 0, 0, 0);
-            }
-            for (int i = 0; i < 5; i++) {
-                empezar();
-                frente(p.add(f.scale(6 + i * 9.5)).add(0, 0.8, 0), 7 + 3 * g);
-                terminar(DESTELLO, t, 1.1F * g, i * 1.3F + t, 0, 0, 0);
-            }
-        }
-        float h = e - rev, ca = h < 0 ? 0.35F + 0.95F * suave(cae + 6, rev, e) : 1.3F * (1 - suave(4, 20, h));
-        empezar();
-        tira(p.add(0, 0.066, 0), f, largo, Suceso.SENTENCIA_HERIDA * 1.35);
-        terminar(GRIETA, t, 1.02F, ca, largo / (Suceso.SENTENCIA_HERIDA * 1.35F), 0, s.getId() % 50);
-        if (h >= 0 && h < 20) {
-            for (int i = 0; i < 10; i++) {
-                float w = h - i * 0.5F, a = w < 0 ? 0 : 1 - suave(3, 15, w);
-                if (a <= 0.01F) {
-                    continue;
-                }
-                empezar();
-                parado(p.add(f.scale(2.5 + i * 5)), 1.6, 9 + 4 * ((i * 7) % 3));
-                terminar(COLUMNA, t + i, 7, 0.75F * a, 0.26F * a, 0, 0);
-            }
-            if (s.estadoVisto == -1) {
-                s.estadoVisto = -2;
-                Escombros.linea(p, f, largo);
-                for (int i = 2; i < largo; i += 4) {
-                    Chispas.soltar(p.add(f.scale(i)).add(0, 0.3, 0), 14, 0.7, 0.2, 0.85, 0.03F, 32, 0.15F, 0xFFC25A);
-                }
-            }
-        }
-    }
-
     /** El péndulo: el reloj de donde cuelga, el carril que va a cortar y la estela de su hoja (la pieza la dibuja SucesoRenderer). */
     private static void pendulo(Suceso s, Vec3 p, float e, float dura, float t, float dt) {
         float fin = Suceso.PENDULO_BAJA + Suceso.PENDULO_PASO * Suceso.PENDULO_PASES, f = suave(0, 16, e) * (1 - suave(fin + 2, dura, e));
-        empezar();
-        plano(p.add(0, Suceso.EJE + 1.5, 0), 25, true);
-        terminar(CARATULA, t, 12, f, 1, 0.4F, 1);
+        if (s.b() < 0.5F) {
+            empezar();
+            plano(p.add(0, Suceso.EJE + 1.5, 0), 25, true);
+            terminar(CARATULA, t, 12, f, 1, 0.4F, 1);
+        }
         int n = Suceso.pasePendulo(e);
         float k = (e - Suceso.PENDULO_BAJA) / Suceso.PENDULO_PASO - n;
         for (int q = n; q <= n + 1 && q < Suceso.PENDULO_PASES; q++) {
