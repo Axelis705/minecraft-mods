@@ -85,6 +85,9 @@ public final class Combate {
         return false;
     }
 
+    /** El daño del golpe que mata a quien ya está en medio corazón (alcanza con la mejor armadura y Resistencia IV). */
+    private static final float REMATE = 60F;
+
     /**
      * El golpe de un jefe con daño proporcional ({@link Proporcional}): primero el golpe normal (sonido, empujón, escudo, armadura) y,
      * si con eso el jugador perdió menos de lo que marca la regla para su vida y su equipo, se le quita lo que falta.
@@ -110,7 +113,13 @@ public final class Combate {
             // lo mata: con un golpe de verdad, para que salgan el tótem, el mensaje de muerte y lo demás
             p.setHealth(0.5F);
             Plat.sinInvulnerable(p);
-            Plat.hurt(p, src, 1.0e9F);
+            // (nunca con un número enorme: Minecraft cuenta el desgaste de la armadura con Irrompibilidad punto por punto, y con mil millones el
+            // servidor se quedaba 14 segundos congelado. Con 60 sobra: le queda medio corazón)
+            Plat.hurt(p, src, REMATE);
+            if (p.isAlive() && p.getHealth() <= 0.5F) {
+                Plat.sinInvulnerable(p);                                    // otro mod le bajó mucho el daño (un tótem deja un corazón: no entra aquí)
+                Plat.hurt(p, src, REMATE * 40);
+            }
         } else if (falta > 0) {
             p.setHealth(p.getHealth() - falta);
         }
